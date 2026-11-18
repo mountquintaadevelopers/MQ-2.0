@@ -1,0 +1,178 @@
+/* ── Shared motion toolkit (components in src/components/ui/Motion.jsx) ─────── */
+
+/* SplitWords: words rise from below their own line */
+.split .sw {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.split .sw-in {
+  display: inline-block;
+  transition: transform 1s var(--ease-luxe);
+  transition-delay: calc(var(--sd, 0ms) + var(--i) * 70ms);
+}
+.js .split:not(.is-visible) .sw-in {
+  transform: translateY(108%);
+}
+
+/* ScrollWords: dim words light up as the block scrolls through the viewport */
+@supports (animation-timeline: view()) {
+  .scroll-words {
+    view-timeline-name: --scw;
+  }
+  .scroll-words .scw {
+    opacity: 0.18;
+    animation: scw-light linear both;
+    animation-timeline: --scw;
+    animation-range: cover calc(18% + var(--i) / var(--n) * 34%) cover calc(24% + var(--i) / var(--n) * 34%);
+  }
+  @keyframes scw-light {
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+/* ClipImage: unmask upward + settle zoom; gentle parallax while scrolling */
+.clip-img {
+  overflow: hidden;
+  isolation: isolate;
+}
+.clip-img-in {
+  height: 100%;
+  transition:
+    clip-path 1.3s var(--ease-luxe) var(--cd, 0ms),
+    scale 1.8s var(--ease-luxe) var(--cd, 0ms);
+}
+.js .clip-img:not(.is-visible) .clip-img-in {
+  clip-path: inset(100% 0 0 0);
+  scale: 1.18;
+}
+.clip-img.is-visible .clip-img-in {
+  clip-path: inset(0 0 0 0);
+}
+@supports (animation-timeline: view()) {
+  .clip-parallax > * {
+    animation: clip-par linear both;
+    animation-timeline: view();
+    animation-range: cover 0% cover 100%;
+  }
+  @keyframes clip-par {
+    from {
+      transform: translateY(-6%) scale(1.12);
+    }
+    to {
+      transform: translateY(6%) scale(1.12);
+    }
+  }
+}
+
+/* Marquee: giant drifting words */
+.marquee-band {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-x var(--mq-speed, 40s) linear infinite;
+}
+.marquee-band:hover .marquee-track {
+  animation-play-state: paused;
+}
+.marquee-row {
+  display: flex;
+  flex-shrink: 0;
+}
+.marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  padding-right: 0.45em;
+  font-family: var(--font-display);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+/* hollow letters: keep color (for the stroke), clear only the fill */
+.marquee-item.is-outline {
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1px color-mix(in srgb, currentColor 55%, transparent);
+}
+.marquee-dot {
+  width: 0.14em;
+  height: 0.14em;
+  border-radius: 999px;
+  background: var(--color-gold);
+}
+@keyframes marquee-x {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ScrollLine: fills along its own scroll through the viewport */
+.scroll-line {
+  position: absolute;
+  overflow: hidden;
+  background: color-mix(in srgb, currentColor 14%, transparent);
+}
+.scroll-line-y {
+  width: 1px;
+  top: 0;
+  bottom: 0;
+}
+.scroll-line-x {
+  height: 1px;
+  left: 0;
+  right: 0;
+}
+.scroll-line-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--color-gold);
+}
+@supports (animation-timeline: view()) {
+  .scroll-line-y .scroll-line-fill {
+    transform-origin: top;
+    animation: line-fill-y linear both;
+    animation-timeline: view();
+    animation-range: cover 10% cover 70%;
+  }
+  .scroll-line-x .scroll-line-fill {
+    transform-origin: left;
+    animation: line-fill-x linear both;
+    animation-timeline: view();
+    animation-range: cover 10% cover 60%;
+  }
+  @keyframes line-fill-y {
+    from {
+      transform: scaleY(0);
+    }
+  }
+  @keyframes line-fill-x {
+    from {
+      transform: scaleX(0);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-words .scw,
+  .clip-parallax > *,
+  .scroll-line-fill,
+  .marquee-track {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+  .js .split:not(.is-visible) .sw-in,
+  .js .clip-img:not(.is-visible) .clip-img-in {
+    transform: none;
+    clip-path: none;
+    scale: none;
+  }
+}

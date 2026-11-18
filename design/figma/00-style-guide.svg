@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="2694" viewBox="0 0 1440 2694">
+<rect width="1440" height="2694" fill="#f3f0ea"/>
+<text x="80" y="120" font-family="Montserrat" font-size="72" font-weight="300" fill="#1d1e1c" letter-spacing="-0.7" text-anchor="start" opacity="1">MOUNT QUINTAA</text>
+<text x="80" y="168" font-family="Poppins" font-size="30" font-weight="400" fill="#5d5a54" letter-spacing="0" text-anchor="start" opacity="1">— style guide</text>
+<text x="80" y="214" font-family="Poppins" font-size="14" font-weight="400" fill="#5d5a54" letter-spacing="0" text-anchor="start" opacity="1">Colours, type, buttons and corners used across the site. Fonts: Montserrat (headings) and Poppins (sub-headings, body, labels) — both free on Google Fonts and built into Figma.</text>
+<text x="80" y="290" font-family="Poppins" font-size="11" font-weight="600" fill="#6b5d48" letter-spacing="2.6" text-anchor="start" opacity="1">COLOURS</text>
+<rect x="80" y="306" width="1280" height="1" fill="#1d1e1c" opacity="0.12"/>
+<rect x="80" y="346" width="193.33333333333334" height="104" rx="14" fill="#1d1e1c" stroke="#1d1e1c" stroke-opacity="0.1"/>
+<text x="80" y="476" font-family="Poppins" font-size="14" font-weight="500" fill="#1d1e1c" letter-spacing="0" text-anchor="start" opacity="1">Forest (graphite)</text>
+<text x="80" y="496" font-family="Poppins" font-size="12" font-weight="400" fill="#5d5a54" letter-spacing="0.6" text-anchor="start" opacity="1">#1D1E1C</text>
+<text x="80" y="514" font-family="Poppins" font-size="11" font-weight="400" fill="#5d5a54" letter-spacing="0" text-anchor="start" opacity="0.8">Dark sections, headings</text>
+<rect x="297.33333333333337" y="346" width="193.33333333333334" height="104" rx="14" fill="#111210" stroke="#1d1e1c" stroke-opacity="0.1"/>
+<text x="297.33333333333337" y="476" font-family="Poppins" font-size="14" font-weight="500" fill="#1d1e1c" letter-spacing="0" text-anchor="start" opacity="1">Forest deep</text>
+<text x="297.33333333333337" y="496" font-family="Poppins" font-size="12" font-weight="400" fill="#5d5a54" letter-spacing="0.6" text-anchor="start" opacity="1">#111210</text>
+<text x="297.33333333333337" y="514" font-family="Poppins" font-size="11" font-weight="400" fill="#5d5a54" letter-spacing="0" text-anchor="start" opacity="0.8">Hero frames, dark bands</text>
+<rect x="514.6666666666667" y="346" width="193.33333333333334" height="104" rx="14" fill="#2e2f2c" stroke="#1d1e1c" stroke-opacity="0.1"/>
+<text x="514.6666666666667" y="476" font-family="Poppins" font-size="14" font-weight="500" fill="#1d1e1c" letter-spacing="0" text-anchor="start" opacity="1">Forest soft</text>
+<text x="514.6666666666667" y="496" font-family="Poppins" font-size="12" font-weight="400" fill="#5d5a54" letter-spacing="0.6" text-anchor="start" opacity="1">#2E2F2C</text>
+<text x="514.6666666666667" y="514" font-family="Poppins" font-size="11" font-weight="400" fill="#5d5a54" letter-spacing="0" text-anchor="start" opacity="0.8">Raised dark surfaces</text>
+<rect x="732" y="346" width="193.33333333333334" height="104" rx="14" fill="#151514" stroke="#1d1e1c" stroke-opacity="0.1"/>
+<text x="732" y="476" font-family="Poppins" font-size="14" font-weight="500" fill="#1d1e1c" letter-spacing="0" text-anchor="start" opacity="1">Charcoal</text>
+<text x="732" y="496" font-family="Poppins" font-size="12" font-weight="400" fill="#5d5a54" letter-spacing="0.6" text-anchor="start" opacity="1">#151514</text>
+<text x="732" y="514" font-family="Poppins" font-size="11" font-weight="400" fill="#5d5a54" letter-spacing="0" text-anchor="start" opacity="0.8">Buttons, footer</text>
+<rect x="949.3333333333334" y="346" width="193.33333333333334" height="104" rx="14" fill="#f3f0ea" stroke="#1d1e1c" stroke-opacity="0.1"/>
+<text x="949.3333333333334" y="476" font-family="Poppins" font-size="14" font-weight="500" fill="#1d1e1c" letter-spacing="0" text-anchor="start" opacity="1">Sand</text>
+<text x="949.3333333333334" y="496" font-family="Poppins" font-size="12" font-weight="400" fill="#5d5a54" letter-spacing="0.6" text-anchor="start" opacity="1">#F3F0EA</text>
+<text x="949.3333333333334" y="514" font-family="Poppins" font-size="11" font-weight="400" fill="#5d5a54" letter-spacing="0" text-anchor="start" opacity="0.8">Page background</text>
+<rect x="1166.6666666666667" y="346" width="193.33333333333334" height="104" rx="14" fill="#ebe7e0" stroke="#1d1e1c" stroke-opacity="0.1"/>
+<text x="1166.6666666666667" y="476" font-family="Poppins" font-size="14" font-weight="500" fill="#1d1e1c" letter-spacing="0" text-anchor="start" opacity="1">Sand mid</text>
+<text x="1166.6666666666667" y="496" font-family="Poppins" font-size="12" font-weight="400" fill="#5d5a54" letter-spacing="0.6" text-anchor="start" opacity="1">#EBE7E0</text>
+<text x="1166.6666666666667" y="514" font-family="Poppins" font-size="11" font-weight="400" fill="#5d5a54" letter-spacing="0" text-anchor="start" opacity="0.8">Alternate sections</text>
+<rect x="80" y="536" width="193.33333333333334" height="104" rx="14" fill="#e2ddd4" stroke="#1d1e1c" stroke-opacity="0.1"/>
+<text x="80" y="666" font-family="Poppins" font-size="14" font-weight="500" fill="#1d1e1c" letter-spacing="0" text-anchor="start" opacity="1">Sand dark</text>
+<text x="80" y="686" font-family="Poppins" font-size="12" font-weight="400" fill="#5d5a54" letter-spacing="0.6" text-anchor="start" opacity="1">#E2DDD4</text>
+<text x="80" y="704" font-family="Poppins" font-size="11" font-weight="400" fill="#5d5a54" letter-spacing="0" text-anchor="start" opacity="0.8">Borders, chips</text>
+<rect x="297.33333333333337" y="536" width="193.33333333333334" height="104" rx="14" fill="#faf8f4" stroke="#1d1e1c" stroke-opacity="0.1"/>
+<text x="297.33333333333337" y="666" font-family="Poppins" font-size="14" font-weight="500" fill="#1d1e1c" letter-spacing="0" text-anchor="start" opacity="1">Ivory</text>
+<text x="297.33333333333337" y="686" font-family="Poppins" font-size="12" font-weight="400" fill="#5d5a54" letter-spacing="0.6" text-anchor="start" opacity="1">#FAF8F4</text>
+<text x="297.33333333333337" y="704" font-family="Poppins" font-size="11" font-weight="400" fill="#5d5a54" letter-spacing="0" text-anchor="start" opacity="0.8">Cards on sand</text>
+<rect x="514.6666666666667" y="536" width="193.33333333333334" height="104" rx="14" fill="#b5a285" stroke="#1d1e1c" stroke-opacity="0.1"/>
+<text x="514.6666666666667" y="666" font-family="Poppins" font-size="14" font-weight="500" fill="#1d1e1c" letter-spacing="0" text-anchor="start" opacity="1">Gold (stone beige)</text>
+<text x="514.6666666666667" y="686" font-family="Poppins" font-size="12" font-weight="400" fill="#5d5a54" letter-spacing="0.6" text-anchor="start" opacity="1">#B5A285</text>
+<text x="514.6666666666667" y="704" font-family="Poppins" font-size="11" font-weight="400" fill="#5d5a54" letter-spacing="0" text-anchor="start" opacity="0.8">Accent, wordmark</text>
+<rect x="732" y="536" width="193.33333333333334" height="104" rx="14" fill="#e2d5bd" stroke="#1d1e1c" stroke-opacity="0.1"/>
+<text x="732" y="666" font-family="Poppins" font-size="14" font-weight="500" fill="#1d1e1c" letter-spacing="0" text-anchor="start" opacity="1">Gold light</text>
+<text x="732" y="686" font-family="Poppins" font-size="12" font-weight="400" fill="#5d5a54" letter-spacing="0.6" text-anchor="start" opacity="1">#E2D5BD</text>
+<text x="732" y="704" font-family="Poppins" font-size="11" font-weight="400" fill="#5d5a54" letter-spacing="0" text-anchor="start" opacity="0.8">Beige text on dark</text>
+<rect x="949.3333333333334" y="536" width="193.33333333333334" height="104" rx="14" fill="#6b5d48" stroke="#1d1e1c" stroke-opacity="0.1"/>
+<text x="949.3333333333334" y="666" font-family="Poppins" font-size="14" font-weight="500" fill="#1d1e1c" letter-spacing="0" text-anchor="start" opacity="1">Gold dark</text>
+<text x="949.3333333333334" y="686" font-family="Poppins" font-size="12" font-weight="400" fill="#5d5a54" letter-spacing="0.6" text-anchor="start" opacity="1">#6B5D48</text>
+<text x="949.3333333333334" y="704" font-family="Poppins" font-size="11" font-weight="400" fill="#5d5a54" letter-spacing="0" text-anchor="start" opacity="0.8">Beige text on light</text>
+<rect x="1166.6666666666667" y="536" width="193.33333333333334" height="104" rx="14" fill="#e8dcc6" stroke="#1d1e1c" stroke-opacity="0.1"/>
+<text x="1166.6666666666667" y="666" font-family="Poppins" font-size="14" font-weight="500" fill="#1d1e1c" letter-spacing="0" text-anchor="start" opacity="1">Champagne</text>
+<text x="1166.6666666666667" y="686" font-family="Poppins" font-size="12" font-weight="400" fill="#5d5a54" letter-spacing="0.6" text-anchor="start" opacity="1">#E8DCC6</text>
+<text x="1166.6666666666667" y="704" font-family="Poppins" font-size="11" font-weight="400" fill="#5d5a54" letter-spacing="0" text-anchor="start" opacity="0.8">Pale accent</text>
+<rect x="80" y="726" width="193.33333333333334" height="104" rx="14" fill="#8a7b64" stroke="#1d1e1c" stroke-opacity="0.1"/>
+<text x="80" y="856" font-family="Poppins" font-size="14" font-weight="500" fill="#1d1e1c" letter-spacing="0" text-anchor="start" opacity="1">Bronze</text>
+<text x="80" y="876" font-family="Poppins" font-size="12" font-weight="400" fill="#5d5a54" letter-spacing="0.6" text-anchor="start" opacity="1">#8A7B64</text>
+<text x="80" y="894" font-family="Poppins" font-size="11" font-weight="400" fill="#5d5a54" letter-spacing="0" text-anchor="start" opacity="0.8">Deep accent</text>
+<rect x="297.33333333333337" y="726" width="193.33333333333334" height="104" rx="14" fill="#5d5a54" stroke="#1d1e1c" stroke-opacity="0.1"/>
+<text x="297.33333333333337" y="856" font-family="Poppins" font-size="14" font-weight="500" fill="#1d1e1c" letter-spacing="0" text-anchor="start" opacity="1">Stone</text>
+<text x="297.33333333333337" y="876" font-family="Poppins" font-size="12" font-weight="400" fill="#5d5a54" letter-spacing="0.6" text-anchor="start" opacity="1">#5D5A54</text>
+<text x="297.33333333333337" y="894" font-family="Poppins" font-size="11" font-weight="400" fill="#5d5a54" letter-spacing="0" text-anchor="start" opacity="0.8">Secondary text</text>
+<rect x="514.6666666666667" y="726" width="193.33333333333334" height="104" rx="14" fill="#4f7a5a" stroke="#1d1e1c" stroke-opacity="0.1"/>
+<text x="514.6666666666667" y="856" font-family="Poppins" font-size="14" font-weight="500" fill="#1d1e1c" letter-spacing="0" text-anchor="start" opacity="1">Plot · available</text>
+<text x="514.6666666666667" y="876" font-family="Poppins" font-size="12" font-weight="400" fill="#5d5a54" letter-spacing="0.6" text-anchor="start" opacity="1">#4F7A5A</text>
+<text x="514.6666666666667" y="894" font-family="Poppins" font-size="11" font-weight="400" fill="#5d5a54" letter-spacing="0" text-anchor="start" opacity="0.8">Status</text>
+<rect x="732" y="726" width="193.33333333333334" height="104" rx="14" fill="#b5a285" stroke="#1d1e1c" stroke-opacity="0.1"/>
+<text x="732" y="856" font-family="Poppins" font-size="14" font-weight="500" fill="#1d1e1c" letter-spacing="0" text-anchor="start" opacity="1">Plot · reserved</text>
+<text x="732" y="876" font-family="Poppins" font-size="12" font-weight="400" fill="#5d5a54" letter-spacing="0.6" text-anchor="start" opacity="1">#B5A285</text>
+<text x="732" y="894" font-family="Poppins" font-size="11" font-weight="400" fill="#5d5a54" letter-spacing="0" text-anchor="start" opacity="0.8">Status</text>
+<rect x="949.3333333333334" y="726" width="193.33333333333334" height="104" rx="14" fill="#9a9a96" stroke="#1d1e1c" stroke-opacity="0.1"/>
+<text x="949.3333333333334" y="856" font-family="Poppins" font-size="14" font-weight="500" fill="#1d1e1c" letter-spacing="0" text-anchor="start" opacity="1">Plot · sold</text>
+<text x="949.3333333333334" y="876" font-family="Poppins" font-size="12" font-weight="400" fill="#5d5a54" letter-spacing="0.6" text-anchor="start" opacity="1">#9A9A96</text>
+<text x="949.3333333333334" y="894" font-family="Poppins" font-size="11" font-weight="400" fill="#5d5a54" letter-spacing="0" text-anchor="start" opacity="0.8">Status</text>
+<text x="80" y="956" font-family="Poppins" font-size="11" font-weight="600" fill="#6b5d48" letter-spacing="2.6" text-anchor="start" opacity="1">TYPE — desktop / phone</text>
+<rect x="80" y="972" width="1280" height="1" fill="#1d1e1c" opacity="0.12"/>
+<text x="80" y="1026" font-family="Poppins" font-size="12" font-weight="600" fill="#6b5d48" letter-spacing="0" text-anchor="start" opacity="1">Hero title</text>
+<text x="80" y="1044" font-family="Poppins" font-size="11" font-weight="400" fill="#5d5a54" letter-spacing="0" text-anchor="start" opacity="1">Montserrat Light · 89 / 87 · −1% · uppercase · phone 43</text>
+<text x="80" y="1141.65" font-family="Montserrat" font-size="89" font-weight="300" fill="#1d1e1c" letter-spacing="-0.9" text-anchor="start" opacity="1">MANAGED FARM PLOTS</text>
+<text x="80" y="1232.35" font-family="Poppins" font-size="12" font-weight="600" fill="#6b5d48" letter-spacing="0" text-anchor="start" opacity="1">Hero sub-line</text>
+<text x="80" y="1250.35" font-family="Poppins" font-size="11" font-weight="400" fill="#5d5a54" letter-spacing="0" text-anchor="start" opacity="1">Poppins Regular · 38 / 48 · phone 23</text>
+<text x="420" y="1254.6499999999999" font-family="Poppins" font-size="38" font-weight="400" fill="#1d1e1c" letter-spacing="-0.4" text-anchor="start" opacity="1">— near Hosur &amp; Bangalore</text>
+<text x="80" y="1330.05" font-family="Poppins" font-size="12" font-weight="600" fill="#6b5d48" letter-spacing="0" text-anchor="start" opacity="1">Section title</text>
+<text x="80" y="1348.05" font-family="Poppins" font-size="11" font-weight="400" fill="#5d5a54" letter-spacing="0" text-anchor="start" opacity="1">Montserrat Light · 62 / 61 · uppercase · phone 35</text>
+<text x="420" y="1372.75" font-family="Montserrat" font-size="62" font-weight="300" fill="#1d1e1c" letter-spacing="0.3" text-anchor="start" opacity="1">WHICH PLOT</text>
+<text x="80" y="1455.35" font-family="Poppins" font-size="12" font-weight="600" fill="#6b5d48" letter-spacing="0" text-anchor="start" opacity="1">Section sub-line</text>
+<text x="80" y="1473.35" font-family="Poppins" font-size="11" font-weight="400" fill="#5d5a54" letter-spacing="0" text-anchor="start" opacity="1">Poppins Regular · 30 / 38 · phone 20</text>
+<text x="420" y="1470.85" font-family="Poppins" font-size="30" font-weight="400" fill="#1d1e1c" letter-spacing="-0.3" text-anchor="start" opacity="1">— is right for you?</text>
+<text x="80" y="1543.85" font-family="Poppins" font-size="12" font-weight="600" fill="#6b5d48" letter-spacing="0" text-anchor="start" opacity="1">Card title</text>
+<text x="80" y="1561.85" font-family="Poppins" font-size="11" font-weight="400" fill="#5d5a54" letter-spacing="0" text-anchor="start" opacity="1">Montserrat Light · 64 / 63 · uppercase · phone 38</text>
+<text x="420" y="1588.25" font-family="Montserrat" font-size="64" font-weight="300" fill="#1d1e1c" letter-spacing="0.3" text-anchor="start" opacity="1">PLOT 1</text>
+<text x="80" y="1671.4499999999998" font-family="Poppins" font-size="12" font-weight="600" fill="#6b5d48" letter-spacing="0" text-anchor="start" opacity="1">Card sub-line</text>
+<text x="80" y="1689.4499999999998" font-family="Poppins" font-size="11" font-weight="400" fill="#5d5a54" letter-spacing="0" text-anchor="start" opacity="1">Poppins Regular · 26 / 32 · phone 18</text>
+<text x="420" y="1683.5499999999997" font-family="Poppins" font-size="26" font-weight="400" fill="#1d1e1c" letter-spacing="-0.3" text-anchor="start" opacity="1">— premium, mountain view</text>
+<text x="80" y="1755.35" font-family="Poppins" font-size="12" font-weight="600" fill="#6b5d48" letter-spacing="0" text-anchor="start" opacity="1">Body</text>
+<text x="80" y="1773.35" font-family="Poppins" font-size="11" font-weight="400" fill="#5d5a54" letter-spacing="0" text-anchor="start" opacity="1">Poppins Light · 16 / 26 (14 / 23 for small copy)</text>
+<text x="420" y="1758.9499999999998" font-family="Poppins" font-size="16" font-weight="300" fill="#1d1e1c" letter-spacing="0" text-anchor="start" opacity="1">33 plots in Phase 1, each close to 10,000 sq ft. Start with what matters most to you.</text>
+<text x="80" y="1831.35" font-family="Poppins" font-size="12" font-weight="600" fill="#6b5d48" letter-spacing="0" text-anchor="start" opacity="1">Eyebrow / label</text>
+<text x="80" y="1849.35" font-family="Poppins" font-size="11" font-weight="400" fill="#5d5a54" letter-spacing="0" text-anchor="start" opacity="1">Poppins SemiBold · 10.5 · tracking 26% · uppercase</text>
+<text x="420" y="1830.2749999999999" font-family="Poppins" font-size="10.5" font-weight="600" fill="#1d1e1c" letter-spacing="2.7" text-anchor="start" opacity="1">PHASE 1 · NIRMALVADI, TAMIL NADU</text>
+<text x="80" y="1907.35" font-family="Poppins" font-size="12" font-weight="600" fill="#6b5d48" letter-spacing="0" text-anchor="start" opacity="1">Nav link</text>
+<text x="80" y="1925.35" font-family="Poppins" font-size="11" font-weight="400" fill="#5d5a54" letter-spacing="0" text-anchor="start" opacity="1">Poppins SemiBold · 11.5 · tracking 18% · uppercase</text>
+<text x="420" y="1907.125" font-family="Poppins" font-size="11.5" font-weight="600" fill="#1d1e1c" letter-spacing="2.1" text-anchor="start" opacity="1">VIEW PLOTS</text>
+<text x="80" y="1983.35" font-family="Poppins" font-size="12" font-weight="600" fill="#6b5d48" letter-spacing="0" text-anchor="start" opacity="1">Button</text>
+<text x="80" y="2001.35" font-family="Poppins" font-size="11" font-weight="400" fill="#5d5a54" letter-spacing="0" text-anchor="start" opacity="1">Poppins SemiBold · 11 · tracking 16% · uppercase</text>
+<text x="420" y="1982.6999999999998" font-family="Poppins" font-size="11" font-weight="600" fill="#1d1e1c" letter-spacing="1.7" text-anchor="start" opacity="1">BOOK A SITE VISIT</text>
+<text x="80" y="2059.35" font-family="Poppins" font-size="12" font-weight="600" fill="#6b5d48" letter-spacing="0" text-anchor="start" opacity="1">Wordmark</text>
+<text x="80" y="2077.35" font-family="Poppins" font-size="11" font-weight="400" fill="#5d5a54" letter-spacing="0" text-anchor="start" opacity="1">Montserrat Regular · 17 · tracking 24% · uppercase</text>
+<text x="420" y="2063.7999999999997" font-family="Montserrat" font-size="17" font-weight="400" fill="#1d1e1c" letter-spacing="4" text-anchor="start" opacity="1">MOUNT QUINTAA</text>
+<text x="80" y="2151.35" font-family="Poppins" font-size="11" font-weight="600" fill="#6b5d48" letter-spacing="2.6" text-anchor="start" opacity="1">BUTTONS</text>
+<rect x="80" y="2167.35" width="1280" height="1" fill="#1d1e1c" opacity="0.12"/>
+<rect x="80" y="2207.35" width="228.8" height="48" rx="24" fill="#151514" />
+<text x="104" y="2235.85" font-family="Poppins" font-size="11" font-weight="600" fill="#f3f0ea" letter-spacing="1.7" text-anchor="start" opacity="1">BOOK A SITE VISIT</text>
+<circle cx="282.8" cy="2231.35" r="17" fill="#f3f0ea"/>
+<path d="M277.8 2236.35 l9 -9 M279.8 2227.35 h7 v7" stroke="#151514" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<rect x="332.8" y="2207.35" width="228.8" height="48" rx="24" fill="#ffffff" />
+<text x="356.8" y="2235.85" font-family="Poppins" font-size="11" font-weight="600" fill="#151514" letter-spacing="1.7" text-anchor="start" opacity="1">BOOK A SITE VISIT</text>
+<circle cx="535.6" cy="2231.35" r="17" fill="#151514"/>
+<path d="M530.6 2236.35 l9 -9 M532.6 2227.35 h7 v7" stroke="#f3f0ea" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<rect x="585.6" y="2207.35" width="195.2" height="48" rx="24" fill="none" stroke="#151514" stroke-opacity="0.4"/>
+<text x="609.6" y="2235.85" font-family="Poppins" font-size="11" font-weight="600" fill="#151514" letter-spacing="1.7" text-anchor="start" opacity="1">EXPLORE PLOTS</text>
+<rect x="840" y="2191.35" width="520" height="80" rx="20" fill="#111210"/>
+<rect x="860" y="2207.35" width="228.8" height="48" rx="24" fill="#ffffff" />
+<text x="884" y="2235.85" font-family="Poppins" font-size="11" font-weight="600" fill="#151514" letter-spacing="1.7" text-anchor="start" opacity="1">BOOK A SITE VISIT</text>
+<circle cx="1062.8" cy="2231.35" r="17" fill="#151514"/>
+<path d="M1057.8 2236.35 l9 -9 M1059.8 2227.35 h7 v7" stroke="#f3f0ea" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<text x="1110" y="2236.35" font-family="Poppins" font-size="11" font-weight="400" fill="#e2d5bd" letter-spacing="0" text-anchor="start" opacity="0.7">light pill on dark</text>
+<text x="80" y="2327.35" font-family="Poppins" font-size="11" font-weight="600" fill="#6b5d48" letter-spacing="2.6" text-anchor="start" opacity="1">CORNERS &amp; SPACING</text>
+<rect x="80" y="2343.35" width="1280" height="1" fill="#1d1e1c" opacity="0.12"/>
+<rect x="80" y="2383.35" width="260" height="140" rx="28" fill="#ebe7e0" stroke="#1d1e1c" stroke-opacity="0.12"/>
+<text x="80" y="2553.35" font-family="Poppins" font-size="14" font-weight="500" fill="#1d1e1c" letter-spacing="0" text-anchor="start" opacity="1">Hero frame</text>
+<text x="80" y="2573.35" font-family="Poppins" font-size="12" font-weight="400" fill="#5d5a54" letter-spacing="0" text-anchor="start" opacity="1">28 px · phone 20</text>
+<rect x="400" y="2383.35" width="260" height="140" rx="30" fill="#ebe7e0" stroke="#1d1e1c" stroke-opacity="0.12"/>
+<text x="400" y="2553.35" font-family="Poppins" font-size="14" font-weight="500" fill="#1d1e1c" letter-spacing="0" text-anchor="start" opacity="1">Photo frames / cards</text>
+<text x="400" y="2573.35" font-family="Poppins" font-size="12" font-weight="400" fill="#5d5a54" letter-spacing="0" text-anchor="start" opacity="1">30 px · tablet 26 · phone 20</text>
+<rect x="720" y="2383.35" width="260" height="140" rx="16" fill="#ebe7e0" stroke="#1d1e1c" stroke-opacity="0.12"/>
+<text x="720" y="2553.35" font-family="Poppins" font-size="14" font-weight="500" fill="#1d1e1c" letter-spacing="0" text-anchor="start" opacity="1">Small cards</text>
+<text x="720" y="2573.35" font-family="Poppins" font-size="12" font-weight="400" fill="#5d5a54" letter-spacing="0" text-anchor="start" opacity="1">16 px</text>
+<rect x="1040" y="2383.35" width="260" height="140" rx="70" fill="#ebe7e0" stroke="#1d1e1c" stroke-opacity="0.12"/>
+<text x="1040" y="2553.35" font-family="Poppins" font-size="14" font-weight="500" fill="#1d1e1c" letter-spacing="0" text-anchor="start" opacity="1">Chips / pills</text>
+<text x="1040" y="2573.35" font-family="Poppins" font-size="12" font-weight="400" fill="#5d5a54" letter-spacing="0" text-anchor="start" opacity="1">full · fully round</text>
+<text x="80" y="2613.35" font-family="Poppins" font-size="12" font-weight="400" fill="#5d5a54" letter-spacing="0" text-anchor="start" opacity="1">Content max width 1408 (container-luxe) · side padding 40 desktop, 24 tablet, 16 phone · section padding (top &amp; bottom) 120 desktop, 96 tablet, 72 phone.</text>
+</svg>

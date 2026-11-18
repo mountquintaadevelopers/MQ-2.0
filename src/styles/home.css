@@ -1,0 +1,240 @@
+/* Landing page sections — owned by the landing redesign. */
+
+/* ── Section label: "(02) —— Master plan" ── */
+.sec-label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.sec-label-index {
+  letter-spacing: 0.06em;
+}
+.sec-label-line {
+  width: 2.5rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.6;
+  transform-origin: left;
+  transition: transform 1.1s var(--ease-luxe) 0.15s;
+}
+.js .reveal:not(.is-visible) .sec-label-line {
+  transform: scaleX(0);
+}
+
+/* ── Intro: spinning badge, stats on drawing hairlines ── */
+.intro-badge-ring {
+  animation: badge-spin 28s linear infinite;
+}
+.intro-badge:hover .intro-badge-ring {
+  animation-duration: 10s;
+}
+@keyframes badge-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.intro-stat {
+  position: relative;
+  padding-top: 1.25rem;
+}
+.intro-stat::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: color-mix(in srgb, var(--color-forest) 22%, transparent);
+  transform-origin: left;
+  transition: transform 1.2s var(--ease-luxe) calc(var(--reveal-delay, 0ms) + 0.1s);
+}
+.intro-stat::after {
+  content: attr(data-index);
+  position: absolute;
+  top: 1.25rem;
+  right: 0;
+  font-size: 0.75rem;
+  color: var(--color-gold-dark);
+}
+.intro-stat dd {
+  margin-top: 1.5rem;
+}
+.js .intro-stat:not(.is-visible)::before {
+  transform: scaleX(0);
+}
+
+/* ── Marquee band ── */
+.marquee-home .marquee-item.is-outline {
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--color-forest) 45%, transparent);
+}
+
+/* ── Amenities: pinned photo cross-fade + list rows ── */
+.amen-slide {
+  opacity: 0;
+  transform: scale(1.06);
+  transition:
+    opacity 0.8s var(--ease-luxe),
+    transform 1.6s var(--ease-luxe);
+}
+.amen-slide.is-on {
+  opacity: 1;
+  transform: scale(1);
+}
+.amen-title {
+  transition:
+    transform 0.6s var(--ease-luxe),
+    color 0.4s ease;
+}
+.amen-arrow {
+  transition:
+    transform 0.5s var(--ease-luxe),
+    background-color 0.4s ease,
+    color 0.4s ease,
+    border-color 0.4s ease;
+}
+.amen-item.is-on .amen-arrow {
+  transform: rotate(45deg);
+  background: var(--color-ivory);
+  border-color: var(--color-ivory);
+  color: var(--color-forest-deep);
+}
+@media (min-width: 1024px) {
+  .amen-item.is-on .amen-title {
+    transform: translateX(0.6rem);
+  }
+  /* desktop: descriptions stay subtle until the row is active */
+  .amen-desc {
+    transition: opacity 0.5s ease;
+    opacity: 0.55;
+  }
+  .amen-item.is-on .amen-desc {
+    opacity: 1;
+  }
+}
+.amen-item:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 4px;
+  border-radius: 0.75rem;
+}
+
+/* ── Gallery strip: vertical scroll drives a sideways row (desktop, scroll-timeline browsers) ── */
+.gallery-viewport {
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding-bottom: 4rem;
+}
+.gallery-viewport::-webkit-scrollbar {
+  display: none;
+}
+.gallery-track {
+  display: flex;
+  gap: 1rem;
+  width: max-content;
+  padding-inline: 1rem;
+}
+.gallery-item {
+  width: min(75vw, 22rem);
+  scroll-snap-align: start;
+}
+.gallery-photo {
+  aspect-ratio: 4 / 3;
+}
+@media (min-width: 640px) {
+  .gallery-track {
+    gap: 1.5rem;
+    padding-inline: 1.5rem;
+  }
+}
+@media (min-width: 1024px) {
+  .gallery-track {
+    padding-inline: 2.5rem;
+  }
+  .gallery-item {
+    width: 26rem;
+  }
+  .gallery-item:nth-child(even) {
+    margin-top: 3rem;
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    .gallery-strip {
+      height: 260vh;
+      view-timeline-name: --gallery;
+    }
+    .gallery-sticky {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .gallery-viewport {
+      overflow: visible;
+      padding-bottom: 0;
+    }
+    .gallery-track {
+      animation: gallery-slide linear both;
+      animation-timeline: --gallery;
+      animation-range: contain 0% contain 100%;
+    }
+    @keyframes gallery-slide {
+      from {
+        transform: translateX(0);
+      }
+      to {
+        transform: translateX(calc(-100% + 100vw));
+      }
+    }
+  }
+}
+
+/* ── FAQ: airy hairline list ── */
+.faq-list {
+  border-top: 1px solid color-mix(in srgb, var(--color-forest) 15%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-badge-ring {
+    animation: none;
+  }
+  .js .intro-stat:not(.is-visible)::before,
+  .js .reveal:not(.is-visible) .sec-label-line {
+    transform: none;
+  }
+}
+
+/* ── Amenities: index beside the card stack ── */
+.why-card.am-card {
+  --h: 520px;
+}
+@media (width >= 64rem) {
+  .why-card.am-card {
+    --h: 500px;
+  }
+}
+.am-index-row {
+  color: rgba(93, 90, 84, 0.75);
+  transition:
+    color 0.4s,
+    translate 0.5s var(--ease-luxe);
+}
+.am-index-num {
+  color: rgba(93, 90, 84, 0.55);
+  transition: color 0.4s;
+}
+.am-index-row[data-on] {
+  color: #1d1e1c;
+  translate: 4px 0;
+}
+.am-index-row[data-on] .am-index-num {
+  color: #6b5d48;
+}
+.am-index-row[data-on] .am-index-name {
+  font-weight: 600;
+}

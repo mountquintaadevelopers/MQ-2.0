@@ -1,0 +1,3 @@
+# Every route is prerendered to <route>/index.html, so no SPA fallback is needed.
+# Unknown URLs get the prerendered 404 page with a real 404 status (no soft-404s).
+/*    /404.html   404

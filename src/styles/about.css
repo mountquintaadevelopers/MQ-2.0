@@ -1,0 +1,591 @@
+/* About page — owned by the About redesign. */
+
+/* Hero: moody grade over the photo */
+.about-hero-grade {
+  background:
+    linear-gradient(180deg, rgba(10, 10, 9, 0.6) 0%, rgba(10, 10, 9, 0.15) 30%, rgba(10, 10, 9, 0.35) 60%, rgba(8, 8, 7, 0.92) 100%),
+    radial-gradient(110% 80% at 30% 40%, transparent 50%, rgba(8, 8, 7, 0.5) 100%);
+}
+
+/* Info cards with circle arrows (float in, lift on hover) */
+.about-card {
+  box-shadow: 0 24px 50px -30px rgba(0, 0, 0, 0.7);
+  transition: transform 0.45s var(--ease-luxe);
+  animation: about-card-in 1s var(--ease-luxe) 0.45s both;
+}
+.about-card:hover {
+  transform: translateY(-3px);
+}
+.about-card-glass {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+@media (min-width: 768px) {
+  .about-card-glass {
+    backdrop-filter: blur(16px) saturate(140%);
+  }
+}
+.about-arrow {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex-shrink: 0;
+  border-radius: 999px;
+  transition: rotate 0.5s var(--ease-luxe);
+}
+.group:hover .about-arrow {
+  rotate: 45deg;
+}
+@keyframes about-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+/* Numbers: a hairline sweeps in under each figure */
+.about-fact {
+  position: relative;
+}
+.about-fact::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 1rem;
+  bottom: -1px;
+  height: 1px;
+  background: var(--color-gold-dark);
+  transform-origin: left;
+  transition: transform 1.1s var(--ease-luxe) calc(var(--reveal-delay, 0ms) + 250ms);
+}
+.js .about-fact.reveal:not(.is-visible)::after {
+  transform: scaleX(0);
+}
+@media (min-width: 1024px) {
+  .about-fact::after {
+    display: none;
+  }
+}
+
+/* Amenities list: title glides and number turns stone-gold on hover */
+.about-amenity {
+  transition: background-color 0.4s ease;
+}
+.about-amenity-title {
+  transition:
+    transform 0.5s var(--ease-luxe),
+    color 0.3s ease;
+}
+.about-amenity:hover .about-amenity-title {
+  transform: translateX(0.5rem);
+  color: var(--color-gold-light);
+}
+
+/* Construction timeline dots (latest one pulses) */
+.about-dot {
+  position: absolute;
+  top: 0.15rem;
+  left: -2.5rem;
+  width: 15px;
+  height: 15px;
+  border-radius: 999px;
+  border: 2px solid var(--color-gold-dark);
+  background: var(--color-sand);
+}
+.about-dot.is-latest {
+  background: var(--color-gold-dark);
+}
+.about-dot.is-latest::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 999px;
+  border: 2px solid var(--color-gold-dark);
+  animation: about-pulse 2.2s ease-out infinite;
+}
+@keyframes about-pulse {
+  to {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+/* Buying steps: dot on the line (left on phones, top on desktop) */
+.about-step-dot {
+  position: absolute;
+  top: 0.1rem;
+  left: -2.5rem;
+  width: 19px;
+  height: 19px;
+  border-radius: 999px;
+  background: var(--color-sand-mid);
+  border: 2px solid var(--color-gold-dark);
+  transition: background-color 0.6s ease calc(var(--reveal-delay, 0ms) + 300ms);
+}
+.reveal.is-visible .about-step-dot {
+  background: var(--color-gold-dark);
+}
+@media (min-width: 1024px) {
+  .about-step-dot {
+    top: 0;
+    left: 0;
+  }
+}
+
+/* Documents: chips pop in one after another */
+.about-doc {
+  transition:
+    opacity 0.7s var(--ease-luxe),
+    transform 0.7s var(--ease-luxe);
+  transition-delay: calc(var(--reveal-delay, 0ms) + 200ms + var(--i) * 70ms);
+}
+.js .reveal:not(.is-visible) .about-doc {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-card,
+  .about-dot.is-latest::after {
+    animation: none !important;
+  }
+}
+
+/* Outlined marquee words: the shared toolkit derives the stroke from currentColor, which is
+   transparent on outlined text — give it an explicit graphite stroke here. */
+.about-marquee .marquee-item.is-outline {
+  -webkit-text-stroke: 1px rgba(29, 30, 28, 0.45);
+}
+
+/* ── Hero: centred statement + panorama that opens out on scroll ── */
+.ab-main {
+  font-family: var(--font-display);
+  font-weight: 300;
+  text-transform: uppercase;
+  line-height: 1.04;
+  letter-spacing: 0.01em;
+  font-size: clamp(2.1rem, 5.2vw, 4.6rem);
+}
+.ab-sub {
+  font-family: var(--font-sub);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  font-size: clamp(1.2rem, 2.2vw, 1.9rem);
+}
+.ab-pano-clip {
+  clip-path: inset(0 var(--ab-x, 0px) round var(--ab-r, 0px));
+}
+.ab-pano-img {
+  transform: scale(1.04);
+}
+.ab-pano-shade {
+  background: linear-gradient(to top, rgba(10, 10, 9, 0.78), rgba(10, 10, 9, 0.1) 45%, transparent 70%);
+}
+.ab-fact dd,
+.ab-fact dt {
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.4);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ab-in {
+    animation: ab-rise 0.9s var(--ease-luxe) both;
+  }
+  .ab-rule {
+    transform-origin: left;
+    animation: ab-grow 1.1s var(--ease-luxe) 0.25s both;
+  }
+  .ab-rule-l {
+    transform-origin: right;
+  }
+  .ab-pano {
+    animation: ab-rise 1.2s var(--ease-luxe) 0.3s both;
+  }
+  .ab-fact {
+    animation: ab-rise 0.9s var(--ease-luxe) calc(0.8s + var(--n, 0) * 0.1s) both;
+  }
+  /* scroll-driven where supported: the panorama starts inset with rounded corners and opens to
+     full width (easing its zoom) as it scrolls up the screen */
+  @supports (animation-timeline: view()) {
+    .ab-pano-clip {
+      animation: ab-open linear both;
+      animation-timeline: view();
+      animation-range: entry 40% cover 55%;
+    }
+    .ab-pano-img {
+      animation: ab-zoom linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+  }
+}
+@property --ab-x {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@property --ab-r {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@keyframes ab-open {
+  from {
+    --ab-x: max(1.25rem, calc((100vw - 76rem) / 2));
+    --ab-r: 1.75rem;
+  }
+  to {
+    --ab-x: 0px;
+    --ab-r: 0px;
+  }
+}
+@keyframes ab-zoom {
+  from {
+    transform: scale(1.14);
+  }
+  to {
+    transform: scale(1.02);
+  }
+}
+@keyframes ab-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+@keyframes ab-grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* ── About (dark "app landing" layout, About.jsx, ax-*) ───────────────────────────── */
+.ax-title {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(2.4rem, 5.4vw, 4.6rem);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  background: linear-gradient(180deg, #faf8f4 30%, rgba(243, 240, 234, 0.62));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.ax-title .text-gold-light {
+  -webkit-text-fill-color: #e2d5bd;
+}
+.ax-h2 {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(2rem, 3.6vw, 3.1rem);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+/* hero light beams */
+.ax-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(60% 45% at 50% 0%, rgba(243, 240, 234, 0.09), transparent 70%);
+}
+.ax-beam {
+  position: absolute;
+  z-index: -1;
+  top: -12%;
+  width: 22rem;
+  height: 95%;
+  transform-origin: 50% 0;
+  rotate: var(--r, 0deg);
+  background: linear-gradient(180deg, rgba(243, 240, 234, 0.13), transparent 72%);
+  filter: blur(22px);
+  pointer-events: none;
+}
+.ax-beam-1 {
+  left: 12%;
+  --r: 26deg;
+}
+.ax-beam-2 {
+  left: 36%;
+  width: 12rem;
+  --r: 12deg;
+  opacity: 0.7;
+}
+.ax-beam-3 {
+  right: 10%;
+  --r: -24deg;
+}
+
+/* framed render */
+.ax-stage {
+  position: relative;
+  perspective: 1400px;
+}
+.ax-window {
+  position: relative;
+  padding: 0 0.55rem 0.55rem;
+  border: 1px solid rgba(243, 240, 234, 0.12);
+  border-radius: 1.3rem;
+  background: linear-gradient(180deg, #1c1d1b, #141513);
+  box-shadow: 0 50px 120px -50px rgba(0, 0, 0, 0.95);
+  transform-origin: 50% 0;
+}
+.ax-window-glow {
+  position: absolute;
+  top: 0;
+  left: 18%;
+  right: 18%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85), transparent);
+  box-shadow: 0 0 40px 8px rgba(243, 240, 234, 0.18);
+  pointer-events: none;
+}
+
+/* feature-row cards with a coloured glow underneath */
+.ax-glowcard {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(1rem, 3vw, 2.2rem);
+  border: 1px solid rgba(243, 240, 234, 0.08);
+  border-radius: 1.75rem;
+  background: #161715;
+}
+.ax-glowcard::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(75% 65% at 50% 100%, var(--g), transparent 72%);
+}
+.ax-glow-gold {
+  --g: rgba(196, 134, 70, 0.5);
+}
+.ax-glow-sage {
+  --g: rgba(79, 122, 90, 0.6);
+}
+.ax-glow-sage-soft {
+  background:
+    radial-gradient(80% 70% at 100% 100%, rgba(79, 122, 90, 0.35), transparent 70%),
+    #161715 !important;
+}
+.ax-chip {
+  min-width: 12rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid rgba(243, 240, 234, 0.12);
+  border-radius: 1rem;
+  background: rgba(24, 25, 23, 0.86);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.9);
+  text-align: left;
+}
+.ax-panel {
+  border: 1px solid rgba(243, 240, 234, 0.1);
+  border-radius: 1.25rem;
+  background: #161715;
+}
+
+/* amenity cards: border brightens and a fine grid fades in on hover */
+.ax-feature {
+  position: relative;
+  overflow: hidden;
+  padding: 1.6rem;
+  border: 1px solid rgba(243, 240, 234, 0.1);
+  border-radius: 1.25rem;
+  background: #151614;
+  transition:
+    border-color 0.5s ease,
+    background-color 0.5s ease;
+}
+.ax-feature::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(243, 240, 234, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(243, 240, 234, 0.05) 1px, transparent 1px);
+  background-size: 28px 28px;
+  -webkit-mask-image: radial-gradient(80% 70% at 50% 0%, #000, transparent);
+  mask-image: radial-gradient(80% 70% at 50% 0%, #000, transparent);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+.ax-feature-icon {
+  transition: box-shadow 0.5s ease;
+}
+@media (hover: hover) {
+  .ax-feature:hover {
+    border-color: rgba(243, 240, 234, 0.28);
+    background-color: #1a1b19;
+  }
+  .ax-feature:hover::before {
+    opacity: 1;
+  }
+  .ax-feature:hover .ax-feature-icon {
+    box-shadow: 0 0 24px rgba(226, 213, 189, 0.25);
+  }
+}
+.ax-step {
+  padding: 1.25rem;
+  border: 1px solid rgba(243, 240, 234, 0.1);
+  border-radius: 1.1rem;
+  background: #151614;
+}
+.ax-step.is-latest {
+  border-color: rgba(226, 213, 189, 0.4);
+}
+.ax-stage-dot {
+  position: relative;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: rgba(243, 240, 234, 0.35);
+}
+.ax-stage-dot.is-latest {
+  background: #e2d5bd;
+}
+.ax-stage-dot.is-latest::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: inherit;
+}
+
+/* places carousel (centre card lit, the others dimmed) */
+.ax-carousel {
+  --w: 17rem;
+  --g: 1rem;
+}
+.ax-track {
+  display: flex;
+  gap: var(--g);
+  transform: translateX(calc(50vw - var(--w) / 2 - var(--i) * (var(--w) + var(--g))));
+  transition: transform 0.8s var(--ease-luxe);
+}
+.ax-place {
+  flex: none;
+  width: var(--w);
+  padding: 1.5rem;
+  border: 1px solid rgba(243, 240, 234, 0.1);
+  border-radius: 1.25rem;
+  background: #151614;
+  opacity: 0.4;
+  transform: scale(0.95);
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s var(--ease-luxe),
+    border-color 0.6s ease,
+    background-color 0.6s ease;
+}
+.ax-place[data-on] {
+  opacity: 1;
+  transform: none;
+  border-color: rgba(243, 240, 234, 0.25);
+  background: #1d1e1c;
+  box-shadow: 0 30px 60px -36px rgba(0, 0, 0, 0.9);
+}
+.ax-arrow {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border: 1px solid rgba(243, 240, 234, 0.25);
+  border-radius: 999px;
+  transition:
+    border-color 0.3s ease,
+    color 0.3s ease;
+}
+.ax-arrow:hover {
+  border-color: #e2d5bd;
+  color: #e2d5bd;
+}
+.ax-giant {
+  font-family: var(--font-display);
+  font-weight: 200;
+  font-size: clamp(3.5rem, 9vw, 6rem);
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(243, 240, 234, 0.35);
+}
+
+/* closing card */
+.ax-cta {
+  border: 1px solid rgba(243, 240, 234, 0.12);
+  border-radius: 2rem;
+  background:
+    radial-gradient(70% 50% at 50% 0%, rgba(243, 240, 234, 0.08), transparent 70%),
+    #151614;
+}
+.ax-cta-check {
+  box-shadow: 0 0 0 8px rgba(243, 240, 234, 0.06);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .ax-in {
+    animation: ax-in 0.9s var(--ease-luxe) var(--d, 0s) backwards;
+  }
+  .ax-beam {
+    animation: ax-sway 10s ease-in-out infinite alternate;
+  }
+  .ax-beam-2 {
+    animation-delay: -3s;
+  }
+  .ax-beam-3 {
+    animation-delay: -6s;
+  }
+  @supports (animation-timeline: view()) {
+    .js .ax-window {
+      animation: ax-tilt linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 42%;
+    }
+  }
+  .js .is-visible .ax-float {
+    animation: ax-float 6s ease-in-out var(--fd, 0s) infinite;
+  }
+  .js .is-visible .ax-fill {
+    transform-origin: left;
+    animation: ax-fill 1.6s var(--ease-luxe) 0.4s backwards;
+  }
+  .ax-stage-dot.is-latest::after {
+    animation: hq-ping 2.2s ease-out infinite;
+  }
+  .js .ax-cta.is-visible .ax-cta-check {
+    animation: pk-avatar 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s backwards;
+  }
+}
+@keyframes ax-in {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
+@keyframes ax-sway {
+  to {
+    rotate: calc(var(--r, 0deg) + 4deg);
+    opacity: 0.55;
+  }
+}
+@keyframes ax-tilt {
+  from {
+    transform: rotateX(26deg) scale(0.9);
+    opacity: 0.55;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes ax-float {
+  50% {
+    translate: 0 -8px;
+  }
+}
+@keyframes ax-fill {
+  from {
+    transform: scaleX(0);
+  }
+}

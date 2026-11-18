@@ -1,0 +1,833 @@
+/* ── View Plots: "genplan" master plan screen ────────────────────────────────── */
+
+/* plan image: darkened, warm */
+.gp-img {
+  filter: brightness(0.74) saturate(0.9) contrast(1.08) sepia(0.08);
+}
+/* drifting cloud shadows (a 2-tile strip sliding left; compositor-only) */
+.gp-clouds {
+  right: auto !important;
+  width: 200%;
+  background:
+    radial-gradient(14% 26% at 12% 30%, rgba(0, 0, 0, 0.26), transparent 70%),
+    radial-gradient(11% 20% at 33% 68%, rgba(0, 0, 0, 0.2), transparent 70%),
+    radial-gradient(16% 30% at 62% 40%, rgba(0, 0, 0, 0.22), transparent 70%),
+    radial-gradient(12% 22% at 84% 78%, rgba(0, 0, 0, 0.18), transparent 70%);
+  background-size: 50% 100%;
+  background-repeat: repeat-x;
+  mix-blend-mode: multiply;
+}
+/* light flowing down the nala */
+.gp-flow {
+  fill: none;
+  stroke: rgba(214, 238, 255, 0.85);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-dasharray: 0.016 0.049;
+  filter: drop-shadow(0 0 1.5px rgba(190, 230, 255, 0.9));
+}
+.gp-flow-2 {
+  stroke-width: 0.8;
+  stroke-dasharray: 0.006 0.059;
+  opacity: 0.6;
+}
+/* soft lights travelling the internal roads */
+.gp-car {
+  fill: none;
+  stroke: #fff1cf;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-dasharray: 0.014 0.986;
+  stroke-dashoffset: 0.014;
+  opacity: 0;
+  filter: drop-shadow(0 0 2px #ffd98a) drop-shadow(0 0 5px rgba(255, 196, 102, 0.75));
+}
+/* the frame's edges dissolve into the dark screen */
+.gp-frame {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent), linear-gradient(180deg, transparent, #000 9%, #000 91%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent), linear-gradient(180deg, transparent, #000 9%, #000 91%, transparent);
+  mask-composite: intersect;
+}
+.gp-vignette {
+  background:
+    radial-gradient(ellipse 80% 75% at 50% 50%, transparent 55%, rgba(17, 18, 16, 0.55) 100%),
+    linear-gradient(180deg, rgba(17, 18, 16, 0.35) 0%, transparent 18%, transparent 78%, rgba(17, 18, 16, 0.45) 100%);
+}
+/* warm light that follows the cursor */
+.gp-torch {
+  background: radial-gradient(circle 17rem at var(--mx, 50%) var(--my, 50%), rgba(255, 228, 176, 0.3), transparent 70%);
+  mix-blend-mode: soft-light;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+.gp-fig:hover .gp-torch {
+  opacity: 1;
+}
+/* gold light sweep (once, on reveal) */
+.gp-sweep {
+  background: linear-gradient(100deg, transparent 20%, rgba(226, 213, 189, 0.2) 50%, transparent 80%);
+  opacity: 0;
+}
+/* darkness while the plan is still tilted back (desktop scroll reveal) */
+.gp-dusk {
+  background: #111210;
+  opacity: 0;
+}
+
+/* plot hit-areas: invisible until hovered / filtered; the outline draws itself */
+.gp-shape {
+  fill: rgba(255, 255, 255, 0);
+  stroke: rgba(255, 255, 255, 0);
+  stroke-width: 1.1;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition:
+    fill 0.45s ease,
+    stroke 0.45s ease,
+    stroke-dashoffset 0.9s var(--ease-luxe);
+}
+.gp-plot[data-match] .gp-shape {
+  fill: rgba(255, 255, 255, 0.16);
+  stroke: rgba(255, 255, 255, 0.55);
+  stroke-dashoffset: 0;
+}
+.gp-plot[data-match][data-cat='premium'] .gp-shape,
+.gp-plot[data-match][data-cat='both'] .gp-shape {
+  fill: rgba(201, 162, 39, 0.34);
+  stroke: #e2c46a;
+}
+.gp-plot[data-match][data-cat='mountain'] .gp-shape {
+  fill: rgba(76, 127, 168, 0.4);
+  stroke: #8fbbe0;
+}
+.gp-plot[data-on] .gp-shape,
+.gp-plot:focus-visible .gp-shape {
+  fill: rgba(255, 250, 240, 0.2);
+  stroke: #fff;
+  stroke-width: 1.4;
+  stroke-dashoffset: 0;
+}
+
+/* pins */
+.gp-pin {
+  --drop: 0 -26px;
+  transform-box: fill-box;
+  transform-origin: center;
+  filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.45));
+  transition:
+    scale 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 0.4s ease;
+}
+.gp-pin-halo {
+  fill: rgba(255, 255, 255, 0);
+  stroke: rgba(255, 255, 255, 0);
+  stroke-width: 0.8;
+  transition:
+    fill 0.3s,
+    stroke 0.3s;
+}
+.gp-pin-ring {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.55);
+  stroke-width: 1.5;
+}
+.gp-pin-dot {
+  fill: #faf8f4;
+}
+.gp-pin-num {
+  font-size: 7px;
+  font-weight: 700;
+  fill: #151514;
+  pointer-events: none;
+}
+.gp-plot[data-cat='premium'] .gp-pin-ring,
+.gp-plot[data-cat='both'] .gp-pin-ring {
+  stroke: #d9b54f;
+  stroke-width: 1.9;
+}
+.gp-plot[data-cat='mountain'] .gp-pin-ring {
+  stroke: #79acd6;
+  stroke-width: 1.9;
+}
+.gp-plot[data-cat='both'] .gp-pin-halo {
+  stroke: #79acd6;
+  stroke-width: 1.2;
+}
+.gp-plot[data-status='reserved'] .gp-pin-dot {
+  fill: #e2d5bd;
+}
+.gp-plot[data-status='reserved'] .gp-pin-ring {
+  stroke: #faf8f4;
+  stroke-dasharray: 2 1.6;
+  stroke-width: 1.2;
+}
+.gp-plot[data-status='sold'] .gp-pin-dot {
+  fill: #5d5a54;
+}
+.gp-plot[data-status='sold'] .gp-pin-ring {
+  stroke: rgba(255, 255, 255, 0.3);
+  stroke-width: 1.1;
+}
+.gp-plot[data-status='sold'] .gp-pin-num {
+  fill: #e2ddd4;
+}
+.gp-plot[data-dim] .gp-pin {
+  opacity: 0.22;
+}
+/* while one plot is hovered, the rest step back */
+.gp-svg:has(.gp-plot[data-on]) .gp-plot:not([data-on]):not([data-dim]) .gp-pin {
+  opacity: 0.55;
+}
+.gp-plot[data-on] .gp-pin,
+.gp-plot:focus-visible .gp-pin {
+  scale: 1.45;
+}
+.gp-plot[data-on] .gp-pin-halo,
+.gp-plot:focus-visible .gp-pin-halo {
+  fill: rgba(255, 255, 255, 0.22);
+  stroke: rgba(255, 255, 255, 0.75);
+}
+.gp-plot:focus-visible .gp-pin-halo {
+  stroke: #e2d5bd;
+  stroke-width: 1.4;
+}
+.gp-land {
+  fill: none;
+  stroke: #e2d5bd;
+  stroke-width: 1;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  pointer-events: none;
+}
+.gp-ripple {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.4;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gp-ripple 0.6s ease-out both;
+  pointer-events: none;
+}
+@keyframes gp-ripple {
+  from {
+    scale: 1;
+    opacity: 1;
+  }
+  to {
+    scale: 3.2;
+    opacity: 0;
+  }
+}
+
+/* amenity pills (dots on phones) */
+.gp-pill-bg {
+  fill: rgba(250, 248, 244, 0.93);
+}
+.gp-pill-text {
+  font-size: 4.6px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  fill: #151514;
+}
+.gp-pill-in {
+  transform-box: fill-box;
+  transform-origin: center;
+  filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.35));
+}
+.gp-pill-dot {
+  display: none;
+  fill: #e2d5bd;
+  stroke: #faf8f4;
+  stroke-width: 1;
+}
+
+/* hover card: unrolls, lines rise, the number slides up */
+.gp-card {
+  background: #ebe6dc;
+  color: #1d1e1c;
+  padding: 0.9rem 1rem 0.85rem;
+  border-radius: 3px;
+  box-shadow: 0 24px 50px -18px rgba(0, 0, 0, 0.6);
+  animation: gp-card-in 0.5s var(--ease-luxe) both;
+}
+.gp-card-meta {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.62rem;
+  line-height: 1.35;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.gp-card-dot {
+  display: inline-block;
+  width: 0.4rem;
+  height: 0.4rem;
+  margin-right: 0.45rem;
+  border-radius: 999px;
+  vertical-align: 0.08em;
+}
+.gp-card-line {
+  animation: gp-rise 0.5s var(--ease-luxe) calc(0.1s + var(--k, 0) * 0.07s) both;
+}
+.gp-card-rule {
+  transform-origin: left;
+  animation: gp-rule 0.7s var(--ease-luxe) 0.12s both;
+}
+.gp-card-num {
+  animation: gp-num 0.6s var(--ease-luxe) 0.16s both;
+}
+@keyframes gp-card-in {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+    translate: 0 10px;
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes gp-rise {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+@keyframes gp-rule {
+  from {
+    scale: 0 1;
+  }
+}
+@keyframes gp-num {
+  from {
+    translate: 0 105%;
+  }
+}
+
+/* colour key swatches */
+.gp-key {
+  display: inline-block;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 999px;
+  background: #faf8f4;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+}
+.gp-key-premium {
+  border-color: #d9b54f;
+}
+.gp-key-mountain {
+  border-color: #79acd6;
+}
+.gp-key-reserved {
+  background: #e2d5bd;
+  border-style: dashed;
+  border-color: #faf8f4;
+}
+.gp-key-sold {
+  background: #5d5a54;
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.gp-title {
+  font-weight: 200;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+}
+
+/* ── phones: portrait plan, stacked ── */
+@media (width < 48rem) {
+  .gp-rot {
+    position: relative;
+  }
+  .gp-pill-in {
+    display: none;
+  }
+  .gp-pill-dot {
+    display: inline;
+  }
+  .gp-pin {
+    scale: 1.15;
+  }
+  .gp-plot[data-on] .gp-pin {
+    scale: 1.5;
+  }
+}
+
+/* ── tablet / desktop: the plan fills the whole screen, turned a quarter-turn ── */
+@media (width >= 48rem) {
+  .gp-sticky {
+    height: max(40rem, 100svh);
+    overflow: clip;
+    border-radius: inherit;
+  }
+  .gp-stage {
+    position: absolute;
+    inset: 0;
+    container-type: size;
+    overflow: clip;
+  }
+  /* "cover" fit: as wide as the screen or as tall as it, whichever is bigger */
+  .gp-fig {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: max(100cqw, calc(100cqh * 817 / 482));
+    translate: -50% -50%;
+    transform-origin: 50% 65%;
+    transform: perspective(2200px) rotateX(calc((1 - var(--u, 1)) * 58deg)) scale(calc(0.58 + 0.42 * var(--u, 1)));
+  }
+  .gp-frame {
+    aspect-ratio: var(--ph) / var(--pw) !important;
+  }
+  .gp-rot {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: calc(100% * var(--pw) / var(--ph));
+    transform: translate(-50%, -50%) rotate(-90deg);
+  }
+  /* pins and pills stay upright; "down the screen" is +x on the turned plan */
+  .gp-pin,
+  .gp-pill-in {
+    rotate: 90deg;
+  }
+  .gp-pin {
+    --drop: 26px 0;
+  }
+  .gp-titlebar {
+    background: linear-gradient(180deg, transparent, rgba(17, 18, 16, 0.7) 50%);
+  }
+  .gp-title {
+    font-size: clamp(3rem, 5.4vw, 4.75rem);
+  }
+}
+
+/* scroll reveal: pinned, tilted back, unfolding flat as you scroll (JS sets --u 0 → 1) */
+@media (width >= 48rem) and (prefers-reduced-motion: no-preference) {
+  .js .gp-screen {
+    --u: 0;
+    height: calc(max(40rem, 100svh) + 90svh);
+  }
+  .js .gp-sticky {
+    position: sticky;
+    top: 0;
+  }
+  .js .gp-dusk {
+    opacity: calc((1 - var(--u, 1)) * 0.7);
+  }
+  .js .gp-controls {
+    opacity: clamp(0, calc((var(--u, 1) - 0.72) * 4), 1);
+  }
+  .js .gp-cue {
+    display: block;
+    opacity: clamp(0, calc((0.55 - var(--u, 1)) * 3), 1);
+  }
+}
+
+/* ── reveal: plan settles, pins drop in as a wave from the entrance, each landing with a ring;
+      the gold light sweeps across; amenity pills follow; then a slow ambient drift ── */
+@media (prefers-reduced-motion: no-preference) {
+  .gp-frame[data-anim='pending'] .gp-pin,
+  .gp-frame[data-anim='pending'] .gp-pill {
+    opacity: 0;
+  }
+  .gp-frame[data-anim='run'] .gp-img {
+    animation: gp-settle 2.8s var(--ease-luxe) backwards;
+  }
+  /* living plan */
+  .gp-frame[data-anim='run'] .gp-clouds {
+    animation: gp-clouds 90s linear infinite;
+  }
+  .gp-flow {
+    animation: gp-flow 34s linear infinite;
+  }
+  .gp-flow-2 {
+    animation-duration: 21s;
+  }
+  .gp-car {
+    animation: gp-car 15s cubic-bezier(0.45, 0.05, 0.55, 0.95) calc(2.6s + var(--r, 0) * 3.5s) infinite backwards;
+  }
+  .gp-car-2 {
+    animation-delay: calc(10s + var(--r, 0) * 3.5s);
+  }
+  /* available plots breathe now and then — a quiet "still open" signal */
+  .gp-frame[data-anim='run'] .gp-plot[data-status='available']:not([data-dim]) .gp-land {
+    animation:
+      gp-land 1.2s ease-out calc(0.6s + var(--d, 0) * 1.6s) forwards,
+      gp-idle 9s ease-out calc(5s + var(--d, 0) * 4s) infinite;
+  }
+  .gp-frame[data-anim='run'] .gp-pin {
+    animation: gp-drop 0.85s cubic-bezier(0.34, 1.56, 0.64, 1) calc(0.2s + var(--d, 0) * 1.6s) backwards;
+  }
+  .gp-frame[data-anim='run'] .gp-land {
+    animation: gp-land 1.2s ease-out calc(0.6s + var(--d, 0) * 1.6s) forwards;
+  }
+  .gp-frame[data-anim='run'] .gp-sweep {
+    animation: gp-sweep 2.4s var(--ease-luxe) 1.1s forwards;
+  }
+  .gp-frame[data-anim='run'] .gp-pill {
+    animation: gp-fade 0.9s ease calc(1.9s + var(--i) * 90ms) backwards;
+  }
+  /* filters / colour key: matched pins flash a ring, rippling out from the entrance */
+  .gp-frame[data-anim='done'] .gp-plot[data-match] .gp-pin-halo,
+  .gp-frame[data-anim='run'] .gp-plot[data-match] .gp-pin-halo {
+    animation: gp-match 1.1s ease-out calc(var(--d, 0) * 0.5s) backwards;
+  }
+  .gp-plot[data-on] .gp-pin-halo {
+    animation: gp-breathe 1.6s ease-in-out infinite;
+  }
+
+  .js .gp-letter {
+    opacity: 0;
+    translate: 0 0.45em;
+    filter: blur(8px);
+  }
+  .js .gp-screen[data-play] .gp-letter {
+    animation: gp-letter 1.2s var(--ease-luxe) calc(0.6s + var(--i) * 60ms) forwards;
+  }
+  .js .gp-kicker,
+  .js .gp-note {
+    opacity: 0;
+  }
+  .js .gp-screen[data-play] .gp-kicker,
+  .js .gp-screen[data-play] .gp-note {
+    animation: gp-fade-in 1s ease 1.2s forwards;
+  }
+}
+@keyframes gp-settle {
+  from {
+    transform: scale(1.08);
+  }
+}
+@keyframes gp-clouds {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes gp-flow {
+  to {
+    stroke-dashoffset: -1.3;
+  }
+}
+@keyframes gp-car {
+  from {
+    stroke-dashoffset: 0.014;
+    opacity: 0;
+  }
+  6% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 1;
+  }
+  to {
+    stroke-dashoffset: -0.986;
+    opacity: 0;
+  }
+}
+@keyframes gp-idle {
+  0% {
+    opacity: 0.7;
+    scale: 1;
+  }
+  16%,
+  100% {
+    opacity: 0;
+    scale: 2.4;
+  }
+}
+@keyframes gp-drop {
+  from {
+    opacity: 0;
+    translate: var(--drop);
+    scale: 0.4;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes gp-land {
+  from {
+    opacity: 0.95;
+    scale: 0.9;
+  }
+  to {
+    opacity: 0;
+    scale: 2.8;
+  }
+}
+@keyframes gp-sweep {
+  0% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(320%);
+  }
+}
+@keyframes gp-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes gp-fade-in {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes gp-letter {
+  to {
+    opacity: 1;
+    translate: 0 0;
+    filter: blur(0);
+  }
+}
+@keyframes gp-match {
+  0% {
+    stroke: rgba(226, 213, 189, 0);
+  }
+  30% {
+    fill: rgba(255, 255, 255, 0.3);
+    stroke: rgba(226, 213, 189, 1);
+    stroke-width: 1.6;
+  }
+}
+@keyframes gp-breathe {
+  50% {
+    stroke-opacity: 0.2;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gp-card,
+  .gp-card-line,
+  .gp-card-rule,
+  .gp-card-num,
+  .gp-ripple {
+    animation: none !important;
+  }
+  .gp-shape {
+    transition: none;
+  }
+}
+
+/* ── View Plots hero: the plot mosaic ── */
+.vm-glow {
+  width: 48rem;
+  height: 48rem;
+  right: -14rem;
+  top: -10rem;
+  border-radius: 9999px;
+  background: radial-gradient(closest-side, rgba(181, 162, 133, 0.13), transparent);
+}
+.vm-main {
+  font-family: var(--font-display);
+  font-weight: 300;
+  text-transform: uppercase;
+  line-height: 1;
+  font-size: clamp(2.3rem, 4.6vw, 3.9rem);
+}
+.vm-sub {
+  font-family: var(--font-sub);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  font-size: clamp(1.1rem, 1.8vw, 1.5rem);
+}
+.vm-tile {
+  position: relative;
+  display: flex;
+  aspect-ratio: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  border-radius: 0.7rem;
+  padding: 0.55rem 0.6rem;
+  background: color-mix(in srgb, var(--c) 22%, rgba(255, 255, 255, 0.03));
+  border: 1px solid color-mix(in srgb, var(--c) 55%, transparent);
+  transition:
+    transform 0.45s var(--ease-luxe),
+    background 0.35s ease,
+    box-shadow 0.45s var(--ease-luxe);
+}
+.vm-tile[data-status='sold'] {
+  background: rgba(255, 255, 255, 0.025);
+  border-color: rgba(226, 213, 189, 0.12);
+  color: rgba(241, 236, 227, 0.4);
+}
+.vm-tile[data-status='reserved'] {
+  border-style: dashed;
+}
+.vm-tile:hover,
+.vm-tile:focus-visible {
+  transform: translateY(-4px);
+  background: color-mix(in srgb, var(--c) 45%, rgba(255, 255, 255, 0.04));
+  box-shadow: 0 18px 30px -18px rgba(0, 0, 0, 0.8);
+}
+.vm-no {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(1rem, 2.2vw, 1.6rem);
+  line-height: 1;
+}
+.vm-size {
+  font-size: 0.6rem;
+  letter-spacing: 0.04em;
+  opacity: 0.6;
+  font-variant-numeric: tabular-nums;
+}
+.vm-dots {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  display: flex;
+  gap: 3px;
+}
+.vm-dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+}
+@media (min-width: 640px) {
+  .vm-tile {
+    aspect-ratio: 5 / 4;
+  }
+}
+@media (max-width: 639px) {
+  .vm-tile {
+    border-radius: 0.5rem;
+    padding: 0.35rem 0.4rem;
+  }
+  .vm-size {
+    display: none;
+  }
+  .vm-dots {
+    top: 0.3rem;
+    right: 0.3rem;
+  }
+  .vm-dots span {
+    width: 4px;
+    height: 4px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .vm-in {
+    animation: vm-rise 0.9s var(--ease-luxe) both;
+  }
+  /* tiles wave in diagonally from the top-left */
+  .vm-cell {
+    animation: vm-pop 0.8s var(--ease-luxe) calc(0.25s + var(--d, 0) * 55ms) both;
+  }
+  .vm-glow {
+    animation: cta-drift 16s ease-in-out infinite alternate;
+  }
+}
+@keyframes vm-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+@keyframes vm-pop {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.86);
+  }
+}
+
+/* ── View Plots hero: minimal (ViewPlotsHero.jsx, vq-*) ──────────────────────────── */
+.vq-media {
+  overflow: hidden;
+}
+.vq-img {
+  scale: 1.04;
+  filter: saturate(0.82) contrast(1.06) brightness(0.9) sepia(0.08);
+}
+.vq-shade {
+  background:
+    radial-gradient(120% 90% at 70% 30%, transparent 40%, rgba(10, 10, 9, 0.55) 100%),
+    linear-gradient(to top, rgba(14, 15, 13, 0.92) 0%, rgba(14, 15, 13, 0.45) 32%, rgba(14, 15, 13, 0.08) 60%, rgba(14, 15, 13, 0.5) 100%);
+}
+.vq-grain {
+  opacity: 0.1;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+.vq-title {
+  font-family: var(--font-display);
+  font-weight: 200;
+  font-size: clamp(3.4rem, 11vw, 10.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+}
+.vq-word {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+  white-space: nowrap;
+}
+.vq-word + .vq-word {
+  margin-left: 0.24em;
+}
+.vq-char {
+  display: inline-block;
+}
+.vq-seg {
+  transform-origin: left;
+  opacity: 0.85;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .vq-img {
+    animation:
+      vq-settle 3s var(--ease-luxe) both,
+      vq-drift 40s ease-in-out 3s infinite alternate;
+  }
+  .js .vq-char {
+    animation: vq-up 1.1s var(--ease-luxe) calc(0.15s + var(--c) * 0.04s) backwards;
+  }
+  .js .vq-seg {
+    animation: vq-grow 1.6s var(--ease-luxe) calc(0.8s + var(--i) * 0.2s) backwards;
+  }
+  .js .vq-foot,
+  .js .vq-tag {
+    animation: vq-rise 1s var(--ease-luxe) 1.2s backwards;
+  }
+  .vq-cta-ring {
+    animation: vq-breathe 3.2s ease-in-out 2.4s infinite;
+  }
+}
+@keyframes vq-settle {
+  from {
+    scale: 1.18;
+    filter: saturate(0.55) contrast(1.06) brightness(0.5) sepia(0.08);
+  }
+}
+@keyframes vq-drift {
+  to {
+    translate: -1.6% -1.2%;
+  }
+}
+@keyframes vq-up {
+  from {
+    transform: translateY(110%);
+  }
+}
+@keyframes vq-grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes vq-rise {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
+@keyframes vq-breathe {
+  50% {
+    box-shadow: 0 0 0 8px rgba(243, 240, 234, 0.06);
+  }
+}

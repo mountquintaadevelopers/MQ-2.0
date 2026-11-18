@@ -1,0 +1,271 @@
+/* Plot detail page (/view-plots/plot-N) — PlotSpotlight.jsx + PlotSurroundings.jsx.
+   Everything shows its final state without JS; motion is gated by html.js and switched off by the
+   global reduced-motion rule (durations → ~0, so each effect lands on its end state). */
+
+/* ── Hero plan viewport ─────────────────────────────────────────────────────── */
+/* The plan is zoomed (--k) and panned so the plot centre (--fx, --fy) sits mid-frame, clamped so
+   the frame never shows past the plan's edges. --r = frame height ÷ plan height at k = 1. */
+.pp-view {
+  aspect-ratio: 4 / 3;
+  --r: 0.4425; /* (3 / 4) / (817 / 482) */
+}
+@media (min-width: 1024px) {
+  .pp-view {
+    aspect-ratio: 1 / 1;
+    --r: 0.59; /* 1 / (817 / 482) */
+  }
+}
+.pp-plan {
+  position: relative;
+  transform-origin: 0 0;
+  transform: translate(
+      clamp((1 - var(--k)) * 100%, (0.5 - var(--k) * var(--fx)) * 100%, 0%),
+      clamp((var(--r) - var(--k)) * 100%, (var(--r) / 2 - var(--k) * var(--fy)) * 100%, 0%)
+    )
+    scale(var(--k));
+  transition: transform 1.2s var(--ease-luxe);
+}
+/* whole plan: scaled to fit the frame height, centred */
+.pp-plan.is-whole {
+  transform: translate(calc((1 - var(--r)) * 50%), 0) scale(var(--r));
+}
+/* on arrival: open on the whole layout, then glide in to the plot */
+@keyframes pp-zoom-in {
+  from {
+    transform: translate(calc((1 - var(--r)) * 50%), 0) scale(var(--r));
+  }
+}
+.js .pp-plan:not(.is-whole) {
+  animation: pp-zoom-in 1.9s var(--ease-luxe) 0.45s backwards;
+}
+
+/* neighbours: faint dashed outlines */
+.pp-near {
+  fill: rgba(255, 255, 255, 0.12);
+  stroke: rgba(17, 18, 16, 0.55);
+  stroke-width: 0.6;
+  stroke-dasharray: 2 1.6;
+}
+/* this plot: warm wash that breathes, outline that draws itself */
+.pp-fill {
+  fill: #b5a285;
+  fill-opacity: 0.42;
+}
+.js .pp-fill {
+  animation:
+    pp-fade 0.8s ease 2.2s both,
+    pp-breathe 3.2s ease-in-out 3s infinite;
+}
+@keyframes pp-fade {
+  from {
+    fill-opacity: 0;
+  }
+}
+@keyframes pp-breathe {
+  50% {
+    fill-opacity: 0.22;
+  }
+}
+.pp-outline {
+  fill: none;
+  stroke: #111210;
+  stroke-width: 1.3;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.js .pp-outline {
+  animation: pp-draw 1.4s var(--ease-luxe) 1.9s both;
+}
+@keyframes pp-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+/* name tag above the plot + centre dot with a ripple */
+.pp-tag rect {
+  fill: #111210;
+}
+.pp-tag text {
+  fill: #faf8f4;
+  font: 600 5.2px/1 var(--font-sans);
+  letter-spacing: 0.02em;
+}
+.js .pp-tag {
+  animation: pp-tag-in 0.8s var(--ease-luxe) 2.7s both;
+}
+@keyframes pp-tag-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+.pp-dot {
+  fill: #faf8f4;
+  stroke: #111210;
+  stroke-width: 0.8;
+}
+.pp-dot-ring {
+  fill: none;
+  stroke: #faf8f4;
+  stroke-width: 0.8;
+}
+.js .pp-dot-ring {
+  animation: pp-ripple 2.6s ease-out 3s infinite;
+}
+@keyframes pp-ripple {
+  from {
+    r: 2.6;
+    opacity: 0.9;
+  }
+  to {
+    r: 13;
+    opacity: 0;
+  }
+}
+
+/* ── Hero info cards (Silva style) ──────────────────────────────────────────── */
+.pp-card {
+  box-shadow: 0 24px 50px -32px rgba(0, 0, 0, 0.75);
+  transition:
+    transform 0.45s var(--ease-luxe),
+    box-shadow 0.45s var(--ease-luxe);
+}
+.pp-card:hover {
+  transform: translateY(-3px);
+}
+.js .pp-card {
+  animation: pp-card-in 1s var(--ease-luxe) both;
+}
+@keyframes pp-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+.pp-card-glass {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+@media (min-width: 768px) {
+  .pp-card-glass {
+    backdrop-filter: blur(16px) saturate(140%);
+  }
+}
+.pp-circle {
+  transition: transform 0.5s var(--ease-luxe);
+}
+.group:hover .pp-circle {
+  transform: rotate(45deg);
+}
+
+/* ── Section headings: the tick grows in ─────────────────────────────────────── */
+.pp-tick {
+  transform-origin: left;
+  transition: transform 0.9s var(--ease-luxe) 0.1s;
+}
+.js .reveal:not(.is-visible) .pp-tick {
+  transform: scaleX(0);
+}
+
+/* ── Around the plot: distance rows ──────────────────────────────────────────── */
+.pp-row {
+  transition: padding 0.45s var(--ease-luxe);
+}
+@media (hover: hover) {
+  .pp-row:hover {
+    padding-left: 0.5rem;
+  }
+}
+.pp-bar {
+  transform-origin: left;
+  transition: transform 1.2s var(--ease-luxe) var(--d, 0ms);
+}
+.js .reveal:not(.is-visible) .pp-bar {
+  transform: scaleX(0);
+}
+@keyframes pp-step {
+  to {
+    transform: translateX(3px) rotate(-8deg);
+  }
+}
+.group:hover .pp-walk {
+  animation: pp-step 0.45s ease-in-out infinite alternate;
+}
+.pp-card-link {
+  box-shadow: 0 1px 0 rgba(17, 18, 16, 0.04);
+  transition:
+    transform 0.45s var(--ease-luxe),
+    box-shadow 0.45s var(--ease-luxe);
+}
+.pp-card-link:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 28px 50px -32px rgba(17, 18, 16, 0.55);
+}
+
+/* ── Amenities ───────────────────────────────────────────────────────────────── */
+.pp-marquee .marquee-item.is-outline {
+  -webkit-text-stroke-color: rgba(243, 240, 234, 0.32);
+}
+.pp-amenity-line {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.7s var(--ease-luxe);
+}
+.pp-amenity:hover .pp-amenity-line {
+  transform: scaleX(1);
+}
+
+/* ── Nearby: list items slide in (replays when the tab changes) ──────────────── */
+@keyframes pp-li-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+.js .pp-list > li {
+  animation: pp-li-in 0.7s var(--ease-luxe) both;
+  animation-delay: calc(var(--n, 0) * 55ms);
+}
+
+/* ── Reserve timeline: numbers pop in as each step is revealed ───────────────── */
+.pp-step > span:first-child {
+  transition: transform 0.7s var(--ease-luxe) 0.15s;
+}
+.js .pp-step.reveal:not(.is-visible) > span:first-child {
+  transform: scale(0.4);
+}
+
+/* ── Visit band: breathing rings ─────────────────────────────────────────────── */
+.pp-ring {
+  translate: -50% -50%;
+}
+.js .pp-ring {
+  animation: pp-ring 4.8s ease-out infinite;
+}
+@keyframes pp-ring {
+  from {
+    scale: 0.55;
+    opacity: 0.9;
+  }
+  to {
+    scale: 1.7;
+    opacity: 0;
+  }
+}
+
+/* ── Previous / next ─────────────────────────────────────────────────────────── */
+.pp-pn-title {
+  transition:
+    transform 0.6s var(--ease-luxe),
+    color 0.4s ease;
+}
+.pp-pn:hover .pp-pn-title {
+  color: var(--color-gold-dark);
+}
+.pp-pn:not(.items-end):hover .pp-pn-title {
+  transform: translateX(-10px);
+}
+.pp-pn.items-end:hover .pp-pn-title {
+  transform: translateX(10px);
+}
