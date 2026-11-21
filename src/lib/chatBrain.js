@@ -591,7 +591,11 @@ const BYE = /^ (bye|goodbye|good bye|see you|tata|cya)\b/
 // "plot 17", "plot no 17", "#17", and the number first: "17 plot details", "17th plot" (not "2 plots left")
 const PLOT_NO = /\bplots?\s*(?:no\.?|number|num|#)?\s*(\d{1,3})\b|#\s*(\d{1,2})\b|\b(\d{1,3})\s*(?:st|nd|rd|th)?\s*plot\b(?!s)/
 // just a number ("17") - read as a plot only right after an answer that listed plot numbers
-const BARE_NO = /^\s*#?(\d{1,2})\s*[?.!]*\s*$/
+// also with a few words around it: "i want 20", "book 20", "interested in 20", "what about 20", "20 please"
+const BARE_NO =
+  /^\s*(?:(?:i\s+(?:want|like|need|prefer|choose|will take|ll take|am interested in)|interested in|book|reserve|show(?: me)?|what about|how about|take|give me|select|tell me about)\s+)?(?:the\s+)?(?:no\.?\s*)?#?(\d{1,2})(?:\s+(?:please|pls|plz|one))?\s*[?.!]*\s*$/i
+// "i want…", "book…" - the visitor is picking this plot, so say how to reserve it
+const WANTS = / (i want|i like|i need|i prefer|i choose|i will take|i ll take|interested|book|reserve|take)\b/
 const LISTS_PLOTS = new Set(['premium', 'available', 'choose', 'landtype', 'plot'])
 
 function plotAnswer(id) {
@@ -645,6 +649,11 @@ export function answer(raw, { lead = false, memory = {} } = {}) {
     const first = plotAnswer(no)
     if (first.counts) [memory.plot, memory.topic] = [String(Number(no)), 'plot']
     const extra = ranked.find((r) => r.s >= 3 && r.topic.group !== 'plots')
+    const picked = plots.find((p) => p.id === String(Number(no)))
+    if (WANTS.test(t) && picked?.status === 'available' && extra?.topic.id !== 'book') {
+      first.text += ` To reserve it, a ${ADVANCE} advance blocks it in your name.`
+      first.actions = [...(first.actions || []), A.visit]
+    }
     return { msgs: [first, ...(extra && first.counts ? [extra.topic.reply({ lead, t })] : [])], counts: first.counts }
   }
 
