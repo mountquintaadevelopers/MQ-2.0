@@ -30,7 +30,7 @@ import {
   whyUs,
   plotFacings,
 } from '../data/config.js'
-import { directionsUrl, telUrl, whatsappUrl } from './links.js'
+import { directionsUrl, mailUrl, telUrl, whatsappUrl } from './links.js'
 
 const { contact } = site
 const { reservation } = pricing
@@ -142,7 +142,7 @@ const TOPICS = [
     id: 'available',
     group: 'plots',
     // "available" alone is weak ("is water available") - with "plots" it's strong
-    kw: [['available', 2], ['availability', 3], ['plots available', 4], ['plots left', 4], ['left$', 2], ['remaining', 3], ['how many plots', 3], ['vacant', 3], ['sold', 2], ['unsold', 3], ['any plots', 3]],
+    kw: [['available', 2], ['availability', 3], ['plots available', 4], ['plots left', 4], ['left$', 2], ['remaining', 3], ['how many plots', 3], ['vacant', 3], ['sold', 2], ['unsold', 3], ['any plots', 3], ['open plot', 4]],
     // "pickup available?", "transport available?" - not about plots
     boost: (t) => (/ (pickup|pick up|transport|cab|taxi|vehicle)/.test(t) ? -3 : 0),
     // "which plots are sold?" - name them
@@ -246,7 +246,7 @@ const TOPICS = [
   {
     id: 'location',
     group: 'place',
-    kw: [['where', 2], ['location', 3], ['village', 3], ['located', 3], ['address', 3], ['google map', 3], ['directions', 3], ['direction', 3], ['how to reach', 4], ['how to come', 4], ['how do i reach', 4], ['pin', 2], ['which city', 3], ['district', 2], ['tamil nadu', 2], ['veppanapalli', 3], ['shoolagiri', 2], ['krishnagiri', 1]],
+    kw: [['where', 2], ['location', 3], ['village', 3], ['chennai', 2], ['located', 3], ['address', 3], ['google map', 3], ['directions', 3], ['direction', 3], ['how to reach', 4], ['how to come', 4], ['how do i reach', 4], ['pin', 2], ['which city', 3], ['district', 2], ['tamil nadu', 2], ['veppanapalli', 3], ['shoolagiri', 2], ['krishnagiri', 1]],
     reply: () => ({
       text: `Mount Quintaa is near Veppanapalli in Krishnagiri district, Tamil Nadu - 2 min off NH-44, the Bengaluru-Krishnagiri highway. Address: ${fullAddress()}.`,
       actions: [A.directions],
@@ -423,7 +423,7 @@ const TOPICS = [
   {
     id: 'contact',
     group: 'contact',
-    kw: [['contact', 3], ['call', 3], ['phone', 2], ['mobile', 2], ['whatsapp', 4], ['email', 3], ['mail$', 2], ['talk', 3], ['speak', 3], ['agent', 3], ['executive', 3], ['sales', 3], ['human', 3], ['person', 2], ['someone', 2], ['representative', 3], ['office', 3]],
+    kw: [['contact', 3], ['call', 3], ['phone', 2], ['your number', 4], ['ur number', 4], ['mobile', 2], ['whatsapp', 4], ['email', 3], ['mail$', 2], ['talk', 3], ['speak', 3], ['agent', 3], ['executive', 3], ['sales', 3], ['human', 3], ['person', 2], ['someone', 2], ['representative', 3], ['office', 3]],
     reply: () => ({
       text: `Call or WhatsApp us on ${contact.phoneDisplay}, or email ${contact.email}.`,
       actions: [A.call, A.whatsapp],
@@ -522,11 +522,22 @@ const TOPICS = [
     id: 'history',
     group: 'history',
     kw: [['started', 3], ['establish', 4], ['founded', 4], ['since when', 4], ['which year', 3], ['experience', 4], ['experiance', 4], ['years in', 3], ['how old', 3], ['track record', 4], ['previous project', 4], ['past project', 4], ['other project', 4]],
-    boost: (t) => (/ (company|developer|builder|you|your)\b/.test(t) ? 2 : -2), // "development has started" is the progress topic
+    // only about the company: "development has started" is the progress topic
+    boost: (t) => (/ (company|developer|builder|you|your|business)\b/.test(t) ? 0 : -2),
     reply: ({ lead } = {}) =>
       lead
         ? { text: 'Our team will tell you about the company’s background and past work when they call.' }
         : { text: 'Our team can tell you about the company’s background and past work.', actions: [A.call] },
+  },
+  {
+    // "job vacancies", "how do I apply for a job" - no openings are published, so only the official route
+    id: 'careers',
+    group: 'careers',
+    kw: [['job$', 4], ['jobs$', 4], ['vacanc', 4], ['career', 4], ['hiring', 4], ['recruit', 4], ['openings', 3], ['apply for', 3], ['work with you', 4], ['work for you', 4], ['resume', 4], ['cv$', 4], ['internship', 4]],
+    reply: () => ({
+      text: `For jobs at Mount Quintaa, please email ${contact.email} - the team can tell you about any openings.`,
+      actions: [{ label: 'Email us', href: mailUrl }],
+    }),
   },
   {
     // "photos", "gallery" - the gallery page
@@ -617,7 +628,7 @@ function lettersOff(a, b, max) {
  * Found by testing ~650 common words; add to this list if a normal word gets a wrong answer. */
 const REAL_WORDS = new Set(
   `black broken chicken coast collect compare correct horse layer least leave nearly patient plenty pound profile report score short
-  solid stone storm story student support trying weather whether`.split(/\s+/),
+  solid stone storm story student support trying vacancies vacancy weather whether`.split(/\s+/),
 )
 
 function fixWord(w) {
@@ -668,6 +679,42 @@ const BYE = /^ (bye|goodbye|good bye|see you|tata|cya|good night|gn)\b/
 const NOPE = /^ (not interested|no thanks|no thank you|nope|no|nah|not now|maybe later)( now)? $/
 // "yes", "hmm" - nothing to answer yet
 const NUDGE = /^ (yes|yeah|yep|ya|haan|hmm+|hm+|umm+|ok so|so)( please)? $/
+// "the principal's personal number", "an employee's private WhatsApp" - never share; give the official contacts
+const PRIVATE =
+  / ((personal|private|direct|own) (mobile|phone|number|whatsapp|contact|email|mail)|(principal|owner|ceo|md|director|founder|manager|employee|staff|chairman)s? (s )?(mobile|phone|number|whatsapp|contact|email))/
+
+/* ── things this project doesn't have or the bot knows nothing about ──
+ * With one of these in the question, a weak match (score under 4) isn't trusted - "helicopter parking
+ * facility" isn't an amenities question - and the bot says it isn't sure. With a strong match it answers
+ * and says what it has no details on ("amenities and helicopter parking rules"). */
+const UNKNOWN_THINGS = [
+  [/ heli(copter|pad)/, 'helicopter parking'],
+  [/ lounge/, 'a lounge'],
+  [/ admissions?\b/, 'admissions'],
+  [/ campus/, 'a campus'],
+  [/ hostel/, 'a hostel'],
+  [/ casino/, 'a casino'],
+  [/ golf/, 'golf'],
+  [/ (cinema|theatre|theater)/, 'a cinema'],
+  [/ placements?\b/, 'placements'],
+]
+// people or school words: never a plot question, but no note either ("I have 23 employees; amenities?")
+const UNKNOWN_PEOPLE = / (salary|salaries|employees?|students?|principal|teachers?|exams?)\b/
+const STRONG = 4
+
+/* "I'm not looking for admission. I want a job." → only the part that's wanted is read
+ * (a part with not / don't / never + looking for / interested in / want… is dropped, if anything is left) */
+function dropNegated(raw) {
+  const parts = raw
+    .split(/[.,;!?\n]+|\s+but\s+|\s+instead\s+/i)
+    .map((s) => s.trim())
+    .filter(Boolean)
+  if (parts.length < 2) return raw
+  const NEG = /\b(not|dont|don't|don’t|do not|never|no longer)\b/i
+  const WANT = /\b(looking for|interested in|asking about|asking for|want|need|about)\b/i
+  const keep = parts.filter((p) => !(NEG.test(p) && WANT.test(p)))
+  return keep.length && keep.length < parts.length ? keep.join('. ') : raw
+}
 // "plot 17", "plot no 17", "#17", and the number first: "17 plot details", "17th plot" (not "2 plots left")
 const PLOT_NO = /\bplots?\s*(?:no\.?|number|num|#)?\s*(\d{1,3})\b|#\s*(\d{1,2})\b|\b(\d{1,3})\s*(?:st|nd|rd|th)?\s*plot\b(?!s)/
 // just a number ("17") - read as a plot only right after an answer that listed plot numbers
@@ -711,7 +758,18 @@ const MORE = {
 }
 
 export function answer(raw, { lead = false, memory = {} } = {}) {
+  raw = dropNegated(raw)
   const t = clean(raw)
+  if (PRIVATE.test(t))
+    return {
+      msgs: [
+        {
+          text: `I can’t share anyone’s personal number. You can reach Mount Quintaa on ${contact.phoneDisplay} (call or WhatsApp) or at ${contact.email}.`,
+          actions: [A.call, A.whatsapp],
+        },
+      ],
+      counts: true,
+    }
   if (NAME.test(t)) return { msgs: [{ text: 'I’m the Mount Quintaa assistant.' }], counts: false }
   if (WHO.test(t)) return { msgs: [{ text: 'I’m the Mount Quintaa assistant, an automated helper.' }], counts: false }
   if (NOPE.test(t)) return { msgs: [{ text: 'No problem. If you have any other question, I’m here.' }], counts: false }
@@ -724,6 +782,11 @@ export function answer(raw, { lead = false, memory = {} } = {}) {
   // spelling is only fixed when the question as typed matches nothing, so a correct question never changes
   let ranked = rank(t)
   if (!ranked.length) ranked = rank(fixSpelling(t))
+
+  // out-of-scope subjects: a weak match isn't trusted; a strong one is answered with a note
+  const unknown = UNKNOWN_THINGS.filter(([re]) => re.test(t)).map(([, label]) => label)
+  if ((unknown.length || UNKNOWN_PEOPLE.test(t)) && (!ranked.length || ranked[0].s < STRONG)) ranked = []
+  const note = unknown.length ? [{ text: `I don’t have any details on ${list(unknown)}.` }] : []
 
   // a particular plot ("plot 23", "#5") - its own answer, plus a strong second topic that it doesn't cover
   const m = raw.toLowerCase().match(PLOT_NO) || (LISTS_PLOTS.has(memory.topic) && raw.match(BARE_NO))
@@ -760,7 +823,7 @@ export function answer(raw, { lead = false, memory = {} } = {}) {
     const second = ranked.find((r) => r.s >= 3 && r.topic.group !== top.topic.group)
     const both = second && top.s >= 3
     return {
-      msgs: [top.topic.reply({ lead, t, prev }), ...(both ? [second.topic.reply({ lead, t, prev })] : [])],
+      msgs: [top.topic.reply({ lead, t, prev }), ...(both ? [second.topic.reply({ lead, t, prev })] : []), ...note],
       counts: !top.topic.free || !!(both && !second.topic.free),
     }
   }
