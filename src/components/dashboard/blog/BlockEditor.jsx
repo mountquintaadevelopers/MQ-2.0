@@ -1,4 +1,6 @@
+import { useRef, useState } from 'react'
 import { ArrowDown, ArrowUp, Copy, Minus, Plus, Trash2 } from 'lucide-react'
+import { useClickOutside } from '../../../hooks/useClickOutside.js'
 import { BlogTextField } from './BlogTextField.jsx'
 import { ImageUpload } from './ImageUpload.jsx'
 import { DashSelect } from '../DashSelect.jsx'
@@ -9,19 +11,20 @@ import { SITE_PAGES } from '../../../lib/blogSeo.js'
  * Focusing anything inside makes it the "active" block - "+ ADD" puts new blocks after it.
  * Stored shapes: lib/blogSeo.js (newBlock) and components/blog/BlogBlocks.jsx (how the site shows them).
  */
+// (in this order in the "+ Add block" menu: two per row)
 export const BLOCK_LABELS = {
   intro: 'Intro',
-  h2: 'H2',
-  h3: 'H3',
+  h2: 'Heading (H2)',
+  h3: 'Sub-heading (H3)',
   paragraph: 'Paragraph',
   list: 'List',
   table: 'Table',
-  tip: 'Tip',
-  warning: 'Warning',
+  tip: 'Tip box',
+  warning: 'Warning box',
   image: 'Image',
   quote: 'Quote',
   services: 'Site pages',
-  cta: 'CTA',
+  cta: 'Call to action',
 }
 
 function TableEditor({ block, set }) {
@@ -225,6 +228,41 @@ export function BlockEditor({ block, index, total, active, postId, onChange, onM
       </div>
       <Fields block={block} set={onChange} postId={postId} />
     </section>
+  )
+}
+
+/**
+ * "+ Add block" - the dashed pill before, between and after the blocks. Opens a two-column menu of block
+ * types; the chosen block goes in exactly at this spot. Closes on a click outside or Escape.
+ */
+export function AddBlockButton({ onAdd }) {
+  const [open, setOpen] = useState(false)
+  const ref = useRef(null)
+  useClickOutside(ref, open, () => setOpen(false))
+  return (
+    <div className="blog-add-block" ref={ref}>
+      <button type="button" className="blog-add-block-button" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+        <Plus className="size-3.5" aria-hidden="true" /> Add block
+      </button>
+      {open && (
+        <div className="blog-add-block-menu" role="menu" aria-label="Add a block">
+          {Object.entries(BLOCK_LABELS).map(([type, label]) => (
+            <button
+              key={type}
+              type="button"
+              role="menuitem"
+              className="blog-add-block-option"
+              onClick={() => {
+                setOpen(false)
+                onAdd(type)
+              }}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
   )
 }
 

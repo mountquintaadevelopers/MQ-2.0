@@ -8,7 +8,7 @@ import { countWords, effectiveMetaDescription, effectiveMetaTitle, readMinutes, 
 /**
  * The editor's side panel: address (slug), meta title / description with counters and a Google preview,
  * main keyword, tags, category, Featured, cover image + alt, author, publish date, read time and words,
- * and the SEO score with its checklist (it only warns - lib/blogSeo.js).
+ * and - last - the SEO score with its checklist (it only warns - lib/blogSeo.js).
  *
  * slugTouched: the address was typed by hand (until then it follows the title).
  * slugError / slugSuggestion: from the last save (lib/blogActions.js).
@@ -76,20 +76,6 @@ export function SeoPanel({ post, live, slugTouched, slugError, slugSuggestion, o
 
   return (
     <aside className="blog-seo-panel" aria-label="SEO and settings">
-      <section className="blog-seo-score" data-tone={tone}>
-        <p className="blog-seo-score-value">
-          {done} of {checks.length} checks
-        </p>
-        <ul className="blog-checklist">
-          {checks.map((check) => (
-            <li key={check.key} data-done={check.done || undefined}>
-              {check.done ? <Check className="size-4 shrink-0" aria-label="Done" /> : <X className="size-4 shrink-0" aria-label="Not yet" />}
-              {check.label}
-            </li>
-          ))}
-        </ul>
-      </section>
-
       <div className="blog-seo-fields">
         <label className="blog-field">
           <span className="blog-field-label">
@@ -208,6 +194,21 @@ export function SeoPanel({ post, live, slugTouched, slugError, slugSuggestion, o
           {readMinutes(words)} min read · {words} words
         </p>
       </div>
+
+      {/* the SEO score and checklist - last in the panel */}
+      <section className="blog-seo-score" data-tone={tone} aria-label="SEO checks">
+        <p className="blog-seo-score-value">
+          {done} of {checks.length} checks
+        </p>
+        <ul className="blog-checklist">
+          {checks.map((check) => (
+            <li key={check.key} data-done={check.done || undefined}>
+              {check.done ? <Check className="size-4 shrink-0" aria-label="Done" /> : <X className="size-4 shrink-0" aria-label="Not yet" />}
+              {check.label}
+            </li>
+          ))}
+        </ul>
+      </section>
     </aside>
   )
 }

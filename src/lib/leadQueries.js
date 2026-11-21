@@ -27,6 +27,8 @@ export const LEAD_SOURCES = [
   { value: 'price_sheet', label: 'Price sheet' },
   { value: 'plot_enquiry', label: 'Plot enquiry' },
   { value: 'exit_intent', label: 'Brochure popup' },
+  // a website sign-up (added by the database - supabase/migrations/007_signup_leads.sql)
+  { value: 'signup', label: 'Sign-up' },
 ]
 export const RANGES = [
   { value: 'all', label: 'All' },

@@ -1,10 +1,10 @@
 'use client'
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { X } from 'lucide-react'
 import { BlogEditorBar } from '../components/dashboard/blog/BlogEditorBar.jsx'
-import { BlockEditor, BlockToolbar } from '../components/dashboard/blog/BlockEditor.jsx'
+import { AddBlockButton, BlockEditor, BlockToolbar } from '../components/dashboard/blog/BlockEditor.jsx'
 import { FaqEditor } from '../components/dashboard/blog/FaqEditor.jsx'
 import { SeoPanel } from '../components/dashboard/blog/SeoPanel.jsx'
 import { ConfirmDialog, DoneDialog, ImportDialog, ScheduleDialog } from '../components/dashboard/blog/BlogDialogs.jsx'
@@ -199,11 +199,13 @@ export function BlogEditor({ initialPost }) {
     change({ slug })
   }
   const setBlocks = (fn) => setPost((p) => ({ ...p, content: fn(p.content) }))
-  const addBlock = (type) => {
-    const at = activeIndex >= 0 && activeIndex < post.content.length ? activeIndex + 1 : post.content.length
+  /** A new block at a position ("+ Add block" between blocks). */
+  const addBlockAt = (at, type) => {
     setBlocks((blocks) => [...blocks.slice(0, at), withKey(newBlock(type)), ...blocks.slice(at)])
     setActiveIndex(at)
   }
+  /** The top "+ ADD" bar: after the block being worked on (or at the end). */
+  const addBlock = (type) => addBlockAt(activeIndex >= 0 && activeIndex < post.content.length ? activeIndex + 1 : post.content.length, type)
   const moveBlock = (i, step) =>
     setBlocks((blocks) => {
       const next = [...blocks]
@@ -318,54 +320,46 @@ export function BlogEditor({ initialPost }) {
 
       <div className="blog-editor-grid">
         <div className="blog-editor-main">
-          <section className="blog-editor-section">
-            <label className="blog-field">
-              <span className="blog-field-label">Post title</span>
-              <input className="dash-input blog-title-input" value={post.title} onChange={(e) => changeTitle(e.target.value)} placeholder="e.g. How to buy farmland near Hosur" />
-            </label>
-            <label className="blog-field">
-              <span className="blog-field-label">Excerpt</span>
-              <textarea
-                className="dash-textarea"
-                rows={2}
-                value={post.excerpt}
-                onChange={(e) => change({ excerpt: e.target.value })}
-                placeholder="1–2 sentences – shown in the blog list and under the title."
-              />
-            </label>
+          {/* the title and excerpt as they read in the post - large, no boxes */}
+          <section className="blog-doc-head" aria-label="Title and excerpt">
+            <input className="blog-doc-title" value={post.title} onChange={(e) => changeTitle(e.target.value)} placeholder="Untitled post" aria-label="Post title" />
+            <textarea
+              className="blog-doc-excerpt"
+              rows={1}
+              value={post.excerpt}
+              onChange={(e) => change({ excerpt: e.target.value })}
+              placeholder="Excerpt – 1–2 sentences for the blog list and under the title"
+              aria-label="Excerpt"
+            />
           </section>
 
-          <section className="blog-editor-section" aria-labelledby="blog-content-heading">
-            <h2 id="blog-content-heading" className="blog-editor-section-title">
-              Content
-            </h2>
-            {post.content.length ? (
-              <div className="grid gap-3">
-                {post.content.map((block, i) => (
-                  <BlockEditor
-                    key={block._key}
-                    block={block}
-                    index={i}
-                    total={post.content.length}
-                    active={i === activeIndex}
-                    postId={id}
-                    onFocus={() => setActiveIndex(i)}
-                    onChange={(next) => setBlocks((blocks) => blocks.map((b, n) => (n === i ? { ...next, _key: b._key } : b)))}
-                    onMove={(step) => moveBlock(i, step)}
-                    onDuplicate={() => {
-                      setBlocks((blocks) => [...blocks.slice(0, i + 1), withKey(JSON.parse(JSON.stringify(toPayload({ content: [block] }).content[0]))), ...blocks.slice(i + 1)])
-                      setActiveIndex(i + 1)
-                    }}
-                    onRemove={() => {
-                      setBlocks((blocks) => blocks.filter((_, n) => n !== i))
-                      setActiveIndex(-1)
-                    }}
-                  />
-                ))}
-              </div>
-            ) : (
-              <p className="blog-field-hint">Add blocks from the “+ ADD” bar above – start with an Intro.</p>
-            )}
+          {/* the blocks, with "+ Add block" before, between and after them */}
+          <section className="blog-doc-blocks" aria-label="Content">
+            {!post.content.length && <p className="blog-doc-empty">Start writing – add your first block.</p>}
+            <AddBlockButton onAdd={(type) => addBlockAt(0, type)} />
+            {post.content.map((block, i) => (
+              <Fragment key={block._key}>
+                <BlockEditor
+                  block={block}
+                  index={i}
+                  total={post.content.length}
+                  active={i === activeIndex}
+                  postId={id}
+                  onFocus={() => setActiveIndex(i)}
+                  onChange={(next) => setBlocks((blocks) => blocks.map((b, n) => (n === i ? { ...next, _key: b._key } : b)))}
+                  onMove={(step) => moveBlock(i, step)}
+                  onDuplicate={() => {
+                    setBlocks((blocks) => [...blocks.slice(0, i + 1), withKey(JSON.parse(JSON.stringify(toPayload({ content: [block] }).content[0]))), ...blocks.slice(i + 1)])
+                    setActiveIndex(i + 1)
+                  }}
+                  onRemove={() => {
+                    setBlocks((blocks) => blocks.filter((_, n) => n !== i))
+                    setActiveIndex(-1)
+                  }}
+                />
+                <AddBlockButton onAdd={(type) => addBlockAt(i + 1, type)} />
+              </Fragment>
+            ))}
           </section>
 
           <FaqEditor faqs={post.faqs} onChange={(faqs) => change({ faqs })} />

@@ -26,7 +26,7 @@ export function FaqEditor({ faqs, onChange }) {
           </div>
         ))}
       </div>
-      <button type="button" className="dash-button dash-button-secondary dash-button-small justify-self-start" onClick={() => onChange([...faqs, { question: '', answer: '' }])}>
+      <button type="button" className="dash-button dash-button-secondary dash-button-small w-full" onClick={() => onChange([...faqs, { question: '', answer: '' }])}>
         + Add a question
       </button>
     </section>

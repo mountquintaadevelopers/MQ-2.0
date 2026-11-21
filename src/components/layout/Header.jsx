@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { usePathname } from 'next/navigation'
-import { ChevronDown, Crown, Map as MapIcon, Mountain, UserRound } from 'lucide-react'
+import { ChevronDown, Crown, Map as MapIcon, Mountain } from 'lucide-react'
 import { Logo } from './Logo.jsx'
 import { NavLink } from '../ui/NavLink.jsx'
 import { useScrolled } from '../../hooks/useScrolled.js'
@@ -38,6 +38,14 @@ export function Header() {
   const light = !scrolled && !lightHero
   const { openLead } = useLeadModal()
 
+  // Signed in? Supabase keeps the sign-in in a "sb-…-auth-token" cookie (removed on Log out). Checked in the
+  // browser - no extra download or request - and again on every page change. (The pages are prebuilt, so it
+  // reads "Log in" for a moment before switching to "Dashboard".)
+  const [signedIn, setSignedIn] = useState(false)
+  useEffect(() => {
+    setSignedIn(/(?:^|;\s*)sb-[^=;]+-auth-token(?:\.\d+)?=/.test(document.cookie))
+  }, [pathname])
+
   return (
     <>
       <header
@@ -71,12 +79,12 @@ export function Header() {
               </ul>
             </nav>
 
-            {/* Staff login - laptops only, styled as a nav link so "Book a Site Visit" stays the one button.
-                Signed-in people are sent straight on to their dashboard / account (src/proxy.js). */}
+            {/* Log in / Dashboard - laptops only, styled as a nav link so "Book a Site Visit" stays the one button.
+                Signed in (any role) → "Dashboard"; /dashboard then sends each role to its own page (Leads, Blogs,
+                or a client's account). Logged out → "Log in". */}
             <div className="hidden xl:block">
-              <NavLink to="/login" className={({ isActive }) => navItemClass(isActive, light)}>
-                <UserRound className="size-4" aria-hidden="true" strokeWidth={1.75} />
-                Log in
+              <NavLink to={signedIn ? '/dashboard' : '/login'} className={({ isActive }) => navItemClass(isActive, light)}>
+                {signedIn ? 'Dashboard' : 'Log in'}
               </NavLink>
             </div>
 
