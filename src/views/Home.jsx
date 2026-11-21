@@ -28,16 +28,25 @@ const Faq = dynamic(() => import('../components/sections/home/Faq.jsx').then((m)
  * Title, meta, Open Graph and JSON-LD for "/" come from `pages['/']` in data/config.js.
  */
 export default function Home() {
+  return <Landing />
+}
+
+/**
+ * The landing page, shared: the home page uses it as it is; every farmland page (views/Pseo.jsx) passes its
+ * own headline and line, its own section (`children`, right under the hero) and its own questions.
+ */
+export function Landing({ heroTitle, heroSub, heroSubShort, faqs, children }) {
   return (
     <>
-      <Hero />
+      <Hero {...(heroTitle && { title: heroTitle, subtext: heroSub, subtextShort: heroSubShort })} />
+      {children}
       <AmenitiesBento />
       <WhyUs duo={{ title: 'Six things worth knowing before you visit' }} />
       <Journey />
       {/* Real owner stories when there are some; until then, the guided walk along the real plan */}
       {testimonials.items.length ? <Testimonials /> : <SiteWalk duo={{ title: 'What you’ll see when you visit' }} />}
       <Reviews />
-      <Faq />
+      <Faq {...(faqs?.length && { items: faqs })} />
     </>
   )
 }

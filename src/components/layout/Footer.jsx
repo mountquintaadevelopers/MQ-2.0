@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { Mail, MapPin, Phone } from 'lucide-react'
 import { socialIcons } from '../ui/BrandIcons.jsx'
 import { useLeadModal } from '../../context/LeadModalContext.jsx'
@@ -8,8 +9,36 @@ import { mailUrl, telUrl } from '../../lib/links.js'
 /**
  * Site footer - shared by every page. Name, address and phone come from one config entry
  * (NAP consistency for local SEO). No "#" links.
+ * Below the columns, "Farmland near Bangalore": 18 links (3 columns × 6 rows) related to the page being read
+ * - its own locality and side of Bangalore first (on a search page, the pages for the same search) - or,
+ * on pages outside that set, the most-searched ones. Picked from the page address, so the links are in
+ * the server-rendered HTML too. Left-aligned throughout; phones: one column, the first twelve and a button
+ * to all of them.
  */
-export function Footer() {
+const PER_PAGE = 18
+
+/** Where a page belongs: [group, locality] - from its own link, or (pages kept out of Google, the hub) ctx. */
+const contextOf = (places, path) => {
+  const own = places.links.find((l) => l.h === path)
+  return own ? [own.a, own.s] : places.ctx[path]
+}
+
+/** The links most related to `path`: same locality (4), same group (2), a main area (1); ties keep list order. */
+function relatedLinks(places, path) {
+  const me = contextOf(places, path)
+  if (!me || me[0] === 'hub') return places.popular.map((i) => places.links[i])
+  const [group, locality] = me
+  return places.links
+    .map((l, i) => ({ l, i, score: (locality && l.s === locality ? 4 : 0) + (l.a === group ? 2 : 0) + (l.t ? 1 : 0) }))
+    .filter((x) => x.l.h !== path)
+    .sort((x, y) => y.score - x.score || x.i - y.i)
+    .slice(0, PER_PAGE)
+    .map((x) => x.l)
+}
+
+export function Footer({ places }) {
+  const pathname = usePathname()
+  const related = places?.links?.length ? relatedLinks(places, pathname) : []
   const { openLead } = useLeadModal()
   const { contact, legal } = site
   const linkCls = 'text-sm text-sand/75 transition-colors hover:text-gold-light'
@@ -31,7 +60,7 @@ export function Footer() {
       <h2 id="footer-heading" className="sr-only">
         Site footer
       </h2>
-      <div className="container-luxe relative z-10 pb-8 pt-12 sm:pt-20">
+      <div className="ft-pad container-luxe relative z-10 pb-8 pt-12 sm:pt-20">
         {/* phones: everything centred - brand, then the two link lists side by side, then contact */}
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="col-span-2 max-md:text-center md:col-span-1 lg:col-span-4">
@@ -62,8 +91,8 @@ export function Footer() {
             </ul>
           </div>
 
-          <nav aria-label="Quick links" className="max-md:flex max-md:justify-center lg:col-span-2">
-            {/* phones: the column sits centred in its half, its heading and links lined up on the left */}
+          <nav aria-label="Quick links" className="lg:col-span-2">
+            {/* phones: starts at the footer's 20px edge, in line with "Popular searches" below */}
             <div>
               <h3 className={headCls}>Quick Links</h3>
               <ul className="space-y-3">
@@ -74,8 +103,8 @@ export function Footer() {
             </div>
           </nav>
 
-          <nav aria-label="Project" className="max-md:flex max-md:justify-center lg:col-span-2">
-            {/* phones: the column sits centred in its half, its heading and links lined up on the left */}
+          <nav aria-label="Project" className="lg:col-span-2">
+            {/* phones: starts at the left of its half */}
             <div>
               <h3 className={headCls}>Project</h3>
               <ul className="space-y-3">
@@ -86,21 +115,22 @@ export function Footer() {
             </div>
           </nav>
 
-          <div className="col-span-2 max-md:text-center md:col-span-1 lg:col-span-4">
+          {/* phones too: left-aligned on the footer's 20px edge, each icon beside its line */}
+          <div className="col-span-2 md:col-span-1 lg:col-span-4">
             <h3 className={headCls}>Contact</h3>
             <address className="space-y-3.5 text-sm not-italic text-sand/80">
-              <p className="flex gap-3 max-md:block">
-                <MapPin className="mt-0.5 size-4 shrink-0 text-gold-light max-md:mr-2 max-md:mt-0 max-md:inline max-md:align-[-3px]" aria-hidden="true" />
+              <p className="flex gap-3">
+                <MapPin className="mt-0.5 size-4 shrink-0 text-gold-light" aria-hidden="true" />
                 <span>{fullAddress()}</span>
               </p>
-              <p className="flex gap-3 max-md:block">
-                <Phone className="mt-0.5 size-4 shrink-0 text-gold-light max-md:mr-2 max-md:mt-0 max-md:inline max-md:align-[-3px]" aria-hidden="true" />
+              <p className="flex gap-3">
+                <Phone className="mt-0.5 size-4 shrink-0 text-gold-light" aria-hidden="true" />
                 <a href={telUrl} className="hover:text-gold-light">
                   {contact.phoneDisplay}
                 </a>
               </p>
-              <p className="flex gap-3 max-md:block">
-                <Mail className="mt-0.5 size-4 shrink-0 text-gold-light max-md:mr-2 max-md:mt-0 max-md:inline max-md:align-[-3px]" aria-hidden="true" />
+              <p className="flex gap-3">
+                <Mail className="mt-0.5 size-4 shrink-0 text-gold-light" aria-hidden="true" />
                 <a href={mailUrl} className="hover:text-gold-light">
                   {contact.email}
                 </a>
@@ -108,6 +138,35 @@ export function Footer() {
             </address>
           </div>
         </div>
+
+        {related.length > 0 && (
+          <nav aria-labelledby="footer-places" className="mt-12 sm:mt-16">
+            <p className="mb-1.5 font-sans text-[10.7px] font-semibold uppercase tracking-[0.22em] text-gold-light">
+              {contextOf(places, pathname) && pathname !== '/farmland' ? 'Related searches' : 'Popular searches'}
+            </p>
+            <h3 id="footer-places" className="font-hero text-[20.7px] font-medium tracking-[-0.01em] text-sand [font-size-adjust:none] [word-spacing:2px] sm:text-[28.3px]">
+              {places.title}
+            </h3>
+            {/* 3 columns × 6 rows (tablets and laptops); phones: one column, the first twelve - all left-aligned */}
+            <ul className="mt-6 grid grid-cols-1 gap-y-3 sm:mt-8 sm:grid-cols-2 sm:gap-x-6 md:grid-cols-3 lg:gap-x-10 lg:gap-y-4 max-md:[&>li:nth-child(n+13)]:hidden">
+              {related.map((l) => (
+                <li key={l.h}>
+                  <Link href={l.h} className={linkCls}>
+                    {l.l}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-7 flex md:hidden">
+              <Link
+                href="/farmland"
+                className="inline-flex h-11 items-center rounded-full border border-sand/25 px-6 text-sm font-semibold text-sand transition-colors hover:border-gold-light hover:text-gold-light"
+              >
+                View all {places.total}
+              </Link>
+            </div>
+          </nav>
+        )}
 
         <div className="mt-10 h-px bg-gradient-to-r sm:mt-14 from-transparent via-gold/50 to-transparent" aria-hidden="true" />
 

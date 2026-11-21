@@ -1,9 +1,11 @@
 import { pages, site } from '@/data/config.js'
+import '@/data/pseo/build.js' // adds the pSEO pages (/farmland…) to `pages` - the thin ones stay noindex, so out of here
 import { getPublishedPosts } from '@/lib/blogPosts.js'
 
 /**
- * /sitemap.xml - every indexable route in `pages` (config.js), plus the blog: /blog and every published
- * post (once there are posts). Refreshed every 5 minutes, and at once when a post is published or changed.
+ * /sitemap.xml - every indexable route in `pages` (config.js, the /farmland pages included), plus the blog:
+ * /blog and every published post (once there are posts). Refreshed every 5 minutes, and at once when a post
+ * is published or changed.
  */
 export const revalidate = 300
 
@@ -13,7 +15,8 @@ export default async function sitemap() {
     .filter(([, p]) => !p.noindex)
     .map(([path, p]) => ({
       url: `${site.url}${path === '/' ? '/' : path}`,
-      lastModified,
+      // the date the page's facts were last updated (pSEO pages carry it), not just the build date
+      lastModified: p.modified || lastModified,
       priority: Number(p.priority || 0.5),
     }))
 

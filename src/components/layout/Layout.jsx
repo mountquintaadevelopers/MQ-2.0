@@ -15,7 +15,7 @@ import { usePauseOffscreen } from '../../hooks/usePauseOffscreen.js'
  * App shell shared by every route (rendered by src/app/layout.jsx): skip link, header, page
  * content, footer and the global floating elements. New pages only need to render their own content.
  */
-export function Layout({ children }) {
+export function Layout({ children, footerPlaces }) {
   const pathname = usePathname()
   // Fade the page in on in-app navigation only (the first, server-rendered paint is never delayed).
   const firstPath = useRef(pathname)
@@ -69,7 +69,7 @@ export function Layout({ children }) {
           {children}
         </div>
       </main>
-      <Footer />
+      <Footer places={footerPlaces} />
       <MobileBottomBar />
       <ExitIntent />
     </div>

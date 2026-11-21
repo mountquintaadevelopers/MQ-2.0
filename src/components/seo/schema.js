@@ -82,8 +82,8 @@ export const localBusinessSchema = () => ({
   sameAs,
 })
 
-/** WebSite + SearchAction. PLACEHOLDER: the site has no search yet - the target points at the
- *  future blog search. (Google retired the sitelinks search box in 2024; this is harmless.) */
+/** WebSite. (No SearchAction: the site has no search, and Google retired the sitelinks search box in 2024 -
+ *  pointing it at a search page that doesn't exist only invites errors in Search Console.) */
 export const websiteSchema = () => ({
   '@context': 'https://schema.org',
   '@type': 'WebSite',
@@ -92,12 +92,35 @@ export const websiteSchema = () => ({
   url: site.url,
   inLanguage: 'en-IN',
   publisher: { '@id': ORG_ID },
-  potentialAction: {
-    '@type': 'SearchAction',
-    target: { '@type': 'EntryPoint', urlTemplate: `${site.url}/blog?q={search_term_string}` },
-    'query-input': 'required name=search_term_string',
-  },
 })
+
+/**
+ * WebPage for a pSEO page (data/pseo): what it is, whose site it's on, who it's about and when it was last
+ * updated - and, for the hub and the Sarjapur Road guide, the pages it lists (CollectionPage + ItemList).
+ */
+export const webPageSchema = (path, page) => {
+  const items = page.itemList || []
+  return {
+    '@context': 'https://schema.org',
+    '@type': items.length ? 'CollectionPage' : 'WebPage',
+    '@id': `${abs(path)}#webpage`,
+    url: abs(path),
+    name: page.title,
+    description: page.description,
+    inLanguage: 'en-IN',
+    isPartOf: { '@id': `${site.url}/#website` },
+    publisher: { '@id': ORG_ID },
+    about: { '@id': BUSINESS_ID },
+    ...(page.modified && { dateModified: page.modified }),
+    ...(items.length && {
+      mainEntity: {
+        '@type': 'ItemList',
+        numberOfItems: items.length,
+        itemListElement: items.map((l, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(l.href), name: l.label })),
+      },
+    }),
+  }
+}
 
 export const realEstateListingSchema = () => {
   const sizes = plots.map((p) => p.size)
@@ -136,11 +159,14 @@ export const realEstateListingSchema = () => {
   }
 }
 
-export const faqSchema = () => ({
+/** FAQPage from a list of { q, a } - a page's own questions (the pSEO pages). */
+export const faqListSchema = (items) => ({
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
-  mainEntity: faqs.items.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+  mainEntity: items.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
 })
+
+export const faqSchema = () => faqListSchema(faqs.items)
 
 /** VideoObject for the hero film and any testimonial videos that have a real URL. */
 export const videoSchemas = () => {

@@ -11,8 +11,9 @@ import { hero } from '../../../data/config.js'
  *    "View on map" (glass, with the animated green border).
  *  • Below, centred: a laptop (drawn in CSS - no image) playing the estate films (`hero.films`), and
  *    under it a row of the other films - pick one and it plays in the laptop.
+ *  • The same hero opens every farmland page (views/Pseo.jsx), with that page's own headline and line.
  */
-export function Hero() {
+export function Hero({ title = hero.h1, subtext = hero.subtext, subtextShort = hero.subtextShort }) {
   const films = hero.films || []
   const [active, setActive] = useState(0)
   const film = films[active]
@@ -22,10 +23,10 @@ export function Hero() {
       <div className="container-luxe relative text-center font-hero">
         {/* Never hidden or moved: the H1 is the LCP element. */}
         <h1 id="hero-title" className="duo hq-title mx-auto max-w-4xl">
-          <span className="duo-main block text-forest">{hero.h1}</span>
+          <span className="duo-main block text-forest">{title}</span>
         </h1>
         <p className="hq-sub mx-auto mt-5 max-w-[calc(36rem*1.12)] font-sans text-[0.95rem] leading-7 text-stone">
-          <PhoneText short={hero.subtextShort}>{hero.subtext}</PhoneText>
+          <PhoneText short={subtextShort}>{subtext}</PhoneText>
         </p>
 
         <div className="hq-ctas mt-7 flex flex-wrap items-center justify-center gap-3">

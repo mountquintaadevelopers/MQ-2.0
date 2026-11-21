@@ -22,7 +22,7 @@ const CHILD_ICONS = { '/view-map': MapIcon, '/view-map/premium-plots': Crown, '/
 // pages whose header sits on white (dark header text): white heroes, and View Plots and each plot's
 // page, whose dark heroes start below the navbar instead of running under it
 const LIGHT_HERO = new Set(['/', '/about', '/contact', '/view-plots'])
-const onWhite = (path) => LIGHT_HERO.has(path) || path.startsWith('/view-plots/')
+const onWhite = (path) => LIGHT_HERO.has(path) || path.startsWith('/view-plots/') || path.startsWith('/farmland')
 
 /** Desktop top-level link / dropdown trigger: small sentence-case text, grey → dark on hover / when active. */
 const navItemClass = (active, light) =>

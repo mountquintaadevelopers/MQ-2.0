@@ -1,0 +1,287 @@
+/* ── The farmland pages (views/Pseo.jsx, sx-*) - /farmland and /farmland-near/… ──
+   Every one is the landing page; this styles only the page's own section under the hero: a centred title,
+   then its facts as soft white cards - two side by side on laptops, stacked on phones - and, for Sarjapur
+   Road and the full list, a wide grid of links. Landing-page type: Plus Jakarta Sans for the titles,
+   Poppins for everything else. No animation of its own (the site's scroll reveal only). */
+
+.sx-place-sec.section-pad {
+  padding-top: 0.5rem;
+}
+.sx-place {
+  display: grid;
+  gap: 1.75rem;
+  max-width: 46rem;
+  margin: 1.6rem auto 0;
+}
+@media (min-width: 64rem) {
+  .sx-place.is-two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 1.5rem;
+    max-width: 64rem;
+  }
+}
+.sx-part-title {
+  margin-bottom: 0.75rem;
+  text-align: center;
+  font-family: var(--font-hero);
+  font-size: 16px;
+  font-size-adjust: none;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--color-charcoal);
+}
+@media (min-width: 48rem) {
+  .sx-part-title {
+    font-size: 1.1rem;
+  }
+}
+.sx-wide {
+  max-width: 64rem;
+  margin: 2rem auto 0;
+}
+.sx-note {
+  margin: 0.7rem auto 0;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--color-stone);
+}
+
+/* rows: a label (and a small hint) on the left, the figure on the right */
+.sx-rows {
+  overflow: hidden;
+  border-radius: 1.25rem;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgba(29, 30, 28, 0.08),
+    0 14px 30px -24px rgba(29, 30, 28, 0.45);
+}
+.sx-rows > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1.1rem;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.sx-rows > div + div {
+  border-top: 1px solid rgba(29, 30, 28, 0.07);
+}
+.sx-rows dt {
+  color: var(--color-charcoal);
+}
+.sx-rows dt span {
+  display: block;
+  margin-top: 0.1rem;
+  font-size: 12px;
+  color: var(--color-stone);
+}
+.sx-rows dd {
+  flex: none;
+  max-width: 55%;
+  text-align: right;
+  font-weight: 600;
+  color: var(--color-charcoal);
+}
+.sx-rows > div.is-main {
+  background: #f1f5e6;
+}
+.sx-rows > div.is-main dd {
+  color: var(--color-olive);
+}
+/* long values (prices, metro lines): under the label */
+.sx-rows.is-long > div {
+  flex-direction: column;
+  gap: 0.2rem;
+}
+.sx-rows.is-long dd {
+  max-width: none;
+  text-align: left;
+  font-weight: 500;
+}
+@media (max-width: 47.99rem) {
+  .sx-rows > div {
+    font-size: 13px;
+    padding: 0.8rem 0.95rem;
+  }
+  .sx-rows dd {
+    max-width: 50%;
+  }
+}
+
+/* lists: groups in columns, hairlines between the names */
+.sx-groups {
+  display: grid;
+  gap: 0.75rem;
+}
+.sx-group {
+  padding: 1rem 1.1rem 0.6rem;
+  border-radius: 1.25rem;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgba(29, 30, 28, 0.08),
+    0 14px 30px -24px rgba(29, 30, 28, 0.45);
+}
+.sx-group h4 {
+  margin-bottom: 0.35rem;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-olive);
+}
+.sx-group ul {
+  columns: 2 13rem;
+  column-gap: 1.5rem;
+}
+.sx-group li {
+  break-inside: avoid;
+  padding: 0.5rem 0;
+  border-top: 1px solid rgba(29, 30, 28, 0.07);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--color-charcoal);
+}
+@media (max-width: 47.99rem) {
+  .sx-group li {
+    font-size: 13px;
+  }
+}
+
+/* text */
+.sx-text {
+  text-align: center;
+}
+.sx-text p {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.75;
+  color: #3a3a37;
+}
+.sx-text p + p {
+  margin-top: 0.75rem;
+}
+
+/* steps: a numbered card each */
+.sx-steps {
+  display: grid;
+  gap: 0.6rem;
+}
+.sx-steps li {
+  display: flex;
+  gap: 0.85rem;
+  padding: 1rem 1.1rem;
+  border-radius: 1.25rem;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgba(29, 30, 28, 0.08),
+    0 14px 30px -24px rgba(29, 30, 28, 0.45);
+}
+.sx-step-n {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.7rem;
+  font-family: var(--font-hero);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-olive);
+  background: #eef3e2;
+}
+.sx-step-when {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: var(--color-stone);
+}
+.sx-step-title {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--color-charcoal);
+}
+.sx-step-pay {
+  margin-top: 0.1rem;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-olive);
+}
+.sx-step-text {
+  margin-top: 0.2rem;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--color-stone);
+}
+
+/* links: a grid of quiet cards */
+.sx-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr));
+  gap: 0.55rem;
+}
+.sx-part .sx-links {
+  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+}
+.sx-link {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.15rem;
+  min-height: 3.4rem;
+  height: 100%;
+  padding: 0.75rem 1rem;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgba(29, 30, 28, 0.09),
+    0 10px 22px -20px rgba(29, 30, 28, 0.5);
+  transition: box-shadow 0.2s ease;
+}
+.sx-link-label {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--color-charcoal);
+}
+.sx-link-hint {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: var(--color-stone);
+}
+@media (hover: hover) {
+  .sx-link:hover {
+    box-shadow:
+      0 0 0 1px rgba(66, 96, 1, 0.4),
+      0 10px 22px -20px rgba(29, 30, 28, 0.5);
+  }
+}
+.sx-link:focus-visible {
+  outline: 2px solid var(--color-olive);
+  outline-offset: 2px;
+}
+
+/* grouped links (Sarjapur Road's homes, the full list): a small olive title over each group */
+.sx-rel-group + .sx-rel-group {
+  margin-top: 1.5rem;
+}
+.sx-rel-title {
+  margin-bottom: 0.6rem;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-olive);
+}

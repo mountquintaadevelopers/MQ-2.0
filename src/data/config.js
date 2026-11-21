@@ -123,6 +123,7 @@ export const footerLinks = {
   ],
   project: [
     { label: 'View Plots', to: '/view-plots' },
+    { label: 'Farmland near Bangalore', to: '/farmland' }, // the hub of the pSEO pages - Google finds them from here
     { label: 'Privacy Policy', to: '/privacy-policy' },
     { label: 'Terms & Conditions', to: '/terms' },
   ],
@@ -133,50 +134,51 @@ export const footerLinks = {
 }
 
 /* ───────────────────────────────── SEO PER ROUTE ───────────────────────────────── */
+/* Titles: the search phrase first, "| Mount Quintaa" last, within 60 characters (Google cuts longer ones).
+   Descriptions: 120-155 characters, the page's own fact + the price + an action - Google shows its own
+   snippet when a description is missing, too long or off the point. Descriptions that quote the plot data
+   (counts, sizes, price) are set below the plots, from the data itself. */
 /* Every route that exists is listed here; the prerender step builds one HTML file and
    one sitemap entry per key. `crumb` = breadcrumb label (null for home). */
 
 export const pages = {
   '/': {
-    title: 'Managed Farm Plots near Hosur & Bangalore | Mount Quintaa, Krishnagiri',
-    description:
-      'Managed farm plots of about 10,000 sq ft beside a reserve forest, 2 minutes off NH-44 near Krishnagiri - about 75 minutes from Hosur. 33 plots in Phase 1; reserve one with ₹50,000. Book a site visit.',
+    title: 'Managed Farm Plots near Bangalore & Hosur | Mount Quintaa',
+    description: '', // from the plot data - below the plots
     crumb: null,
     priority: '1.0',
   },
   '/about': {
     title: 'About Mount Quintaa | Managed Farmland near Bangalore',
     description:
-      'Why Mount Quintaa chose this land near Veppanapalli, Krishnagiri, what is on the Phase 1 plan, and how buying a managed farm plot works.',
+      'Why Mount Quintaa chose 14 acres beside a forest belt near Shoolagiri, what Phase 1 holds and how buying a managed farm plot works, step by step.',
     crumb: 'About',
     priority: '0.7',
   },
   '/projects/phase-1': {
-    title: 'Phase 1: 33 Farm Plots in Krishnagiri | Mount Quintaa',
-    description:
-      'Interactive master plan of Phase 1 - 33 farm plots across 14 acres near Shoolagiri. Plot sizes, live availability and how to reserve with a ₹50,000 advance.',
+    title: 'Phase 1: 33 Farm Plots near Shoolagiri | Mount Quintaa',
+    description: '', // from the plot data - below the plots
     crumb: 'Phase 1',
     parent: { label: 'Projects', path: '/projects/phase-1' },
     priority: '0.9',
   },
   '/view-plots': {
-    title: 'View Plots - Phase 1 Plot Map | Mount Quintaa, Krishnagiri',
-    description:
-      'Every Phase 1 farm plot at Mount Quintaa on the master plan - premium, mountain-view, available and sold plots, colour-coded. Tap a plot for its details.',
+    title: 'Plot Map: 33 Farm Plots near Hosur | Mount Quintaa',
+    description: '', // from the plot data - below the plots
     crumb: 'View Plots',
     priority: '0.8',
   },
   '/amenities': {
-    title: 'Amenities | Mount Quintaa Managed Farm Plots near Hosur',
+    title: 'Amenities: Clubhouse, Pool & Pond | Mount Quintaa',
     description:
-      'Clubhouse, gated security, internal roads, water, power, nature trails and year-round managed maintenance at Mount Quintaa.',
+      'Twelve amenities for your weekends: a 5,425 sq ft clubhouse with stays, a pool, a pond with kayaking, turf and a kids’ play area, in a gated estate.',
     crumb: 'Amenities',
     priority: '0.7',
   },
   '/gallery': {
-    title: 'Gallery - Villa Designs, Land & Films | Mount Quintaa, Krishnagiri',
+    title: 'Gallery: Villa Designs, the Land & Films | Mount Quintaa',
     description:
-      'Villa designs you could build, the countryside around Veppanapalli, Krishnagiri, and life on the estate - plus drone and walk-through films of Phase 1 as they are shot.',
+      'Villa designs you could build, the countryside around Shoolagiri and drone films of Phase 1 - see Mount Quintaa from home before you visit.',
     crumb: 'Gallery',
     priority: '0.6',
   },
@@ -195,27 +197,29 @@ export const pages = {
     noindex: true, // until the first articles are published
   },
   '/contact': {
-    title: 'Contact & Site Visits | Mount Quintaa, Krishnagiri',
+    title: 'Contact & Book a Site Visit | Mount Quintaa',
     description:
-      'Book a site visit to Mount Quintaa near Veppanapalli, Krishnagiri. Call +91 91487 58264 - visits daily 9:30 AM to 6:30 PM.',
+      'Book a site visit to Mount Quintaa near Shoolagiri - daily, 9:30 AM-6:30 PM, with free pickup on request. Call +91 91487 58264 or write to us.',
     crumb: 'Contact',
     priority: '0.8',
   },
   '/legal-documents': {
     title: 'Legal Documents & Approvals | Mount Quintaa',
-    description: 'RERA registration, DTCP approval and title documents for Mount Quintaa Phase 1 - available for your lawyer to verify.',
+    // no RERA / DTCP numbers until they're confirmed (site.legal)
+    description:
+      'Title deeds, the encumbrance certificate and layout approval for Mount Quintaa Phase 1 - shared with your lawyer before you pay anything, even the advance.',
     crumb: 'Legal Documents',
     priority: '0.6',
   },
   '/privacy-policy': {
     title: 'Privacy Policy | Mount Quintaa',
-    description: 'How Mount Quintaa collects, uses and protects the information you share with us.',
+    description: 'How Mount Quintaa collects, uses and protects the details you share through this website - forms, site-visit requests and the chat.',
     crumb: 'Privacy Policy',
     priority: '0.2',
   },
   '/terms': {
     title: 'Terms of Use | Mount Quintaa',
-    description: 'Terms governing the use of the Mount Quintaa website.',
+    description: 'The terms for using the Mount Quintaa website: the information shown, prices and availability, links to other sites and your enquiries.',
     crumb: 'Terms',
     priority: '0.2',
   },
@@ -745,20 +749,42 @@ export const nearby = {
 /** URL of a plot's own page. */
 export const plotPath = (plot) => `/view-plots/plot-${plot.id}`
 
-// One prerendered page per plot (SEO title/description + breadcrumb + sitemap).
+/** The longest option that fits (a title in 60 characters, a description in 155). */
+const fitMeta = (options, max) => options.find((o) => o.length <= max) || options[options.length - 1]
+const NH44_TIME = nearby.groups.flatMap((g) => g.items).find((i) => /^NH-44/.test(i.name))?.time || '2 min'
+const RATE_META = `₹${pricing.pricePerSqft}/sq ft`
+const ADVANCE_META = `₹${pricing.reservation.advance.toLocaleString('en-IN')}`
+
+// One prerendered page per plot (SEO title/description + breadcrumb + sitemap). The description quotes
+// only what the plan shows - size and position - not the sample statuses or categories (PLACEHOLDER above).
 for (const p of plots) {
-  const tags = [
-    plotCategories.premium.plots.includes(p.id) && 'premium',
-    plotCategories.mountain.plots.includes(p.id) && 'mountain-view',
-    ...(p.features || []).map((f) => f.toLowerCase()),
-  ].filter(Boolean)
+  const size = p.size.toLocaleString('en-IN')
+  const where = p.features?.length ? p.features.map((f) => f.charAt(0).toLowerCase() + f.slice(1)).join(' and ') : null
   pages[plotPath(p)] = {
-    title: `Plot ${p.id} - ${p.size.toLocaleString('en-IN')} sq ft Farm Plot | Mount Quintaa Phase 1`,
-    description: `Plot ${p.id} at Mount Quintaa, Krishnagiri: a ${p.size.toLocaleString('en-IN')} sq ft${tags.length ? ` ${tags.join(', ')}` : ''} farm plot in Phase 1. See it on the plan and reserve with a ₹50,000 advance.`,
+    title: `Plot ${p.id}: ${size} sq ft Farm Plot near Hosur | Mount Quintaa`,
+    description: fitMeta(
+      [
+        `Plot ${p.id} at Mount Quintaa: ${size} sq ft${where ? `, ${where},` : ''} in Phase 1 near Shoolagiri, ${NH44_TIME} off NH-44. ${RATE_META} pre-launch - reserve with ${ADVANCE_META}.`,
+        `Plot ${p.id} at Mount Quintaa: ${size} sq ft in Phase 1 near Shoolagiri, ${NH44_TIME} off NH-44. ${RATE_META} pre-launch - reserve with ${ADVANCE_META}.`,
+      ],
+      155
+    ),
     crumb: `Plot ${p.id}`,
     parent: { label: 'View Plots', path: '/view-plots' },
     priority: '0.5',
   }
+}
+
+// Core-page descriptions that quote the plot data (so they can't drift from it)
+{
+  const sizes = plots.map((p) => p.size)
+  const span = `${Math.min(...sizes).toLocaleString('en-IN')}-${Math.max(...sizes).toLocaleString('en-IN')} sq ft`
+  const total = masterPlan.totalPlots
+  // What Google shows under the home page's title: one clean sentence that answers "farm plots near Bangalore"
+  // (what, where and the price - said once), then the scarcity. Under 155 characters, so it isn't cut.
+  pages['/'].description = `Own a managed farm plot near Bangalore and Hosur at ${RATE_META} pre-launch - about 10,000 sq ft beside a forest belt, ${NH44_TIME} off NH-44. Only ${total} plots.`
+  pages['/view-plots'].description = `See all ${total} Phase 1 plots on the master plan, ${span} each, and tap any plot for its size, its position on the estate and what’s around it.`
+  pages['/projects/phase-1'].description = `The Phase 1 master plan: ${total} farm plots of ${span} across ${masterPlan.phaseAcres} acres near Shoolagiri, and how to reserve one with ${ADVANCE_META}.`
 }
 
 /* ────────────────────────────────────── HERO ────────────────────────────────────── */
@@ -2063,8 +2089,8 @@ export const albumPath = (album) => `/gallery/${album.slug}`
 // One prerendered page per album (SEO title/description + breadcrumb + sitemap).
 for (const al of galleryPage.albums) {
   pages[albumPath(al)] = {
-    title: `${al.title} - Photos & Films | Mount Quintaa Gallery`,
-    description: `${al.description} Photos and films from Mount Quintaa, Krishnagiri.`,
+    title: `${al.title} - Photos & Films | Mount Quintaa`,
+    description: fitMeta([`${al.description} Photos and films from Mount Quintaa.`, al.description], 155),
     crumb: al.title,
     parent: { label: 'Gallery', path: '/gallery' },
     priority: '0.5',

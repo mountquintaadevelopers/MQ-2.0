@@ -15,6 +15,7 @@
 @import './styles/plotpage.css';
 @import './styles/landing.css'; /* home sections */
 @import './styles/chat.css'; /* the chat assistant */
+@import './styles/pseo.css'; /* the /farmland pages */
 @import './styles/auth.css'; /* staff pages: login, sign-up, account */
 @import './styles/dashboard.css'; /* the staff dashboard (leads) */
 @import './styles/blog.css'; /* the public blog */

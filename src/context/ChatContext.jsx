@@ -2,7 +2,8 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
-import { BotMessageSquare, Car, IndianRupee, KeyRound, Mic, Ruler, SendHorizontal, SquarePen, X } from 'lucide-react'
+import { Car, IndianRupee, KeyRound, Mic, Ruler, SendHorizontal, SquarePen, X } from 'lucide-react'
+import { BotFace } from '../components/ui/BotFace.jsx'
 import { useLeadModal } from './LeadModalContext.jsx'
 import { hasSubmittedLead, submitLead } from '../lib/submitLead.js'
 import { getVisitRequest } from '../lib/visitRequest.js'
@@ -29,6 +30,10 @@ import { consentText } from '../data/config.js'
  * (or the site-visit form was filled in this browser) it never asks again.
  *
  *   const { openChat } = useChat()   - the phone dock's "Chat" tile; laptops get a round launcher
+ *
+ * Its face is the robot (components/ui/BotFace.jsx), standing: on the launcher and the dock tile it watches
+ * the pointer and jumps when the visitor goes quiet; it hops and waves on the welcome. Its head sits by
+ * each answer.
  *
  * Phones: a full-screen sheet (it follows the visible area when the keyboard opens). Laptops: a card
  * over the bottom-right corner, the page still scrollable behind it. Styles: styles/chat.css (ch-*).
@@ -205,9 +210,9 @@ export function ChatProvider({ children }) {
   return (
     <ChatContext.Provider value={value}>
       {children}
-      {/* laptops and tablets: the round launcher (phones open the chat from the dock) */}
+      {/* laptops and tablets: the robot launcher (phones open the chat from the dock) */}
       <button type="button" className="ch-launch" onClick={openChat} hidden={open} aria-label="Chat with Mount Quintaa" aria-haspopup="dialog">
-        <BotMessageSquare className="size-6" strokeWidth={1.8} aria-hidden="true" />
+        <BotFace full live={!open} jumpy entrance="arrive" />
       </button>
       {open && <ChatPanel convo={convo} closing={closing} onClose={closeChat} onClosed={closed} />}
     </ChatContext.Provider>
@@ -340,7 +345,7 @@ function ChatPanel({ convo, closing, onClose, onClosed }) {
           <div className="ch-hello">
             <div className="ch-hello-main">
               <div className="ch-orb" aria-hidden="true">
-                <span className="ch-orb-core" />
+                <BotFace full live entrance="hop" />
               </div>
               <h2 className="ch-hello-title">What can I help you with?</h2>
               <p className="ch-hello-sub">{askPhone ? 'Share your phone number below to carry on.' : 'Ask about the plots, prices or visits.'}</p>
@@ -369,7 +374,7 @@ function ChatPanel({ convo, closing, onClose, onClosed }) {
               ) : (
                 <li key={m.id} className="ch-msg ch-bot">
                   {/* the avatar starts each run of replies */}
-                  <span className={i === 0 || msgs[i - 1].from !== 'bot' ? 'ch-av' : 'ch-av is-gap'} aria-hidden="true" />
+                  <Avatar gap={i > 0 && msgs[i - 1].from === 'bot'} />
                   <div className="ch-bubble">
                     <p>
                       <span className="sr-only">Mount Quintaa: </span>
@@ -398,7 +403,7 @@ function ChatPanel({ convo, closing, onClose, onClosed }) {
             )}
             {typing && (
               <li className="ch-msg ch-bot ch-typing" aria-hidden="true">
-                <span className={msgs[msgs.length - 1]?.from === 'bot' ? 'ch-av is-gap' : 'ch-av is-busy'} />
+                <Avatar gap={msgs[msgs.length - 1]?.from === 'bot'} busy />
                 <p className="ch-think">Typing…</p>
               </li>
             )}
@@ -443,6 +448,16 @@ function ChatPanel({ convo, closing, onClose, onClosed }) {
         {askPhone && <p className="ch-note">{consentText}</p>}
       </form>
     </div>
+  )
+}
+
+/** The robot beside a run of answers (an empty space under the first; looking up, thinking, while it types). */
+function Avatar({ gap, busy }) {
+  if (gap) return <span className="ch-av is-gap" aria-hidden="true" />
+  return (
+    <span className={busy ? 'ch-av is-busy' : 'ch-av'} aria-hidden="true">
+      <BotFace look={busy ? [-4, -4] : undefined} />
+    </span>
   )
 }
 

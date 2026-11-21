@@ -3649,6 +3649,11 @@
   box-shadow: inset 0 0 0 1px rgba(29, 30, 28, 0.05);
   transition: transform 0.2s ease;
 }
+/* every tile's picture sits in a slot as tall as the chat robot (chat.css, .mb-bot), so the labels line up -
+   the line icons keep their size, centred in it */
+.mb-tile > svg {
+  height: 1.75rem;
+}
 .mb-tile span {
   font-family: var(--font-sans);
   font-size: 10.5px;
@@ -3889,4 +3894,12 @@
   color: var(--color-charcoal);
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+/* ── Footer on phones: a 20px side padding (Footer.jsx, ft-pad) - the link columns and "Popular searches"
+   all start on that edge. (Unlayered, so it outranks container-luxe's 16px.) ── */
+@media (width < 48rem) {
+  .ft-pad {
+    padding-inline: 20px;
+  }
 }

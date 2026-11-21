@@ -1,0 +1,2133 @@
+{
+ "about": "Verified profiles of the homes in the Sarjapur area map (source.json), from public listings and news, November 2026. confidence: high = developer/RERA-backed; medium = two portals agree; low = one source or conflicting. Shown only as nearby landmarks; Mount Quintaa is not connected with any of them.",
+ "asOf": "2026-11-21",
+ "projects": [
+  {
+   "name": "Springfields Apartments",
+   "developer": null,
+   "locality": "Ambalipura, near Bellandur Gate, Sarjapur Main Road",
+   "type": "apartments",
+   "acres": null,
+   "units": null,
+   "configurations": "2 and 3 BHK apartments (CommonFloor)",
+   "sizes": null,
+   "status": null,
+   "year": null,
+   "highlights": [],
+   "confidence": "low",
+   "sheet": {
+    "entry": "Springfields Apartments - Ambalipura",
+    "location": "Ambalipura",
+    "locationOk": true
+   },
+   "notes": "Units reported as 569 (MyGate) and 550 (Housing/CommonFloor); acreage reported as 1 acre (CommonFloor) which looks too small for 550+ units. Developer not confirmed (IDEB Projects per portal title). No RERA/developer source found.",
+   "sources": [
+    "https://mygate.com/bengaluru/springfields-bf.html",
+    "https://www.commonfloor.com/ideb-springfields-bangalore/povp-o3wh5z",
+    "https://www.squareyards.com/bangalore-residential-property/ideb-springfields/18330/project"
+   ]
+  },
+  {
+   "name": "Purva Whitehall",
+   "developer": "Puravankara",
+   "locality": "Ambalipura, off Sarjapur Road / Haralur Road",
+   "type": "apartments",
+   "acres": 2.7,
+   "units": 192,
+   "configurations": "3 and 4 BHK apartments",
+   "sizes": "1,936-2,452",
+   "status": "completed",
+   "year": null,
+   "highlights": [
+    "4 towers",
+    "Basement + ground + 12 floors"
+   ],
+   "confidence": "medium",
+   "sheet": {
+    "entry": "Purva Whitehall - Ambalipura",
+    "location": "Ambalipura",
+    "locationOk": true
+   },
+   "notes": "Units 192 in most listings, 196 in one; acreage 2.7 to 3. Status inconsistent across portals (ready to move vs under construction); resale listings exist so treated as completed. Portal list places it in Harlur.",
+   "sources": [
+    "https://www.homznspace.com/purva-whitehall",
+    "https://mygate.com/bangalore/purva-whitehall-12e.html",
+    "https://www.squareyards.com/bangalore-residential-property/purva-whitehall-3/95009/project"
+   ]
+  },
+  {
+   "name": "Mantri Flora",
+   "developer": "Mantri Developers",
+   "locality": "Ambalipura, off Sarjapur Road (Harlur Road)",
+   "type": "apartments",
+   "acres": 4,
+   "units": 165,
+   "configurations": "3 BHK apartments",
+   "sizes": "1,395-2,300",
+   "status": "completed",
+   "year": 2012,
+   "highlights": [
+    "5 towers"
+   ],
+   "confidence": "medium",
+   "sheet": {
+    "entry": "Mantri Flora - Ambalipura",
+    "location": "Ambalipura",
+    "locationOk": true
+   },
+   "notes": "Units 165 (Squareyards, Housing) vs 235 (MyGate). Possession Mar 2012 per one portal; not verified against RERA.",
+   "sources": [
+    "https://www.squareyards.com/bangalore-residential-property/mantri-flora/1882/project",
+    "https://mygate.com/bengaluru/mantri-flora-1a1.html",
+    "https://www.ghar.tv/mantri-flora-harlur-road-bangalore-okiw9487149039"
+   ]
+  },
+  {
+   "name": "Greenwood Regency",
+   "developer": "Astro Builders and Developers",
+   "locality": "Kaikondrahalli, off Sarjapur Road",
+   "type": "apartments",
+   "acres": 12,
+   "units": 265,
+   "configurations": null,
+   "sizes": null,
+   "status": null,
+   "year": null,
+   "highlights": [],
+   "confidence": "low",
+   "sheet": {
+    "entry": "Greenwood Regency - Kaikondrahalli",
+    "location": "Kaikondrahalli",
+    "locationOk": true
+   },
+   "notes": "Units 265 (Housing, Squareyards) vs 366 (MyGate); a Phase 1 listing shows 156. 12 acres for 265 units is unusual; may include phases. Developer from Housing.com URL only.",
+   "sources": [
+    "https://www.housing.com/in/buy/projects/page/48369-astro-greenwood-regency-by-astro-builders-developers-in-kaikondrahalli",
+    "https://www.squareyards.com/bangalore-residential-property/greenwood-regency/16023/project",
+    "https://mygate.com/bengaluru/greenwood-regency-139.html"
+   ]
+  },
+  {
+   "name": "DSR Woodwinds",
+   "developer": "DSR Infrastructure",
+   "locality": "Kaikondrahalli / Doddakannelli, off Sarjapur Road",
+   "type": "apartments",
+   "acres": 3,
+   "units": 256,
+   "configurations": "3 and 4 BHK apartments",
+   "sizes": "1,250-2,475",
+   "status": "completed",
+   "year": null,
+   "highlights": [
+    "4 towers"
+   ],
+   "confidence": "low",
+   "sheet": {
+    "entry": "DSR WoodWinds - Kaikondrahalli",
+    "location": "Kaikondrahalli",
+    "locationOk": true
+   },
+   "notes": "Units 255/256/260 across sources; acreage about 3 (3.05 on one). Sizes combine a portal range (1250-2300) and a listing at 2475. Ready-to-move per Squareyards; possession year (2015) seen on one site only.",
+   "sources": [
+    "https://settlin.in/projects/ThT7ZpQ8X3m32Y9C4",
+    "https://mygate.com/bangalore/dsr-woodwinds-2e.html",
+    "https://www.squareyards.com/bangalore-residential-property/dsr-wood-winds/7838/project"
+   ]
+  },
+  {
+   "name": "SJR Verity",
+   "developer": "SJR Group",
+   "locality": "Kasavanahalli, off Sarjapur Road (near Amrita College)",
+   "type": "apartments",
+   "acres": 4,
+   "units": 334,
+   "configurations": "2 and 3 BHK apartments",
+   "sizes": "980-1,609",
+   "status": "completed",
+   "year": 2009,
+   "highlights": [],
+   "confidence": "medium",
+   "sheet": {
+    "entry": "SJR Verity - Kasavanahalli",
+    "location": "Kasavanahalli",
+    "locationOk": true
+   },
+   "notes": "Units 334 (most), 338 (MyGate), 360 (Settlin). Acreage 4 from a single source (Squareyards). Possession from Nov 2009 per Squareyards. Do not confuse with Bren Verity.",
+   "sources": [
+    "https://housing.com/in/buy/projects/page/148895-sjr-verity-by-sjr-group-in-kasavanahalli",
+    "https://www.squareyards.com/bangalore-residential-property/sjr-verity/130620/project",
+    "https://mygate.com/bengaluru/sjr-verity-7086.html"
+   ]
+  },
+  {
+   "name": "Sattva Signet",
+   "developer": "Salarpuria Sattva",
+   "locality": "Kasavanahalli, off Sarjapur Road (Survey No 6/2)",
+   "type": "apartments",
+   "acres": 2.4,
+   "units": 208,
+   "configurations": "1, 2 and 3 BHK apartments",
+   "sizes": "752-1,743",
+   "status": "completed",
+   "year": null,
+   "highlights": [],
+   "confidence": "medium",
+   "sheet": {
+    "entry": "Sattva Signet - Kasavanahalli",
+    "location": "Kasavanahalli",
+    "locationOk": true
+   },
+   "notes": "RERA possession Aug 2024 (listing data); current completion status not confirmed, so status set to completed on that basis - verify. Configurations differ across portals (one says only 2 and 3 BHK). RERA no. PRM/KA/RERA/1251/446/PR/210111/003772.",
+   "sources": [
+    "https://sattvagroup.com/?p=32405",
+    "https://housing.com/in/buy/bengaluru/sarjapur-road-gid/projects/sattva-signet-pid/",
+    "https://www.squareyards.com/bangalore-residential-property/salarpuria-sattva-signet/93640/project"
+   ]
+  },
+  {
+   "name": "Vaishnavi Orchids",
+   "developer": "Vaishnavi Group",
+   "locality": "Kasavanahalli, off Sarjapur Road",
+   "type": "villas and apartments",
+   "acres": 4,
+   "units": 108,
+   "configurations": "3 and 4 BHK",
+   "sizes": null,
+   "status": "completed",
+   "year": null,
+   "highlights": [],
+   "confidence": "low",
+   "sheet": {
+    "entry": "Vaishnavi Orchids - Kasavanahalli",
+    "location": "Kasavanahalli",
+    "locationOk": true
+   },
+   "notes": "Type unclear: portals call it apartments (G+3, 2-3 blocks) and also a villa project (resale listings are 3 BHK villa). Units 108 (Proptiger, Squareyards) vs 114 (MyGate) vs 120 (Settlin).",
+   "sources": [
+    "https://www.proptiger.com/bangalore/kasavanahalli/vaishnavi-group-bangalore-orchids-501637",
+    "https://www.squareyards.com/bangalore-residential-property/vaishnavi-orchids/8235/project",
+    "https://mygate.com/bengaluru/vaishnavi-orchids-104.html"
+   ]
+  },
+  {
+   "name": "Bren Imperia",
+   "developer": "Bren Corporation",
+   "locality": "Haralur Road, off Sarjapur Road",
+   "type": "apartments",
+   "acres": 16.3,
+   "units": null,
+   "configurations": "2 and 3 BHK apartments",
+   "sizes": "1,350-1,780",
+   "status": "completed",
+   "year": null,
+   "highlights": [],
+   "confidence": "low",
+   "sheet": {
+    "entry": "Bren Imperia &Bren Zahara - Haralur / Kasavanahalli",
+    "location": "Haralur / Kasavanahalli",
+    "locationOk": true
+   },
+   "notes": "Units conflict (540, 900+, 982); left null. Acreage 16 to 16.3. Possession Mar 2019 on JLL page; another listing says under construction. Not to be confused with Bren Imperia Grande (separate, Haralur Road). Sizes are super built-up from listings.",
+   "sources": [
+    "https://housing.com/in/buy/projects/page/17094-bren-imperia-by-bren-corporation-in-harlur",
+    "https://www.squareyards.com/bangalore-residential-property/bren-imperia/8420/project",
+    "https://www.jllhomes.co.in/apartments-new/bengaluru/bren-imperia"
+   ]
+  },
+  {
+   "name": "Bren Zahara",
+   "developer": "Bren Corporation",
+   "locality": "Kasavanahalli, off Sarjapur Road",
+   "type": "apartments",
+   "acres": 4.975,
+   "units": null,
+   "configurations": "3 BHK apartments",
+   "sizes": "1,668-1,792",
+   "status": "completed",
+   "year": null,
+   "highlights": [
+    "4 towers (Azalea, Begonia, Clavel, Damiana), G+17",
+    "Over 80% open space"
+   ],
+   "confidence": "medium",
+   "sheet": {
+    "entry": "Bren Imperia &Bren Zahara - Haralur / Kasavanahalli",
+    "location": "Haralur / Kasavanahalli",
+    "locationOk": true
+   },
+   "notes": "Brochure gives 4.975 acres, 4 towers, sizes. Units conflict (203, 268+36 EWS, 282, 302); left null. Described as ready to occupy; RERA PRM/KA/RERA/1251/446/PR/201106/003684.",
+   "sources": [
+    "https://doc.squareyards.com/ProjectKnowledge/Brochure_c5f9c31f9b1f45c7bc4243b842cafdd9.pdf",
+    "https://www.jllhomes.co.in/apartments-new/bengaluru/bren-zahara",
+    "https://www.roofandfloor.com/bengaluru/project/bren-zahara-in-off-sarjapur-road/2009"
+   ]
+  },
+  {
+   "name": "SNN Raj Etternia",
+   "developer": "SNN Raj (SNN Builders)",
+   "locality": "Haralur Road, off Sarjapur Road",
+   "type": "apartments",
+   "acres": 15.23,
+   "units": 821,
+   "configurations": "1, 2, 3 and 4 BHK apartments and penthouses",
+   "sizes": null,
+   "status": "completed",
+   "year": null,
+   "highlights": [
+    "12 towers",
+    "Up to 19 floors"
+   ],
+   "confidence": "medium",
+   "sheet": {
+    "entry": "SNN Raj Etternia - Haralur",
+    "location": "Haralur",
+    "locationOk": true
+   },
+   "notes": "RERA-linked listings: phase 1 about 15.23 acres, 821 units (PRM/KA/RERA/1251/310/PR/170920/000655); other portals show 37-45 acres including expansion land, and 852 units. Phase 1 figures used.",
+   "sources": [
+    "https://www.aurumproptech.in/pulse/rera/karnataka/bengaluru-urban/snn-raj-etternia/898",
+    "https://housing.com/news/snn-raj-etternia-haralur-road-bangalore/",
+    "https://www.squareyards.com/bangalore-residential-property/snn-raj-etternia/15121/project"
+   ]
+  },
+  {
+   "name": "Ozone Evergreens",
+   "developer": "Ozone Group",
+   "locality": "Haralur Road (Kasavanahalli), off Sarjapur Road",
+   "type": "apartments",
+   "acres": 10,
+   "units": 912,
+   "configurations": "2 and 3 BHK apartments",
+   "sizes": "953-1,945",
+   "status": "completed",
+   "year": null,
+   "highlights": [
+    "8 towers"
+   ],
+   "confidence": "medium",
+   "sheet": {
+    "entry": "Ozone Evergreens - Haralur",
+    "location": "Haralur",
+    "locationOk": true
+   },
+   "notes": "Acreage 9-10 across sources; max size 1,255 on one portal vs 1,945 on another. Address Survey 53/54 Haralur Main Road, Kasavanahalli.",
+   "sources": [
+    "https://www.squareyards.com/bangalore-residential-property/ozone-evergreens/1608/project",
+    "https://www.roofandfloor.com/bengaluru/project/ozone-evergreens-in-harlur/4008",
+    "https://mygate.com/bengaluru/ozone-evergreen-82.html"
+   ]
+  },
+  {
+   "name": "Shilpa Dacha",
+   "developer": "Shilpa Developers",
+   "locality": "Ambalipura, Sarjapur Main Road (some portals say HSR Layout area)",
+   "type": "villas",
+   "acres": 3.25,
+   "units": 27,
+   "configurations": "4 and 5 BHK villas",
+   "sizes": "2,802-4,405",
+   "status": "completed",
+   "year": null,
+   "highlights": [
+    "Private garden",
+    "Home automation"
+   ],
+   "confidence": "medium",
+   "sheet": {
+    "entry": "Shilpa Dacha - Ambalipura",
+    "location": "Ambalipura",
+    "locationOk": true
+   },
+   "notes": "27 units and 3.25 acres consistent; size upper bound differs (4,405 vs 13,852). Status ready to move on one portal, not verified.",
+   "sources": [
+    "https://www.roofandfloor.com/bengaluru/project/shilpa-dacha-in-sarjapur-road/2783",
+    "https://www.jllhomes.co.in/villas-new/bengaluru/shilpa-dacha",
+    "https://www.squareyards.com/bangalore-residential-property/shilpa-dacha/103236/project"
+   ]
+  },
+  {
+   "name": "Sunny Brooks",
+   "developer": "Samarkhand Group",
+   "locality": "Kaikondrahalli, Marathahalli-Sarjapur Road",
+   "type": "gated layout",
+   "acres": null,
+   "units": null,
+   "configurations": null,
+   "sizes": null,
+   "status": null,
+   "year": null,
+   "highlights": [],
+   "confidence": "low",
+   "sheet": {
+    "entry": "Sunny Brooks Community - Kaikondrahalli",
+    "location": "Kaikondrahalli",
+    "locationOk": true
+   },
+   "notes": "Conflicting: plotted layout (ghar.tv, CityAir), apartments (Squareyards, 14 acres), 55 acres/200+ units (CityAir); resale/rental villas exist inside the community. Type, size and count unresolved.",
+   "sources": [
+    "https://www.ghar.tv/sunny-brooks-kaikondrahalli-bangalore-okiw948751676",
+    "https://cityair.in/sunny-brooks-sarjapur-road-bangalore_ppc.html",
+    "https://www.squareyards.com/bangalore-residential-property/sunny-brooks/18855/project"
+   ]
+  },
+  {
+   "name": "Purva Skywood",
+   "developer": "Puravankara",
+   "locality": "Haralur Road, off Sarjapur Road",
+   "type": "apartments",
+   "acres": 12.81,
+   "units": 728,
+   "configurations": "2, 3 and 4 BHK apartments",
+   "sizes": "1,263-2,340",
+   "status": "completed",
+   "year": null,
+   "highlights": [
+    "7 towers",
+    "Up to 20 floors"
+   ],
+   "confidence": "high",
+   "sheet": {
+    "entry": "Purva Skywood - Haralur / Sarjapur Main Road",
+    "location": "Haralur / Sarjapur Main Road",
+    "locationOk": true
+   },
+   "notes": "Listed under Puravankara completed projects. Acreage 12.75-13 on some portals. Sizes from portals.",
+   "sources": [
+    "https://bc.puravankara.com/completed-projects/purva-skywood",
+    "https://www.squareyards.com/bangalore-residential-property/puravankara-purva-skywood/1580/project",
+    "https://housing.com/in/buy/projects/page/21344-purva-skywood-by-puravankara-limited-in-harlur"
+   ]
+  },
+  {
+   "name": "Shriram Chirping Woods",
+   "developer": "Shriram Properties",
+   "locality": "Haralur Road (Eastwood Township), off Sarjapur Road",
+   "type": "apartments",
+   "acres": 16,
+   "units": 870,
+   "configurations": "2 and 3 BHK apartments plus villaments",
+   "sizes": null,
+   "status": "completed",
+   "year": null,
+   "highlights": [],
+   "confidence": "low",
+   "sheet": {
+    "entry": "Shriram Chirping Woods - Haralur Road",
+    "location": "Haralur Road",
+    "locationOk": true
+   },
+   "notes": "Acreage 15 or 16; units 870 (two sources) vs 778, 593, 1,406 elsewhere. Status not explicitly found; resale listings exist.",
+   "sources": [
+    "https://www.homznspace.com/shriram-chirping-woods/",
+    "https://www.squareyards.com/bangalore-residential-property/shriram-chirping-woods/1525/project",
+    "https://www.roofandfloor.com/bengaluru/project/shriram-chirping-woods-in-harlur/1841"
+   ]
+  },
+  {
+   "name": "Prestige Ferns Residency",
+   "developer": "Prestige Group",
+   "locality": "Haralur Road, off Sarjapur Road",
+   "type": "apartments",
+   "acres": 25,
+   "units": 1483,
+   "configurations": "2 to 4 BHK apartments",
+   "sizes": "1,174-2,597",
+   "status": "completed",
+   "year": null,
+   "highlights": [
+    "23 towers",
+    "19 floors"
+   ],
+   "confidence": "medium",
+   "sheet": {
+    "entry": "Prestige Ferns Residency - Haralur Road",
+    "location": "Haralur Road",
+    "locationOk": true
+   },
+   "notes": "Units 1,483 (Squareyards, Houssed) vs 1,514 (MyGate). Not checked against RERA or Prestige site.",
+   "sources": [
+    "https://www.squareyards.com/bangalore-residential-property/prestige-ferns-residency/1638/project",
+    "https://www.homznspace.com/prestige-ferns-residency/",
+    "https://mygate.com/bengaluru/prestige-ferns-residency-105.html"
+   ]
+  },
+  {
+   "name": "Sobha Insignia",
+   "developer": "Sobha Limited",
+   "locality": "Bhoganahalli, near Bellandur / Outer Ring Road (GEAR School Road)",
+   "type": "apartments",
+   "acres": 0.97,
+   "units": 33,
+   "configurations": "3, 3.5 and 4 BHK apartments",
+   "sizes": "1,819-3,406",
+   "status": "under construction",
+   "year": 2026,
+   "highlights": [
+    "Single tower",
+    "33 units"
+   ],
+   "confidence": "medium",
+   "sheet": {
+    "entry": "Sobha Insignia - Bhoganahalli, Bellandur",
+    "location": "Bhoganahalli, Bellandur",
+    "locationOk": true
+   },
+   "notes": "Units 33 per Sobha site. Housing.com says under construction with possession Mar 2026; Housiey says possession ready. Current status unconfirmed as of Nov 2026. Locality is only loosely off Sarjapur Road (Outer Ring Road side).",
+   "sources": [
+    "https://www.sobha.com/bengaluru/sobha-insignia",
+    "https://housing.com/in/buy/bengaluru/koramangala-gid/projects/sobha-insignia-pid/",
+    "https://housiey.com/projects/sobha-insignia"
+   ]
+  },
+  {
+   "name": "Mana Cresta",
+   "developer": "Mana Projects Pvt Ltd",
+   "locality": "Chikkanayakanahalli, about 1.2 km off Sarjapur Road (Gatthalli Road side)",
+   "type": "apartments",
+   "acres": 2.45,
+   "units": 180,
+   "configurations": null,
+   "sizes": null,
+   "status": "under construction",
+   "year": null,
+   "highlights": [],
+   "confidence": "medium",
+   "sheet": {
+    "entry": "Mana Jardin / Mana Foliage / Mana Cresta",
+    "location": "Doddakannelli",
+    "locationOk": false
+   },
+   "notes": "Several sources agree on 2.45 acres and 180 units. Possession quoted as Dec 2028 by one listing; tower count differs (2 vs 4).",
+   "sources": [
+    "https://www.nobroker.in/mana-cresta-sarjapur-road_bangalore-prjt-8a9fbb8395fa08ae0195fa6a747f280a",
+    "https://www.roofandfloor.com/bengaluru/project/mana-cresta-in-sarjapur-road/4072",
+    "https://housing.com/in/buy/projects/page/337007-mana-cresta-by-mana-projects-pvt-ltd-in-chikkanayakanahalli-choodasandra"
+   ]
+  },
+  {
+   "name": "Mana Uber Verdant",
+   "developer": "Mana Projects Pvt Ltd",
+   "locality": "Doddakannelli, off Sarjapur Road",
+   "type": "apartments",
+   "acres": null,
+   "units": null,
+   "configurations": "2 and 3 BHK apartments (per portals, unverified)",
+   "sizes": null,
+   "status": "completed",
+   "year": null,
+   "highlights": [],
+   "confidence": "medium",
+   "sheet": {
+    "entry": "Uber Verdant",
+    "location": "Doddakannelli",
+    "locationOk": true
+   },
+   "notes": "Two phases. Acreage (3.5-7), units (267-798) and possession dates conflict across portals, so left null. Some listings say Carmelaram/Chikkabellandur. Phase 1 appears ready to move; Phase 2 possession quoted mid-2024.",
+   "sources": [
+    "https://www.housing.com/in/buy/projects/page/16863-mana-uber-verdant-by-mana-projects-pvt-ltd-in-doddakannelli",
+    "https://www.squareyards.com/bangalore-residential-property/mana-uber-verdant/1500/project",
+    "https://www.roofandfloor.com/bengaluru/project/uber-verdant-phase-2-in-sarjapur/1753"
+   ]
+  },
+  {
+   "name": "Astro Maison Douce",
+   "developer": "Astro Builders & Developers",
+   "locality": "Doddakannelli, off Sarjapur Road",
+   "type": "apartments",
+   "acres": 2,
+   "units": 155,
+   "configurations": "2 and 2.5 BHK apartments",
+   "sizes": "1,339-1,404",
+   "status": "completed",
+   "year": null,
+   "highlights": [
+    "Lift, jogging track, kids play area, indoor games and spa (per MyGate)"
+   ],
+   "confidence": "medium",
+   "sheet": {
+    "entry": "Astro Maison Douce",
+    "location": "Doddakannelli",
+    "locationOk": true
+   },
+   "notes": "Units from MyGate, land from Housing.com, OC received per Settlin. One portal tags it upcoming; resale and rental listings suggest occupied.",
+   "sources": [
+    "https://mygate.com/bengaluru/astro-maison-douce-57a.html",
+    "https://settlin.in/projects/JcPT7Rp5wv8a9ChZQ",
+    "https://gharpe.com/bangalore/astro-maison-douce"
+   ]
+  },
+  {
+   "name": "Suncity Gloria",
+   "developer": "Suncity (Corporate Suncity)",
+   "locality": "Carmelaram, Sarjapur Road (opposite Decathlon)",
+   "type": "apartments",
+   "acres": 10,
+   "units": 1052,
+   "configurations": "2 and 3 BHK apartments",
+   "sizes": "964-1,462",
+   "status": "completed",
+   "year": null,
+   "highlights": [],
+   "confidence": "medium",
+   "sheet": {
+    "entry": "Suncity Gloria",
+    "location": "Carmelaram / Chikkabellandur",
+    "locationOk": true
+   },
+   "notes": "Units 1,052 (Proptiger) vs 1,059 (MyGate) vs 213 (Squareyards, likely partial). Proptiger shows possession from 2013 but that is unconfirmed, so year left null. Developer name only from portal titles.",
+   "sources": [
+    "https://www.jllhomes.co.in/apartments-new/bengaluru/suncity-gloria",
+    "https://www.squareyards.com/bangalore-residential-property/suncity-gloria-apartments/105888/project",
+    "https://mygate.com/bengaluru/suncity-gloria-apartments-151.html"
+   ]
+  },
+  {
+   "name": "DSR Parkway",
+   "developer": "DSR Infrastructure Pvt Ltd",
+   "locality": "Carmelaram, off Sarjapur Road (near Mount Carmel Church)",
+   "type": "apartments",
+   "acres": 10.65,
+   "units": null,
+   "configurations": "2 and 3 BHK apartments",
+   "sizes": null,
+   "status": "completed",
+   "year": null,
+   "highlights": [
+    "4 towers (per listings)"
+   ],
+   "confidence": "low",
+   "sheet": {
+    "entry": "DSR Parkway",
+    "location": "Carmelaram",
+    "locationOk": true
+   },
+   "notes": "Land 10.65 acres in most sources but 8.8-9 elsewhere. Units 339 / 579 / 781 / 700+ conflict, left null. Some portals place it at Bhoganhalli or Gunjur. Status 'completed' inferred from ready-to-move listings. RERA PRM/KA/RERA/1251/446/PR/190809/002793 (cited by NoBroker).",
+   "sources": [
+    "https://www.squareyards.com/bangalore-residential-property/dsr-parkway/25403/project",
+    "https://www.roofandfloor.com/bengaluru/project/dsr-parkway-in-sarjapur/1807",
+    "https://www.nobroker.in/dsr-parkway-sarjapur-road_bangalore-prjt-8a9fb1847b151f2c017b159e694e44b6"
+   ]
+  },
+  {
+   "name": "Sobha Royal Pavilion",
+   "developer": "Sobha Limited",
+   "locality": "Hadosiddapura, Sarjapur Road (Housing.com tags Carmelaram)",
+   "type": "apartments",
+   "acres": 23.6,
+   "units": 1284,
+   "configurations": "2, 3 and 4 BHK apartments",
+   "sizes": "1,300-2,232",
+   "status": "under construction",
+   "year": null,
+   "highlights": [
+    "70% open area (per one listing)"
+   ],
+   "confidence": "medium",
+   "sheet": {
+    "entry": "Sobha Royal Pavilion",
+    "location": "Hadosiddapura",
+    "locationOk": true
+   },
+   "notes": "Phased: early phases ready to move, later phases under construction (possession around 2026). Acreage from Sobha; 1,284 units from Squareyards only.",
+   "sources": [
+    "https://www.sobha.com/bengaluru/SOBHA-royal-pavilion/",
+    "https://www.squareyards.com/bangalore-residential-property/sobha-royal-pavilion/10380/project",
+    "https://www.housing.com/in/buy/projects/page/130541-sobha-royal-pavilion-phase-5-wing-8-and-9-by-sobha-limited-in-carmelaram"
+   ]
+  },
+  {
+   "name": "Godrej Park Retreat",
+   "developer": "Godrej Properties Ltd",
+   "locality": "Chikkakannalli, off Sarjapur Road",
+   "type": "apartments",
+   "acres": null,
+   "units": null,
+   "configurations": "1, 2 and 3 BHK apartments, in phases",
+   "sizes": null,
+   "status": "under construction",
+   "year": null,
+   "highlights": [],
+   "confidence": "medium",
+   "sheet": {
+    "entry": "Godrej Park Retreat & Godrej Lakeside Orchard",
+    "location": "Hadosiddapura / Chikkakannalli",
+    "locationOk": true
+   },
+   "notes": "Acreage conflicts (13 vs 4.06 per phase) and units about 980 from one listing; left null. Possession quoted Feb 2027 for early phase and 2028 for Phase 2.",
+   "sources": [
+    "https://www.godrejproperties.com/bengaluru/residential/godrej-park-retreat",
+    "https://housing.com/in/buy/projects/page/302990-godrej-park-retreat-phase-2-by-godrej-properties-ltd-in-chikkakannalli",
+    "https://www.nobroker.in/godrej-park-retreat-sarjapur_bangalore-prjt-8a9f92827cf36abb017cf403072e61f8"
+   ]
+  },
+  {
+   "name": "Godrej Lakeside Orchard",
+   "developer": "Godrej Properties Ltd",
+   "locality": "Chikkakannalli, off Sarjapur Road",
+   "type": "apartments",
+   "acres": null,
+   "units": null,
+   "configurations": null,
+   "sizes": null,
+   "status": "new launch",
+   "year": null,
+   "highlights": [],
+   "confidence": "low",
+   "sheet": {
+    "entry": "Godrej Park Retreat & Godrej Lakeside Orchard",
+    "location": "Hadosiddapura / Chikkakannalli",
+    "locationOk": true
+   },
+   "notes": "Acreage 6 to 16 and units about 698 conflict across sources; sometimes confused with Park Retreat phase 3. Possession quoted around 2030.",
+   "sources": [
+    "https://www.godrejproperties.com/bangalore/residential/godrej-lakeside-orchard-sarjapur/landingpage",
+    "https://www.roofandfloor.com/bengaluru/project/godrej-lakeside-orchard-in-chikkakannalli/8640"
+   ]
+  },
+  {
+   "name": "Vaishnavi Commune",
+   "developer": "Vaishnavi Group",
+   "locality": "Chikkakannalli, off Sarjapur Road",
+   "type": "villas and apartments",
+   "acres": 6,
+   "units": 46,
+   "configurations": "3 and 4 BHK homes",
+   "sizes": "3,500-4,200",
+   "status": "completed",
+   "year": null,
+   "highlights": [
+    "Clubhouse and swimming pool (per listings)"
+   ],
+   "confidence": "low",
+   "sheet": {
+    "entry": "Vaishnavi Commune",
+    "location": "Chikkakannalli",
+    "locationOk": true
+   },
+   "notes": "Squareyards says 6 acres and 46 units; Houssed says 4.17 acres. Type is uncertain (portals say apartments and villas; Housing.com rental shows a 3 BHK villa). A separate 'Vaishnavi Communes' listing exists. RERA number cited: PRM/KA/RERA/1251/310/AG/171114/000400 (unverified).",
+   "sources": [
+    "https://www.squareyards.com/bangalore-residential-property/vaishnavi-commune/8233/project",
+    "https://houssed.com/bangalore/vaishnavi-group/vaishnavi-commune-135396",
+    "https://settlin.in/projects/vaishnavi-commune-3bhk-houses-for-sale-sarjapur-bengaluru-4adxe8fJBMAjcxpCN"
+   ]
+  },
+  {
+   "name": "Sai Vandana Brundavan",
+   "developer": "Sai Vandana Builders (one portal says Vandana Infra)",
+   "locality": "Doddakannelli (Chikkanayakanahalli Road), off Sarjapur Road",
+   "type": "apartments",
+   "acres": null,
+   "units": null,
+   "configurations": "2, 2.5 and 3 BHK apartments",
+   "sizes": "1,118-1,656",
+   "status": "completed",
+   "year": null,
+   "highlights": [],
+   "confidence": "low",
+   "sheet": {
+    "entry": "Sai Vandana Brundavan & Nimritha Kethana Eternal Accolade",
+    "location": "Chikkakannalli",
+    "locationOk": false
+   },
+   "notes": "Land 1.5-2 acres and units 100-160 conflict; left null. Developer name differs across portals.",
+   "sources": [
+    "https://www.squareyards.com/bangalore-residential-property/sai-vandana-brundavan/17001/project",
+    "https://www.ghar.tv/sai-vandana-brundavan-doddakannelli-bangalore-okiw94872838",
+    "https://houssed.com/bangalore/sai-vandana-builders/sai-vandana-brundavan-126744"
+   ]
+  },
+  {
+   "name": "Kethana Eternal The Accolade",
+   "developer": "Kethana Eternal Projects",
+   "locality": "Doddakannelli, off Sarjapur Road",
+   "type": "apartments",
+   "acres": 2,
+   "units": 124,
+   "configurations": "2 BHK apartments",
+   "sizes": "1,029-1,100",
+   "status": "completed",
+   "year": null,
+   "highlights": [
+    "Swimming pool, gym and tennis courts (per listings)"
+   ],
+   "confidence": "medium",
+   "sheet": {
+    "entry": "Sai Vandana Brundavan & Nimritha Kethana Eternal Accolade",
+    "location": "Chikkakannalli",
+    "locationOk": false
+   },
+   "notes": "The 'Nimritha' prefix appears only on MyGate and Settlin; developer is Kethana Eternal per Squareyards. Single-source figures for acres and units.",
+   "sources": [
+    "https://www.squareyards.com/bangalore-residential-property/kethana-eternal-the-accolade/7972/project",
+    "https://mygate.com/bengaluru/nimritha-kethana-eternal-accolade-7abd.html",
+    "https://housing.com/in/buy/kethana-accolade-for-resale-in-doddakannelli-bangalore-AG37l1AH0"
+   ]
+  },
+  {
+   "name": "The Gran Carmen Address",
+   "developer": "Address Maker (IndiaBuild Realty / IndiaBuild Villas Development)",
+   "locality": "Mullur village, Chikkabellandur, Sarjapur Main Road",
+   "type": "villas",
+   "acres": null,
+   "units": 109,
+   "configurations": "3, 4 and 5 BHK villas",
+   "sizes": null,
+   "status": "completed",
+   "year": null,
+   "highlights": [
+    "Gated villa community"
+   ],
+   "confidence": "medium",
+   "sheet": {
+    "entry": "Gran Carmen",
+    "location": "Chikkabellandur / Mullur",
+    "locationOk": true
+   },
+   "notes": "Villas, not apartments. RERA record: 109 villas (102 with OC, rest in progress; may be outdated); another portal says 108. Acreage not found.",
+   "sources": [
+    "https://www.aurumproptech.in/pulse/rera/karnataka/bengaluru-urban/the-gran-carmen-address/491",
+    "https://www.squareyards.com/bangalore-residential-property/the-gran-carmen/16128/project",
+    "https://www.jllhomes.co.in/apartments-new/bengaluru/the-gran-carmen-address"
+   ]
+  },
+  {
+   "name": "United Sunshine Signature",
+   "developer": "United Estates Builders Pvt Ltd",
+   "locality": "Carmelaram, off Sarjapur Road (Chikkabellandur / Janatha Colony side)",
+   "type": "villas",
+   "acres": null,
+   "units": 88,
+   "configurations": "4 BHK villas",
+   "sizes": "2,600-3,100",
+   "status": "completed",
+   "year": null,
+   "highlights": [
+    "Swimming pool, party hall and gym (per listings)"
+   ],
+   "confidence": "medium",
+   "sheet": {
+    "entry": "Sunshine Signature Villas",
+    "location": "Carmelaram / Janatha Colony",
+    "locationOk": true
+   },
+   "notes": "Units 88 (MyGate) vs about 85 (Roof and Floor). Status inferred from rental and resale listings.",
+   "sources": [
+    "https://mygate.com/bengaluru/sunshine-signature-bangalore-4a67.html",
+    "https://www.roofandfloor.com/bengaluru/project/sunshine-signature-in-carmelaram/2834",
+    "https://www.aurumproptech.in/pulse/rera/karnataka/bengaluru-urban/sunshine-signature/2808"
+   ]
+  },
+  {
+   "name": "JR Greenwich",
+   "developer": "J R Housing Developers",
+   "locality": "Hadosiddapura/Kodathi, off Sarjapur Road (Ahad Euphoria Road, Carmelaram post)",
+   "type": "villas",
+   "acres": null,
+   "units": 201,
+   "configurations": "3 BHK villas",
+   "sizes": "1,755-3,050",
+   "status": "completed",
+   "year": null,
+   "highlights": [
+    "Phase 4 is a plotted development (per listing)"
+   ],
+   "confidence": "low",
+   "sheet": {
+    "entry": "JR Greenwich",
+    "location": "Hadosiddapura / Kodathi",
+    "locationOk": true
+   },
+   "notes": "Villa sizes differ by source (1,755-3,050 vs 2,100-2,300). 201 units from one source. Phase III stated completed Jan 2022; Phase 4 may be plots. Overall status inferred.",
+   "sources": [
+    "https://www.jllhomes.co.in/villas-new/bengaluru/jr-greenwich",
+    "https://www.roofandfloor.com/bengaluru/project/jr-greenwich-in-sarjapur/2352",
+    "https://www.aurumproptech.in/pulse/rera/karnataka/bengaluru-urban/jr-greenwich-phase-iii/5697"
+   ]
+  },
+  {
+   "name": "Vaswani Walnut Creek",
+   "developer": "Vaswani Group (Vaswani Estates Developers Pvt Ltd)",
+   "locality": "Doddakannelli / Carmelaram area, off Sarjapur Road",
+   "type": "villas",
+   "acres": 3.25,
+   "units": 30,
+   "configurations": "3 and 4 BHK villas",
+   "sizes": "3,044-4,116",
+   "status": "completed",
+   "year": null,
+   "highlights": [
+    "22 villas and 8 villaments (per one listing)"
+   ],
+   "confidence": "low",
+   "sheet": {
+    "entry": "Villas at Vaswani Walnut Creek",
+    "location": "Chikkanayakanahalli / Doddakannelli",
+    "locationOk": true
+   },
+   "notes": "Units 30 is 22 villas plus 8 villaments from one listing; portals differ on locality (Carmelaram, Marathahalli, Doddakannelli). Status 'Ready to Move' per one listing. No RERA number confirmed.",
+   "sources": [
+    "https://www.realestateindia.com/projects/the-villas-at-walnut-creek-by-vaswani-group-in-bangalore/",
+    "https://squareyards.com/bangalore-residential-property/vaswani-walnut-creek/8904/project",
+    "https://www.addressofchoice.com/vaswani-walnut-creek-sarjapur-road-bangalore-p34932"
+   ]
+  },
+  {
+   "name": "Sobha Dream Acres",
+   "developer": "Sobha Limited",
+   "locality": "Panathur Main Road, off Outer Ring Road, Balagere (Varthur)",
+   "type": "apartments",
+   "acres": 81,
+   "units": null,
+   "configurations": "1 and 2 BHK apartments",
+   "sizes": "645-1,210",
+   "status": "completed",
+   "year": null,
+   "highlights": [
+    "Township spread over 81 acres"
+   ],
+   "confidence": "medium",
+   "sheet": {
+    "entry": "Sobha Dream Acres",
+    "location": "Panathur - Balagere",
+    "locationOk": true
+   },
+   "notes": "Total units 880 to 6,500 conflict; left null. Not on Sarjapur Road proper (Panathur-Balagere, east of Bellandur). Later phases such as Ayana (about 683 units on 6.28 acres) are newer.",
+   "sources": [
+    "https://www.sobha.com/bengaluru/SOBHA-dream-acres/",
+    "https://housing.com/in/buy/projects/page/35771-sobha-dream-acres-by-sobha-limited-in-balagere",
+    "https://backend.nobroker.in/sobha-dream-acres-varthur_bangalore-prjt-ff8081816d9a841c016d9b582d6a0583"
+   ]
+  },
+  {
+   "name": "Sobha Neopolis",
+   "developer": "Sobha Limited",
+   "locality": "Panathur Main Road, off Marathahalli-Outer Ring Road, Balagere/Panathur",
+   "type": "apartments",
+   "acres": 25.36,
+   "units": 1875,
+   "configurations": "3 and 4 BHK apartments",
+   "sizes": "1,611-2,481",
+   "status": "under construction",
+   "year": null,
+   "highlights": [
+    "19 towers (per NoBroker)"
+   ],
+   "confidence": "high",
+   "sheet": {
+    "entry": "Sobha Neopolis",
+    "location": "Panathur Road",
+    "locationOk": true
+   },
+   "notes": "25 acres 35.9 guntas and 1,875 units per Sobha; Squareyards says 1,886. Possession dates vary by phase (2028-2031), so completion year left null.",
+   "sources": [
+    "https://www.sobha.com/bengaluru/sobha-neopolis-apartments-in-panathur",
+    "https://www.nobroker.in/sobha-neopolis-panathur_bangalore-prjt-8a9f158286e93b7c0186e9ab5ca2444d",
+    "https://www.squareyards.com/bangalore-residential-property/sobha-neopolis/220345/project"
+   ]
+  },
+  {
+   "name": "Sobha Silicon Oasis",
+   "developer": "Sobha Limited",
+   "locality": "Hosa Road, Electronic City side (not Sarjapur Road)",
+   "type": "villas and apartments",
+   "acres": 15.19,
+   "units": 917,
+   "configurations": "2 and 3 BHK apartments; row houses",
+   "sizes": "1,365-1,935 (apartments); 2,936-2,945 (row houses)",
+   "status": "completed",
+   "year": null,
+   "highlights": [
+    "17 row houses (per listing)"
+   ],
+   "confidence": "medium",
+   "sheet": {
+    "entry": "Sobha Silicon Oasis",
+    "location": "Hosa Road",
+    "locationOk": true
+   },
+   "notes": "Units 909-936 depending on source; 917 most frequent. Ghar.tv gives 4.68 acres (outlier). Status inferred; row house phase 6 has a RERA record. Located on Hosa Road, well south of Sarjapur Road.",
+   "sources": [
+    "https://squareyards.com/bangalore-residential-property/sobha-silicon-oasis/1487/project",
+    "https://nobroker.in/sobha-silicon-oasis-hosa-road_bangalore-prjt-63abfe6d8a1ccd000140f6a6",
+    "https://www.aurumproptech.in/pulse/rera/karnataka/bengaluru-urban/sobha-silicon-oasis-phase-6-block-2-and-3-row-house-no-1-to-8-11-to-17/177"
+   ]
+  },
+  {
+   "name": "Assetz 63 Degree East",
+   "developer": "Assetz Property Group",
+   "locality": "Kodathi village land, postal locality Chikkakannalli (Varthur Hobli), off Sarjapur Road",
+   "type": "apartments",
+   "acres": 26,
+   "units": 1850,
+   "configurations": null,
+   "sizes": null,
+   "status": null,
+   "year": null,
+   "highlights": [
+    "About 26 acres with 68% open space",
+    "Clubhouse of about 40,000 sq ft",
+    "Towers A to F registered separately with RERA"
+   ],
+   "confidence": "medium",
+   "sheet": {
+    "entry": "Assetz 63 Degree East - Kodathi",
+    "location": "Kodathi",
+    "locationOk": true
+   },
+   "notes": "Both names are right: the land is Kodathi village, the postal/hobli locality is Chikkakannalli; portals use either. Units: developer brochure 1,850 vs Housing 2,252 vs Roof&Floor ~1,608; used brochure. Acres 26 (26.38/27 elsewhere). Phases are at different stages (several RERA numbers), so overall status left null.",
+   "sources": [
+    "https://www.assetzproperty.com/63east/assets/brochure/63%CB%9AEast-Brochure.pdf",
+    "https://housing.com/in/buy/projects/page/35282-assetz-63-degree-east-tower-b-by-assetz-property-group-in-chikkakannalli",
+    "https://www.squareyards.com/bangalore-residential-property/assetz-63-degree-east/16078/project",
+    "https://www.homznspace.com/assetz-63-degree-east-reviews/"
+   ]
+  },
+  {
+   "name": "Birla Evara",
+   "developer": "Birla Estates",
+   "locality": "Kodathi, off Sarjapur Road",
+   "type": "apartments",
+   "acres": 25,
+   "units": 1594,
+   "configurations": "1, 2, 3, 3.5 and 4 BHK apartments",
+   "sizes": null,
+   "status": "under construction",
+   "year": 2031,
+   "highlights": [
+    "About 13 towers of 24 to 27 floors",
+    "About 80% open space",
+    "RERA PRM/KA/RERA/1251/446/PR/060225/007487 (Feb 2025)"
+   ],
+   "confidence": "medium",
+   "sheet": {
+    "entry": "Birla Evara - Kodathi",
+    "location": "Kodathi",
+    "locationOk": true
+   },
+   "notes": "Land 25 acres in most sources (27/28 elsewhere). RERA completion Dec 2031 (one listing says Jan 2030 target). Unit size ranges conflict across portals so omitted. RERA portal not opened directly.",
+   "sources": [
+    "https://www.squareyards.com/bangalore-residential-property/birla-evara/325072/project",
+    "https://www.roofandfloor.com/bengaluru/project/birla-evara-in-sarjapur-road/7085",
+    "https://www.nobroker.in/birla-evara-sarjapura_bangalore-prjt-8a9fb783949c465b01949c95ff862188",
+    "https://housiey.com/projects/birla-evara"
+   ]
+  },
+  {
+   "name": "Mana Dale",
+   "developer": "Mana Projects",
+   "locality": "Kodathi, off Sarjapur Road",
+   "type": "apartments",
+   "acres": null,
+   "units": 680,
+   "configurations": "3 and 4 BHK apartments",
+   "sizes": "1,590-2,145",
+   "status": "under construction",
+   "year": 2032,
+   "highlights": [
+    "About 6 towers of ground plus 28 floors",
+    "4 units per floor"
+   ],
+   "confidence": "medium",
+   "sheet": {
+    "entry": "Mana Dale - Kodathi",
+    "location": "Kodathi",
+    "locationOk": true
+   },
+   "notes": "Units 680 (682/694 in some). Land 6.39 to 8 acres across sources, left null. Completion Dec 2032 from Housing.com only. RERA PRM/KA/RERA/1251/446/PR/091123/006409.",
+   "sources": [
+    "https://www.housing.com/in/buy/projects/page/310554-mana-dale-by-mana-projects-pvt-ltd-in-kodathi",
+    "https://www.nobroker.in/mana-dale-sarjapura_bangalore-prjt-8a9ffd828708e6d9018708f1c492039b",
+    "https://www.homznspace.com/mana-dale-sarjapur-kodathi-bangalore",
+    "https://housiey.com/projects/mana-dale"
+   ]
+  },
+  {
+   "name": "Lodha Elanza",
+   "developer": "Lodha Group",
+   "locality": "Off Sarjapur Main Road near Hadosiddapura / Yamare area, Sarjapur Road",
+   "type": "apartments",
+   "acres": 19,
+   "units": 698,
+   "configurations": null,
+   "sizes": null,
+   "status": "new launch",
+   "year": 2031,
+   "highlights": [
+    "698 units",
+    "RERA PRM/KA/RERA/1251/308/PR/191225/008353 (Dec 2025)"
+   ],
+   "confidence": "medium",
+   "sheet": {
+    "entry": "Lodha Elanza / Lodha Haven - Hadosiddapura / Kodathi",
+    "location": "Hadosiddapura / Kodathi",
+    "locationOk": false
+   },
+   "notes": "Land 19 acres (some say 20). Tower count conflicts (6 vs 8/9). No source puts it strictly inside Hadosiddapura: one says 200 m from Sarjapur Main Road near Hadosiddapura; Housing.com lists Dommasandra; another says Yamare. Completion Sept 2031 per launch news (2029-2031 elsewhere).",
+   "sources": [
+    "https://www.lodhagroup.com/projects/residential-property-in-bangalore/lodha-elanza-sarjapur-road",
+    "https://www.roofandfloor.com/bengaluru/project/lodha-elanza-in-sarjapur-road/8761",
+    "https://booknewproperty.com/news/lodha-group-launches-elanza-residential-project-on-sarjapur-road/",
+    "https://housing.com/in/buy/projects/page/355112-lodha-elanza-by-lodha-group-in-dommasandra"
+   ]
+  },
+  {
+   "name": "Lodha Haven",
+   "developer": "Lodha Group",
+   "locality": "Hosa Road / Choodasandra Circle, between Hosur Road and Sarjapur Road",
+   "type": "apartments",
+   "acres": null,
+   "units": null,
+   "configurations": null,
+   "sizes": null,
+   "status": null,
+   "year": null,
+   "highlights": [],
+   "confidence": "medium",
+   "sheet": {
+    "entry": "Lodha Elanza / Lodha Haven - Hadosiddapura / Kodathi",
+    "location": "Hadosiddapura / Kodathi",
+    "locationOk": false
+   },
+   "notes": "Lodha's own page puts Haven on Hosa Road at Choodasandra Circle, NOT Kodathi/Hadosiddapura. Acres/units conflict (5.41 ac/304 units vs 9.2 ac/480 units) so left null. Suggest dropping from a Sarjapur Road list.",
+   "sources": [
+    "https://www.lodhagroup.com/projects/residential-property-in-bangalore/lodha-haven-hosa-road",
+    "https://www.squareyards.com/bangalore-residential-property/lodha-haven/339168/project"
+   ]
+  },
+  {
+   "name": "Abhee Celestial City",
+   "developer": "Abhee Ventures",
+   "locality": "Gunjur-Varthur Road near Dommasandra, off Sarjapur Road",
+   "type": "apartments",
+   "acres": 4.8,
+   "units": 399,
+   "configurations": "2 and 3 BHK apartments",
+   "sizes": "1,345-1,990",
+   "status": "under construction",
+   "year": 2029,
+   "highlights": [
+    "About 6 towers, basement plus ground plus 26 floors",
+    "RERA PRM/KA/RERA/1251/308/PR/071123/006380"
+   ],
+   "confidence": "medium",
+   "sheet": {
+    "entry": "Abhee Celestial City - Sulikunte / Dommasandra",
+    "location": "Sulikunte / Dommasandra",
+    "locationOk": false
+   },
+   "notes": "Sulikunte not confirmed by any source; portals say Gunjur/Varthur Road near Dommasandra (NoBroker lists Dommasandra). Acres 4 to 5, units 397-400 (one outlier of 1,200 ignored). Possession June 2029 from listings.",
+   "sources": [
+    "https://nobroker.in/abhee-celestial-city-dommasandra_bangalore-prjt-8a9fef8288f6bb650188f75cb2b9702c",
+    "https://www.homznspace.com/abhee-celestial-city-gunjur-varthur-road-bangalore",
+    "https://www.roofandfloor.com/bengaluru/project/abhee-celestial-city-in-sarjapur/3571",
+    "https://www.propnewz.com/blog/abhee-celestial-city-varthur-bangalore-review"
+   ]
+  },
+  {
+   "name": "Sobha Altair",
+   "developer": "Sobha Limited",
+   "locality": "Hadosiddapura, off Sarjapur Main Road (some portals say Chikkakannalli), PIN 560035",
+   "type": "apartments",
+   "acres": 3.308,
+   "units": 207,
+   "configurations": "3 and 4 BHK apartments",
+   "sizes": "1,894-2,570",
+   "status": "under construction",
+   "year": 2031,
+   "highlights": [
+    "Three towers of ground plus 18 floors",
+    "RERA PRM/KA/RERA/1251/446/PR/070126/008388"
+   ],
+   "confidence": "medium",
+   "sheet": {
+    "entry": "Sobha Altair - Sarjapur Main Road",
+    "location": "Sarjapur Main Road",
+    "locationOk": true
+   },
+   "notes": "Both sheet locations are valid: off Sarjapur Main Road, in Hadosiddapura. Scarlet = Altair is stated by third-party portals; not confirmed on Sobha page. Land 3.308 acres per Sobha (2.5-3.52 elsewhere); 207 units per Sobha (170-220 elsewhere). Possession May 2031 (Roof&Floor says May 2030).",
+   "sources": [
+    "https://www.sobha.com/bengaluru/sobha-altair/",
+    "https://www.sobha.com/blog/sobha-altair-sarjapur-road-3-4bhk-luxury-apartments/",
+    "https://www.roofandfloor.com/bengaluru/project/sobha-altair-in-sarjapur-road/8078",
+    "https://www.homznspace.com/sobha-altair-sarjapur-road-bangalore/",
+    "https://www.luxuryresidences.in/sobha-altair-at-hadosiddapura-bangalore/"
+   ]
+  },
+  {
+   "name": "Adarsh Sanctuary",
+   "developer": "Adarsh Developers",
+   "locality": "Kodathi / Avalahalli, off Sarjapur Road",
+   "type": "villas",
+   "acres": 21,
+   "units": 172,
+   "configurations": "4 BHK villas",
+   "sizes": "3,492-4,228",
+   "status": null,
+   "year": null,
+   "highlights": [
+    "Gated villa community of about 172 villas",
+    "Saleable villa sizes 3,492 to 4,228 sq ft"
+   ],
+   "confidence": "medium",
+   "sheet": {
+    "entry": "Adarsh Sanctuary - Kodathi / Avalahalli",
+    "location": "Kodathi / Avalahalli",
+    "locationOk": true
+   },
+   "notes": "Villa-only project, not apartments. Acres 20-21; units 172 (one listing 156). Status unclear: one portal says sold out, others show under construction.",
+   "sources": [
+    "https://www.roofandfloor.com/bengaluru/project/adarsh-santuary-in-kodathi/4009",
+    "https://www.nobroker.in/adarsh-sanctuary-avalahalli_bangalore-prjt-8a9fb7827b71d272017b723f7d9334c0",
+    "https://www.aurumproptech.in/pulse/rera/karnataka/bengaluru-urban/adarsh-sanctuary/6089",
+    "https://www.jllhomes.co.in/villas-new/bengaluru/adarsh-sanctuary"
+   ]
+  },
+  {
+   "name": "NVT Whispering Hues",
+   "developer": "NVT Quality Lifestyle",
+   "locality": "Gunjur side, off Sarjapur Road (portals vary)",
+   "type": "villas",
+   "acres": null,
+   "units": null,
+   "configurations": null,
+   "sizes": null,
+   "status": null,
+   "year": null,
+   "highlights": [],
+   "confidence": "low",
+   "sheet": {
+    "entry": "NVT Whispering Hues & NVT A Wonderful World - Dommasandra / Sulikunte",
+    "location": "Dommasandra / Sulikunte",
+    "locationOk": false
+   },
+   "notes": "Sources conflict: 62 units/7.39 ac; ~100; 107 villas in 2 phases (7+3 ac); 123 villas/10.52 ac. Gunjur per two portals; one PropNewz page says Halasahalli Thippasandra. Numbers left null.",
+   "sources": [
+    "https://www.squareyards.com/nvt-whispering-hues-sarjapur-road-bangalore-npd-346727",
+    "https://www.propnewz.com/project/nvt-life-in-bloom-gunjur-bangalore"
+   ]
+  },
+  {
+   "name": "NVT A Wonderful World",
+   "developer": "NVT Quality Lifestyle",
+   "locality": "Sarjapur-Attibele Road area",
+   "type": "villas",
+   "acres": 10.5,
+   "units": 123,
+   "configurations": null,
+   "sizes": null,
+   "status": null,
+   "year": null,
+   "highlights": [],
+   "confidence": "low",
+   "sheet": {
+    "entry": "NVT Whispering Hues & NVT A Wonderful World - Dommasandra / Sulikunte",
+    "location": "Dommasandra / Sulikunte",
+    "locationOk": false
+   },
+   "notes": "123 villas on 10.5 acres looks like Phase I only, within a larger ~100-acre land; another listing says 161 villas/18.5 ac. Located toward Attibele, not Dommasandra/Sulikunte.",
+   "sources": [
+    "https://www.squareyards.com/bangalore-residential-property/nvt-a-wonderful-world/342547/project",
+    "https://www.aurumproptech.in/pulse/rera/karnataka/bengaluru-urban/nvt-a-wonderful-world-phase-i/12843",
+    "https://housiey.com/projects/nvt-a-wonderful-world",
+    "https://www.homznspace.com/?p=122628"
+   ]
+  },
+  {
+   "name": "Nambiar Ellegenza",
+   "developer": "Nambiar Builders",
+   "locality": "Gopasandra, Muthanallur Road, off Sarjapur Road (portals also say Bommasandra)",
+   "type": "apartments",
+   "acres": null,
+   "units": null,
+   "configurations": null,
+   "sizes": null,
+   "status": null,
+   "year": null,
+   "highlights": [],
+   "confidence": "low",
+   "sheet": {
+    "entry": "Nambiar Ellegenza - Muthanallur Cross",
+    "location": "Muthanallur Cross",
+    "locationOk": true
+   },
+   "notes": "Figures conflict by phase: main project 23 acres/304 units (Address of Choice) or 41 acres; Phase II ~16-17 acres, 206-220 units. Muthanallur Road confirmed, 'Cross' not. 'Purple Crest' is a separate Nambiar listing with unreliable data. Type (JLL tags it villas) and numbers left unresolved.",
+   "sources": [
+    "https://www.aurumproptech.in/pulse/rera/karnataka/bengaluru-urban/ellegenza-phase-ii/12591",
+    "https://www.proptiger.com/bangalore/gopasandra/nambiar-builders-ellegenza-phase-ii-3496300",
+    "https://www.homznspace.com/nambiar-ellegenza/",
+    "https://www.addressofchoice.com/nambiar-ellegenza-gopasandra-bangalore-p43736"
+   ]
+  },
+  {
+   "name": "42 Mark One",
+   "developer": "42 Estates",
+   "locality": "Muthanallur, off Sarjapur Road (portals also say Bommasandra)",
+   "type": "villas",
+   "acres": 6,
+   "units": 86,
+   "configurations": "3 and 4 BHK villas",
+   "sizes": null,
+   "status": "completed",
+   "year": null,
+   "highlights": [
+    "Gated community of 86 villas on about 6 acres"
+   ],
+   "confidence": "medium",
+   "sheet": {
+    "entry": "42 Mark One & 42 Marquis - Muthanallur",
+    "location": "Muthanallur",
+    "locationOk": true
+   },
+   "notes": "Size ranges conflict (2,024-3,000 vs 1,765-3,008) so omitted. Square Yards says ready to move; Homznspace says sold out.",
+   "sources": [
+    "https://www.homznspace.com/42-mark-one-villas-muthanallur-sarjapur-bangalore-reviews",
+    "https://www.squareyards.com/bangalore-residential-property/42-mark-one/102626/project",
+    "https://www.roofandfloor.com/bengaluru/project/42-mark-one-in-off-sarjapur-road/2594"
+   ]
+  },
+  {
+   "name": "42 Marquis",
+   "developer": "42 Estates",
+   "locality": "Off Sarjapur Road near Muthanallur / Bommasandra",
+   "type": "villas",
+   "acres": 3.5,
+   "units": 55,
+   "configurations": null,
+   "sizes": null,
+   "status": null,
+   "year": null,
+   "highlights": [],
+   "confidence": "low",
+   "sheet": {
+    "entry": "42 Mark One & 42 Marquis - Muthanallur",
+    "location": "Muthanallur",
+    "locationOk": true
+   },
+   "notes": "3.5 acres/55 units (Housing, Address of Choice) vs 47 villas plus 4 plots (Square Yards). Housing.com tags locality Electronic City.",
+   "sources": [
+    "https://housing.com/in/buy/projects/page/282263-42-marquis-by-42-estates-in-electronic-city",
+    "https://www.addressofchoice.com/42-marquis-off-sarjapur-road-bangalore-p71815",
+    "https://www.squareyards.com/bangalore-residential-property/42-marquis/215872/project"
+   ]
+  },
+  {
+   "name": "Grand La Palazzo",
+   "developer": "TBC Homes",
+   "locality": "Muthanallur, off Sarjapur Road (Housing.com tags Bommasandra)",
+   "type": "villas",
+   "acres": 12.5,
+   "units": 160,
+   "configurations": "4 and 5 BHK villas",
+   "sizes": "2,400-2,800",
+   "status": null,
+   "year": null,
+   "highlights": [
+    "Gated villa community"
+   ],
+   "confidence": "low",
+   "sheet": {
+    "entry": "Grand La Palazzo - Muthanallur",
+    "location": "Muthanallur",
+    "locationOk": true
+   },
+   "notes": "Acres/units conflict (12.5/160; 12.75/180; 15/160; 18.61/310; 50/500). Used PropNewz. Planned possession Nov 2025 has passed; status unconfirmed.",
+   "sources": [
+    "https://www.propnewz.com/project/grand-la-palazzo",
+    "https://www.roofandfloor.com/bengaluru/project/grand-la-palazzo-in-muthanallur/3673",
+    "https://housing.com/in/buy/projects/page/312330-grand-la-palazzo-by-tbc-homes-infra-corp-in-bommasandra",
+    "https://www.squareyards.com/bangalore-residential-property/tbc-grand-la-palazzo/237699/project"
+   ]
+  },
+  {
+   "name": "New Dawn Villas",
+   "developer": "Bricks and Milestones",
+   "locality": "Gattahalli, Sarjapura Hobli, off Sarjapur Road",
+   "type": "villas",
+   "acres": 4.22,
+   "units": 84,
+   "configurations": "4 BHK villas",
+   "sizes": "3,045-3,714",
+   "status": "completed",
+   "year": 2023,
+   "highlights": [
+    "Gated villa community",
+    "RERA approved June 2018, completed April 2023"
+   ],
+   "confidence": "medium",
+   "sheet": {
+    "entry": "New Dawn Villas - Gattahalli",
+    "location": "Gattahalli",
+    "locationOk": true
+   },
+   "notes": "Units 84 vs 87 (MyGate). JLL files it under row houses. Completion date comes from an aggregator's RERA mirror.",
+   "sources": [
+    "https://www.aurumproptech.in/pulse/rera/karnataka/bengaluru-urban/new-dawn/3846",
+    "https://mygate.com/bengaluru/new-dawn-villas-44af.html",
+    "https://squareyards.com/bangalore-residential-property/new-dawn/102798/project",
+    "https://jllhomes.co.in/row-new/bengaluru/new-dawn"
+   ]
+  },
+  {
+   "name": "Nambiar District 25",
+   "developer": "Nambiar Builders",
+   "locality": "Muthanallur, Chandapura-Dommasandra Road, off Sarjapur Road",
+   "type": "apartments",
+   "acres": 63,
+   "units": null,
+   "configurations": null,
+   "sizes": null,
+   "status": "under construction",
+   "year": null,
+   "highlights": [
+    "Integrated township of about 63 acres (within a larger ~100-acre land)"
+   ],
+   "confidence": "low",
+   "sheet": {
+    "entry": "Nambiar District 25 / Bellezea - Chandapura-Dommasandra Road, Muthanallur side",
+    "location": "Chandapura-Dommasandra Road, Muthanallur side",
+    "locationOk": true
+   },
+   "notes": "63 acres in most sources. Units ~4,000 overall vs 796 for Phase 1; left null. Status inferred from phased launch.",
+   "sources": [
+    "https://www.roofandfloor.com/bengaluru/project/nambiar-district-25-in-sarjapur-road/7050",
+    "https://www.nobroker.in/nambiar-district-25-muthanallur_bangalore-prjt-8a9f930392d214110192d258f99d1203",
+    "https://www.homznspace.com/?p=107989",
+    "https://www.squareyards.com/bangalore-residential-property/nambiar-district-25/324750/project"
+   ]
+  },
+  {
+   "name": "Nambiar Bellezea",
+   "developer": "Nambiar Builders",
+   "locality": "Off Sarjapur Road, Muthanallur / Chandapura-Dommasandra Road side (Housing.com tags Bommasandra)",
+   "type": "apartments",
+   "acres": null,
+   "units": null,
+   "configurations": null,
+   "sizes": null,
+   "status": null,
+   "year": null,
+   "highlights": [],
+   "confidence": "low",
+   "sheet": {
+    "entry": "Nambiar District 25 / Bellezea - Chandapura-Dommasandra Road, Muthanallur side",
+    "location": "Chandapura-Dommasandra Road, Muthanallur side",
+    "locationOk": true
+   },
+   "notes": "Land 100-110 acres and units 264-500 conflict; type not confirmed. Nothing reliable to profile.",
+   "sources": [
+    "https://www.roofandfloor.com/bengaluru/project/nambiar-bellezea-in-off-sarjapur-road/3304",
+    "https://mygate.com/bengaluru/nambiar-bellezea-176.html",
+    "https://housing.com/in/buy/projects/page/10949-nambiar-bellezea-by-nambiar-enterprises-llp-in-bommasandra"
+   ]
+  },
+  {
+   "name": "Prestige Lakeside Habitat",
+   "developer": "Prestige Group",
+   "locality": "Gunjur, Varthur Road side, off Sarjapur Road",
+   "type": "villas and apartments",
+   "acres": 102,
+   "units": 3697,
+   "configurations": "2, 3 and 4 BHK apartments; 3, 4 and 5 BHK villas",
+   "sizes": null,
+   "status": null,
+   "year": null,
+   "highlights": [
+    "About 102-acre township",
+    "3,426 apartments and 271 villas",
+    "Apartment towers up to 29 floors"
+   ],
+   "confidence": "medium",
+   "sheet": {
+    "entry": "Prestige Lakeside Habitat (apartments + villas) - Gunjur - Varthur",
+    "location": "Gunjur - Varthur",
+    "locationOk": true
+   },
+   "notes": "3,697 = 3,426 + 271 from a RERA-based page. 102 acres marketed (RERA ~99.16; one outlier 18.25). Completion status not verified, left null.",
+   "sources": [
+    "https://www.lntecc.com/housing/luxury-2-3-4-bhk-apartments-villas-lnt-construction-prestige-lakeside-habitat-bengaluru/",
+    "https://www.squareyards.com/bangalore-residential-property/prestige-lakeside-habitat-apartments/1347/project",
+    "https://www.nobroker.in/prestige-lakeside-habitat-varthur_bangalore-prjt-5ba009ad714b5681057607eb",
+    "https://www.aurumproptech.in/pulse/rera/karnataka/bengaluru-urban/prestige-lakeside-habitat/314"
+   ],
+   "parts": [
+    {
+     "type": "apartments",
+     "units": 3426,
+     "acres": null,
+     "configurations": "2, 3 and 4 BHK apartments"
+    },
+    {
+     "type": "villas",
+     "units": 271,
+     "acres": null,
+     "configurations": "3, 4 and 5 BHK villas"
+    }
+   ]
+  },
+  {
+   "name": "Brigade Cornerstone Utopia",
+   "developer": "Brigade Enterprises",
+   "locality": "Varthur, off Varthur-Gunjur Road",
+   "type": "apartments",
+   "acres": 47,
+   "units": 3038,
+   "configurations": null,
+   "sizes": null,
+   "status": null,
+   "year": null,
+   "highlights": [
+    "Integrated township of about 47 acres",
+    "Four clusters: Eden, Serene, Halcyon, Tranquil"
+   ],
+   "confidence": "medium",
+   "sheet": {
+    "entry": "Brigade Cornerstone Utopia - Varthur",
+    "location": "Varthur",
+    "locationOk": true
+   },
+   "notes": "Units: sum of Brigade cluster figures (810+1132+232+864 = 3,038); aggregators say ~4,000; Housing.com lists a separate Paradise phase (1,195 units, 8.88 acres). Status not verified.",
+   "sources": [
+    "https://www.brigadegroup.com/residential/project/brigade-cornerstone-utopia",
+    "https://www.brigadegroup.com/residential/projects/bengaluru/brigade-cornerstone-utopia",
+    "https://www.roofandfloor.com/bengaluru/project/brigade-cornerstone-utopia-in-whitefield/2109",
+    "https://www.housing.com/in/buy/projects/page/256200-paradise-at-brigade-cornerstone-utopia-by-brigade-enterprises-ltd-in-varthur"
+   ]
+  },
+  {
+   "name": "Adarsh Palm Retreat",
+   "developer": "Adarsh Developers",
+   "locality": "Devarabisanahalli, Outer Ring Road, Bellandur",
+   "type": "villas and apartments",
+   "acres": null,
+   "units": null,
+   "configurations": null,
+   "sizes": null,
+   "status": null,
+   "year": null,
+   "highlights": [
+    "About 800 villas on about 110 acres",
+    "Separate apartment towers within the township"
+   ],
+   "confidence": "medium",
+   "sheet": {
+    "entry": "Adarsh Palm Retreat (villas + apartments) - Devarabisanahalli, ORR Bellandur",
+    "location": "Devarabisanahalli, ORR Bellandur",
+    "locationOk": true
+   },
+   "notes": "On ORR Bellandur, not Sarjapur Road itself. Township-level acreage not verified.",
+   "sources": [
+    "https://mygate.com/bengaluru/adarsh-palm-retreat-villas-3c.html",
+    "https://www.housing.com/in/buy/projects/page/24648-adarsh-palm-retreat-lake-front-by-adarsh-developers-in-kaikondrahalli"
+   ],
+   "parts": [
+    {
+     "type": "villas",
+     "units": 800,
+     "acres": 110,
+     "configurations": null
+    },
+    {
+     "type": "apartments",
+     "units": null,
+     "acres": null,
+     "configurations": null
+    }
+   ]
+  },
+  {
+   "name": "Mantri Espana",
+   "developer": "Mantri Developers",
+   "locality": "Kariyammana Agrahara, Bellandur, Outer Ring Road",
+   "type": "apartments",
+   "acres": 13.5,
+   "units": 339,
+   "configurations": "3, 4 and 5 BHK apartments",
+   "sizes": "2,635-5,965",
+   "status": "completed",
+   "year": null,
+   "highlights": [
+    "Developed in three phases",
+    "Phases 1 and 2 handed over, Phase 3 ready for occupancy per one portal"
+   ],
+   "confidence": "medium",
+   "sheet": {
+    "entry": "Mantri Espana - Kariyammana Agrahara, Bellandur",
+    "location": "Kariyammana Agrahara, Bellandur",
+    "locationOk": true
+   },
+   "notes": "Acres 13.5 (Roof&Floor, Gharpe) vs 15-15.16 (Square Yards, Housing). Units 339 (MyGate says 351). ORR Bellandur, not Sarjapur Road. Completion year not found.",
+   "sources": [
+    "https://gharpe.com/bangalore/mantri-espana",
+    "https://www.roofandfloor.com/bengaluru/project/mantri-espania-in-outer-ring-road/1878",
+    "https://www.squareyards.com/bangalore-residential-property/mantri-espana/1524/project",
+    "https://mygate.com/bengaluru/mantri-espana-6c.html"
+   ]
+  },
+  {
+   "name": "The Prestige City",
+   "developer": "Prestige Group (Prestige Estates Projects)",
+   "locality": "Yamare village, Sarjapur-Marathahalli Road side, near Chikkanayakanahalli / Dommasandra",
+   "type": "township (apartments, villas, plotted)",
+   "acres": 180,
+   "units": null,
+   "configurations": null,
+   "sizes": null,
+   "status": "under construction",
+   "year": null,
+   "highlights": [
+    "Multi-phase township with apartment, villa and plotted enclaves",
+    "Enclaves named in sources: Avalon Park, Eden Park, Meridian Park, Garden Breeze, Fernvale, Aston Park, Eaton Park, Aspen Greens, Great Acres"
+   ],
+   "confidence": "medium",
+   "sheet": {
+    "entry": "The Prestige City - Includes Avalon Park, Eden Park, Meridian Park, and Garden Breeze - Yamare",
+    "location": "Yamare",
+    "locationOk": true
+   },
+   "notes": "Township area conflicts: 180 acres (Squareyards, most common), 168 and 184 elsewhere. Kew Gardens is NOT a Prestige City phase: it is a separate older Prestige project at Yemalur/Bellandur (970 apartments). Fernvale is a phase (about 3 acres, 3 towers, 350 units per portals). Sheet claim 'Prestige township, Chikkanayakanahalli' is only a neighbouring locality.",
+   "sources": [
+    "https://www.squareyards.com/the-prestige-city-sarjapur-road-bangalore-npd-343758",
+    "https://www.nobroker.in/prestige-meridian-park-sarjapura_bangalore-prjt-8a9fbe827f34339a017f34b8e29f51d9",
+    "https://www.aurumproptech.in/pulse/rera/karnataka/bengaluru-urban/the-prestige-city-avalon-park/8474",
+    "https://www.investywise.com/prestige-group-launches-new-residential-development/"
+   ]
+  },
+  {
+   "name": "Prestige Avalon Park",
+   "developer": "Prestige Group",
+   "locality": "Yamare, Sarjapur",
+   "type": "apartments",
+   "acres": 6.8,
+   "units": 950,
+   "configurations": "3 and 4 BHK apartments",
+   "sizes": null,
+   "status": null,
+   "year": null,
+   "highlights": [
+    "RERA PRM/KA/RERA/1251/308/PR/210928/004316"
+   ],
+   "confidence": "medium",
+   "sheet": {
+    "entry": "The Prestige City - Includes Avalon Park, Eden Park, Meridian Park, and Garden Breeze - Yamare",
+    "location": "Yamare",
+    "locationOk": true
+   },
+   "notes": "One low-quality page claims 6000 apartments; ignored.",
+   "sources": []
+  },
+  {
+   "name": "Prestige Eden Park",
+   "developer": "Prestige Group",
+   "locality": "Yamare, Sarjapur",
+   "type": "apartments",
+   "acres": 9.7,
+   "units": 2217,
+   "configurations": null,
+   "sizes": null,
+   "status": null,
+   "year": null,
+   "highlights": [],
+   "confidence": "low",
+   "sheet": {
+    "entry": "The Prestige City - Includes Avalon Park, Eden Park, Meridian Park, and Garden Breeze - Yamare",
+    "location": "Yamare",
+    "locationOk": true
+   },
+   "notes": "Single portal source (homznspace); verify with RERA.",
+   "sources": []
+  },
+  {
+   "name": "Prestige Meridian Park",
+   "developer": "Prestige Group",
+   "locality": "Yamare, Sarjapur",
+   "type": "apartments",
+   "acres": 18,
+   "units": null,
+   "configurations": null,
+   "sizes": null,
+   "status": null,
+   "year": null,
+   "highlights": [],
+   "confidence": "low",
+   "sheet": {
+    "entry": "The Prestige City - Includes Avalon Park, Eden Park, Meridian Park, and Garden Breeze - Yamare",
+    "location": "Yamare",
+    "locationOk": true
+   },
+   "notes": "Acreage from portals; some report sold out.",
+   "sources": []
+  },
+  {
+   "name": "Prestige Garden Breeze",
+   "developer": "Prestige Estates Projects",
+   "locality": "Prestige City area, Sarjapur Road",
+   "type": "apartments",
+   "acres": null,
+   "units": 350,
+   "configurations": null,
+   "sizes": null,
+   "status": "new launch",
+   "year": null,
+   "highlights": [
+    "3 towers per most sources"
+   ],
+   "confidence": "low",
+   "sheet": {
+    "entry": "The Prestige City - Includes Avalon Park, Eden Park, Meridian Park, and Garden Breeze - Yamare",
+    "location": "Yamare",
+    "locationOk": true
+   },
+   "notes": "Another listing says 4 towers on 10 acres; conflicting.",
+   "sources": []
+  },
+  {
+   "name": "Modern Spaaces Engrace",
+   "developer": "Modern Spaaces",
+   "locality": "Kada Agrahara, Sarjapur",
+   "type": "apartments",
+   "acres": null,
+   "units": null,
+   "configurations": null,
+   "sizes": null,
+   "status": null,
+   "year": null,
+   "highlights": [],
+   "confidence": "low",
+   "sheet": {
+    "entry": "Arbor by Modern Spaaces / Engrace by Modern Spaaces - Sompura / Kada Agrahara",
+    "location": "Sompura / Kada Agrahara",
+    "locationOk": true
+   },
+   "notes": "Portals list: Engrace Vista 8 acres/392 units; Engrace 2 5.69 acres/340 units; Engrace 4 2.68 acres/145 units; Engrace One 1.27 acres/68 units; another listing 408 units or 520 units on 7 acres. Conflicting; use phase name if shown.",
+   "sources": []
+  },
+  {
+   "name": "Brigade Sanctuary",
+   "developer": "Brigade Enterprises",
+   "locality": "Dommasandra, off Sarjapur Road (near Chikkavaderapura)",
+   "type": "apartments",
+   "acres": 14,
+   "units": 1275,
+   "configurations": "1, 3 and 4 BHK apartments",
+   "sizes": "656-2,491",
+   "status": "under construction",
+   "year": 2028,
+   "highlights": [
+    "8 towers up to 27 storeys"
+   ],
+   "confidence": "medium",
+   "sheet": {
+    "entry": "Brigade Sanctuary - Dommasandra / Sompura stretch",
+    "location": "Dommasandra / Sompura stretch",
+    "locationOk": true
+   },
+   "notes": "Brigade site and launch coverage: 14 acres, 1,275 units. NoBroker says 10 acres/700 units (outlier). Possession December 2028 per portals. Some sheets place it Varthur Road/Whitefield; Dommasandra is per portals.",
+   "sources": [
+    "https://www.brigadegroup.com/residential/projects/bengaluru/brigade-sanctuary",
+    "https://www.rprealtyplus.com/news-views/brigade-enterprises-launches-residential-project-brigade-sanctuary-113139.html",
+    "https://www.squareyards.com/bangalore-residential-property/brigade-sanctuary/234550/project"
+   ]
+  },
+  {
+   "name": "Sobha Crystal Meadows",
+   "developer": "Sobha Limited",
+   "locality": "Mullur / Ambalipura, off Sarjapur Road, near Wipro Kodathi campus",
+   "type": "row houses",
+   "acres": 26.7,
+   "units": 290,
+   "configurations": "4 BHK quadruplex row houses",
+   "sizes": "4,237-4,815",
+   "status": "under construction",
+   "year": null,
+   "highlights": [
+    "Phased development (Phases 1-5)"
+   ],
+   "confidence": "medium",
+   "sheet": {
+    "entry": "Sobha Crystal Meadows - Sarjapur Road",
+    "location": "Sarjapur Road",
+    "locationOk": true
+   },
+   "notes": "Sobha page: 26 acres 27 guntas (about 26.7 acres); some portals say 30 acres. Possession dates conflict (RERA Dec 2028; portals up to 2033-35 for later wings), so completion_year left null.",
+   "sources": [
+    "https://www.sobha.com/bengaluru/sobha-crystal-meadows-luxury-row-houses-sarjapur-road",
+    "https://www.roofandfloor.com/bengaluru/project/sobha-crystal-meadows-in-off-sarjapur-road/3821"
+   ]
+  },
+  {
+   "name": "Aspen Greens at The Prestige City",
+   "developer": "Prestige Group",
+   "locality": "Yamare, Prestige City, Sarjapur",
+   "type": "villas",
+   "acres": 20.3,
+   "units": 149,
+   "configurations": "4 BHK villas",
+   "sizes": null,
+   "status": null,
+   "year": null,
+   "highlights": [
+    "Villa enclave inside Prestige City",
+    "RERA PRM/KA/RERA/1251/308/PR/211007/004346"
+   ],
+   "confidence": "medium",
+   "sheet": {
+    "entry": "Aspen Greens @ The Prestige City - Yamare",
+    "location": "Yamare",
+    "locationOk": true
+   },
+   "notes": "Same project as part of entry 1 township; acreage/units from portal listing.",
+   "sources": [
+    "https://www.aurumproptech.in/pulse/rera/karnataka/bengaluru-urban/aspen-greens-the-prestige-city/8503",
+    "https://housing.com/in/buy/projects/page/265786-prestige-aspen-greens-by-prestige-estates-projects-ltd-in-sarjapur"
+   ]
+  },
+  {
+   "name": "NCC Urban Green Province",
+   "developer": "NCC Urban Infrastructure",
+   "locality": "Sompura, Sarjapur",
+   "type": "villas",
+   "acres": 22,
+   "units": 178,
+   "configurations": "3 and 4 BHK villas",
+   "sizes": "2,757-4,961",
+   "status": "under construction",
+   "year": null,
+   "highlights": [
+    "65% open space per Housing.com",
+    "Phase 1 and Phase 2"
+   ],
+   "confidence": "medium",
+   "sheet": {
+    "entry": "NCC Urban Green Province - Sompura",
+    "location": "Sompura",
+    "locationOk": true
+   },
+   "notes": "Units 126-179 across portals; Squareyards says 29.35 acres. Phase 1 appears delivered, Phase 2 under construction (Housing.com).",
+   "sources": [
+    "https://www.roofandfloor.com/bengaluru/project/ncc-urban-green-province-in-sarjapur/1674",
+    "https://housing.com/in/buy/projects/page/333717-ncc-urban-green-province-by-ncc-urban-infrastructure-limited-in-sompura"
+   ]
+  },
+  {
+   "name": "Soulace",
+   "developer": "Modern Spaaces",
+   "locality": "Off Sarjapur Road (Chikkadunnasandra / Kada Agrahara area)",
+   "type": "villas",
+   "acres": 26.5,
+   "units": 266,
+   "configurations": "4 and 5 BHK villas",
+   "sizes": "3,387-4,235",
+   "status": null,
+   "year": null,
+   "highlights": [],
+   "confidence": "low",
+   "sheet": {
+    "entry": "Soulace by Modern Spaaces - Chikkadunnasandra / Kada Agrahara",
+    "location": "Chikkadunnasandra / Kada Agrahara",
+    "locationOk": true
+   },
+   "notes": "Portal figures only; exact locality not confirmed.",
+   "sources": [
+    "https://www.roofandfloor.com/bengaluru/project/soulace-in-off-sarjapur-road/2966",
+    "https://www.squareyards.com/bangalore-residential-property/modern-soulace/217815/project"
+   ]
+  },
+  {
+   "name": "Peninsula Prakruthi",
+   "developer": "Peninsula Infra",
+   "locality": "Ittangur Road near Someshwara Temple, Sarjapur",
+   "type": "villas",
+   "acres": 10,
+   "units": 151,
+   "configurations": "3 BHK villas",
+   "sizes": "1,450-2,200",
+   "status": "completed",
+   "year": null,
+   "highlights": [],
+   "confidence": "low",
+   "sheet": {
+    "entry": "Peninsula Prakruthi Villas - Ittangur / Sarjapur Town",
+    "location": "Ittangur / Sarjapur Town",
+    "locationOk": true
+   },
+   "notes": "Units 151-230 and area 10-13.86 acres across phases/portals. Status 'ready to move/resale' inferred from resale listings.",
+   "sources": [
+    "https://www.squareyards.com/bangalore-residential-property/peninsula-infra-prakruthi/1475/project",
+    "https://www.roofandfloor.com/bengaluru/project/peninsula-prakruthi-phase-2-in-sarjapur/1848",
+    "https://housing.com/in/buy/peninsula-prakruthi-for-resale-in-ittangur-bangalore-AGcgxAH0"
+   ]
+  },
+  {
+   "name": "JRC Palladio",
+   "developer": "JRC Projects",
+   "locality": "Near Billapura Cross / Indus International School, Sarjapur-Attibele Road",
+   "type": "villas",
+   "acres": 30,
+   "units": null,
+   "configurations": "4 BHK villas",
+   "sizes": null,
+   "status": null,
+   "year": null,
+   "highlights": [
+    "Phase II has 165 G+1 villas per Housiey"
+   ],
+   "confidence": "low",
+   "sheet": {
+    "entry": "JRC Palladio - Billapura / Sarjapur-Attibele Road",
+    "location": "Billapura / Sarjapur-Attibele Road",
+    "locationOk": true
+   },
+   "notes": "Acreage 16, 17 or 30 and units 213-591 depending on portal/phase; units left null.",
+   "sources": [
+    "https://www.roofandfloor.com/bengaluru/project/jrc-palladio-in-sarjapur/2241",
+    "https://housiey.com/projects/jrc-palladio-phase-ii",
+    "https://www.homznspace.com/jrc-palladio-villas-sarjapur-attibele-road-bangalore/"
+   ]
+  },
+  {
+   "name": "42 Queens Square",
+   "developer": "42 Estates",
+   "locality": "Sarjapur-Attibele Road, Sarjapur 562125",
+   "type": "villas",
+   "acres": 6,
+   "units": 81,
+   "configurations": "3, 4 and 5 BHK villas",
+   "sizes": "2,000-3,350",
+   "status": "completed",
+   "year": null,
+   "highlights": [],
+   "confidence": "medium",
+   "sheet": {
+    "entry": "42 Queens Square - Sarjapur-Attibele Road",
+    "location": "Sarjapur-Attibele Road",
+    "locationOk": true
+   },
+   "notes": "Roof&Floor and Housing agree on 6 acres/81 units; Settlin says 5 acres, Dwello 26 units. Status inferred from listed possession (2021) and resale listings.",
+   "sources": [
+    "https://www.roofandfloor.com/bengaluru/project/42-queens-square-in-sarjapur/2999",
+    "https://housing.com/in/buy/projects/page/118371-42-queens-square-by-42-estates-in-sarjapur"
+   ]
+  },
+  {
+   "name": "Skylite Vesta",
+   "developer": "Skylite Constructions",
+   "locality": "Sarjapur-Bagalur Road",
+   "type": "villas",
+   "acres": 18,
+   "units": 300,
+   "configurations": "3 and 4 BHK villas",
+   "sizes": "1,607-2,586",
+   "status": "completed",
+   "year": 2018,
+   "highlights": [],
+   "confidence": "low",
+   "sheet": {
+    "entry": "Skylite Vesta Villas & Urban Serenity - Thindlu / Sarjapur-Bagalur Road",
+    "location": "Thindlu / Sarjapur-Bagalur Road",
+    "locationOk": true
+   },
+   "notes": "One listing gives 294 units; completion year from portal possession date (Dec 2018).",
+   "sources": []
+  },
+  {
+   "name": "Urban Serenity",
+   "developer": "Inner Urban Infraestate",
+   "locality": "Off Bagalur-Sarjapur Road",
+   "type": "villas",
+   "acres": 10.5,
+   "units": 152,
+   "configurations": "3 and 4 BHK villas (G+2)",
+   "sizes": null,
+   "status": "completed",
+   "year": 2021,
+   "highlights": [
+    "RERA PRM/KA/RERA/1251/308/PR/171102/001592"
+   ],
+   "confidence": "medium",
+   "sheet": {
+    "entry": "Skylite Vesta Villas & Urban Serenity - Thindlu / Sarjapur-Bagalur Road",
+    "location": "Thindlu / Sarjapur-Bagalur Road",
+    "locationOk": true
+   },
+   "notes": "RERA record shows completed 30 Jun 2021 per Aurum; one portal still shows Dec 2025.",
+   "sources": []
+  },
+  {
+   "name": "Bhavisha Casa Life",
+   "developer": "Bhavisha Homes (Bhavisha Properties)",
+   "locality": "Volagerekallahalli, about 2.5 km from Sarjapur Road",
+   "type": "villas",
+   "acres": null,
+   "units": 54,
+   "configurations": null,
+   "sizes": "1,700-4,000",
+   "status": null,
+   "year": null,
+   "highlights": [
+    "Listed as villas by JLL Homes; Squareyards describes 54 residential plots"
+   ],
+   "confidence": "low",
+   "sheet": {
+    "entry": "Casa Life by Bhavisha Homes - Volagerekallahalli",
+    "location": "Volagerekallahalli",
+    "locationOk": true
+   },
+   "notes": "Acreage 3.27 vs 1.59; type villa vs plots unclear; acreage left null.",
+   "sources": [
+    "https://www.squareyards.com/bangalore-residential-property/bhavisha-casa-life/247224/project",
+    "https://www.jllhomes.co.in/villas-new/bengaluru/casa-life-by-bhavisha-homes",
+    "https://houssed.com/bangalore/bhavisha-properties/bhavisha-casalife-153174"
+   ]
+  },
+  {
+   "name": "Confident Oxygen",
+   "developer": "Confident Group",
+   "locality": "Dommasandra, Sarjapur Road",
+   "type": "apartments",
+   "acres": 3,
+   "units": 250,
+   "configurations": null,
+   "sizes": "927-1,114",
+   "status": null,
+   "year": null,
+   "highlights": [],
+   "confidence": "low",
+   "sheet": {
+    "entry": "Confident Oxygen & Confident Bellatrix - Sarjapur Town",
+    "location": "Sarjapur Town",
+    "locationOk": false
+   },
+   "notes": "Acreage 2.77 or 3 acres; sizes differ slightly by portal.",
+   "sources": []
+  },
+  {
+   "name": "Confident Bellatrix",
+   "developer": "Confident Group",
+   "locality": "Thyavakanahalli, Sarjapur area",
+   "type": "apartments",
+   "acres": null,
+   "units": null,
+   "configurations": null,
+   "sizes": null,
+   "status": null,
+   "year": null,
+   "highlights": [],
+   "confidence": "low",
+   "sheet": {
+    "entry": "Confident Oxygen & Confident Bellatrix - Sarjapur Town",
+    "location": "Sarjapur Town",
+    "locationOk": false
+   },
+   "notes": "Phase I 102 units/6 acres; Phase II 50 units/4.9 acres; Phase III 62 units/3.3 acres; older combined listing 194 units/18 acres.",
+   "sources": []
+  },
+  {
+   "name": "Geown Oasis",
+   "developer": "Geown Properties",
+   "locality": "Volagerekallahalli (V. Kallahalli) / off Sarjapur Road",
+   "type": "villas",
+   "acres": 15,
+   "units": null,
+   "configurations": "3 and 4 BHK villas",
+   "sizes": "1,880-3,214",
+   "status": null,
+   "year": null,
+   "highlights": [],
+   "confidence": "low",
+   "sheet": {
+    "entry": "Geown Oasis - Sarjapur Town",
+    "location": "Sarjapur Town",
+    "locationOk": false
+   },
+   "notes": "Housing.com places it at V. Kallahalli. Whole-project units 117-268 across portals; Phase 2 about 6 acres/91-92 units; Phase 3 about 6 acres/91 units.",
+   "sources": [
+    "https://housing.com/in/buy/projects/page/893-geown-oasis-by-geown-properties-in-v-kallahalli",
+    "https://www.roofandfloor.com/bengaluru/project/geown-oasis-phase-2-in-off-sarjapur-road/2160",
+    "https://www.roofandfloor.com/bengaluru/project/geown-oasis-phase-3-in-off-sarjapur-road/3244"
+   ]
+  }
+ ],
+ "sarjapur": {
+  "asOf": "2026",
+  "facts": [
+   {
+    "label": "Metro",
+    "value": "Phase 3A (Hebbal to Sarjapur Road) is planned, with opening now expected around 2033",
+    "source": "Deccan Herald, February 2026"
+   },
+   {
+    "label": "STRR, Dobbaspet to Hoskote",
+    "value": "Open since March 2024",
+    "source": "Housing.com News, March 2024"
+   },
+   {
+    "label": "STRR, Hoskote to the Tamil Nadu border",
+    "value": "Nearly complete; a phased opening is expected from December 2026",
+    "source": "Oneindia, 2026"
+   },
+   {
+    "label": "Peripheral Ring Road",
+    "value": "Renamed the Bengaluru Business Corridor; reported to be moving into construction, about three years to complete",
+    "source": "Construction World, 2026"
+   }
+  ],
+  "prices": [
+   {
+    "label": "Residential plots, Sarjapur",
+    "value": "about ₹7,700 per sq ft",
+    "source": "Housing.com, 2026"
+   },
+   {
+    "label": "All property, Sarjapur-Attibele Road",
+    "value": "about ₹6,300 per sq ft",
+    "source": "Square Yards, March 2026"
+   },
+   {
+    "label": "All property, Sarjapur Road",
+    "value": "about ₹12,192 per sq ft",
+    "source": "Square Yards, March 2026"
+   }
+  ]
+ },
+ "dropped": [
+  {
+   "entry": "Rainbow Drive - Kaikondrahalli / Doddakanelli border",
+   "why": "exists: unclear",
+   "locality": "Off Sarjapur Road, Junnasandra/Halanayakanahalli area per portals"
+  },
+  {
+   "entry": "Prestige Ferns Galaxy - Ambalipura, Bellandur gate",
+   "why": "exists: unclear",
+   "locality": "Bellandur (per one portal)"
+  },
+  {
+   "entry": "Mana Jardin / Mana Foliage / Mana Cresta",
+   "part": "Mana Jardin Neo (listed as 'Mana Jardin' on some sites; an older 'Mana Jardin' with 150 units, 2 and 3 BHK, is also listed with no acreage)",
+   "why": "exists: unclear",
+   "locality": "Hadosiddapura, Kodathi, off Sarjapur Road (near Wipro SEZ); some portals say Chikkakannalli"
+  },
+  {
+   "entry": "Mana Jardin / Mana Foliage / Mana Cresta",
+   "part": "Mana Foliage",
+   "why": "exists: unclear",
+   "locality": "unconfirmed; listed on Sarjapur Road portals"
+  },
+  {
+   "entry": "Sumadhura Acropolis - Gunjur",
+   "why": "exists: unclear",
+   "locality": "Not found in Bengaluru. Sumadhura projects found in Gunjur: Tea & Twilight (Siddapura village), Solace"
+  },
+  {
+   "entry": "Purva Park Hill / Sumadhura Eden Garden - Eastern Sarjapur stretch",
+   "part": "Purva Park Hill",
+   "why": "outside the Sarjapur Road area",
+   "locality": "Kanakapura Road, Bengaluru"
+  },
+  {
+   "entry": "Purva Park Hill / Sumadhura Eden Garden - Eastern Sarjapur stretch",
+   "part": "Sumadhura Eden Garden",
+   "why": "outside the Sarjapur Road area",
+   "locality": "Whitefield (Hope Farm / Kannamangala area)"
+  }
+ ]
+}

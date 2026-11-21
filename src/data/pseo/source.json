@@ -1,0 +1,1914 @@
+{
+  "project": "Mount Quintaa",
+  "website": "mountquintaa.com",
+  "purpose": "Source data for programmatic SEO (pSEO) page generation",
+  "generated_on": "2026-11-21",
+  "sources": {
+    "meta_titles": {
+      "file_name": "Mount_Quintaa_Intent_Meta_Titles.xlsx",
+      "sheets": {
+        "meta_titles": {
+          "sheet_name": "Meta Titles",
+          "columns": [
+            "#",
+            "Intent",
+            "Meta Title",
+            "Target Keyword"
+          ],
+          "row_count": 22,
+          "rows": [
+            {
+              "column_1": 1,
+              "intent": "Property investment",
+              "meta_title": "Farm Plots Near Bangalore for Investment | Rs 499/sq ft",
+              "target_keyword": "farm plots near Bangalore for investment"
+            },
+            {
+              "column_1": 2,
+              "intent": "Property investment",
+              "meta_title": "Farmland Investment Near Bangalore | Mount Quintaa",
+              "target_keyword": "farmland investment near Bangalore"
+            },
+            {
+              "column_1": 3,
+              "intent": "Property investment",
+              "meta_title": "Farmland Near Bangalore Under 50 Lakhs | Mount Quintaa",
+              "target_keyword": "farmland near Bangalore under 50 lakhs"
+            },
+            {
+              "column_1": 4,
+              "intent": "Property investment",
+              "meta_title": "Buy Farmland Near Hosur | 10,000 sq ft Plots at Rs 499",
+              "target_keyword": "buy farmland near Hosur"
+            },
+            {
+              "column_1": 5,
+              "intent": "Property investment",
+              "meta_title": "Pre-Launch Farm Plots Near Bangalore | Only 33 Plots",
+              "target_keyword": "pre-launch farm plots near Bangalore"
+            },
+            {
+              "column_1": 6,
+              "intent": "Property investment",
+              "meta_title": "Shoolagiri Farm Plots for Sale | Direct From Developer",
+              "target_keyword": "farm plots for sale Shoolagiri"
+            },
+            {
+              "column_1": 7,
+              "intent": "Property investment",
+              "meta_title": "Agricultural Land for Sale Near Bangalore | Mount Quintaa",
+              "target_keyword": "agricultural land for sale near Bangalore"
+            },
+            {
+              "column_1": 8,
+              "intent": "Property investment",
+              "meta_title": "Low Budget Farm Land Near Hosur | Pre-Launch Price",
+              "target_keyword": "low budget farm land near Hosur"
+            },
+            {
+              "column_1": 9,
+              "intent": "Weekend homes",
+              "meta_title": "Weekend Home Plots Near Bangalore | Mount Quintaa",
+              "target_keyword": "weekend home plots near Bangalore"
+            },
+            {
+              "column_1": 10,
+              "intent": "Weekend homes",
+              "meta_title": "Weekend Farmhouse Plots Near Bangalore | 1 Hr Drive",
+              "target_keyword": "weekend farmhouse plots near Bangalore"
+            },
+            {
+              "column_1": 11,
+              "intent": "Weekend homes",
+              "meta_title": "Farmhouse Plots for Sale Near Bangalore | Gated Estate",
+              "target_keyword": "farmhouse plots for sale near Bangalore"
+            },
+            {
+              "column_1": 12,
+              "intent": "Weekend homes",
+              "meta_title": "Farm Villa Plots in a Gated Community Near Bangalore",
+              "target_keyword": "farm villa plots near Bangalore"
+            },
+            {
+              "column_1": 13,
+              "intent": "Weekend homes",
+              "meta_title": "Build Your Weekend Home Near Hosur | 10,000 sq ft Plots",
+              "target_keyword": "weekend home near Hosur"
+            },
+            {
+              "column_1": 14,
+              "intent": "Weekend homes",
+              "meta_title": "Second Home Plots Near Bangalore | Shoolagiri, Hosur",
+              "target_keyword": "second home near Bangalore"
+            },
+            {
+              "column_1": 15,
+              "intent": "Weekend homes",
+              "meta_title": "Holiday Home Plots Near Bangalore | Mount Quintaa",
+              "target_keyword": "holiday home plots near Bangalore"
+            },
+            {
+              "column_1": 16,
+              "intent": "Villa rental / Airbnb",
+              "meta_title": "Villa Plots Near Bangalore for Rental Income | MQ",
+              "target_keyword": "villa plots for rental income"
+            },
+            {
+              "column_1": 17,
+              "intent": "Villa rental / Airbnb",
+              "meta_title": "Build an Airbnb Villa Near Bangalore | Mount Quintaa",
+              "target_keyword": "Airbnb villa near Bangalore"
+            },
+            {
+              "column_1": 18,
+              "intent": "Villa rental / Airbnb",
+              "meta_title": "Farmhouse Plots for Airbnb Near Bangalore | Shoolagiri",
+              "target_keyword": "farmhouse for Airbnb near Bangalore"
+            },
+            {
+              "column_1": 19,
+              "intent": "Villa rental / Airbnb",
+              "meta_title": "Farm Stay Plots Near Bangalore | Optional Rental Setup",
+              "target_keyword": "farm stay plots near Bangalore"
+            },
+            {
+              "column_1": 20,
+              "intent": "Villa rental / Airbnb",
+              "meta_title": "Holiday Villa Plots Near Hosur With Rental Management",
+              "target_keyword": "holiday villa plots Hosur"
+            },
+            {
+              "column_1": 21,
+              "intent": "Villa rental / Airbnb",
+              "meta_title": "Homestay Business Plots Near Bangalore | Mount Quintaa",
+              "target_keyword": "homestay business plots near Bangalore"
+            },
+            {
+              "column_1": 22,
+              "intent": "Villa rental / Airbnb",
+              "meta_title": "Rental Villa Plots Near Bangalore | MQ Hospitality",
+              "target_keyword": "rental villa plots near Bangalore"
+            }
+          ]
+        }
+      }
+    },
+    "area_research": {
+      "file_name": "mq.xlsx",
+      "sheets": {
+        "area_profiles": {
+          "sheet_name": "Area Profiles",
+          "columns": [
+            "Attribute",
+            "Whitefield (East)",
+            "Electronic City (South)",
+            "Attibele ('ata valley', reading 1)",
+            "Hebbal / Manyata (reading 2)"
+          ],
+          "row_count": 12,
+          "rows": [
+            {
+              "attribute": "Main pin codes",
+              "whitefield_east": "560066 Whitefield, 560048 Hoodi/ITPL, 560067 Kadugodi, 560087 Varthur, 560037 Marathahalli/Brookefield",
+              "electronic_city_south": "560100 Electronic City (Ph 1 & 2), 560068 Hosa Road/Bommanahalli, 560099 Bommasandra/Hebbagodi",
+              "attibele_ata_valley_reading_1": "562107 Attibele (also Chandapura/Hebbagodi 560099 nearby)",
+              "hebbal_manyata_reading_2": "560024 Hebbal, 560045 Nagavara/Manyata, 560077 Thanisandra, 560043 Hennur, 560064 Yelahanka/Jakkur"
+            },
+            {
+              "attribute": "Buyer profile (qualitative)",
+              "whitefield_east": "Senior IT/MNC staff, SAP/Oracle/Infosys/GE/IBM, high income, many out-of-state families, large gated communities. Already own 1 flat; looking for 2nd asset / lifestyle.",
+              "electronic_city_south": "IT/ITeS + biotech (Infosys, Wipro, TCS, HCL, Tech Mahindra, Biocon). Mid to upper-mid income, 2+ lakh workforce, mixed renters and first-home owners. Most price-sensitive of the 3.",
+              "attibele_ata_valley_reading_1": "Mix of local landowners, industrial (Attibele/Bommasandra/Hosur SIPCOT) managers, and IT buyers moving out from E-City/Sarjapur. Strong plot/land-buying habit.",
+              "hebbal_manyata_reading_2": "Manyata (IBM, Cognizant, Accenture, Cisco, Intel), Kirloskar BP, Karle Town Centre. High income, premium flats. Weekend getaways skew north (Nandi Hills, Devanahalli)."
+            },
+            {
+              "attribute": "Flat price level (2026)",
+              "whitefield_east": "~Rs 15,000/sq ft average (Greater Whitefield)",
+              "electronic_city_south": "~Rs 7,400/sq ft avg; resale Rs 5,500-6,500; new premium Rs 10,500-12,500",
+              "attibele_ata_valley_reading_1": "Apartments Rs 10,000-12,500/sq ft (one source also says 7,500-10,000); plots Rs 5,500-7,500/sq ft",
+              "hebbal_manyata_reading_2": "Hebbal ~Rs 10,257 avg (premium 13,000-18,000); around Manyata Rs 11,350-21,000"
+            },
+            {
+              "attribute": "Plot price level",
+              "whitefield_east": "Not found for core Whitefield (very high); outer Hoskote side cheaper",
+              "electronic_city_south": "Plots Rs 4,000-6,650/sq ft",
+              "attibele_ata_valley_reading_1": "Plots Rs 5,500-7,500/sq ft",
+              "hebbal_manyata_reading_2": "North plots vary; no clean source"
+            },
+            {
+              "attribute": "Price growth signal",
+              "whitefield_east": "Upward cycle; metro-led gains (Purple Line to Whitefield completed)",
+              "electronic_city_south": "+36% in 12 months, +51% in 5 yrs (metro Yellow Line since Aug 2025)",
+              "attibele_ata_valley_reading_1": "Sarjapur-Attibele corridor +71% (Rs 4,568 -> 7,800/sq ft, 2022-2025, Anarock)",
+              "hebbal_manyata_reading_2": "+12.4% in 12 months (Hebbal)"
+            },
+            {
+              "attribute": "Rental yield",
+              "whitefield_east": "3-4.5%",
+              "electronic_city_south": "4.5-5.2%",
+              "attibele_ata_valley_reading_1": "3-4%",
+              "hebbal_manyata_reading_2": "3-3.8%"
+            },
+            {
+              "attribute": "Metro",
+              "whitefield_east": "Purple Line to Whitefield (Kadugodi) operational",
+              "electronic_city_south": "Yellow Line (RV Road-Bommasandra) since Aug 2025; E-City, Konappana Agrahara, Huskur Rd stations",
+              "attibele_ata_valley_reading_1": "Nearest metro Bommasandra (~12 km). Yellow Line extension Bommasandra-Attibele ~10.5 km, 9 stations, at DPR stage",
+              "hebbal_manyata_reading_2": "Hebbal station (Blue Line) under construction; Hebbal-airport target Sep 2027, KR Puram-Hebbal Mar 2028"
+            },
+            {
+              "attribute": "Est. road distance to Shoolagiri",
+              "whitefield_east": "~70-80 km",
+              "electronic_city_south": "~45-50 km",
+              "attibele_ata_valley_reading_1": "~30-35 km",
+              "hebbal_manyata_reading_2": "~80-90 km"
+            },
+            {
+              "attribute": "Est. drive time (Sat morning)",
+              "whitefield_east": "1 h 40 m - 2 h today; ~1 h 20 - 1 h 30 via STRR once open",
+              "electronic_city_south": "50 - 70 min via elevated expressway + NH44",
+              "attibele_ata_valley_reading_1": "35 - 45 min via NH44",
+              "hebbal_manyata_reading_2": "2 - 2 h 30 via ORR + Silk Board; ~1 h 45 via Hoskote + STRR once open"
+            },
+            {
+              "attribute": "Fit for MQ (1-5)",
+              "whitefield_east": "4 (high income, distance is the objection)",
+              "electronic_city_south": "5 (closest large IT base, price-sensitive -> Rs 499 hook)",
+              "attibele_ata_valley_reading_1": "5 (closest; land-buying habit; Hosur growth story)",
+              "hebbal_manyata_reading_2": "2 (northern alternatives are closer)"
+            },
+            {
+              "attribute": "Main message angle",
+              "whitefield_east": "'Your weekend home, 90 min from ITPL via STRR' + price of a Whitefield flat vs a plot",
+              "electronic_city_south": "'Under an hour from Infosys E-City' + a plot for the price of a 2BHK resale flat",
+              "attibele_ata_valley_reading_1": "'30 minutes from Attibele, in TN's Hosur growth belt' + plot vs Attibele plot price/sq ft (Rs 5,500+ vs Rs 499)",
+              "hebbal_manyata_reading_2": "'Hebbal to Hosur side via STRR' only; lead with a calmer, less crowded alternative to Nandi Hills weekend traffic"
+            },
+            {
+              "attribute": "Main objection to answer on page",
+              "whitefield_east": "Distance / traffic; TN land rules for out-of-state buyers",
+              "electronic_city_south": "Is it real / built? Hidden costs; loan",
+              "attibele_ata_valley_reading_1": "Why TN not Karnataka; title checks (patta/EC)",
+              "hebbal_manyata_reading_2": "Why go south when north has farmland"
+            }
+          ],
+          "by_area": [
+            {
+              "area": "Whitefield (East)",
+              "main_pin_codes": "560066 Whitefield, 560048 Hoodi/ITPL, 560067 Kadugodi, 560087 Varthur, 560037 Marathahalli/Brookefield",
+              "buyer_profile_qualitative": "Senior IT/MNC staff, SAP/Oracle/Infosys/GE/IBM, high income, many out-of-state families, large gated communities. Already own 1 flat; looking for 2nd asset / lifestyle.",
+              "flat_price_level_2026": "~Rs 15,000/sq ft average (Greater Whitefield)",
+              "plot_price_level": "Not found for core Whitefield (very high); outer Hoskote side cheaper",
+              "price_growth_signal": "Upward cycle; metro-led gains (Purple Line to Whitefield completed)",
+              "rental_yield": "3-4.5%",
+              "metro": "Purple Line to Whitefield (Kadugodi) operational",
+              "est_road_distance_to_shoolagiri": "~70-80 km",
+              "est_drive_time_sat_morning": "1 h 40 m - 2 h today; ~1 h 20 - 1 h 30 via STRR once open",
+              "fit_for_mq_1_5": "4 (high income, distance is the objection)",
+              "main_message_angle": "'Your weekend home, 90 min from ITPL via STRR' + price of a Whitefield flat vs a plot",
+              "main_objection_to_answer_on_page": "Distance / traffic; TN land rules for out-of-state buyers"
+            },
+            {
+              "area": "Electronic City (South)",
+              "main_pin_codes": "560100 Electronic City (Ph 1 & 2), 560068 Hosa Road/Bommanahalli, 560099 Bommasandra/Hebbagodi",
+              "buyer_profile_qualitative": "IT/ITeS + biotech (Infosys, Wipro, TCS, HCL, Tech Mahindra, Biocon). Mid to upper-mid income, 2+ lakh workforce, mixed renters and first-home owners. Most price-sensitive of the 3.",
+              "flat_price_level_2026": "~Rs 7,400/sq ft avg; resale Rs 5,500-6,500; new premium Rs 10,500-12,500",
+              "plot_price_level": "Plots Rs 4,000-6,650/sq ft",
+              "price_growth_signal": "+36% in 12 months, +51% in 5 yrs (metro Yellow Line since Aug 2025)",
+              "rental_yield": "4.5-5.2%",
+              "metro": "Yellow Line (RV Road-Bommasandra) since Aug 2025; E-City, Konappana Agrahara, Huskur Rd stations",
+              "est_road_distance_to_shoolagiri": "~45-50 km",
+              "est_drive_time_sat_morning": "50 - 70 min via elevated expressway + NH44",
+              "fit_for_mq_1_5": "5 (closest large IT base, price-sensitive -> Rs 499 hook)",
+              "main_message_angle": "'Under an hour from Infosys E-City' + a plot for the price of a 2BHK resale flat",
+              "main_objection_to_answer_on_page": "Is it real / built? Hidden costs; loan"
+            },
+            {
+              "area": "Attibele ('ata valley', reading 1)",
+              "main_pin_codes": "562107 Attibele (also Chandapura/Hebbagodi 560099 nearby)",
+              "buyer_profile_qualitative": "Mix of local landowners, industrial (Attibele/Bommasandra/Hosur SIPCOT) managers, and IT buyers moving out from E-City/Sarjapur. Strong plot/land-buying habit.",
+              "flat_price_level_2026": "Apartments Rs 10,000-12,500/sq ft (one source also says 7,500-10,000); plots Rs 5,500-7,500/sq ft",
+              "plot_price_level": "Plots Rs 5,500-7,500/sq ft",
+              "price_growth_signal": "Sarjapur-Attibele corridor +71% (Rs 4,568 -> 7,800/sq ft, 2022-2025, Anarock)",
+              "rental_yield": "3-4%",
+              "metro": "Nearest metro Bommasandra (~12 km). Yellow Line extension Bommasandra-Attibele ~10.5 km, 9 stations, at DPR stage",
+              "est_road_distance_to_shoolagiri": "~30-35 km",
+              "est_drive_time_sat_morning": "35 - 45 min via NH44",
+              "fit_for_mq_1_5": "5 (closest; land-buying habit; Hosur growth story)",
+              "main_message_angle": "'30 minutes from Attibele, in TN's Hosur growth belt' + plot vs Attibele plot price/sq ft (Rs 5,500+ vs Rs 499)",
+              "main_objection_to_answer_on_page": "Why TN not Karnataka; title checks (patta/EC)"
+            },
+            {
+              "area": "Hebbal / Manyata (reading 2)",
+              "main_pin_codes": "560024 Hebbal, 560045 Nagavara/Manyata, 560077 Thanisandra, 560043 Hennur, 560064 Yelahanka/Jakkur",
+              "buyer_profile_qualitative": "Manyata (IBM, Cognizant, Accenture, Cisco, Intel), Kirloskar BP, Karle Town Centre. High income, premium flats. Weekend getaways skew north (Nandi Hills, Devanahalli).",
+              "flat_price_level_2026": "Hebbal ~Rs 10,257 avg (premium 13,000-18,000); around Manyata Rs 11,350-21,000",
+              "plot_price_level": "North plots vary; no clean source",
+              "price_growth_signal": "+12.4% in 12 months (Hebbal)",
+              "rental_yield": "3-3.8%",
+              "metro": "Hebbal station (Blue Line) under construction; Hebbal-airport target Sep 2027, KR Puram-Hebbal Mar 2028",
+              "est_road_distance_to_shoolagiri": "~80-90 km",
+              "est_drive_time_sat_morning": "2 - 2 h 30 via ORR + Silk Board; ~1 h 45 via Hoskote + STRR once open",
+              "fit_for_mq_1_5": "2 (northern alternatives are closer)",
+              "main_message_angle": "'Hebbal to Hosur side via STRR' only; lead with a calmer, less crowded alternative to Nandi Hills weekend traffic",
+              "main_objection_to_answer_on_page": "Why go south when north has farmland"
+            }
+          ]
+        },
+        "sub_localities_and_pins": {
+          "sheet_name": "Sub-localities and Pins",
+          "columns": [
+            "Sub-locality",
+            "Key landmarks / anchors"
+          ],
+          "row_count": 22,
+          "rows": [
+            {
+              "sub_locality": "Whitefield (core)",
+              "key_landmarks_anchors": "ITPB/ITPL, Phoenix Marketcity area, Forum Shantiniketan, Whitefield metro"
+            },
+            {
+              "sub_locality": "Hoodi / ITPL",
+              "key_landmarks_anchors": "ITPL, Hoodi metro, Brigade Tech Park"
+            },
+            {
+              "sub_locality": "Kadugodi",
+              "key_landmarks_anchors": "Whitefield (Kadugodi) metro terminal, Sathya Sai hospital"
+            },
+            {
+              "sub_locality": "Varthur",
+              "key_landmarks_anchors": "Varthur lake, Prestige Lakeside Habitat"
+            },
+            {
+              "sub_locality": "Marathahalli / Brookefield",
+              "key_landmarks_anchors": "ORR, EPIP Zone (SAP Labs), Brookefield mall"
+            },
+            {
+              "sub_locality": "Mahadevapura / KR Puram",
+              "key_landmarks_anchors": "RMZ / Bagmane parks, KR Puram station"
+            },
+            {
+              "sub_locality": "Hoskote",
+              "key_landmarks_anchors": "STRR junction, NH75; logistics/industrial"
+            },
+            {
+              "sub_locality": "Electronic City Phase 1",
+              "key_landmarks_anchors": "Infosys campus, Velankani Tech Park, Wipro, E-City metro"
+            },
+            {
+              "sub_locality": "Electronic City Phase 2",
+              "key_landmarks_anchors": "HCL, TCS, Tech Mahindra, Huskur Road"
+            },
+            {
+              "sub_locality": "Hosa Road / Bommanahalli",
+              "key_landmarks_anchors": "Hosur Road, Kudlu Gate"
+            },
+            {
+              "sub_locality": "Hebbagodi / Bommasandra",
+              "key_landmarks_anchors": "Biocon Park, Bommasandra metro + industrial area"
+            },
+            {
+              "sub_locality": "Chandapura",
+              "key_landmarks_anchors": "Chandapura junction, Hosur Road"
+            },
+            {
+              "sub_locality": "Begur / Hulimavu",
+              "key_landmarks_anchors": "Begur Road, Bannerghatta Road link"
+            },
+            {
+              "sub_locality": "Attibele",
+              "key_landmarks_anchors": "Attibele toll, KA-TN border, Attibele industrial area"
+            },
+            {
+              "sub_locality": "Sarjapur-Attibele Road",
+              "key_landmarks_anchors": "Sarjapur town, Dommasandra"
+            },
+            {
+              "sub_locality": "Anekal",
+              "key_landmarks_anchors": "Anekal town, STRR alignment"
+            },
+            {
+              "sub_locality": "Hosur (TN)",
+              "key_landmarks_anchors": "Hosur SIPCOT, TVS, Tata Electronics; same TN side"
+            },
+            {
+              "sub_locality": "Hebbal",
+              "key_landmarks_anchors": "Hebbal flyover, Esteem Mall, Kirloskar BP"
+            },
+            {
+              "sub_locality": "Nagavara / Manyata",
+              "key_landmarks_anchors": "Manyata Embassy Business Park, MS Ramaiah Tech Park"
+            },
+            {
+              "sub_locality": "Thanisandra",
+              "key_landmarks_anchors": "Thanisandra Main Road, RMZ Galleria area"
+            },
+            {
+              "sub_locality": "Hennur",
+              "key_landmarks_anchors": "Hennur Road, Karle Town Centre side"
+            },
+            {
+              "sub_locality": "Yelahanka / Jakkur",
+              "key_landmarks_anchors": "Jakkur aerodrome, Yelahanka New Town"
+            }
+          ]
+        },
+        "employers_and_tech_parks": {
+          "sheet_name": "Employers and Tech Parks",
+          "columns": [
+            "Tech park / employer cluster",
+            "Companies (examples)"
+          ],
+          "row_count": 13,
+          "rows": [
+            {
+              "tech_park_employer_cluster": "ITPB / ITPL (est. 1994)",
+              "companies_examples": "Oracle, TCS, Vodafone, Infosys"
+            },
+            {
+              "tech_park_employer_cluster": "EPIP Zone",
+              "companies_examples": "SAP Labs India (8,000+ staff), Oracle Financial Services, Wipro"
+            },
+            {
+              "tech_park_employer_cluster": "Brigade Tech Park, Prestige Shantiniketan, Sattva, GR Tech Park",
+              "companies_examples": "Mixed IT / ITeS"
+            },
+            {
+              "tech_park_employer_cluster": "Large campuses",
+              "companies_examples": "Infosys (285 ac per source), TCS, Wipro, IBM, GE, Dell, Capgemini, Accenture, Flipkart, Huawei"
+            },
+            {
+              "tech_park_employer_cluster": "RMZ Ecoworld, Bagmane, Prestige Tech Park (ORR)",
+              "companies_examples": "IBM, Accenture, Intel (near Sarjapur ORR)"
+            },
+            {
+              "tech_park_employer_cluster": "Infosys Phase 1 campus",
+              "companies_examples": "Infosys (80-acre campus)"
+            },
+            {
+              "tech_park_employer_cluster": "Velankani Tech Park",
+              "companies_examples": "Multi-company IT park"
+            },
+            {
+              "tech_park_employer_cluster": "E-City Phase 2",
+              "companies_examples": "HCL, TCS, Tech Mahindra, Wipro"
+            },
+            {
+              "tech_park_employer_cluster": "Biocon Park, Hebbagodi",
+              "companies_examples": "Biocon, Syngene (biotech)"
+            },
+            {
+              "tech_park_employer_cluster": "Attibele / Bommasandra / Jigani industrial areas",
+              "companies_examples": "Manufacturing, auto components"
+            },
+            {
+              "tech_park_employer_cluster": "Hosur SIPCOT 1 & 2 (TN)",
+              "companies_examples": "TVS Motor, Ashok Leyland, Titan, Tata Electronics"
+            },
+            {
+              "tech_park_employer_cluster": "Manyata Embassy Business Park",
+              "companies_examples": "IBM, Cognizant, Accenture, Cisco, Intel"
+            },
+            {
+              "tech_park_employer_cluster": "Kirloskar Business Park, Karle Town Centre, MS Ramaiah Tech Park",
+              "companies_examples": "Global firms"
+            }
+          ]
+        },
+        "search_demand_keywords": {
+          "sheet_name": "Search Demand Keywords",
+          "columns": [
+            "Keyword (candidate)"
+          ],
+          "row_count": 17,
+          "rows": [
+            {
+              "keyword_candidate": "farmland near electronic city"
+            },
+            {
+              "keyword_candidate": "farm plots near electronic city"
+            },
+            {
+              "keyword_candidate": "weekend home near electronic city"
+            },
+            {
+              "keyword_candidate": "farmland near whitefield"
+            },
+            {
+              "keyword_candidate": "farmhouse plots near whitefield"
+            },
+            {
+              "keyword_candidate": "weekend getaway homes near whitefield"
+            },
+            {
+              "keyword_candidate": "farmland near attibele / farm land in attibele"
+            },
+            {
+              "keyword_candidate": "farmland near hosur"
+            },
+            {
+              "keyword_candidate": "farmland near hebbal / farm plots north bangalore"
+            },
+            {
+              "keyword_candidate": "managed farmland near bangalore within 1 hour"
+            },
+            {
+              "keyword_candidate": "farmland near bangalore under 50 lakhs"
+            },
+            {
+              "keyword_candidate": "weekend home plots near bangalore price"
+            },
+            {
+              "keyword_candidate": "farmland near STRR / satellite ring road farmland"
+            },
+            {
+              "keyword_candidate": "farm plots on hosur road / NH44 farmland"
+            },
+            {
+              "keyword_candidate": "farmland near infosys electronic city / manyata tech park"
+            },
+            {
+              "keyword_candidate": "farmland site visit bangalore / free site visit farm plots"
+            },
+            {
+              "keyword_candidate": "farmland near me"
+            }
+          ]
+        }
+      }
+    },
+    "sarjapur_area_map": {
+      "file_name": "Sarjapur-Area_Map.xlsx",
+      "sheets": {
+        "all_locations": {
+          "sheet_name": "All Locations",
+          "columns": [
+            "Name",
+            "Sub-area / note"
+          ],
+          "row_count": 90,
+          "rows": [
+            {
+              "name": "Sarjapur Town",
+              "sub_area_note": "Old town, bus stand, market. Centre point used for all distances"
+            },
+            {
+              "name": "Sarjapur Town market and old temples",
+              "sub_area_note": "Sarjapur Town"
+            },
+            {
+              "name": "Chambenahalli",
+              "sub_area_note": "Between Sarjapur town and Dommasandra"
+            },
+            {
+              "name": "Indus International School",
+              "sub_area_note": "Billapura, near Sarjapur town"
+            },
+            {
+              "name": "The International School Bangalore (TISB)",
+              "sub_area_note": "NAFL Valley, Whitefield-Sarjapur Road, near Dommasandra"
+            },
+            {
+              "name": "Dommasandra",
+              "sub_area_note": "Dommasandra circle, Sarjapur-Varthur road"
+            },
+            {
+              "name": "Delhi Public School (DPS) East",
+              "sub_area_note": "Sulikunte, Dommasandra side"
+            },
+            {
+              "name": "Nambiar District 25 / Bellezea",
+              "sub_area_note": "Chandapura-Dommasandra Road, Muthanallur side"
+            },
+            {
+              "name": "Inventure Academy",
+              "sub_area_note": "Whitefield-Sarjapur Road"
+            },
+            {
+              "name": "Bidaraguppe",
+              "sub_area_note": "Sarjapur-Attibele road (route to Hosur)"
+            },
+            {
+              "name": "Chikkadunnasandra",
+              "sub_area_note": "Sarjapur Main Road"
+            },
+            {
+              "name": "Muthanallur",
+              "sub_area_note": "Muthanallur cross, Chandapura-Dommasandra road"
+            },
+            {
+              "name": "The Prestige City (Avalon Park, Kew Gardens, Aspen Greens villas, Fernvale etc.)",
+              "sub_area_note": "Prestige township, Sarjapur Main Road / Chikkanayakanahalli"
+            },
+            {
+              "name": "Greenwood High International School",
+              "sub_area_note": "Sarjapur Main Road, Chikkanayakanahalli side"
+            },
+            {
+              "name": "Chikkanayakanahalli",
+              "sub_area_note": "Sarjapur Main Road, The Prestige City / Mana belt"
+            },
+            {
+              "name": "Mana Jardin / Mana Foliage (built) + Mana Cresta (new)",
+              "sub_area_note": "Chikkanayakanahalli - Kodathi belt"
+            },
+            {
+              "name": "Mullur",
+              "sub_area_note": "Off Sarjapur Main Road"
+            },
+            {
+              "name": "Chikka Tirupathi (Sri Prasanna Venkataramana Swamy temple)",
+              "sub_area_note": "South-east of Sarjapur, weekend pilgrimage spot"
+            },
+            {
+              "name": "Kodathi",
+              "sub_area_note": "Sarjapur Main Road"
+            },
+            {
+              "name": "Hadosiddapura",
+              "sub_area_note": "Off Sarjapur Main Road, near Kodathi"
+            },
+            {
+              "name": "Gunjur",
+              "sub_area_note": "Varthur-Sarjapur road"
+            },
+            {
+              "name": "Sobha Altair (launched as Codename Scarlet)",
+              "sub_area_note": "Hadosiddapura / Chikkakannalli, off Sarjapur Road"
+            },
+            {
+              "name": "Oakridge International School",
+              "sub_area_note": "Sarjapur Road side"
+            },
+            {
+              "name": "Sumadhura Acropolis",
+              "sub_area_note": "Gunjur"
+            },
+            {
+              "name": "Attibele",
+              "sub_area_note": "Karnataka-TN border, route to Hosur/Shoolagiri"
+            },
+            {
+              "name": "Halanayakanahalli",
+              "sub_area_note": "Near Kodathi"
+            },
+            {
+              "name": "Attibele Industrial Area",
+              "sub_area_note": "Attibele"
+            },
+            {
+              "name": "Prestige Lakeside Habitat (apartments + villas)",
+              "sub_area_note": "Gunjur - Varthur"
+            },
+            {
+              "name": "Brigade Cornerstone Utopia",
+              "sub_area_note": "Varthur"
+            },
+            {
+              "name": "Decathlon Sarjapur Road",
+              "sub_area_note": "Sarjapur Road (Kodathi - Chikkakannalli side)"
+            },
+            {
+              "name": "Varthur",
+              "sub_area_note": "Varthur town, towards Whitefield"
+            },
+            {
+              "name": "Carmelaram",
+              "sub_area_note": "Carmelaram railway station area"
+            },
+            {
+              "name": "Carmelaram Railway Station",
+              "sub_area_note": "Carmelaram"
+            },
+            {
+              "name": "RGA Tech Park",
+              "sub_area_note": "Carmelaram, Sarjapur Road"
+            },
+            {
+              "name": "Chikkakannalli",
+              "sub_area_note": "Sarjapur Main Road, near Carmelaram"
+            },
+            {
+              "name": "Assetz 63 Degree East",
+              "sub_area_note": "Chikkakannalli"
+            },
+            {
+              "name": "Chandapura",
+              "sub_area_note": "Hosur Road, Chandapura-Dommasandra road"
+            },
+            {
+              "name": "Bommasandra",
+              "sub_area_note": "Industrial area, Hosur Road"
+            },
+            {
+              "name": "Bommasandra Industrial Area (KIADB)",
+              "sub_area_note": "Hosur Road, includes Narayana Health City"
+            },
+            {
+              "name": "Varthur Lake",
+              "sub_area_note": "Varthur"
+            },
+            {
+              "name": "Junnasandra",
+              "sub_area_note": "Near Wipro junction"
+            },
+            {
+              "name": "Narayana Health City",
+              "sub_area_note": "Bommasandra"
+            },
+            {
+              "name": "Sobha Dream Acres",
+              "sub_area_note": "Panathur - Balagere"
+            },
+            {
+              "name": "Panathur / Balagere",
+              "sub_area_note": "Panathur Road"
+            },
+            {
+              "name": "GEAR Innovative International School",
+              "sub_area_note": "Doddakannelli"
+            },
+            {
+              "name": "Sobha Insignia",
+              "sub_area_note": "Bhoganahalli, Bellandur"
+            },
+            {
+              "name": "Doddakannelli",
+              "sub_area_note": "Wipro corporate office junction"
+            },
+            {
+              "name": "Wipro Corporate Office + SEZ campus",
+              "sub_area_note": "Doddakannelli, Sarjapur Road"
+            },
+            {
+              "name": "Hebbagodi",
+              "sub_area_note": "Electronic City Phase 2 side"
+            },
+            {
+              "name": "Sobha Neopolis",
+              "sub_area_note": "Panathur Road"
+            },
+            {
+              "name": "SJR Verity",
+              "sub_area_note": "Kasavanahalli"
+            },
+            {
+              "name": "Play Arena Sarjapur Road",
+              "sub_area_note": "Kasavanahalli side, sports and gaming"
+            },
+            {
+              "name": "Kasavanahalli",
+              "sub_area_note": "Off Sarjapur Road"
+            },
+            {
+              "name": "Purva Skywood",
+              "sub_area_note": "Haralur / Sarjapur Main Road"
+            },
+            {
+              "name": "Manipal Hospital Sarjapur Road",
+              "sub_area_note": "Haralur / Doddakannelli side"
+            },
+            {
+              "name": "Embassy Tech Village",
+              "sub_area_note": "ORR, Devarabisanahalli"
+            },
+            {
+              "name": "Whitefield",
+              "sub_area_note": "Outside core, but 'Whitefield-Sarjapur Road' links them"
+            },
+            {
+              "name": "Motherhood Hospital Sarjapur Road",
+              "sub_area_note": "Sarjapur Road"
+            },
+            {
+              "name": "Prestige Ferns Galaxy",
+              "sub_area_note": "Ambalipura, Bellandur gate"
+            },
+            {
+              "name": "Shriram Chirping Woods",
+              "sub_area_note": "Haralur Road"
+            },
+            {
+              "name": "Sobha Silicon Oasis",
+              "sub_area_note": "Hosa Road"
+            },
+            {
+              "name": "Kaikondrahalli",
+              "sub_area_note": "Kaikondrahalli lake area"
+            },
+            {
+              "name": "Ambalipura",
+              "sub_area_note": "Bellandur gate side of Sarjapur Road"
+            },
+            {
+              "name": "Adarsh Palm Retreat (villas + apartments)",
+              "sub_area_note": "Devarabisanahalli, ORR Bellandur"
+            },
+            {
+              "name": "Electronic City (Infosys, Wipro, HCLTech, TCS, Biocon)",
+              "sub_area_note": "Hosur Road"
+            },
+            {
+              "name": "RMZ Ecospace",
+              "sub_area_note": "ORR, Bellandur"
+            },
+            {
+              "name": "RMZ Ecoworld",
+              "sub_area_note": "ORR, Devarabisanahalli"
+            },
+            {
+              "name": "Cessna Business Park / Prestige Tech Park",
+              "sub_area_note": "ORR, Kadubeesanahalli"
+            },
+            {
+              "name": "Electronic City Phase 1",
+              "sub_area_note": "Via Hosa Road / Hosur Road"
+            },
+            {
+              "name": "Mantri Espana",
+              "sub_area_note": "Kariyammana Agrahara, Bellandur"
+            },
+            {
+              "name": "Prestige Ferns Residency",
+              "sub_area_note": "Haralur Road"
+            },
+            {
+              "name": "Kaikondrahalli Lake",
+              "sub_area_note": "Sarjapur Road, restored lake + walking track"
+            },
+            {
+              "name": "Hosur (Tamil Nadu)",
+              "sub_area_note": "Across the border, on NH44 to Shoolagiri"
+            },
+            {
+              "name": "Bellandur",
+              "sub_area_note": "ORR tech corridor"
+            },
+            {
+              "name": "Ozone Evergreens",
+              "sub_area_note": "Haralur Road"
+            },
+            {
+              "name": "Hosur SIPCOT (TVS, Ashok Leyland, Titan and suppliers)",
+              "sub_area_note": "Hosur, Tamil Nadu"
+            },
+            {
+              "name": "Marathahalli",
+              "sub_area_note": "Edge of the catchment"
+            },
+            {
+              "name": "Centro / Bellandur retail strip",
+              "sub_area_note": "Bellandur"
+            },
+            {
+              "name": "Haralur / Harlur Road",
+              "sub_area_note": "Haralur Road, off Sarjapur Road"
+            },
+            {
+              "name": "Iblur / Ibbaluru",
+              "sub_area_note": "ORR - Sarjapur Road junction"
+            },
+            {
+              "name": "ITPL (International Tech Park)",
+              "sub_area_note": "Whitefield"
+            },
+            {
+              "name": "Bellandur Lake",
+              "sub_area_note": "Bellandur / Iblur"
+            },
+            {
+              "name": "HSR Layout",
+              "sub_area_note": "Edge of the catchment"
+            },
+            {
+              "name": "Agara",
+              "sub_area_note": "Near HSR, ORR"
+            },
+            {
+              "name": "Jigani Industrial Area",
+              "sub_area_note": "Anekal taluk"
+            },
+            {
+              "name": "Phoenix Marketcity",
+              "sub_area_note": "Whitefield Road, Mahadevapura"
+            },
+            {
+              "name": "Muthyala Maduvu (Pearl Valley) waterfall",
+              "sub_area_note": "Near Anekal"
+            },
+            {
+              "name": "Anekal",
+              "sub_area_note": "Taluk HQ"
+            },
+            {
+              "name": "Koramangala",
+              "sub_area_note": "Outside core, high income"
+            },
+            {
+              "name": "Nexus Koramangala (Forum)",
+              "sub_area_note": "Koramangala"
+            }
+          ]
+        },
+        "localities": {
+          "sheet_name": "Localities",
+          "columns": [
+            "Name",
+            "Sub-area / note"
+          ],
+          "row_count": 54,
+          "rows": [
+            {
+              "name": "Sarjapur Town",
+              "sub_area_note": "Old town, bus stand, market. Centre point used for all distances"
+            },
+            {
+              "name": "Chambenahalli",
+              "sub_area_note": "Between Sarjapur town and Dommasandra"
+            },
+            {
+              "name": "Dommasandra",
+              "sub_area_note": "Dommasandra circle, Sarjapur-Varthur road"
+            },
+            {
+              "name": "Bidaraguppe",
+              "sub_area_note": "Sarjapur-Attibele road (route to Hosur)"
+            },
+            {
+              "name": "Chikkadunnasandra",
+              "sub_area_note": "Sarjapur Main Road"
+            },
+            {
+              "name": "Muthanallur",
+              "sub_area_note": "Muthanallur cross, Chandapura-Dommasandra road"
+            },
+            {
+              "name": "Chikkanayakanahalli",
+              "sub_area_note": "Sarjapur Main Road, The Prestige City / Mana belt"
+            },
+            {
+              "name": "Mullur",
+              "sub_area_note": "Off Sarjapur Main Road"
+            },
+            {
+              "name": "Kodathi",
+              "sub_area_note": "Sarjapur Main Road"
+            },
+            {
+              "name": "Hadosiddapura",
+              "sub_area_note": "Off Sarjapur Main Road, near Kodathi"
+            },
+            {
+              "name": "Gunjur",
+              "sub_area_note": "Varthur-Sarjapur road"
+            },
+            {
+              "name": "Attibele",
+              "sub_area_note": "Karnataka-TN border, route to Hosur/Shoolagiri"
+            },
+            {
+              "name": "Halanayakanahalli",
+              "sub_area_note": "Near Kodathi"
+            },
+            {
+              "name": "Varthur",
+              "sub_area_note": "Varthur town, towards Whitefield"
+            },
+            {
+              "name": "Carmelaram",
+              "sub_area_note": "Carmelaram railway station area"
+            },
+            {
+              "name": "Chikkakannalli",
+              "sub_area_note": "Sarjapur Main Road, near Carmelaram"
+            },
+            {
+              "name": "Chandapura",
+              "sub_area_note": "Hosur Road, Chandapura-Dommasandra road"
+            },
+            {
+              "name": "Bommasandra",
+              "sub_area_note": "Industrial area, Hosur Road"
+            },
+            {
+              "name": "Junnasandra",
+              "sub_area_note": "Near Wipro junction"
+            },
+            {
+              "name": "Panathur / Balagere",
+              "sub_area_note": "Panathur Road"
+            },
+            {
+              "name": "Doddakannelli",
+              "sub_area_note": "Wipro corporate office junction"
+            },
+            {
+              "name": "Hebbagodi",
+              "sub_area_note": "Electronic City Phase 2 side"
+            },
+            {
+              "name": "Kasavanahalli",
+              "sub_area_note": "Off Sarjapur Road"
+            },
+            {
+              "name": "Whitefield",
+              "sub_area_note": "Outside core, but 'Whitefield-Sarjapur Road' links them"
+            },
+            {
+              "name": "Kaikondrahalli",
+              "sub_area_note": "Kaikondrahalli lake area"
+            },
+            {
+              "name": "Ambalipura",
+              "sub_area_note": "Bellandur gate side of Sarjapur Road"
+            },
+            {
+              "name": "Electronic City Phase 1",
+              "sub_area_note": "Via Hosa Road / Hosur Road"
+            },
+            {
+              "name": "Hosur (Tamil Nadu)",
+              "sub_area_note": "Across the border, on NH44 to Shoolagiri"
+            },
+            {
+              "name": "Bellandur",
+              "sub_area_note": "ORR tech corridor"
+            },
+            {
+              "name": "Marathahalli",
+              "sub_area_note": "Edge of the catchment"
+            },
+            {
+              "name": "Haralur / Harlur Road",
+              "sub_area_note": "Haralur Road, off Sarjapur Road"
+            },
+            {
+              "name": "Iblur / Ibbaluru",
+              "sub_area_note": "ORR - Sarjapur Road junction"
+            },
+            {
+              "name": "HSR Layout",
+              "sub_area_note": "Edge of the catchment"
+            },
+            {
+              "name": "Agara",
+              "sub_area_note": "Near HSR, ORR"
+            },
+            {
+              "name": "Anekal",
+              "sub_area_note": "Taluk HQ"
+            },
+            {
+              "name": "Koramangala",
+              "sub_area_note": "Outside core, high income"
+            },
+            {
+              "name": "Bhoganhalli",
+              "sub_area_note": null
+            },
+            {
+              "name": "Janatha Colony",
+              "sub_area_note": null
+            },
+            {
+              "name": "Kudlu",
+              "sub_area_note": null
+            },
+            {
+              "name": "Parappana Agrahara",
+              "sub_area_note": null
+            },
+            {
+              "name": "Sulikunte",
+              "sub_area_note": null
+            },
+            {
+              "name": "Gattahalli",
+              "sub_area_note": null
+            },
+            {
+              "name": "Huskur",
+              "sub_area_note": null
+            },
+            {
+              "name": "Mugalur",
+              "sub_area_note": null
+            },
+            {
+              "name": "Neriga",
+              "sub_area_note": null
+            },
+            {
+              "name": "Yamare",
+              "sub_area_note": null
+            },
+            {
+              "name": "Sompura",
+              "sub_area_note": null
+            },
+            {
+              "name": "Kada Agrahara",
+              "sub_area_note": null
+            },
+            {
+              "name": "Billapura",
+              "sub_area_note": null
+            },
+            {
+              "name": "Kugur",
+              "sub_area_note": null
+            },
+            {
+              "name": "Handenahalli",
+              "sub_area_note": null
+            },
+            {
+              "name": "Thindlu",
+              "sub_area_note": null
+            },
+            {
+              "name": "Avalahalli",
+              "sub_area_note": null
+            },
+            {
+              "name": "Bikkanahalli",
+              "sub_area_note": null
+            }
+          ]
+        },
+        "apartments": {
+          "sheet_name": "Apartments",
+          "zone_count": 4,
+          "project_count": 54,
+          "zones": [
+            {
+              "zone_number": 1,
+              "zone_name": "West Stretch: Iblur to Kasavanahalli (Start of Sarjapur Road)",
+              "areas_included": [
+                "Iblur",
+                "Ambalipura",
+                "Haralur (Sarjapur end)",
+                "Kaikondrahalli",
+                "Kasavanahalli"
+              ],
+              "apartments": [
+                {
+                  "project_name": "Springfields Apartments",
+                  "location": "Ambalipura",
+                  "source_refs": [],
+                  "original_text": "Springfields Apartments (Ambalipura)"
+                },
+                {
+                  "project_name": "Purva Whitehall",
+                  "location": "Ambalipura",
+                  "source_refs": [],
+                  "original_text": "Purva Whitehall (Ambalipura)"
+                },
+                {
+                  "project_name": "Mantri Flora",
+                  "location": "Ambalipura",
+                  "source_refs": [],
+                  "original_text": "Mantri Flora (Ambalipura)"
+                },
+                {
+                  "project_name": "Greenwood Regency",
+                  "location": "Kaikondrahalli",
+                  "source_refs": [],
+                  "original_text": "Greenwood Regency (Kaikondrahalli)"
+                },
+                {
+                  "project_name": "DSR WoodWinds",
+                  "location": "Kaikondrahalli",
+                  "source_refs": [],
+                  "original_text": "DSR WoodWinds (Kaikondrahalli)"
+                },
+                {
+                  "project_name": "SJR Verity",
+                  "location": "Kasavanahalli",
+                  "source_refs": [],
+                  "original_text": "SJR Verity (Kasavanahalli)"
+                },
+                {
+                  "project_name": "Sattva Signet",
+                  "location": "Kasavanahalli",
+                  "source_refs": [],
+                  "original_text": "Sattva Signet (Kasavanahalli)"
+                },
+                {
+                  "project_name": "Vaishnavi Orchids",
+                  "location": "Kasavanahalli",
+                  "source_refs": [],
+                  "original_text": "Vaishnavi Orchids (Kasavanahalli)"
+                },
+                {
+                  "project_name": "Bren Imperia &Bren Zahara",
+                  "location": "Haralur / Kasavanahalli",
+                  "source_refs": [],
+                  "original_text": "Bren Imperia &Bren Zahara (Haralur / Kasavanahalli)"
+                },
+                {
+                  "project_name": "SNN Raj Etternia",
+                  "location": "Haralur",
+                  "source_refs": [],
+                  "original_text": "SNN Raj Etternia (Haralur)"
+                },
+                {
+                  "project_name": "Ozone Evergreens",
+                  "location": "Haralur",
+                  "source_refs": [],
+                  "original_text": "Ozone Evergreens (Haralur)"
+                }
+              ],
+              "villas": [],
+              "forked": [
+                {
+                  "project_name": "Shilpa Dacha",
+                  "location": "Ambalipura",
+                  "source_refs": [],
+                  "original_text": "Shilpa Dacha (Ambalipura)"
+                },
+                {
+                  "project_name": "Sunny Brooks Community",
+                  "location": "Kaikondrahalli",
+                  "source_refs": [],
+                  "original_text": "Sunny Brooks Community (Kaikondrahalli)"
+                },
+                {
+                  "project_name": "Rainbow Drive",
+                  "location": "Kaikondrahalli / Doddakanelli border",
+                  "source_refs": [
+                    1,
+                    2
+                  ],
+                  "original_text": "Rainbow Drive (Kaikondrahalli / Doddakanelli border) [1, 2]"
+                }
+              ]
+            },
+            {
+              "zone_number": 2,
+              "zone_name": "Mid-Corridor: Doddakannelli, Carmelaram & Hadosiddapura",
+              "areas_included": [
+                "Doddakannelli",
+                "Janatha Colony",
+                "Chikkabellandur",
+                "Carmelaram",
+                "Hadosiddapura",
+                "Chikkakannalli"
+              ],
+              "apartments": [
+                {
+                  "project_name": "Mana Jardin / Mana Foliage / Mana Cresta",
+                  "location": "Doddakannelli",
+                  "source_refs": [],
+                  "original_text": "Mana Jardin / Mana Foliage / Mana Cresta (Doddakannelli)"
+                },
+                {
+                  "project_name": "Uber Verdant",
+                  "location": "Doddakannelli",
+                  "source_refs": [],
+                  "original_text": "Uber Verdant (Doddakannelli)"
+                },
+                {
+                  "project_name": "Astro Maison Douce",
+                  "location": "Doddakannelli",
+                  "source_refs": [],
+                  "original_text": "Astro Maison Douce (Doddakannelli)"
+                },
+                {
+                  "project_name": "Suncity Gloria",
+                  "location": "Carmelaram / Chikkabellandur",
+                  "source_refs": [],
+                  "original_text": "Suncity Gloria (Carmelaram / Chikkabellandur)"
+                },
+                {
+                  "project_name": "DSR Parkway",
+                  "location": "Carmelaram",
+                  "source_refs": [],
+                  "original_text": "DSR Parkway (Carmelaram)"
+                },
+                {
+                  "project_name": "Sobha Royal Pavilion",
+                  "location": "Hadosiddapura",
+                  "source_refs": [],
+                  "original_text": "Sobha Royal Pavilion (Hadosiddapura)"
+                },
+                {
+                  "project_name": "Godrej Park Retreat & Godrej Lakeside Orchard",
+                  "location": "Hadosiddapura / Chikkakannalli",
+                  "source_refs": [],
+                  "original_text": "Godrej Park Retreat & Godrej Lakeside Orchard (Hadosiddapura / Chikkakannalli)"
+                },
+                {
+                  "project_name": "Vaishnavi Commune",
+                  "location": "Chikkakannalli",
+                  "source_refs": [],
+                  "original_text": "Vaishnavi Commune (Chikkakannalli)"
+                },
+                {
+                  "project_name": "Sai Vandana Brundavan & Nimritha Kethana Eternal Accolade",
+                  "location": "Chikkakannalli",
+                  "source_refs": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "original_text": "Sai Vandana Brundavan & Nimritha Kethana Eternal Accolade (Chikkakannalli) [1, 2, 3, 4, 5]"
+                }
+              ],
+              "villas": [
+                {
+                  "project_name": "Gran Carmen",
+                  "location": "Chikkabellandur / Mullur",
+                  "source_refs": [],
+                  "original_text": "Gran Carmen (Chikkabellandur / Mullur)"
+                },
+                {
+                  "project_name": "Sunshine Signature Villas",
+                  "location": "Carmelaram / Janatha Colony",
+                  "source_refs": [],
+                  "original_text": "Sunshine Signature Villas (Carmelaram / Janatha Colony)"
+                },
+                {
+                  "project_name": "JR Greenwich",
+                  "location": "Hadosiddapura / Kodathi",
+                  "source_refs": [],
+                  "original_text": "JR Greenwich (Hadosiddapura / Kodathi)"
+                },
+                {
+                  "project_name": "Villas at Vaswani Walnut Creek",
+                  "location": "Chikkanayakanahalli / Doddakannelli",
+                  "source_refs": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "original_text": "Villas at Vaswani Walnut Creek (Chikkanayakanahalli / Doddakannelli) [1, 2, 3, 4]"
+                }
+              ]
+            },
+            {
+              "zone_number": 3,
+              "zone_name": "Dommasandra, Kodathi & Off-Sarjapur Belt",
+              "areas_included": [
+                "Kodathi",
+                "Sulikunte",
+                "Mullur",
+                "Chikkanayakanahalli",
+                "Halanayakanahalli",
+                "Gattahalli",
+                "Muthanallur",
+                "Huskur",
+                "Dommasandra"
+              ],
+              "apartments": [
+                {
+                  "project_name": "Assetz 63 Degree East",
+                  "location": "Kodathi",
+                  "source_refs": [],
+                  "original_text": "Assetz 63 Degree East (Kodathi)"
+                },
+                {
+                  "project_name": "Birla Evara",
+                  "location": "Kodathi",
+                  "source_refs": [],
+                  "original_text": "Birla Evara (Kodathi)"
+                },
+                {
+                  "project_name": "Mana Dale",
+                  "location": "Kodathi",
+                  "source_refs": [],
+                  "original_text": "Mana Dale (Kodathi)"
+                },
+                {
+                  "project_name": "Lodha Elanza / Lodha Haven",
+                  "location": "Hadosiddapura / Kodathi",
+                  "source_refs": [],
+                  "original_text": "Lodha Elanza / Lodha Haven (Hadosiddapura / Kodathi)"
+                },
+                {
+                  "project_name": "Abhee Celestial City",
+                  "location": "Sulikunte / Dommasandra",
+                  "source_refs": [],
+                  "original_text": "Abhee Celestial City (Sulikunte / Dommasandra)"
+                },
+                {
+                  "project_name": "Sobha Altair",
+                  "location": "Sarjapur Main Road",
+                  "source_refs": [],
+                  "original_text": "Sobha Altair (Sarjapur Main Road)"
+                }
+              ],
+              "villas": [
+                {
+                  "project_name": "Adarsh Sanctuary",
+                  "location": "Kodathi / Avalahalli",
+                  "source_refs": [],
+                  "original_text": "Adarsh Sanctuary (Kodathi / Avalahalli)"
+                },
+                {
+                  "project_name": "NVT Whispering Hues & NVT A Wonderful World",
+                  "location": "Dommasandra / Sulikunte",
+                  "source_refs": [],
+                  "original_text": "NVT Whispering Hues & NVT A Wonderful World (Dommasandra / Sulikunte)"
+                },
+                {
+                  "project_name": "Nambiar Ellegenza",
+                  "location": "Muthanallur Cross",
+                  "source_refs": [],
+                  "original_text": "Nambiar Ellegenza (Muthanallur Cross)"
+                },
+                {
+                  "project_name": "42 Mark One & 42 Marquis",
+                  "location": "Muthanallur",
+                  "source_refs": [],
+                  "original_text": "42 Mark One & 42 Marquis (Muthanallur)"
+                },
+                {
+                  "project_name": "Grand La Palazzo",
+                  "location": "Muthanallur",
+                  "source_refs": [],
+                  "original_text": "Grand La Palazzo (Muthanallur)"
+                },
+                {
+                  "project_name": "New Dawn Villas",
+                  "location": "Gattahalli",
+                  "source_refs": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "original_text": "New Dawn Villas (Gattahalli) [1, 2, 3, 4]"
+                }
+              ]
+            },
+            {
+              "zone_number": 4,
+              "zone_name": "Eastern Expansion & Sarjapur Town Belt",
+              "areas_included": [
+                "Yamare",
+                "Sompura",
+                "Kada Agrahara",
+                "Chambenahalli",
+                "Bidaraguppe",
+                "Chikkadunnasandra",
+                "Volagerekallahalli",
+                "Ittangur",
+                "Billapura",
+                "Kugur",
+                "Thindlu",
+                "Handenahalli",
+                "Sarjapur Town"
+              ],
+              "apartments": [
+                {
+                  "project_name": "The Prestige City – Includes Avalon Park, Eden Park, Meridian Park, and Garden Breeze",
+                  "location": "Yamare",
+                  "source_refs": [],
+                  "original_text": "The Prestige City – Includes Avalon Park, Eden Park, Meridian Park, and Garden Breeze (Yamare)"
+                },
+                {
+                  "project_name": "Arbor by Modern Spaaces / Engrace by Modern Spaaces",
+                  "location": "Sompura / Kada Agrahara",
+                  "source_refs": [],
+                  "original_text": "Arbor by Modern Spaaces / Engrace by Modern Spaaces (Sompura / Kada Agrahara)"
+                },
+                {
+                  "project_name": "Brigade Sanctuary",
+                  "location": "Dommasandra / Sompura stretch",
+                  "source_refs": [],
+                  "original_text": "Brigade Sanctuary (Dommasandra / Sompura stretch)"
+                },
+                {
+                  "project_name": "Sobha Crystal Meadows",
+                  "location": "Sarjapur Road",
+                  "source_refs": [],
+                  "original_text": "Sobha Crystal Meadows (Sarjapur Road)"
+                },
+                {
+                  "project_name": "Purva Park Hill / Sumadhura Eden Garden",
+                  "location": "Eastern Sarjapur stretch",
+                  "source_refs": [
+                    1
+                  ],
+                  "original_text": "Purva Park Hill / Sumadhura Eden Garden (Eastern Sarjapur stretch) [1]"
+                }
+              ],
+              "villas": [
+                {
+                  "project_name": "Aspen Greens @ The Prestige City",
+                  "location": "Yamare",
+                  "source_refs": [],
+                  "original_text": "Aspen Greens @ The Prestige City (Yamare)"
+                },
+                {
+                  "project_name": "NCC Urban Green Province",
+                  "location": "Sompura",
+                  "source_refs": [],
+                  "original_text": "NCC Urban Green Province (Sompura)"
+                },
+                {
+                  "project_name": "Soulace by Modern Spaaces",
+                  "location": "Chikkadunnasandra / Kada Agrahara",
+                  "source_refs": [],
+                  "original_text": "Soulace by Modern Spaaces (Chikkadunnasandra / Kada Agrahara)"
+                },
+                {
+                  "project_name": "Peninsula Prakruthi Villas",
+                  "location": "Ittangur / Sarjapur Town",
+                  "source_refs": [],
+                  "original_text": "Peninsula Prakruthi Villas (Ittangur / Sarjapur Town)"
+                },
+                {
+                  "project_name": "JRC Palladio",
+                  "location": "Billapura / Sarjapur–Attibele Road",
+                  "source_refs": [],
+                  "original_text": "JRC Palladio (Billapura / Sarjapur–Attibele Road)"
+                },
+                {
+                  "project_name": "42 Queens Square",
+                  "location": "Sarjapur–Attibele Road",
+                  "source_refs": [],
+                  "original_text": "42 Queens Square (Sarjapur–Attibele Road)"
+                },
+                {
+                  "project_name": "Skylite Vesta Villas & Urban Serenity",
+                  "location": "Thindlu / Sarjapur–Bagalur Road",
+                  "source_refs": [],
+                  "original_text": "Skylite Vesta Villas & Urban Serenity (Thindlu / Sarjapur–Bagalur Road)"
+                },
+                {
+                  "project_name": "Casa Life by Bhavisha Homes",
+                  "location": "Volagerekallahalli",
+                  "source_refs": [],
+                  "original_text": "Casa Life by Bhavisha Homes (Volagerekallahalli)"
+                },
+                {
+                  "project_name": "Confident Oxygen & Confident Bellatrix",
+                  "location": "Sarjapur Town",
+                  "source_refs": [],
+                  "original_text": "Confident Oxygen & Confident Bellatrix (Sarjapur Town)"
+                },
+                {
+                  "project_name": "Geown Oasis",
+                  "location": "Sarjapur Town",
+                  "source_refs": [
+                    1,
+                    2
+                  ],
+                  "original_text": "Geown Oasis (Sarjapur Town) [1, 2]"
+                }
+              ]
+            }
+          ]
+        },
+        "tech_parks_industry": {
+          "sheet_name": "Tech Parks & Industry",
+          "columns": [
+            "Category",
+            "Name",
+            "Sub-area / note"
+          ],
+          "row_count": 40,
+          "rows": [
+            {
+              "category": "Tech park / industry",
+              "name": "Attibele Industrial Area",
+              "sub_area_note": "Attibele"
+            },
+            {
+              "category": "Tech park / industry",
+              "name": "RGA Tech Park",
+              "sub_area_note": "Carmelaram, Sarjapur Road"
+            },
+            {
+              "category": "Tech park / industry",
+              "name": "Bommasandra Industrial Area (KIADB)",
+              "sub_area_note": "Hosur Road, includes Narayana Health City"
+            },
+            {
+              "category": "Tech park / industry",
+              "name": "Wipro Corporate Office + SEZ campus",
+              "sub_area_note": "Doddakannelli, Sarjapur Road"
+            },
+            {
+              "category": "Tech park / industry",
+              "name": "Embassy Tech Village",
+              "sub_area_note": "ORR, Devarabisanahalli"
+            },
+            {
+              "category": "Tech park / industry",
+              "name": "Electronic City (Infosys, Wipro, HCLTech, TCS, Biocon)",
+              "sub_area_note": "Hosur Road"
+            },
+            {
+              "category": "Tech park / industry",
+              "name": "RMZ Ecospace",
+              "sub_area_note": "ORR, Bellandur"
+            },
+            {
+              "category": "Tech park / industry",
+              "name": "RMZ Ecoworld",
+              "sub_area_note": "ORR, Devarabisanahalli"
+            },
+            {
+              "category": "Tech park / industry",
+              "name": "Cessna Business Park / Prestige Tech Park",
+              "sub_area_note": "ORR, Kadubeesanahalli"
+            },
+            {
+              "category": "Tech park / industry",
+              "name": "Hosur SIPCOT (TVS, Ashok Leyland, Titan and suppliers)",
+              "sub_area_note": "Hosur, Tamil Nadu"
+            },
+            {
+              "category": "Tech park / industry",
+              "name": "ITPL (International Tech Park)",
+              "sub_area_note": "Whitefield"
+            },
+            {
+              "category": "Tech park / industry",
+              "name": "Jigani Industrial Area",
+              "sub_area_note": "Anekal taluk"
+            },
+            {
+              "category": "Chandapura - Hosur Road units",
+              "name": "Chandapura belt, small and mid-size factories",
+              "sub_area_note": 10.8
+            },
+            {
+              "category": "Tech park / industry",
+              "name": "Electronic City Phase 2 (offices + factories)",
+              "sub_area_note": "Hebbagodi side"
+            },
+            {
+              "category": "Tech park / industry",
+              "name": "Biocon Park / Syngene",
+              "sub_area_note": "Bommasandra - Jigani Link Road"
+            },
+            {
+              "category": "Tech park / industry",
+              "name": "HCLTech Electronic City",
+              "sub_area_note": "Electronic City"
+            },
+            {
+              "category": "Tech park / industry",
+              "name": "Intel India campus",
+              "sub_area_note": "ORR, Devarabisanahalli (near Ecoworld)"
+            },
+            {
+              "category": "Tech park / industry",
+              "name": "Vrindavan Tech Village",
+              "sub_area_note": "ORR, Devarabisanahalli"
+            },
+            {
+              "category": "Tech park / industry",
+              "name": "Velankani Tech Park",
+              "sub_area_note": "Electronic City Phase 1"
+            },
+            {
+              "category": "Tech park / industry",
+              "name": "Siemens Electronic City",
+              "sub_area_note": "Electronic City Phase 1"
+            },
+            {
+              "category": "Tech park / industry",
+              "name": "Tech Mahindra Electronic City",
+              "sub_area_note": "Electronic City Phase 1"
+            },
+            {
+              "category": "Tech park / industry",
+              "name": "Pritech Park SEZ",
+              "sub_area_note": "ORR, Bellandur"
+            },
+            {
+              "category": "Tech park / industry",
+              "name": "Embassy TechSquare",
+              "sub_area_note": "ORR, Kadubeesanahalli"
+            },
+            {
+              "category": "Tech park / industry",
+              "name": "Infosys Electronic City campus",
+              "sub_area_note": "Electronic City Phase 1"
+            },
+            {
+              "category": "Tech park / industry",
+              "name": "Global Technology Park",
+              "sub_area_note": "ORR, Bellandur"
+            },
+            {
+              "category": "Tech park / industry",
+              "name": "Wipro Electronic City campus",
+              "sub_area_note": "Electronic City Phase 1"
+            },
+            {
+              "category": "Tech park / industry",
+              "name": "TCS Electronic City",
+              "sub_area_note": "Electronic City"
+            },
+            {
+              "category": "Tech park / industry",
+              "name": "TVS Motor Hosur plant",
+              "sub_area_note": "Hosur, Tamil Nadu"
+            },
+            {
+              "category": "Tech park / industry",
+              "name": "Salarpuria Sattva Softzone",
+              "sub_area_note": "ORR, Bellandur"
+            },
+            {
+              "category": "Tech park / industry",
+              "name": "Divyasree Technopolis",
+              "sub_area_note": "Yemalur, Old Airport Road - ORR"
+            },
+            {
+              "category": "Tech park / industry",
+              "name": "EPIP Zone Whitefield",
+              "sub_area_note": "Whitefield (many IT offices, next to ITPL)"
+            },
+            {
+              "category": "Tech park / industry",
+              "name": "Brigade Tech Gardens",
+              "sub_area_note": "Brookefield / Kundalahalli"
+            },
+            {
+              "category": "Tech park / industry",
+              "name": "HSR Layout startup offices",
+              "sub_area_note": "HSR Sectors 1-7, many funded startups"
+            },
+            {
+              "category": "Tech park / industry",
+              "name": "Bagmane World Technology Center",
+              "sub_area_note": "ORR, Mahadevapura"
+            },
+            {
+              "category": "Tech park / industry",
+              "name": "Hosur SIPCOT Phase 2",
+              "sub_area_note": "Hosur, Tamil Nadu"
+            },
+            {
+              "category": "Tech park / industry",
+              "name": "Embassy GolfLinks Business Park",
+              "sub_area_note": "Domlur / Intermediate Ring Road"
+            },
+            {
+              "category": "Tech park / industry",
+              "name": "Koramangala startup offices",
+              "sub_area_note": "Koramangala blocks 1-8"
+            },
+            {
+              "category": "Tech park / industry",
+              "name": "Tata Electronics Hosur plant",
+              "sub_area_note": "Hosur - Denkanikottai side, Tamil Nadu (close to Shoolagiri)"
+            },
+            {
+              "category": "Tech park / industry",
+              "name": "SIPCOT Shoolagiri industrial park",
+              "sub_area_note": "Shoolagiri, Tamil Nadu (next to Mount Quintaa side)"
+            },
+            {
+              "category": "Tech park / industry",
+              "name": "Narasapura Industrial Area (Kolar)",
+              "sub_area_note": "NH75, Kolar district, far outside the catchment"
+            }
+          ]
+        },
+        "schools_hospitals": {
+          "sheet_name": "Schools & Hospitals",
+          "columns": [
+            "Category",
+            "Name",
+            "Sub-area / note"
+          ],
+          "row_count": 10,
+          "rows": [
+            {
+              "category": "School",
+              "name": "Indus International School",
+              "sub_area_note": "Billapura, near Sarjapur town"
+            },
+            {
+              "category": "School",
+              "name": "The International School Bangalore (TISB)",
+              "sub_area_note": "NAFL Valley, Whitefield-Sarjapur Road, near Dommasandra"
+            },
+            {
+              "category": "School",
+              "name": "Delhi Public School (DPS) East",
+              "sub_area_note": "Sulikunte, Dommasandra side"
+            },
+            {
+              "category": "School",
+              "name": "Inventure Academy",
+              "sub_area_note": "Whitefield-Sarjapur Road"
+            },
+            {
+              "category": "School",
+              "name": "Greenwood High International School",
+              "sub_area_note": "Sarjapur Main Road, Chikkanayakanahalli side"
+            },
+            {
+              "category": "School",
+              "name": "Oakridge International School",
+              "sub_area_note": "Sarjapur Road side"
+            },
+            {
+              "category": "Hospital",
+              "name": "Narayana Health City",
+              "sub_area_note": "Bommasandra"
+            },
+            {
+              "category": "School",
+              "name": "GEAR Innovative International School",
+              "sub_area_note": "Doddakannelli"
+            },
+            {
+              "category": "Hospital",
+              "name": "Manipal Hospital Sarjapur Road",
+              "sub_area_note": "Haralur / Doddakannelli side"
+            },
+            {
+              "category": "Hospital",
+              "name": "Motherhood Hospital Sarjapur Road",
+              "sub_area_note": "Sarjapur Road"
+            }
+          ]
+        },
+        "spots_retail": {
+          "sheet_name": "Spots & Retail",
+          "columns": [
+            "Category",
+            "Name",
+            "Sub-area / note"
+          ],
+          "row_count": 12,
+          "rows": [
+            {
+              "category": "Popular spot",
+              "name": "Sarjapur Town market and old temples",
+              "sub_area_note": "Sarjapur Town"
+            },
+            {
+              "category": "Popular spot",
+              "name": "Chikka Tirupathi (Sri Prasanna Venkataramana Swamy temple)",
+              "sub_area_note": "South-east of Sarjapur, weekend pilgrimage spot"
+            },
+            {
+              "category": "Mall / retail",
+              "name": "Decathlon Sarjapur Road",
+              "sub_area_note": "Sarjapur Road (Kodathi - Chikkakannalli side)"
+            },
+            {
+              "category": "Popular spot",
+              "name": "Carmelaram Railway Station",
+              "sub_area_note": "Carmelaram"
+            },
+            {
+              "category": "Popular spot",
+              "name": "Varthur Lake",
+              "sub_area_note": "Varthur"
+            },
+            {
+              "category": "Popular spot",
+              "name": "Play Arena Sarjapur Road",
+              "sub_area_note": "Kasavanahalli side, sports and gaming"
+            },
+            {
+              "category": "Popular spot",
+              "name": "Kaikondrahalli Lake",
+              "sub_area_note": "Sarjapur Road, restored lake + walking track"
+            },
+            {
+              "category": "Mall / retail",
+              "name": "Centro / Bellandur retail strip",
+              "sub_area_note": "Bellandur"
+            },
+            {
+              "category": "Popular spot",
+              "name": "Bellandur Lake",
+              "sub_area_note": "Bellandur / Iblur"
+            },
+            {
+              "category": "Mall / retail",
+              "name": "Phoenix Marketcity",
+              "sub_area_note": "Whitefield Road, Mahadevapura"
+            },
+            {
+              "category": "Popular spot",
+              "name": "Muthyala Maduvu (Pearl Valley) waterfall",
+              "sub_area_note": "Near Anekal"
+            },
+            {
+              "category": "Mall / retail",
+              "name": "Nexus Koramangala (Forum)",
+              "sub_area_note": "Koramangala"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

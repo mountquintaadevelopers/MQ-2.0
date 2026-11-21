@@ -2,6 +2,8 @@ import { Layout } from '@/components/layout/Layout.jsx'
 import { LeadModalProvider } from '@/context/LeadModalContext.jsx'
 import { ChatProvider } from '@/context/ChatContext.jsx'
 import { Analytics, AnalyticsNoscript } from '@/components/seo/Analytics.jsx'
+// the footer's list of location pages - built on the server from the pSEO data (only the links reach the browser)
+import { pseoFooter } from '@/data/pseo/build.js'
 
 /**
  * The public website's frame (every route in this "(site)" group; the group name is not part of the URL):
@@ -15,7 +17,7 @@ export default function SiteLayout({ children }) {
       <LeadModalProvider>
         {/* inside the lead modal: an answer can open the site-visit form */}
         <ChatProvider>
-          <Layout>{children}</Layout>
+          <Layout footerPlaces={pseoFooter}>{children}</Layout>
         </ChatProvider>
       </LeadModalProvider>
       <Analytics />
