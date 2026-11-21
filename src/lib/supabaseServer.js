@@ -14,11 +14,20 @@ const SUPABASE_KEY = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
 
 export const supabaseConfigured = !!(SUPABASE_URL && SUPABASE_KEY)
 
-/** Staff = the two roles that may open the dashboard. */
+/** Staff = admin and manager: the Leads side of the dashboard. */
 export const isStaffRole = (role) => role === 'admin' || role === 'manager'
 
-/** Where a person lands after logging in. */
-export const homeFor = (role) => (isStaffRole(role) ? '/dashboard' : '/account')
+/** The SEO writer ("seo"): the Blogs side of the dashboard only. */
+export const isBlogWriterRole = (role) => role === 'seo'
+
+/** Anyone who may open /dashboard at all (each role then sees only its own pages). */
+export const canUseDashboard = (role) => isStaffRole(role) || isBlogWriterRole(role)
+
+/** Where a person lands after logging in: staff → Leads, SEO writer → Blogs, everyone else → /account. */
+export const homeFor = (role) => (isStaffRole(role) ? '/dashboard' : isBlogWriterRole(role) ? '/dashboard/blogs' : '/account')
+
+/** Shown in the dashboard ("SEO writer", not "seo"). */
+export const ROLE_LABELS = { admin: 'Admin', manager: 'Manager', seo: 'SEO writer', client: 'Client' }
 
 /** Only same-site paths for ?next= (never "//evil.com" or a full URL). */
 export const safeNext = (next) => (typeof next === 'string' && /^\/(?!\/)/.test(next) ? next : null)

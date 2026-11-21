@@ -28,12 +28,15 @@ export function DashboardShell({ profile, children }) {
   const [liveVersion, setLiveVersion] = useState(0)
   const [unseen, setUnseen] = useState({ count: 0, leads: [] })
   const [newLead, setNewLead] = useState(null) // the in-page "New lead" card
+  // Leads, the bell and new-lead alerts are for admins and managers only (not the SEO writer)
+  const leadsAccess = profile.role === 'admin' || profile.role === 'manager'
 
   const refreshBell = useCallback(async () => {
+    if (!leadsAccess) return
     const supabase = createSupabaseBrowser()
     const [count, list] = await Promise.all([supabase.rpc('my_unseen_lead_count'), supabase.rpc('my_unseen_leads', { max_rows: 8 })])
     setUnseen({ count: count.data ?? 0, leads: list.data ?? [] })
-  }, [])
+  }, [leadsAccess])
 
   useEffect(() => {
     refreshBell()
@@ -56,6 +59,7 @@ export function DashboardShell({ profile, children }) {
   }, [refreshBell])
 
   const { alertsOn, setAlertsOn } = useLeadAlerts({
+    enabled: leadsAccess,
     onChange: () => {
       setLiveVersion((v) => v + 1)
       refreshBell()
@@ -66,8 +70,8 @@ export function DashboardShell({ profile, children }) {
 
   // The tab title shows the unseen count: "(3) Leads – Mount Quintaa"
   useEffect(() => {
-    document.title = `${unseen.count ? `(${unseen.count}) ` : ''}Leads – ${site.name}`
-  }, [unseen.count])
+    if (leadsAccess) document.title = `${unseen.count ? `(${unseen.count}) ` : ''}Leads – ${site.name}`
+  }, [unseen.count, leadsAccess])
 
   // the new-lead card disappears by itself after 8 seconds
   useEffect(() => {
@@ -79,10 +83,11 @@ export function DashboardShell({ profile, children }) {
   return (
     <DashboardContext.Provider value={{ profile, liveVersion, refreshBell, openLead }}>
       <div className="dash-app">
-        <Sidebar open={menuOpen} onClose={() => setMenuOpen(false)} />
+        <Sidebar role={profile.role} open={menuOpen} onClose={() => setMenuOpen(false)} />
         <div className="dash-main">
           <TopBar
             profile={profile}
+            leadsAccess={leadsAccess}
             onOpenMenu={() => setMenuOpen(true)}
             unseen={unseen}
             onOpenLead={openLead}

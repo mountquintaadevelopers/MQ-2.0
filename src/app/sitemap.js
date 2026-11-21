@@ -1,15 +1,31 @@
 import { pages, site } from '@/data/config.js'
+import { getPublishedPosts } from '@/lib/blogPosts.js'
 
-/** /sitemap.xml - every indexable route in `pages` (config.js), generated at build time. */
-export const dynamic = 'force-static'
+/**
+ * /sitemap.xml - every indexable route in `pages` (config.js), plus the blog: /blog and every published
+ * post (once there are posts). Refreshed every 5 minutes, and at once when a post is published or changed.
+ */
+export const revalidate = 300
 
-export default function sitemap() {
+export default async function sitemap() {
   const lastModified = new Date().toISOString().slice(0, 10)
-  return Object.entries(pages)
+  const entries = Object.entries(pages)
     .filter(([, p]) => !p.noindex)
     .map(([path, p]) => ({
       url: `${site.url}${path === '/' ? '/' : path}`,
       lastModified,
       priority: Number(p.priority || 0.5),
     }))
+
+  const posts = await getPublishedPosts()
+  if (posts.length) {
+    // /blog itself is "noindex" in config.js only until there are posts
+    if (!entries.some((e) => e.url === `${site.url}/blog`)) {
+      entries.push({ url: `${site.url}/blog`, lastModified: posts[0].updated_at?.slice(0, 10) || lastModified, priority: Number(pages['/blog']?.priority || 0.6) })
+    }
+    for (const post of posts) {
+      entries.push({ url: `${site.url}/blog/${post.slug}`, lastModified: (post.updated_at || post.published_at).slice(0, 10), priority: 0.6 })
+    }
+  }
+  return entries
 }

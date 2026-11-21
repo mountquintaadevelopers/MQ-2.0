@@ -11,7 +11,8 @@ import { sourceLabel } from '../lib/leadQueries.js'
  *     "New lead – {name} · {source}" (clicking it opens the lead), and onNewLead(lead) for the in-page card.
  * The On/Off choice is remembered per browser (localStorage).
  *
- *   const { alertsOn, setAlertsOn } = useLeadAlerts({ onChange, onNewLead, onView })
+ *   const { alertsOn, setAlertsOn } = useLeadAlerts({ enabled, onChange, onNewLead, onView })
+ * enabled: false → nothing is listened to (the SEO writer has no leads).
  */
 const STORAGE_KEY = 'mq_lead_alerts'
 
@@ -48,7 +49,7 @@ function playChime() {
   }
 }
 
-export function useLeadAlerts({ onChange, onNewLead, onView }) {
+export function useLeadAlerts({ enabled = true, onChange, onNewLead, onView }) {
   const [alertsOn, setAlertsOnState] = useState(true)
   // the latest callbacks and setting, without re-subscribing to Realtime every render
   const latest = useRef({ onChange, onNewLead, onView, alertsOn })
@@ -68,6 +69,7 @@ export function useLeadAlerts({ onChange, onNewLead, onView }) {
   }, [])
 
   useEffect(() => {
+    if (!enabled) return // the SEO writer: no leads, so no live channel
     const supabase = createSupabaseBrowser()
     const channel = supabase
       .channel('dashboard-leads')
@@ -95,7 +97,7 @@ export function useLeadAlerts({ onChange, onNewLead, onView }) {
     return () => {
       supabase.removeChannel(channel)
     }
-  }, [])
+  }, [enabled])
 
   return { alertsOn, setAlertsOn }
 }

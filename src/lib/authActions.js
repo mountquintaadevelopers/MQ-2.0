@@ -4,7 +4,7 @@ import { headers } from 'next/headers'
 import { redirect } from 'next/navigation'
 import { site } from '../data/config.js'
 import { formatPhoneForSaving, isIndianMobile, isValidEmail } from './validation.js'
-import { createSupabaseServer, homeFor, isStaffRole, safeNext, supabaseConfigured } from './supabaseServer.js'
+import { canUseDashboard, createSupabaseServer, homeFor, safeNext, supabaseConfigured } from './supabaseServer.js'
 
 /**
  * Server actions for the staff login pages (views/Login.jsx, Signup.jsx, Account.jsx), used with
@@ -44,7 +44,7 @@ export async function login(_prev, formData) {
   const { data: profile } = await supabase.from('profiles').select('role').eq('id', data.user.id).maybeSingle()
   // ?next= is followed, except a client asking for the dashboard (they would only be sent on to /account)
   const next = safeNext(text(formData, 'next'))
-  const goTo = next && (isStaffRole(profile?.role) || !next.startsWith('/dashboard')) ? next : homeFor(profile?.role)
+  const goTo = next && (canUseDashboard(profile?.role) || !next.startsWith('/dashboard')) ? next : homeFor(profile?.role)
   redirect(goTo)
 }
 

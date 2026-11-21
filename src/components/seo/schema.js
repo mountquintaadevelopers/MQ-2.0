@@ -171,6 +171,91 @@ export const videoSchemas = () => {
   return list
 }
 
+/* ── The blog (app/(site)/blog/…) ── */
+
+// formatting marks (**bold**, [text](address)) are left out of structured data
+const plain = (text) =>
+  String(text || '')
+    .replace(/\*\*(.+?)\*\*/g, '$1')
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '$1')
+
+const publisher = () => ({
+  '@type': 'Organization',
+  '@id': ORG_ID,
+  name: site.name,
+  url: site.url,
+  logo: { '@type': 'ImageObject', url: abs(site.schemaLogo) },
+})
+
+/** Blog on /blog: the blog and its newest posts. */
+export const blogSchema = (posts) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  '@id': `${site.url}/blog#blog`,
+  name: `${site.name} Blog`,
+  description: pages['/blog']?.description,
+  url: abs('/blog'),
+  inLanguage: 'en-IN',
+  publisher: publisher(),
+  blogPost: posts.slice(0, 20).map((p) => ({
+    '@type': 'BlogPosting',
+    headline: p.title,
+    url: abs(`/blog/${p.slug}`),
+    datePublished: p.published_at,
+    dateModified: p.updated_at,
+    ...(p.cover_image_url && { image: p.cover_image_url }),
+  })),
+})
+
+/** BlogPosting for one post. `image` = the cover, or the generated share image. */
+export const blogPostingSchema = (post, { image, categoryLabel, defaultAuthor }) => {
+  const url = abs(`/blog/${post.slug}`)
+  const keywords = [post.main_keyword, ...(post.tags || [])].filter(Boolean)
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    '@id': `${url}#article`,
+    mainEntityOfPage: url,
+    url,
+    headline: post.title.slice(0, 110),
+    description: post.meta_description || post.excerpt,
+    image: [abs(image)],
+    // the default "Mount Quintaa Team" is the company itself; any other name is a person
+    author:
+      !post.author_name || post.author_name === defaultAuthor
+        ? { '@type': 'Organization', name: site.name, url: site.url }
+        : { '@type': 'Person', name: post.author_name },
+    publisher: publisher(),
+    datePublished: post.published_at,
+    dateModified: post.updated_at,
+    inLanguage: 'en-IN',
+    ...(categoryLabel && { articleSection: categoryLabel }),
+    ...(keywords.length && { keywords: keywords.join(', ') }),
+  }
+}
+
+/** FAQPage from a post's FAQs (null when it has none). */
+export const blogFaqSchema = (faqList = []) => {
+  const items = faqList.filter((f) => f?.question?.trim() && f?.answer?.trim())
+  if (!items.length) return null
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: items.map((f) => ({ '@type': 'Question', name: plain(f.question), acceptedAnswer: { '@type': 'Answer', text: plain(f.answer) } })),
+  }
+}
+
+/** Home › Blog › the post (structured data only - the page shows no breadcrumb). */
+export const blogBreadcrumbSchema = (post) => ({
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { name: 'Home', item: `${site.url}/` },
+    { name: 'Blog', item: abs('/blog') },
+    { name: post.title, item: abs(`/blog/${post.slug}`) },
+  ].map((it, i) => ({ '@type': 'ListItem', position: i + 1, ...it })),
+})
+
 /** BreadcrumbList for inner pages: Home › [parent] › Page. */
 export const breadcrumbSchema = (path) => {
   const page = pages[path]

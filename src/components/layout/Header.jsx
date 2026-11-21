@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { usePathname } from 'next/navigation'
-import { ChevronDown, Crown, Map as MapIcon, Mountain } from 'lucide-react'
+import { ChevronDown, Crown, Map as MapIcon, Mountain, UserRound } from 'lucide-react'
 import { Logo } from './Logo.jsx'
 import { NavLink } from '../ui/NavLink.jsx'
 import { useScrolled } from '../../hooks/useScrolled.js'
@@ -70,6 +70,15 @@ export function Header() {
                 )}
               </ul>
             </nav>
+
+            {/* Staff login - laptops only, styled as a nav link so "Book a Site Visit" stays the one button.
+                Signed-in people are sent straight on to their dashboard / account (src/proxy.js). */}
+            <div className="hidden xl:block">
+              <NavLink to="/login" className={({ isActive }) => navItemClass(isActive, light)}>
+                <UserRound className="size-4" aria-hidden="true" strokeWidth={1.75} />
+                Log in
+              </NavLink>
+            </div>
 
             <button
               type="button"

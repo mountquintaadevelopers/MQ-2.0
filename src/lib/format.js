@@ -10,6 +10,10 @@ export const formatINRShort = (n) => {
 
 export const formatSqft = (n) => `${new Intl.NumberFormat('en-IN').format(n)} sq ft`
 
+/** A blog post's date, in India time: "21 November 2026" (the same on the server and in the browser). */
+export const formatPostDate = (iso) =>
+  iso ? new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(iso)) : ''
+
 /** Today's date as YYYY-MM-DD in the visitor's local timezone (for <input type="date" min>). */
 export const todayISO = () => {
   const d = new Date()

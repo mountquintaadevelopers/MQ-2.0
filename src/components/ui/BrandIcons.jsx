@@ -39,6 +39,13 @@ export const LinkedInIcon = ({ className = 'size-5' }) => (
   </svg>
 )
 
+/** X (formerly Twitter) - the blog's share buttons. */
+export const XIcon = ({ className = 'size-5' }) => (
+  <svg {...base} className={className}>
+    <path d="M17.75 3h3.07l-6.71 7.67L22 21h-6.18l-4.84-6.33L5.44 21H2.37l7.18-8.2L2 3h6.34l4.37 5.78zm-1.08 16.18h1.7L7.4 4.73H5.58z" />
+  </svg>
+)
+
 export const socialIcons = {
   instagram: { Icon: InstagramIcon, label: 'Instagram' },
   facebook: { Icon: FacebookIcon, label: 'Facebook' },

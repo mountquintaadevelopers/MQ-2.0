@@ -5,7 +5,8 @@ import { createServerClient } from '@supabase/ssr'
  * Runs before the staff pages only (see `matcher` - the public website never goes through here, so
  * it stays static and fast). It keeps the Supabase session fresh and does the quick redirects:
  *   • logged out on /dashboard or /account → /login?next=<where they were going>
- *   • logged in on /login or /signup       → their own home (/dashboard for staff, /account otherwise)
+ *   • logged in on /login or /signup       → their own home (/dashboard for staff, /dashboard/blogs for
+ *                                            SEO writers, /account otherwise)
  * The real role check (non-staff can't see the dashboard) is on the server in app/dashboard/layout.jsx.
  * (Next.js 16 renamed "middleware" to "proxy".)
  */
@@ -51,8 +52,10 @@ export async function proxy(request) {
 
   if (userId && onAuthPage) {
     const { data: profile } = await supabase.from('profiles').select('role').eq('id', userId).maybeSingle()
-    const staff = profile?.role === 'admin' || profile?.role === 'manager'
-    return redirectTo(new URL(staff ? '/dashboard' : '/account', request.url))
+    // (the same choice as homeFor() in lib/supabaseServer.js - kept here so the proxy stays self-contained)
+    const role = profile?.role
+    const home = role === 'admin' || role === 'manager' ? '/dashboard' : role === 'seo' ? '/dashboard/blogs' : '/account'
+    return redirectTo(new URL(home, request.url))
   }
 
   return response

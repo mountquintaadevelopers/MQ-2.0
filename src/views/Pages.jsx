@@ -104,16 +104,7 @@ export function VirtualTourPage() {
   )
 }
 
-export function Blog() {
-  return (
-    <PlaceholderPage
-      path="/blog"
-      eyebrow="Journal"
-      title="Notes from the land"
-      intro="Guides on buying farmland near Bangalore and Hosur, weekend homes and rental income. First articles coming soon."
-    />
-  )
-}
+/** The blog - its own modules now: views/BlogIndex.jsx (/blog) and views/BlogPost.jsx (/blog/<slug>). */
 
 /** Contact - redesigned page lives in its own module. */
 export { Contact } from './Contact.jsx'

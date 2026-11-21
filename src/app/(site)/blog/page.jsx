@@ -1,14 +1,32 @@
-import { routeMetadata } from '@/components/seo/head.js'
+import { routeMetadata, safeJson } from '@/components/seo/head.js'
 import { JsonLd } from '@/components/seo/JsonLd.jsx'
-import { Blog } from '@/views/Pages.jsx'
+import { blogSchema } from '@/components/seo/schema.js'
+import { site } from '@/data/config.js'
+import { getPublishedPosts } from '@/lib/blogPosts.js'
+import { BlogIndex } from '@/views/BlogIndex.jsx'
 
-export const metadata = routeMetadata('/blog')
+// Rebuilt at most every 5 minutes (so scheduled posts appear by themselves), and at once when a post
+// is published or changed from the dashboard.
+export const revalidate = 300
 
-export default function Page() {
+/** Title / description from `pages['/blog']` in config.js; indexed by Google once there are posts; RSS link. */
+export async function generateMetadata() {
+  const meta = routeMetadata('/blog')
+  const posts = await getPublishedPosts()
+  return {
+    ...meta,
+    alternates: { ...meta.alternates, types: { 'application/rss+xml': `${site.url}/blog/rss.xml` } },
+    ...(posts.length && { robots: { index: true, follow: true, 'max-image-preview': 'large' } }),
+  }
+}
+
+export default async function Page() {
+  const posts = await getPublishedPosts()
   return (
     <>
       <JsonLd path="/blog" />
-      <Blog />
+      {posts.length > 0 && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJson(blogSchema(posts)) }} />}
+      <BlogIndex posts={posts} />
     </>
   )
 }

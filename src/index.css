@@ -17,6 +17,8 @@
 @import './styles/chat.css'; /* the chat assistant */
 @import './styles/auth.css'; /* staff pages: login, sign-up, account */
 @import './styles/dashboard.css'; /* the staff dashboard (leads) */
+@import './styles/blog.css'; /* the public blog */
+@import './styles/blog-editor.css'; /* the blog editor in the dashboard */
 
 @theme {
   --color-forest: #1d1e1c; /* graphite - dark sections, headings */

@@ -6,11 +6,12 @@ import { ChangePasswordDialog } from './ChangePasswordDialog.jsx'
 
 /**
  * The user menu in the top bar: who is signed in (name, email, role), "Sound & desktop alerts" On/Off
- * (remembered per browser - hooks/useLeadAlerts.js), "Change password" and "Log out".
+ * (new-lead alerts, so admins and managers only - remembered per browser, hooks/useLeadAlerts.js),
+ * "Change password" and "Log out".
  */
-const ROLE_LABELS = { admin: 'Admin', manager: 'Manager' }
+const ROLE_LABELS = { admin: 'Admin', manager: 'Manager', seo: 'SEO writer' }
 
-export function UserMenu({ profile, alertsOn, setAlertsOn }) {
+export function UserMenu({ profile, showAlerts, alertsOn, setAlertsOn }) {
   const [open, setOpen] = useState(false)
   const [changingPassword, setChangingPassword] = useState(false)
   const ref = useRef(null)
@@ -42,12 +43,14 @@ export function UserMenu({ profile, alertsOn, setAlertsOn }) {
             <span className="dash-role-badge">{ROLE_LABELS[profile.role] || profile.role}</span>
           </div>
           <div className="dash-user-actions">
-            <button type="button" role="switch" aria-checked={alertsOn} className="dash-menu-item" onClick={() => setAlertsOn(!alertsOn)}>
-              <span>Sound & desktop alerts</span>
-              <span className="dash-switch" data-on={alertsOn || undefined}>
-                {alertsOn ? 'On' : 'Off'}
-              </span>
-            </button>
+            {showAlerts && (
+              <button type="button" role="switch" aria-checked={alertsOn} className="dash-menu-item" onClick={() => setAlertsOn(!alertsOn)}>
+                <span>Sound & desktop alerts</span>
+                <span className="dash-switch" data-on={alertsOn || undefined}>
+                  {alertsOn ? 'On' : 'Off'}
+                </span>
+              </button>
+            )}
             <button
               type="button"
               className="dash-menu-item"

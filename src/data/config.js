@@ -2198,3 +2198,30 @@ export const aboutPage = {
   ],
   marquee: ['Own the land', 'Enjoy the lifestyle', 'Build memories'],
 }
+
+/* ──────────────────────────────────────── BLOG ──────────────────────────────────────── */
+/* The blog's settings (posts themselves live in Supabase: blog_posts). Pages: views/BlogIndex.jsx,
+   views/BlogPost.jsx. Category colours are the site's own greens, bronze and greys; `icon` is a
+   lucide-react icon name (mapped in components/blog/BlogCoverPanel.jsx). */
+export const blog = {
+  defaultAuthor: 'Mount Quintaa Team',
+  // PLACEHOLDER - confirm the categories. The database doesn't restrict them, so this list can change
+  // any time; a post keeps its category's `value`, so rename labels freely but keep values stable.
+  categories: [
+    { value: 'buying-farmland', label: 'Buying farmland', color: '#426001', icon: 'Sprout' },
+    { value: 'weekend-homes', label: 'Weekend homes & villas', color: '#5d7a28', icon: 'House' },
+    { value: 'investment', label: 'Investment', color: '#4f7a5a', icon: 'TrendingUp' },
+    { value: 'location-travel', label: 'Location & travel', color: '#2e2f2c', icon: 'MapPin' },
+    { value: 'legal-approvals', label: 'Legal & approvals', color: '#5d5a54', icon: 'FileCheck' },
+    { value: 'farm-life', label: 'Farm life', color: '#7a6a45', icon: 'Trees' },
+  ],
+  // the enquiry card beside every post (the consultation form - the lead's "Sent from" shows the post)
+  enquiry: {
+    title: 'Talk to our team',
+    text: 'Questions about the plots, prices or a visit? Leave your number and we’ll call you back.',
+    submitLabel: 'Request a call back',
+  },
+}
+
+/** A blog category's settings by its value (null when unknown). */
+export const blogCategory = (value) => blog.categories.find((c) => c.value === value) || null

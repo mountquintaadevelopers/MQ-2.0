@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Download, Search } from 'lucide-react'
+import { DashSelect } from './DashSelect.jsx'
 import { LEAD_SOURCES, LEAD_STATUSES } from '../../lib/leadQueries.js'
 
 /**
@@ -24,22 +25,18 @@ export function LeadFilters({ filters, isAdmin, hasFilters, onChange, onClear, e
   return (
     <div className="dash-filters">
       <div className="dash-filters-main">
-        <select className="dash-select" value={filters.status} onChange={(e) => onChange({ status: e.target.value })} aria-label="Status">
-          <option value="">All statuses</option>
-          {LEAD_STATUSES.map((s) => (
-            <option key={s.value} value={s.value}>
-              {s.label}
-            </option>
-          ))}
-        </select>
-        <select className="dash-select" value={filters.source} onChange={(e) => onChange({ source: e.target.value })} aria-label="Source">
-          <option value="">All sources</option>
-          {LEAD_SOURCES.map((s) => (
-            <option key={s.value} value={s.value}>
-              {s.label}
-            </option>
-          ))}
-        </select>
+        <DashSelect
+          label="Status"
+          value={filters.status}
+          onChange={(status) => onChange({ status })}
+          options={[{ value: '', label: 'All statuses' }, ...LEAD_STATUSES]}
+        />
+        <DashSelect
+          label="Source"
+          value={filters.source}
+          onChange={(source) => onChange({ source })}
+          options={[{ value: '', label: 'All sources' }, ...LEAD_SOURCES]}
+        />
         <label className="dash-search">
           <Search className="size-4" aria-hidden="true" />
           <input type="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search name, phone or email" aria-label="Search leads" />
