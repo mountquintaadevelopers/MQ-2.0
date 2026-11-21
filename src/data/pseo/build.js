@@ -1171,38 +1171,9 @@ for (const pg of list_) {
 hubPage.heroTitle = 'Managed farm plots near Bangalore'
 hubPage.introShort = `${TOTAL} managed farm plots near Shoolagiri at ₹${RATE} per sq ft - the drive and prices from your side of Bangalore.`
 
-/* every farmland page is the landing page (views/Home.jsx → Landing) with its own headline, line and
-   questions - and one section of its own right under the hero, so it stays a page worth indexing rather
-   than a copy of the home page: the drive from the place and what's around it, a home's facts, the
-   numbers behind a search… The landing page's own sections already cover the payment journey and the
-   amenities, so those are never repeated here. */
-const INTENT_BLOCK = { 'Property investment': 'The numbers', 'Weekend homes': 'Your weekends here', 'Villa rental / Airbnb': 'Renting it out' }
-const COVERED = /^(How payment works|On the estate)$/
-function blockOf(pg) {
-  const S = pg.sections || []
-  const find = (re) => S.find((s) => re.test(s.title))
-  const drive = find(/^The drive/)
-  const from = (name) => `From ${name} to Mount Quintaa`
-  switch (pg.kind) {
-    case 'home':
-      return { title: from(pg.name), parts: [find(/^About /), drive] }
-    case 'corridor':
-      return { title: from(pg.name), parts: [drive, find(/at a glance$/)], wide: S.find((s) => s.type === 'linkgroups') }
-    case 'area':
-    case 'locality':
-    case 'workplace':
-      return { title: from(pg.name), parts: [drive, find(/^Homes around/) || find(/^Around /) || S.find((s) => s.type === 'compare')] }
-    case 'route':
-      return { title: pg.h1, parts: S.slice(0, 2) }
-    default: // the search pages and the site-visit page
-      return { title: INTENT_BLOCK[pg.intent] || 'Getting here', parts: S.filter((s) => !COVERED.test(s.title)).slice(0, 2) }
-  }
-}
-for (const pg of list_) {
-  const b = blockOf(pg)
-  pg.block = { ...b, parts: b.parts.filter(Boolean) }
-}
-hubPage.block = { title: 'Every place we cover', parts: [], wide: { type: 'linkgroups', title: '', groups: hubPage.groups } }
+/* every farmland page is the landing page (views/Home.jsx → Landing) with only its own headline, line and
+   questions - no section of its own (the drive, prices and homes each page builds in `sections` are not
+   shown). The hub lists every page under its hero. */
 
 /* ── search titles and descriptions (what Google shows): the search phrase first, the page's own fact
    (drive time, land prices) + the price + an action; titles within 60 characters, descriptions 120-155 ── */
@@ -1286,7 +1257,8 @@ hubPage.description = D155([
 /* ───────────────────────── register: metadata, sitemap, breadcrumbs, FAQ schema ───────────────────────── */
 // last updated: the research date for pages built on it (homes, Sarjapur Road), the JSON's date for the rest
 const MODIFIED = { data: source.generated_on, research: verified.asOf }
-const itemListOf = (pg) => (pg.kind === 'hub' ? pg.groups.flatMap((g) => g.links) : pg.kind === 'corridor' ? pg.sections.filter((s) => s.type === 'linkgroups').flatMap((s) => s.groups.flatMap((g) => g.links)) : null)
+// the links a page lists (structured data: CollectionPage + ItemList) - only the hub lists any now
+const itemListOf = (pg) => (pg.kind === 'hub' ? pg.groups.flatMap((g) => g.links) : null)
 pages[HUB] = {
   title: hubPage.title,
   description: hubPage.description,
