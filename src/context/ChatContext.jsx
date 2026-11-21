@@ -69,6 +69,7 @@ function useConversation() {
   const timers = useRef([])
   const nextId = useRef(0)
   const busy = useRef(false)
+  const memory = useRef({}) // the last topic / plot, for follow-ups ("is it available?") - see lib/chatBrain.js
 
   const setAskPhone = (v) => {
     askRef.current = v
@@ -124,7 +125,7 @@ function useConversation() {
     const pending = s.pending
     s.pending = null
     await say(phoneThanks(raw.trim(), !!pending), 250)
-    if (pending) for (const m of answer(pending, { lead: true }).msgs) await say(m)
+    if (pending) for (const m of answer(pending, { lead: true, memory: memory.current }).msgs) await say(m)
   }
 
   const send = async (raw) => {
@@ -147,7 +148,7 @@ function useConversation() {
         }
       }
 
-      const r = answer(text, { lead: s.lead })
+      const r = answer(text, { lead: s.lead, memory: memory.current })
       if (r.counts) {
         s.questions.push(text)
         if (!s.lead) s.asked += 1
@@ -170,6 +171,7 @@ function useConversation() {
     busy.current = false
     setTyping(false)
     setMsgs([])
+    memory.current = {}
     if (gate.current) gate.current.pending = null
   }
 
