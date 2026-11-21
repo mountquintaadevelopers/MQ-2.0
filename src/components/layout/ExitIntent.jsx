@@ -4,47 +4,29 @@ import { hasSubmittedLead } from '../../lib/submitLead.js'
 import { site } from '../../data/config.js'
 
 /**
- * Soft exit-intent prompt - desktop only, at most once per browser session.
- * Fires when the cursor leaves through the top of the window, only if:
- *   the visitor has been on the site for `minSecondsOnPage`, hasn't already submitted a lead,
- *   and no other modal is open.
+ * The "Take the Brochure" popup, on a timer (desktop and phones), set in config.js → site.exitIntent:
+ *   opens `firstDelaySeconds` after the page loads → closed → opens again `againAfterSeconds` later →
+ *   … at most `maxPerPageLoad` times. A refresh starts the count over (the count lives in this component,
+ *   which stays mounted while the visitor moves between pages, so it's per page load).
+ * Never on top of another popup (the timer waits until it's closed), and never again once the visitor has
+ * sent any form this visit (hasSubmittedLead - sessionStorage, so that one survives a refresh).
  */
-const KEY = 'mq_exit_intent_shown'
-
-const alreadyShown = () => {
-  try {
-    return sessionStorage.getItem(KEY) === '1'
-  } catch {
-    return true // storage blocked → don't risk showing it repeatedly
-  }
-}
-
 export function ExitIntent() {
   const { openLead, isOpen } = useLeadModal()
-  const isOpenRef = useRef(isOpen)
-  isOpenRef.current = isOpen
+  const shownCount = useRef(0)
 
   useEffect(() => {
-    if (!site.exitIntent.enabled || alreadyShown()) return
-    const desktop = window.matchMedia('(min-width: 1024px) and (pointer: fine)')
-    if (!desktop.matches) return
-
-    const armedAt = Date.now() + site.exitIntent.minSecondsOnPage * 1000
-
-    const onLeave = (e) => {
-      if (e.relatedTarget || e.clientY > 8) return
-      if (Date.now() < armedAt || isOpenRef.current || hasSubmittedLead() || alreadyShown()) return
-      try {
-        sessionStorage.setItem(KEY, '1')
-      } catch {
-        /* ignore */
-      }
+    const { enabled, firstDelaySeconds, againAfterSeconds, maxPerPageLoad } = site.exitIntent
+    // a popup is open (this one or another form): wait - this runs again when it closes
+    if (!enabled || isOpen || shownCount.current >= maxPerPageLoad || hasSubmittedLead()) return
+    const delay = shownCount.current === 0 ? firstDelaySeconds : againAfterSeconds
+    const timer = setTimeout(() => {
+      if (hasSubmittedLead()) return
+      shownCount.current += 1
       openLead('exitIntent')
-      document.removeEventListener('mouseout', onLeave)
-    }
-    document.addEventListener('mouseout', onLeave)
-    return () => document.removeEventListener('mouseout', onLeave)
-  }, [openLead])
+    }, delay * 1000)
+    return () => clearTimeout(timer)
+  }, [isOpen, openLead])
 
   return null
 }

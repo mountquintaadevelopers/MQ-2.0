@@ -23,12 +23,6 @@ import {
   faqs,
   fullAddress,
   plotPath,
-  progress,
-  stay,
-  estateAmenities,
-  virtualTour,
-  whyUs,
-  plotFacings,
 } from '../data/config.js'
 import { directionsUrl, telUrl, whatsappUrl } from './links.js'
 
@@ -65,26 +59,12 @@ export const A = {
   directions: { label: 'Get directions', href: directionsUrl, external: true },
 }
 
-/* words that point at one amenity (names as in config: estateAmenities) */
-const AMENITY_WORDS = [
-  ['Swimming Pool', ['pool', 'swim']],
-  ['Natural Pond', ['pond', 'kayak', 'boat']],
-  ['Premium Turf', ['turf', 'sport', 'football', 'cricket']],
-  ['Kids’ Play Area', ['kids', 'children', 'play', 'playground']],
-  ['Landscaped Gazebo', ['gazebo']],
-  ['Fragrance Garden', ['garden', 'fragrance']],
-  ['Grand Entrance Arch', ['entrance', 'arch ']],
-  ['Signature Roundabout', ['roundabout']],
-  ['Clubhouse + Stay', ['club']],
-]
-const why = (title) => whyUs.items.find((i) => i.title === title)?.description || ''
-
 /* ── topics: keywords (a word or the start of one; "$" = the whole word only) with weights ── */
 const TOPICS = [
   {
     id: 'charges',
     group: 'money',
-    kw: [['stamp duty', 4], ['registration charge', 4], ['registration fee', 4], ['registration cost', 4], ['registration amount', 4], ['hidden', 3], ['extra charge', 4], ['other charge', 4], ['additional', 2], ['corpus', 4], ['maintenance charge', 4], ['gst', 4], ['tax', 2]],
+    kw: [['stamp duty', 4], ['registration charge', 4], ['registration fee', 4], ['hidden', 3], ['extra charge', 4], ['other charge', 4], ['additional', 2], ['corpus', 4], ['maintenance charge', 4], ['gst', 4], ['tax', 2]],
     reply: () => ({ text: faq('What is the price') }),
   },
   {
@@ -138,47 +118,9 @@ const TOPICS = [
   {
     id: 'premium',
     group: 'plots',
-    kw: [['premium', 3], ['mountain', 3], ['hill view', 3], ['facing', 3], ['north', 2], ['east', 2], ['vastu', 3], ['best plot', 3], ['best$', 2], ['best one', 3], ['better', 2], ['good plot', 3], ['which plot', 2], ['recommend', 2], ['stream', 2], ['lake side', 3], ['lakeside', 3]],
-    // only plots that are still available; "Of the 22 available plots…" when that was the last question
-    reply: ({ prev } = {}) => {
-      const open = (ids) => ids.filter((id) => plots.find((p) => p.id === id)?.status === 'available')
-      const prem = open(plotCategories.premium.plots)
-      const hill = open(plotCategories.mountain.plots)
-      const start = prev === 'available' ? `Of the ${plotsRemaining()} available plots, the premium ones are` : 'The available premium plots are'
-      const parts = [
-        prem.length ? `${start} ${list(prem)}` : 'The premium plots are all taken',
-        hill.length ? `plots ${list(hill)} look out to the hills` : 'the hill-view plots are all taken',
-      ]
-      return { text: `${parts.join(', and ')}. Tap any plot on the map to see its size and what’s around it.`, actions: [A.plots] }
-    },
-  },
-  {
-    // "how to choose", "help me pick a plot" - the plot map can filter, sort and compare (config: plotsSection)
-    id: 'choose',
-    group: 'plots',
-    kw: [['choose', 4], ['choosing', 4], ['select', 3], ['pick a plot', 4], ['pick the plot', 4], ['which to pick', 4], ['compare', 4], ['comparison', 4], ['decide', 3], ['confused', 3]],
+    kw: [['premium', 3], ['mountain', 3], ['hill view', 3], ['facing', 3], ['north', 2], ['east', 2], ['vastu', 3], ['best plot', 3], ['which plot', 2], ['recommend', 2], ['stream', 2], ['lake side', 3], ['lakeside', 3]],
     reply: () => ({
-      text: 'Start with what matters most to you - a hill view, a premium spot, or north or east facing. On the plot map you can filter, sort and compare plots side by side, and a site visit is the best way to decide.',
-      actions: [A.plots, A.visit],
-    }),
-  },
-  {
-    // "what type of land available", "kind of plots" - what is being sold
-    id: 'landtype',
-    group: 'plots',
-    kw: [['type of land', 5], ['land type', 5], ['kind of land', 5], ['what land', 4], ['type of plot', 5], ['types of plot', 5], ['plot type', 5], ['kind of plot', 5]],
-    reply: () => ({
-      text: `Managed farm plots - ${TOTAL} plots of about 10,000 sq ft on ${ACRES} acres, facing north, facing east or in a premium spot. ${plotsRemaining()} are available now. Our team confirms each plot’s land classification.`,
-      actions: [A.plots],
-    }),
-  },
-  {
-    // "north facing?", "vastu" - the three plot types (config: plotFacings); each plot's own facing is still TBC
-    id: 'facing',
-    group: 'plots',
-    kw: [['facing', 4], ['north', 3], ['east', 3], ['vastu', 4]],
-    reply: () => ({
-      text: `Every Phase 1 plot is about 10,000 sq ft, in three types: ${list(plotFacings.map((f) => f.title.toLowerCase()))}. Our team can tell you the facing of any plot you like.`,
+      text: `Plots face north, face east or sit in premium spots: ${plotCategories.premium.plots.length} are premium and ${plotCategories.mountain.plots.length} look out to the hills. Tap any plot on the map to see its size and what’s around it.`,
       actions: [A.plots],
     }),
   },
@@ -194,8 +136,6 @@ const TOPICS = [
   {
     id: 'drive',
     group: 'place',
-    // "how long" is about registration or a stay there, not the drive
-    boost: (t) => (/ (regist|stay)/.test(t) ? -3 : 0),
     kw: [['far$', 3], ['distance', 3], ['drive', 3], ['driving', 3], ['how long', 3], ['travel', 2], ['commute', 3], ['hour', 2], ['km$', 2], ['kms$', 2], ['kilomet', 2], ['bangalore', 2], ['bengaluru', 2], ['blr$', 2], ['hosur', 2], ['airport', 3], ['electronic city', 3], ['railway', 3], ['train', 3], ['station', 2], ['bus$', 3], ['highway', 2], ['nh 44', 2], ['nh44', 2], ['reach', 2], ['connectivity', 3]],
     reply: () => ({
       text: 'Usual drive times from the estate:',
@@ -275,33 +215,8 @@ const TOPICS = [
   {
     id: 'amenities',
     group: 'estate',
-    kw: [['amenit', 4], ['facilit', 2], ['club', 3], ['pool', 3], ['swim', 3], ['garden', 2], ['gazebo', 3], ['pond', 3], ['kayak', 3], ['turf', 3], ['sport', 2], ['play', 2], ['kids', 2], ['children', 2], ['park$', 2], ['parks$', 2], ['gym', 2], ['cottage', 2], ['resort', 2], ['features', 2], ['whats there', 3], ['what is there', 3], ['boat', 3], ['football', 3], ['cricket', 3], ['playground', 3], ['fragrance', 3], ['entrance', 3], ['arch$', 3], ['roundabout', 3]],
-    // asked about one or two amenities ("is there a pool?") → their own lines; otherwise the overview
-    reply: ({ t = '' } = {}) => {
-      const asked = AMENITY_WORDS.filter(([, words]) => words.some((w) => t.includes(` ${w}`)))
-        .map(([name]) => estateAmenities.find((a) => a.name === name))
-        .filter(Boolean)
-      if (!asked.length || asked.length > 2) return { text: faq('What is on the estate') }
-      return { text: asked.map((a) => `${a.name}: ${a.text}`).join(' ') }
-    },
-  },
-  {
-    // "weekend stay available?", "can we stay overnight" - the clubhouse cottages (config: stay)
-    id: 'stay',
-    group: 'stay',
-    kw: [['stay', 3], ['stays', 3], ['weekend stay', 4], ['overnight', 3], ['accommodation', 3], ['cottage', 3], ['resort stay', 4]],
-    reply: () => ({
-      text: `${stay.text} The clubhouse is being built - its foundation is already laid.`,
-    }),
-  },
-  {
-    // "construction status", "work progress" - the stages in config: progress (newest last)
-    id: 'progress',
-    group: 'estate',
-    kw: [['construction status', 5], ['progress', 3], ['status', 2], ['current status', 4], ['work status', 4], ['site status', 4], ['updates', 2], ['development', 2], ['work started', 4]],
-    reply: () => ({
-      text: `${progress.title}: ${list(progress.stages.map((s, i) => (i ? lcFirst(s.title) : s.title)))}.`,
-    }),
+    kw: [['amenit', 4], ['facilit', 2], ['club', 3], ['pool', 3], ['swim', 3], ['garden', 2], ['gazebo', 3], ['pond', 3], ['kayak', 3], ['turf', 3], ['sport', 2], ['play', 2], ['kids', 2], ['children', 2], ['park$', 2], ['parks$', 2], ['gym', 2], ['cottage', 2], ['resort', 2], ['features', 2], ['whats there', 3], ['what is there', 3]],
+    reply: () => ({ text: faq('What is on the estate') }),
   },
   {
     id: 'infra',
@@ -314,7 +229,7 @@ const TOPICS = [
   {
     id: 'manage',
     group: 'estate',
-    kw: [['managed', 3], ['manage', 2], ['maintenance', 2], ['maintain', 3], ['caretaker', 3], ['farming', 3], ['farm$', 1], ['cultivat', 3], ['crop', 3], ['tree', 2], ['plant', 2], ['mango', 3], ['agricultur', 2], ['organic', 3], ['grow', 2], ['look after', 3], ['looks after', 3]],
+    kw: [['managed', 3], ['manage', 2], ['maintenance', 2], ['maintain', 3], ['caretaker', 3], ['farming', 3], ['farm$', 1], ['cultivat', 3], ['crop', 3], ['tree', 2], ['plant', 2], ['mango', 3], ['agricultur', 3], ['organic', 3], ['grow', 2], ['look after', 3], ['looks after', 3]],
     reply: () => ({
       text: 'These are managed farm plots: the estate is looked after all year round, so it stays cared for between your visits. Our team can tell you what’s included for your own plot.',
     }),
@@ -350,7 +265,7 @@ const TOPICS = [
   {
     id: 'nri',
     group: 'legal',
-    kw: [['nri', 4], ['oci', 4], ['abroad', 3], ['outside india', 4], ['foreign', 3], ['overseas', 3], ['karnataka', 3], ['other state', 3], ['eligible', 3], ['eligibility', 3], ['who can buy', 4], ['non resident', 4], ['converted', 2], ['conversion', 2], ['agricultural land', 4], ['non farmer', 4], ['classification', 3]],
+    kw: [['nri', 4], ['oci', 4], ['abroad', 3], ['outside india', 4], ['foreign', 3], ['overseas', 3], ['karnataka', 3], ['other state', 3], ['eligible', 3], ['eligibility', 3], ['who can buy', 4], ['non resident', 4], ['converted', 2], ['conversion', 2]],
     // "can a Bangalore buyer…", "can someone from outside buy…"
     boost: (t) => (/ (buy|purchase|own)/.test(t) && / (bangalore|bengaluru|karnataka|outside|state|abroad|resident)/.test(t) ? 3 : 0),
     reply: () => ({ text: faq('Can Bangalore') }),
@@ -364,16 +279,6 @@ const TOPICS = [
       text: `Site visits run daily, ${HOURS}. Leave your details and our team will call to fix a time.`,
       actions: [A.visit],
     }),
-  },
-  {
-    // "call me", "call me back" - open the call-back form instead of just showing our number
-    id: 'callback',
-    group: 'contact',
-    kw: [['call me', 5], ['call back', 5], ['callback', 5], ['give me a call', 5], ['ring me', 5], ['contact me', 5]],
-    reply: ({ lead } = {}) =>
-      lead
-        ? { text: 'Our team already has your number and will call you soon.' }
-        : { text: 'Sure - leave your number and our team will call you back.', actions: [{ label: 'Request a call back', lead: 'consultation' }, A.call] },
   },
   {
     id: 'contact',
@@ -393,97 +298,6 @@ const TOPICS = [
     }),
   },
   {
-    // "virtual tour", "360 view" - the tour if it's set (config: virtualTour), otherwise the coming-soon line
-    id: 'tour',
-    group: 'tour',
-    kw: [['virtual tour', 5], ['360', 4], ['tour$', 3], ['walkthrough', 4], ['video', 2], ['drone', 3]],
-    reply: () =>
-      virtualTour.embedUrl
-        ? { text: 'Take the 360° tour of the estate right here.', actions: [{ label: 'Start the tour', lead: 'tour' }] }
-        : { text: virtualTour.fallbackText, actions: [A.visit] },
-  },
-  {
-    id: 'forest',
-    group: 'nature',
-    kw: [['forest', 4], ['nature', 3], ['greenery', 3], ['green$', 2], ['wildlife', 3], ['peaceful', 3], ['quiet', 3], ['pollution', 3]],
-    reply: () => ({ text: why('Forest-side Living') }),
-  },
-  {
-    id: 'community',
-    group: 'community',
-    kw: [['neighbour$', 4], ['neighbours$', 4], ['neighbor$', 4], ['neighbors$', 4], ['community', 3], ['crowd', 3], ['how many families', 4]],
-    reply: () => ({ text: why('A Like-minded Community') }),
-  },
-  {
-    id: 'why',
-    group: 'why',
-    kw: [['why mount quintaa', 5], ['why should i', 5], ['why buy', 5], ['why choose', 5], ['why this', 4], ['special', 3], ['unique', 3], ['usp$', 4], ['benefit', 3], ['advantage', 3]],
-    reply: () => ({
-      text: `${whyUs.items.length} reasons: ${list(whyUs.items.map((i, k) => (k ? i.title.toLowerCase() : i.title)))}. You can check every one of them when you visit.`,
-      actions: [A.visit],
-    }),
-  },
-  {
-    // "any offer?", "why buy now" - the pre-launch benefits (config: pricing.offer)
-    id: 'offer',
-    group: 'money',
-    kw: [['offer', 4], ['pre launch', 4], ['prelaunch', 4], ['early bird', 4], ['why now', 4], ['why buy now', 6], ['discount', 4]],
-    reply: () => ({ text: `${pricing.offer.note} Pre-launch benefits: ${list(pricing.offer.why.map(lcFirst))}.` }),
-  },
-  {
-    // "how many days to registration?" - booking → registration (config: pricing.reservation)
-    id: 'timeline',
-    group: 'money',
-    kw: [['how many days', 4], ['timeline', 4], ['registration date', 5], ['75 days', 4]],
-    boost: (t) => (/ (how long|how many days|when) .*regist/.test(t) ? 6 : 0),
-    reply: () => ({
-      text: `It takes ${reservation.totalDays} days from booking to registration: ${ADVANCE} to book, instalments in between, and the plot is registered in your name on day ${reservation.totalDays}.`,
-    }),
-  },
-  {
-    id: 'flexible',
-    group: 'money',
-    kw: [['more time', 4], ['flexib', 4], ['extend', 3], ['extension', 3], ['late payment', 4], ['adjust', 3]],
-    reply: () => ({ text: reservation.flexible }),
-  },
-  {
-    id: 'corpus',
-    group: 'money',
-    kw: [['corpus', 5]],
-    reply: () => ({ text: reservation.corpus }),
-  },
-  {
-    // "any brokerage?" - you deal with the developer directly (config: whyUs)
-    id: 'broker',
-    group: 'broker',
-    kw: [['broker', 5], ['brokerage', 5], ['commission', 5], ['middleman', 5], ['direct from', 4]],
-    reply: () => ({ text: why('Deal Directly with Developers') }),
-  },
-  {
-    // social profiles - only the ones set in config (site.social; null = hidden)
-    id: 'social',
-    group: 'social',
-    kw: [['instagram', 5], ['insta$', 4], ['facebook', 5], ['fb$', 4], ['youtube', 5], ['social media', 5], ['linkedin', 5]],
-    reply: () => {
-      const links = Object.entries(site.social)
-        .filter(([, url]) => url)
-        .map(([name, href]) => ({ label: name === 'youtube' ? 'YouTube' : name[0].toUpperCase() + name.slice(1), href, external: true }))
-      return { text: `Follow Mount Quintaa on ${list(links.map((l) => l.label))}.`, actions: links }
-    },
-  },
-  {
-    // "what is your job", "what can you do", "help"
-    id: 'help',
-    group: 'help',
-    free: true, // not a real question - doesn't count towards the phone-number step
-    // "what type of job you do", "what is ur role", "what do u do"
-    boost: (t) => (/ ((your|ur) (job|work|role|purpose)|(job|work) (do )?(you|u) do|what (do|can) (you|u) do)\b/.test(t) ? 5 : 0),
-    kw: [['your job', 5], ['what can you do', 5], ['what do you do', 5], ['how can you help', 5], ['what can i ask', 5], ['help$', 2]],
-    reply: () => ({
-      text: 'I answer questions about Mount Quintaa - prices, plot sizes, location, amenities, booking and site visits. What would you like to know?',
-    }),
-  },
-  {
     id: 'about',
     group: 'about',
     kw: [['developer', 3], ['builder', 3], ['company', 3], ['about', 1], ['mount quintaa', 1], ['project', 1], ['overview', 3], ['what is this', 3], ['track record', 3]],
@@ -496,79 +310,6 @@ const TOPICS = [
 /* ── matching ── */
 const clean = (s) => ` ${s.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9₹%+]+/g, ' ').trim()} `
 
-/* ── spelling mistakes ("prize", "locaton", "amenties") ──
- * Every word in the topics' keywords is a known word. A typed word of 5+ letters that matches no known
- * word is swapped for the known word it is closest to: 1 letter off (5-6 letters) or 2 off (7+),
- * counting a missing, extra, wrong or swapped letter as one. A keyword that is a word start ("amenit")
- * is compared with the same start of the typed word ("amenties" → "amenti"), 1 letter off at most.
- * The first letter must match (people rarely mistype it, and it stops "please" becoming "lease").
- * Equally close → the longer known word wins; a real tie between topics is left as typed, so a guess
- * never picks the wrong topic. */
-const KNOWN_WORDS = [
-  ...new Map(
-    TOPICS.flatMap((tp) =>
-      tp.kw.flatMap(([k]) => {
-        const parts = k.split(' ')
-        // only the last word of a keyword can be a word start; "$" marks a whole word
-        return parts.map((p, i) => {
-          const word = p.replace('$', '')
-          return [word, { word, topic: tp.id, whole: i < parts.length - 1 || p.endsWith('$') }]
-        })
-      }),
-    ),
-  ).values(),
-].filter((k) => /^[a-z]{4,}$/.test(k.word))
-
-/** How many letters differ: missing, extra, wrong or two swapped (each counts 1). Stops early past `max`. */
-function lettersOff(a, b, max) {
-  if (Math.abs(a.length - b.length) > max) return max + 1
-  const d = Array.from({ length: a.length + 1 }, (_, i) => [i])
-  for (let j = 1; j <= b.length; j++) d[0][j] = j
-  for (let i = 1; i <= a.length; i++) {
-    let rowMin = Infinity
-    for (let j = 1; j <= b.length; j++) {
-      const cost = a[i - 1] === b[j - 1] ? 0 : 1
-      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + cost)
-      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1)
-      rowMin = Math.min(rowMin, d[i][j])
-    }
-    if (rowMin > max) return max + 1
-  }
-  return d[a.length][b.length]
-}
-
-/* real English words that sit 1-2 letters from a keyword - never "fixed" ("support" isn't "sport").
- * Found by testing ~650 common words; add to this list if a normal word gets a wrong answer. */
-const REAL_WORDS = new Set(
-  `black broken chicken coast collect compare correct horse layer least leave nearly patient plenty pound profile report score short
-  solid stone storm story student support trying weather whether`.split(/\s+/),
-)
-
-function fixWord(w) {
-  if (w.length < 5 || !/^[a-z]+$/.test(w) || REAL_WORDS.has(w)) return w
-  if (KNOWN_WORDS.some((k) => (k.whole ? w === k.word : w.startsWith(k.word)))) return w // already matches
-  const max = w.length >= 7 ? 2 : 1
-  let best = null
-  let bestOff = max + 1
-  let tie = false
-  for (const k of KNOWN_WORDS) {
-    if (k.word[0] !== w[0]) continue
-    let off = lettersOff(w, k.word, max)
-    // a word start: compare it with the typed word's start (one letter shorter for long ones, the same, one longer)
-    if (!k.whole && k.word.length >= 5 && w.length > k.word.length) {
-      const lens = [k.word.length, k.word.length + 1, ...(k.word.length >= 7 ? [k.word.length - 1] : [])]
-      if (lens.some((n) => lettersOff(w.slice(0, n), k.word, 1) <= 1)) off = Math.min(off, 1)
-    }
-    if (off > max) continue
-    // closer wins; equally close → the longer known word wins ("amenit" over "agent" for "amenties")
-    if (off < bestOff || (off === bestOff && k.word.length > best.word.length)) [best, bestOff, tie] = [k, off, false]
-    else if (off === bestOff && k.word.length === best.word.length && k.topic !== best.topic) tie = true
-  }
-  return best && !tie ? best.word : w
-}
-
-const fixSpelling = (t) => ` ${t.trim().split(' ').map(fixWord).join(' ')} `
-
 function score(t, topic) {
   let s = topic.boost ? topic.boost(t) : 0
   for (const [k, w] of topic.kw) {
@@ -578,25 +319,10 @@ function score(t, topic) {
   return s
 }
 
-// stretched or cut short too: "hiii", "heyyy", "helllllo", "hel", "hlo", "hellow"
-const GREET =
-  /^ (h+i+|he+y+|he+l+o*w?|hl+o+|ha+i+|hal+o+|namaste|namaskara|vanakkam|hola|good (morning|afternoon|evening)|gm)( (there|team|sir|madam|all))? $/
-const THANKS = /^ ((ok+|okay|k) )?(thanks?|thank you|thankyou|thx|ty|ok+|okay|k|cool|nice|great|super|good|fine|got it|alright|sure|perfect)( (so much|very much|a lot|you))? $/
-// "who are you", "are you a bot / human / real person" - checked before the topics ("person" is a contact word)
-// "what is your name", "who are you" - just the name, no phone number
-const NAME = / (whats your name|what is your name|your name|ur name|may i know your name|who are you|what are you)\b/
-// "are you a bot / human?" - says honestly that it's automated
-const WHO = / (are you (a |an )?(bot|robot|ai|human|real|person|machine|computer)|is this (a |an )?(bot|robot|ai|human|real person)|am i (talking|chatting) (to|with))\b/
+const GREET = /^ (hi+|hey+|hello+|helo|hai|namaste|namaskara|vanakkam|hola|good (morning|afternoon|evening))( (there|team|sir|madam|all))? $/
+const THANKS = /^ (thanks?|thank you|thankyou|thx|ty|ok+|okay|k|cool|nice|great|super|good|fine|got it|alright|sure|perfect)( (so much|very much|a lot|you))? $/
 const BYE = /^ (bye|goodbye|good bye|see you|tata|cya)\b/
-// "plot 17", "plot no 17", "#17", and the number first: "17 plot details", "17th plot" (not "2 plots left")
-const PLOT_NO = /\bplots?\s*(?:no\.?|number|num|#)?\s*(\d{1,3})\b|#\s*(\d{1,2})\b|\b(\d{1,3})\s*(?:st|nd|rd|th)?\s*plot\b(?!s)/
-// just a number ("17") - read as a plot only right after an answer that listed plot numbers
-// also with a few words around it: "i want 20", "book 20", "interested in 20", "what about 20", "20 please"
-const BARE_NO =
-  /^\s*(?:(?:i\s+(?:want|like|need|prefer|choose|will take|ll take|am interested in)|interested in|book|reserve|show(?: me)?|what about|how about|take|give me|select|tell me about)\s+)?(?:the\s+)?(?:no\.?\s*)?#?(\d{1,2})(?:\s+(?:please|pls|plz|one))?\s*[?.!]*\s*$/i
-// "i want…", "book…" - the visitor is picking this plot, so say how to reserve it
-const WANTS = / (i want|i like|i need|i prefer|i choose|i will take|i ll take|interested|book|reserve|take)\b/
-const LISTS_PLOTS = new Set(['premium', 'available', 'choose', 'landtype', 'plot'])
+const PLOT_NO = /\bplots?\s*(?:no\.?|number|num|#)?\s*(\d{1,3})\b|#\s*(\d{1,2})\b/
 
 function plotAnswer(id) {
   const p = plots.find((x) => x.id === String(Number(id)))
@@ -614,72 +340,25 @@ function plotAnswer(id) {
 }
 
 /** Answer one question. `lead`: the visitor's number is already with the team. */
-/* ── follow-ups ──
- * `memory` (kept by the chat window, cleared on a new chat) holds the last plot and topic:
- *   "plot 7" → "is it available?" / "what's the size?"  → Plot 7's own answer
- *   "price?" → "tell me more"                           → more on the price (MORE below) */
-const PLOT_FOLLOW = new Set(['available', 'size', 'premium'])
-const MORE_ASK = / (tell me more|more details|more detail|more info|more about it|explain|elaborate|details|what else|go on|continue)\b/
-const MORE = {
-  price: () => ({ text: faq('What is the price') }),
-  charges: () => ({ text: 'The price sheet lists every plot’s price and all charges.', actions: [{ label: 'Get the price sheet', lead: 'priceSheet' }] }),
-  book: () => ({ text: `It takes ${reservation.totalDays} days from booking to registration. ${reservation.flexible}` }),
-  amenities: () => ({ text: `All ${estateAmenities.length}: ${list(estateAmenities.map((a, i) => (i ? a.name.toLowerCase() : a.name)))}.` }),
-  location: () => TOPICS.find((x) => x.id === 'drive').reply(),
-  drive: () => TOPICS.find((x) => x.id === 'location').reply(),
-  stay: () => ({ text: estateAmenities.find((a) => a.name === 'Clubhouse + Stay')?.text || stay.text }),
-}
-
-export function answer(raw, { lead = false, memory = {} } = {}) {
+export function answer(raw, { lead = false } = {}) {
   const t = clean(raw)
-  if (NAME.test(t)) return { msgs: [{ text: 'I’m the Mount Quintaa assistant.' }], counts: false }
-  if (WHO.test(t)) return { msgs: [{ text: 'I’m the Mount Quintaa assistant, an automated helper.' }], counts: false }
-  const rank = (text) =>
-    TOPICS.map((topic) => ({ topic, s: score(text, topic) }))
-      .filter((r) => r.s >= 2)
-      .sort((a, b) => b.s - a.s)
-  // spelling is only fixed when the question as typed matches nothing, so a correct question never changes
-  let ranked = rank(t)
-  if (!ranked.length) ranked = rank(fixSpelling(t))
+  const ranked = TOPICS.map((topic) => ({ topic, s: score(t, topic) }))
+    .filter((r) => r.s >= 2)
+    .sort((a, b) => b.s - a.s)
 
   // a particular plot ("plot 23", "#5") - its own answer, plus a strong second topic that it doesn't cover
-  const m = raw.toLowerCase().match(PLOT_NO) || (LISTS_PLOTS.has(memory.topic) && raw.match(BARE_NO))
+  const m = raw.toLowerCase().match(PLOT_NO)
   if (m) {
-    const no = m[1] || m[2] || m[3]
-    const first = plotAnswer(no)
-    if (first.counts) [memory.plot, memory.topic] = [String(Number(no)), 'plot']
+    const first = plotAnswer(m[1] || m[2])
     const extra = ranked.find((r) => r.s >= 3 && r.topic.group !== 'plots')
-    const picked = plots.find((p) => p.id === String(Number(no)))
-    if (WANTS.test(t) && picked?.status === 'available' && extra?.topic.id !== 'book') {
-      first.text += ` To reserve it, a ${ADVANCE} advance blocks it in your name.`
-      first.actions = [...(first.actions || []), A.visit]
-    }
-    return { msgs: [first, ...(extra && first.counts ? [extra.topic.reply({ lead, t })] : [])], counts: first.counts }
-  }
-
-  // a follow-up about the plot just asked about: "is it available?", "what's the size?", "is this premium?"
-  const words = t.trim().split(' ').length
-  const refersBack = / (it|its|this|that|the plot|this plot|that plot)\b/.test(t) || (words <= 4 && !/ (plots|sizes) /.test(t))
-  if (memory.plot && ranked.length && PLOT_FOLLOW.has(ranked[0].topic.id) && refersBack) {
-    memory.topic = 'plot'
-    const a = plotAnswer(memory.plot)
-    // "is it premium?" about a plot that isn't - say so (the plot answer only mentions it when it is)
-    if (ranked[0].topic.id === 'premium' && !plotCategories.premium.plots.includes(memory.plot))
-      a.text += ' It isn’t one of the premium plots.'
-    return { msgs: [a], counts: true }
+    return { msgs: [first, ...(extra && first.counts ? [extra.topic.reply()] : [])], counts: first.counts }
   }
 
   if (ranked.length) {
     const [top] = ranked
-    const prev = memory.topic // the last question's topic - some answers build on it
-    memory.topic = top.topic.id
     // two questions in one ("price and location") - answer both, if they're about different things
     const second = ranked.find((r) => r.s >= 3 && r.topic.group !== top.topic.group)
-    const both = second && top.s >= 3
-    return {
-      msgs: [top.topic.reply({ lead, t, prev }), ...(both ? [second.topic.reply({ lead, t, prev })] : [])],
-      counts: !top.topic.free || !!(both && !second.topic.free),
-    }
+    return { msgs: [top.topic.reply(), ...(second && top.s >= 3 ? [second.topic.reply()] : [])], counts: true }
   }
 
   if (GREET.test(t))
@@ -687,25 +366,11 @@ export function answer(raw, { lead = false, memory = {} } = {}) {
   if (THANKS.test(t)) return { msgs: [{ text: 'You’re welcome. Anything else you’d like to know?' }], counts: false }
   if (BYE.test(t)) return { msgs: [{ text: `Thanks for stopping by. You can reach us anytime on ${contact.phoneDisplay}.` }], counts: false }
 
-  // "tell me more" - more on the last topic (or the last plot), where there is more to say
-  if (MORE_ASK.test(t)) {
-    if (memory.topic === 'plot' && memory.plot) {
-      const p = plots.find((x) => x.id === memory.plot)
-      if (p) return { msgs: [{ text: `Plot ${p.id}’s page shows it on the map with everything around it.`, actions: [{ label: `See Plot ${p.id}`, to: plotPath(p) }] }], counts: true }
-    }
-    if (MORE[memory.topic]) return { msgs: [MORE[memory.topic]()], counts: true }
-  }
-
   return {
     msgs: [
       lead
-        ? {
-            text: 'I’m not sure about that one - our team will answer it when they call. Meanwhile, I can help with prices, plot sizes, location, amenities, booking and site visits.',
-          }
-        : {
-            text: `I’m not sure about that one. I can help with prices, plot sizes, location, amenities, booking and site visits - or call our team on ${contact.phoneDisplay} for anything else.`,
-            actions: [A.call, A.plots],
-          },
+        ? { text: 'I don’t have that answer here - our team will cover it when they call.' }
+        : { text: `I don’t have that answer here, but our team does - call ${contact.phoneDisplay} and they’ll help.`, actions: [A.call] },
     ],
     counts: true,
   }

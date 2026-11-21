@@ -1,5 +1,10 @@
 User-agent: *
 Allow: /
 Disallow: /404
+Disallow: /dashboard
+Disallow: /account
+Disallow: /login
+Disallow: /signup
+Disallow: /auth/
 
 Sitemap: https://www.mountquintaa.com/sitemap.xml

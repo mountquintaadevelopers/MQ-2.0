@@ -16,6 +16,19 @@ export const isValidPhone = (v = '') => {
   return IN_MOBILE.test(phone) || INTL.test(phone)
 }
 
+/** A 10-digit Indian mobile (staff sign-up asks for one; +91 / 0 in front is fine). */
+export const isIndianMobile = (v = '') => IN_MOBILE.test(normalisePhone(v))
+
+export const isValidEmail = (v = '') => EMAIL.test(v.trim())
+
+/** Phone as it is saved: Indian mobiles as "+91 98765 43210", numbers from abroad as typed ("+447700900123"). */
+export const formatPhoneForSaving = (v = '') => {
+  const phone = normalisePhone(v)
+  if (!IN_MOBILE.test(phone)) return phone
+  const digits = phone.slice(-10)
+  return `+91 ${digits.slice(0, 5)} ${digits.slice(5)}`
+}
+
 export function validateLead(values, fields) {
   const has = (f) => fields.includes(f)
   const errors = {}

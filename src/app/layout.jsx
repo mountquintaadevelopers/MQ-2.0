@@ -9,11 +9,7 @@ import '@fontsource/poppins/600.css'
 import '@/index.css'
 import { Plus_Jakarta_Sans } from 'next/font/google'
 
-import { Layout } from '@/components/layout/Layout.jsx'
 import { ToastProvider } from '@/context/ToastContext.jsx'
-import { LeadModalProvider } from '@/context/LeadModalContext.jsx'
-import { ChatProvider } from '@/context/ChatContext.jsx'
-import { Analytics, AnalyticsNoscript } from '@/components/seo/Analytics.jsx'
 import { site } from '@/data/config.js'
 
 // Home hero face (headline, subtext, buttons) → `font-hero` / var(--font-hero) in index.css.
@@ -62,16 +58,9 @@ export default function RootLayout({ children }) {
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
       </head>
       <body>
-        <AnalyticsNoscript />
-        <ToastProvider>
-          <LeadModalProvider>
-            {/* inside the lead modal: an answer can open the site-visit form */}
-            <ChatProvider>
-              <Layout>{children}</Layout>
-            </ChatProvider>
-          </LeadModalProvider>
-        </ToastProvider>
-        <Analytics />
+        {/* The website's header, footer, chat and analytics are added by (site)/layout.jsx, so the
+            staff pages (login, dashboard) get none of them. */}
+        <ToastProvider>{children}</ToastProvider>
       </body>
     </html>
   )

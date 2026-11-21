@@ -15,6 +15,8 @@
 @import './styles/plotpage.css';
 @import './styles/landing.css'; /* home sections */
 @import './styles/chat.css'; /* the chat assistant */
+@import './styles/auth.css'; /* staff pages: login, sign-up, account */
+@import './styles/dashboard.css'; /* the staff dashboard (leads) */
 
 @theme {
   --color-forest: #1d1e1c; /* graphite - dark sections, headings */

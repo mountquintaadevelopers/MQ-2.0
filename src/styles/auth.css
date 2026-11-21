@@ -1,0 +1,111 @@
+/* ── Staff pages: login, sign-up, account (components/auth/AuthCard.jsx, auth-*) ──
+   The warm off-white page with the logo, one card in the site-visit card's style (mf-* / lf in
+   landing.css), and a quiet way back to the website. */
+.auth-page {
+  display: flex;
+  min-height: 100dvh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 2rem 1rem calc(2rem + env(safe-area-inset-bottom));
+  background: var(--color-sand);
+}
+.auth-card {
+  width: 100%;
+  max-width: 28rem;
+  overflow: hidden;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgba(29, 30, 28, 0.05),
+    0 30px 60px -30px rgba(29, 30, 28, 0.35);
+}
+/* the card stays rounded on phones too (mf-panel squares the bottom for the bottom-sheet modal) */
+.auth-card.mf-panel {
+  border-radius: 1.5rem;
+}
+
+/* the line under the card ("New here? Create an account") and the way back to the site */
+.auth-card-footer {
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  color: var(--color-stone);
+}
+.auth-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--color-stone);
+  transition: color 0.2s;
+}
+.auth-back-link:hover {
+  color: var(--color-charcoal);
+}
+.auth-inline-link {
+  font-weight: 600;
+  color: var(--color-olive);
+  text-decoration: underline;
+  text-decoration-color: var(--color-gold);
+  text-underline-offset: 3px;
+}
+.auth-inline-link:hover {
+  color: var(--color-olive-dark);
+}
+
+/* "Forgot password?" and its answer */
+.auth-forgot {
+  font-size: 0.85rem;
+}
+.auth-forgot-note {
+  margin-top: 0.4rem;
+  color: var(--color-stone);
+}
+
+/* a message above the form: note (pale logo green) · success · error (red, as the field errors) */
+.auth-message {
+  margin-bottom: 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--color-charcoal);
+  background: var(--color-champagne);
+}
+.auth-message[data-tone='success'] {
+  color: var(--color-olive-dark);
+}
+.auth-message[data-tone='error'] {
+  color: #b91c1c;
+  background: #fef2f2;
+}
+
+/* "Check your email" */
+.auth-done {
+  padding-block: 0.5rem;
+  text-align: center;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--color-stone);
+}
+.auth-done p {
+  margin-top: 1rem;
+}
+
+/* the account's details: label above value, one per row */
+.auth-details {
+  display: grid;
+  gap: 0.9rem;
+}
+.auth-details dt {
+  font-size: 0.75rem;
+  color: var(--color-stone);
+}
+.auth-details dd {
+  margin-top: 0.15rem;
+  font-weight: 600;
+  color: var(--color-charcoal);
+  overflow-wrap: anywhere;
+}

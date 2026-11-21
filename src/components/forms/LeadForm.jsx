@@ -85,7 +85,13 @@ export function LeadForm({
     } catch (err) {
       console.error(err)
       setStatus('idle')
-      toast({ tone: 'error', title: 'Could not send your details', message: 'Please try again, or call us directly.' })
+      // err.userTitle / userMessage: a friendlier reason from submitLead (too many enquiries in an hour -
+      // we do have their details, so the calm tone, not the red error)
+      toast({
+        tone: err.userTitle ? 'success' : 'error',
+        title: err.userTitle || 'Could not send your details',
+        message: err.userMessage || 'Please try again, or call us directly.',
+      })
     }
   }
 
