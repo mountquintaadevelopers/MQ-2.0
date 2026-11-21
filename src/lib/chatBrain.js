@@ -517,6 +517,18 @@ const TOPICS = [
     },
   },
   {
+    // "company started year", "years of experience", "previous projects" - not on the website yet (PLACEHOLDER:
+    // replace this reply with the real facts once the client gives them)
+    id: 'history',
+    group: 'history',
+    kw: [['started', 3], ['establish', 4], ['founded', 4], ['since when', 4], ['which year', 3], ['experience', 4], ['experiance', 4], ['years in', 3], ['how old', 3], ['track record', 4], ['previous project', 4], ['past project', 4], ['other project', 4]],
+    boost: (t) => (/ (company|developer|builder|you|your)\b/.test(t) ? 2 : -2), // "development has started" is the progress topic
+    reply: ({ lead } = {}) =>
+      lead
+        ? { text: 'Our team will tell you about the company’s background and past work when they call.' }
+        : { text: 'Our team can tell you about the company’s background and past work.', actions: [A.call] },
+  },
+  {
     // "photos", "gallery" - the gallery page
     id: 'photos',
     group: 'photos',
@@ -548,7 +560,9 @@ const TOPICS = [
   {
     id: 'about',
     group: 'about',
-    kw: [['developer', 3], ['builder', 3], ['company', 3], ['about', 1], ['mount quintaa', 1], ['project', 1], ['overview', 3], ['what is this', 3], ['track record', 3]],
+    kw: [['developer', 3], ['builder', 3], ['company', 3], ['about', 1], ['mount quintaa', 1], ['project', 1], ['overview', 3], ['what is this', 3]],
+    // "company started year", "how old is the company" - the history topic answers those
+    boost: (t) => (/ (started|founded|establish|experience|how old|track record|which year|since when)/.test(t) ? -3 : 0),
     reply: () => ({
       text: `Mount Quintaa is a managed farm plot community on ${ACRES} acres beside a forest belt near Krishnagiri - for weekend getaways, family time and long-term land ownership. Phase 1 has ${TOTAL} plots of about 10,000 sq ft and twelve amenities.`,
     }),
