@@ -1,0 +1,346 @@
+/* Landing page sections - owned by the landing redesign. */
+
+/* ── Section label: "(02) -- Master plan" ── */
+.sec-label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.sec-label-index {
+  letter-spacing: 0.06em;
+}
+.sec-label-line {
+  width: 2.5rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.6;
+  transform-origin: left;
+  transition: transform 1.1s var(--ease-luxe) 0.15s;
+}
+.js .reveal:not(.is-visible) .sec-label-line {
+  transform: scaleX(0);
+}
+
+/* ── Intro: spinning badge, stats on drawing hairlines ── */
+.intro-badge-ring {
+  animation: badge-spin 28s linear infinite;
+}
+.intro-badge:hover .intro-badge-ring {
+  animation-duration: 10s;
+}
+@keyframes badge-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.intro-stat {
+  position: relative;
+  padding-top: 1.25rem;
+}
+.intro-stat::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: color-mix(in srgb, var(--color-forest) 22%, transparent);
+  transform-origin: left;
+  transition: transform 1.2s var(--ease-luxe) calc(var(--reveal-delay, 0ms) + 0.1s);
+}
+.intro-stat::after {
+  content: attr(data-index);
+  position: absolute;
+  top: 1.25rem;
+  right: 0;
+  font-size: 0.75rem;
+  color: var(--color-gold-dark);
+}
+.intro-stat dd {
+  margin-top: 1.5rem;
+}
+.js .intro-stat:not(.is-visible)::before {
+  transform: scaleX(0);
+}
+
+/* ── Marquee band ── */
+.marquee-home .marquee-item.is-outline {
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--color-forest) 45%, transparent);
+}
+
+/* ── Amenities: pinned photo cross-fade + list rows ── */
+.amen-slide {
+  opacity: 0;
+  transform: scale(1.06);
+  transition:
+    opacity 0.8s var(--ease-luxe),
+    transform 1.6s var(--ease-luxe);
+}
+.amen-slide.is-on {
+  opacity: 1;
+  transform: scale(1);
+}
+.amen-title {
+  transition:
+    transform 0.6s var(--ease-luxe),
+    color 0.4s ease;
+}
+.amen-arrow {
+  transition:
+    transform 0.5s var(--ease-luxe),
+    background-color 0.4s ease,
+    color 0.4s ease,
+    border-color 0.4s ease;
+}
+.amen-item.is-on .amen-arrow {
+  transform: rotate(45deg);
+  background: var(--color-ivory);
+  border-color: var(--color-ivory);
+  color: var(--color-forest-deep);
+}
+@media (min-width: 1024px) {
+  .amen-item.is-on .amen-title {
+    transform: translateX(0.6rem);
+  }
+  /* desktop: descriptions stay subtle until the row is active */
+  .amen-desc {
+    transition: opacity 0.5s ease;
+    opacity: 0.55;
+  }
+  .amen-item.is-on .amen-desc {
+    opacity: 1;
+  }
+}
+.amen-item:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 4px;
+  border-radius: 0.75rem;
+}
+
+/* ── Gallery strip: vertical scroll drives a sideways row (desktop, scroll-timeline browsers) ── */
+.gallery-viewport {
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding-bottom: 4rem;
+}
+.gallery-viewport::-webkit-scrollbar {
+  display: none;
+}
+.gallery-track {
+  display: flex;
+  gap: 1rem;
+  width: max-content;
+  padding-inline: 1rem;
+}
+.gallery-item {
+  width: min(75vw, 22rem);
+  scroll-snap-align: start;
+}
+.gallery-photo {
+  aspect-ratio: 4 / 3;
+}
+@media (min-width: 640px) {
+  .gallery-track {
+    gap: 1.5rem;
+    padding-inline: 1.5rem;
+  }
+}
+@media (min-width: 1024px) {
+  .gallery-track {
+    padding-inline: 2.5rem;
+  }
+  .gallery-item {
+    width: 26rem;
+  }
+  .gallery-item:nth-child(even) {
+    margin-top: 3rem;
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    .gallery-strip {
+      height: 260vh;
+      view-timeline-name: --gallery;
+    }
+    .gallery-sticky {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .gallery-viewport {
+      overflow: visible;
+      padding-bottom: 0;
+    }
+    .gallery-track {
+      animation: gallery-slide linear both;
+      animation-timeline: --gallery;
+      animation-range: contain 0% contain 100%;
+    }
+    @keyframes gallery-slide {
+      from {
+        transform: translateX(0);
+      }
+      to {
+        transform: translateX(calc(-100% + 100vw));
+      }
+    }
+  }
+}
+
+/* ── FAQ: airy hairline list ── */
+.faq-list {
+  border-top: 1px solid color-mix(in srgb, var(--color-forest) 15%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-badge-ring {
+    animation: none;
+  }
+  .js .intro-stat:not(.is-visible)::before,
+  .js .reveal:not(.is-visible) .sec-label-line {
+    transform: none;
+  }
+}
+
+/* ── Amenities: index beside the card stack ── */
+.why-card.am-card {
+  --h: 520px;
+}
+@media (width >= 64rem) {
+  .why-card.am-card {
+    --h: 500px;
+  }
+}
+.am-index-row {
+  color: rgba(93, 90, 84, 0.75);
+  transition:
+    color 0.4s,
+    translate 0.5s var(--ease-luxe);
+}
+.am-index-num {
+  color: rgba(93, 90, 84, 0.55);
+  transition: color 0.4s;
+}
+.am-index-row[data-on] {
+  color: #1d1e1c;
+  translate: 4px 0;
+}
+.am-index-row[data-on] .am-index-num {
+  color: #426001;
+}
+.am-index-row[data-on] .am-index-name {
+  font-weight: 600;
+}
+
+/* ── Home: "Six things worth knowing" - stacking photo cards with a glass panel (WhyUs.jsx, wx-*).
+   The stacking itself (sticky .why-card + useStackCards on .why-card-inner) is unchanged. ── */
+/* Card height adapts to short screens so every card - even the last, which sits 5 × 12px lower in
+   the stack - fits whole: centred card + stack offset + header (and, on phones, the action bar). */
+.why-card.wx-card {
+  --h: min(580px, calc(100svh - 16rem));
+}
+@media (width >= 48rem) {
+  .why-card.wx-card {
+    --h: min(460px, calc(100svh - 10.5rem));
+  }
+}
+@media (width >= 64rem) {
+  .why-card.wx-card {
+    --h: min(500px, calc(100svh - 10.5rem));
+  }
+}
+.wx-inner {
+  position: relative;
+  isolation: isolate;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 2rem;
+  background: #2b3a1f;
+  transform-origin: top center;
+  box-shadow:
+    0 -16px 44px -28px rgba(20, 20, 19, 0.28),
+    0 34px 60px -40px rgba(20, 20, 19, 0.4);
+}
+.wx-media {
+  position: absolute;
+  inset: 0;
+}
+/* a soft shade under the panel, so it reads on any photo */
+.wx-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(to top, rgba(10, 12, 8, 0.32), transparent 45%);
+}
+/* the panel: crisp white with a hairline edge and a soft layered shadow - full width at the bottom
+   on phones, a card on one side from tablets (alternating) */
+.wx-panel {
+  position: absolute;
+  right: 0.9rem;
+  bottom: 0.9rem;
+  left: 0.9rem;
+  padding: 1.25rem 1.35rem 1.1rem;
+  border: 1px solid rgba(29, 30, 28, 0.06);
+  border-radius: 1.25rem;
+  /* solid (no backdrop blur): a blur behind a panel on a moving, tilting card is re-done by the GPU
+     on every frame of the stack animation - it was the heaviest part of this section */
+  background: rgba(255, 255, 255, 0.97);
+  box-shadow:
+    0 1px 2px rgba(20, 22, 18, 0.06),
+    0 20px 44px -20px rgba(20, 22, 18, 0.5);
+}
+@media (width >= 48rem) {
+  .wx-panel {
+    right: auto;
+    bottom: 1.5rem;
+    left: 1.5rem;
+    width: min(25rem, 46%);
+    padding: 1.6rem 1.75rem 1.3rem;
+  }
+  .is-flip .wx-panel {
+    right: 1.5rem;
+    left: auto;
+  }
+}
+.wx-title {
+  font-family: var(--font-hero);
+  font-size: clamp(1.3rem, 1.9vw, 1.6rem);
+  font-size-adjust: none;
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: var(--color-charcoal);
+}
+.wx-desc {
+  margin-top: 0.45rem;
+  font-size: 0.93rem;
+  line-height: 1.6;
+  color: var(--color-stone);
+}
+/* the topic, under a hairline */
+.wx-tag {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.1rem;
+  padding-top: 0.95rem;
+  border-top: 1px solid rgba(29, 30, 28, 0.08);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-olive);
+}
+
+/* After the stack: the last card's 18vh hold margin is cancelled on the list (mb calc(1rem − 18vh)
+   in WhyUs.jsx) and the section has no bottom padding of its own, so the next section follows closely. */
+.wx-section {
+  padding-bottom: 0; /* the next section brings its own top padding */
+}

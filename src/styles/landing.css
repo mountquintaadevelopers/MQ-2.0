@@ -1,0 +1,3892 @@
+/* ── Landing page: editorial luxury layout ─────────────────────────────────── */
+
+/* section titles: one natural, sentence-case line in the light display face */
+/* section titles: the same solid face as the hero and "What's on the estate" (Plus Jakarta Sans) */
+.duo-main {
+  font-family: var(--font-hero);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+  font-size: clamp(1.9rem, 3.2vw, 2.875rem); /* renders ≈ 38px on desktop (font-size-adjust 0.45) */
+  text-wrap: balance;
+}
+.duo-sub {
+  margin-top: 0.55rem;
+  font-family: var(--font-sub);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  font-size: clamp(1.25rem, 2.2vw, 1.9rem);
+}
+/* ── Phones (< 768px): the whole home page on one type scale, taken from the reviews section ──
+   hero 28 · section heading 22 · subheading 14 · card title 16 (lead 18) · card text 12 · meta 12 ·
+   caps labels 10.5 · buttons 16. In px, so nothing drifts with font-size-adjust. Then the phone layout:
+   shorter cards, tighter rows, smaller thumbnails - the same content in less scrolling. */
+@media (width < 48rem) {
+  /* headings */
+  :root .duo-main,
+  :root .ae-title {
+    font-size: 22px;
+    font-size-adjust: none;
+    line-height: 1.22;
+  }
+  :root .hq-title .duo-main {
+    font-size: 28px;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+  }
+  :root .sec-sub,
+  :root .hq-sub {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  /* card titles */
+  :root .wx-title,
+  :root .jx-title,
+  :root .rc-title {
+    font-size: 16px;
+    line-height: 1.3;
+  }
+  :root .jx-lead .jx-title,
+  :root .sw-now-name > span {
+    font-size: 18px;
+    line-height: 1.2;
+  }
+  /* card text */
+  :root .wx-desc,
+  :root .jx-desc,
+  :root .jx-lead .jx-desc,
+  :root .sw-now-text,
+  :root .rc-quote p {
+    font-size: 12px;
+    line-height: 1.6;
+  }
+  :root .fq-q-text {
+    font-size: 15px;
+  }
+  :root .fq-a p {
+    font-size: 13px;
+    line-height: 1.65;
+  }
+  /* About page (ab-*): the same scale */
+  :root .ab-title,
+  :root .ab-purpose .ab-title {
+    font-size: 16px;
+  }
+  :root .ab-text,
+  :root .ab-purpose .ab-text {
+    font-size: 12px;
+    line-height: 1.6;
+  }
+  :root .ab-stat dt,
+  :root .ab-caption {
+    font-size: 12px;
+  }
+  :root .ab-price-figure {
+    font-size: 40px;
+  }
+  :root .ab-plan-title {
+    font-size: 18px;
+  }
+  :root .ab-plan-desc {
+    font-size: 12px;
+  }
+  :root .ab-meta dt {
+    font-size: 10.5px;
+  }
+  :root .ab-meta dd {
+    font-size: 14px;
+  }
+  /* meta and labels */
+  :root .ae-eyebrow,
+  :root .ae-stat dt,
+  :root .lp-pick-label,
+  :root .rc-ctx {
+    font-size: 12px;
+  }
+  :root .jx-meta dt,
+  :root .sw-eyebrow,
+  :root .sw-stats dt {
+    font-size: 10.5px;
+  }
+  :root .jx-meta dd {
+    font-size: 14px;
+  }
+  :root .sw-stats dd {
+    font-size: 16px;
+  }
+  :root .btn,
+  :root .sw-skip {
+    font-size: 16px;
+    letter-spacing: 0.02em;
+  }
+
+  /* hero: subtext closer to the title, smaller film thumbnails (three in view) */
+  :root .hq-sub {
+    margin-top: 0.75rem;
+  }
+  :root .lp-list {
+    gap: 0.6rem;
+    margin-top: 1.5rem;
+  }
+  :root .lp-pick {
+    width: 7.5rem;
+    gap: 0.4rem;
+  }
+  /* six things: the photo on top, shown nearly whole (a tall card zoomed far into the 4:3 photos), the
+     words below on white - no topic line; shorter cards, closer together */
+  .why-stack .why-card.wx-card {
+    --h: min(380px, calc(100svh - 14rem));
+    margin-bottom: 13vh;
+  }
+  :root .wx-inner {
+    display: flex;
+    flex-direction: column;
+    border-radius: 1.5rem;
+    background: #fff;
+  }
+  :root .wx-media {
+    position: relative;
+    inset: auto;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+  :root .wx-shade {
+    display: none;
+  }
+  .why-stack {
+    margin-bottom: calc(1rem - 13vh);
+  }
+  .why-stack > li:last-child {
+    height: 12vh;
+  }
+  :root .wx-panel {
+    position: relative;
+    inset: auto;
+    width: auto;
+    padding: 0.8rem 1rem 0.95rem;
+    border: 0;
+    border-radius: 0;
+    background: #fff;
+    box-shadow: none;
+  }
+  :root .wx-desc {
+    margin-top: 0.3rem;
+  }
+  :root .wx-tag {
+    display: none;
+  }
+  /* FAQ: tighter rows */
+  :root .fq-q {
+    gap: 0.6rem;
+    padding: 0.7rem 0.7rem 0.7rem 0.8rem;
+  }
+  :root .fq-icon {
+    width: 2.1rem;
+    height: 2.1rem;
+  }
+  :root .fq-a p {
+    padding: 0 0.85rem 0.95rem;
+  }
+}
+
+/* hero title: larger */
+.hv-title .duo-main {
+  font-size: clamp(2.7rem, 6.2vw, 5.6rem);
+  letter-spacing: -0.01em;
+}
+.hv-title .duo-sub {
+  font-size: clamp(1.45rem, 2.8vw, 2.4rem);
+}
+/* plot card title */
+.pk-card .duo-main {
+  font-size: clamp(2rem, 3.8vw, 3.3rem);
+}
+.pk-card .duo-sub {
+  font-size: clamp(1.15rem, 1.8vw, 1.6rem);
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .js section .duo:not(.hv-title):not(.hq-title) > span {
+      animation: duo-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 5% entry 70%;
+    }
+    .js section .duo:not(.hv-title):not(.hq-title) > .duo-sub {
+      animation-range: entry 15% entry 85%;
+    }
+  }
+}
+/* transform + opacity only, so it runs on the GPU while scrolling (no repaint per frame) */
+@keyframes duo-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.45em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* hero: darken where the text sits (top-left title, bottom stats), keep the middle of the photo open */
+.hero-frame .hs-grade {
+  background:
+    linear-gradient(180deg, rgba(10, 10, 9, 0.62) 0%, rgba(10, 10, 9, 0.18) 34%, rgba(10, 10, 9, 0.12) 58%, rgba(8, 8, 7, 0.82) 100%),
+    linear-gradient(90deg, rgba(10, 10, 9, 0.45) 0%, transparent 55%);
+}
+.hv-aside {
+  animation: hs-up 1.1s var(--ease-luxe) 0.5s both;
+}
+.hv-stat {
+  animation: hs-up 1s var(--ease-luxe) both;
+}
+.hv-stat:nth-child(2) {
+  animation-delay: 0.1s;
+}
+.hv-stat:nth-child(3) {
+  animation-delay: 0.2s;
+}
+.hv-stat:nth-child(4) {
+  animation-delay: 0.3s;
+}
+
+/* which plot: card stage; the new card slides up over the last */
+.pk-stage {
+  height: 36rem;
+}
+@media (width >= 48rem) {
+  .pk-stage {
+    height: 34rem;
+  }
+}
+@media (width >= 80rem) {
+  .pk-stage {
+    height: 38rem;
+  }
+}
+.pk-in {
+  z-index: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pk-in {
+    animation: pk-up 0.4s var(--ease-luxe) both;
+  }
+  .pk-in .pk-img {
+    animation: pk-push 6s ease-out both;
+  }
+}
+@keyframes pk-up {
+  from {
+    clip-path: inset(100% 0 0 0 round 1.5rem);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 1.5rem);
+  }
+}
+@keyframes pk-push {
+  from {
+    transform: scale(1.1);
+  }
+  to {
+    transform: scale(1.02);
+  }
+}
+
+/* ── Home: "From booking to registration" - one lead card + three stage cards (Journey.jsx, jx-*) ──
+   White cards with a hairline frame and a soft shadow; each picture sits inset and fades into the
+   card. Static (only the one-time scroll reveal), so it costs nothing while scrolling. */
+.jx-list {
+  display: grid;
+  gap: 0.875rem;
+  max-width: 72rem;
+  margin: 1.5rem auto 0;
+}
+@media (min-width: 768px) {
+  .jx-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .jx-list > li:first-child {
+    grid-column: 1 / -1;
+  }
+}
+@media (min-width: 1024px) {
+  .jx-list {
+    gap: 1rem;
+    margin-top: 1.75rem;
+  }
+}
+.jx-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 0.3rem;
+  border-radius: 1.25rem;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgba(29, 30, 28, 0.07),
+    0 1px 2px rgba(29, 30, 28, 0.04),
+    0 24px 48px -32px rgba(29, 30, 28, 0.32);
+}
+.jx-media {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9; /* wide and short: the cards stay compact */
+  border-radius: 0.95rem;
+  background: #f1f1ee;
+}
+.jx-art {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* the picture fades into the card */
+.jx-media::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 28%;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgb(255 255 255 / 0), #fff);
+}
+.jx-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 0.2rem 0.85rem 0.85rem;
+}
+/* everything inside the cards is Poppins (the section heading keeps the heading face) */
+.jx-title {
+  font-family: var(--font-sans);
+  font-size: 1.02rem;
+  font-size-adjust: none;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--color-charcoal);
+}
+.jx-desc {
+  margin-top: 0.3rem;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--color-stone);
+}
+/* the facts, pinned to the card's foot: "When" | "You pay" - two labelled columns under a hairline,
+   a hairline between them; only the amount takes the brand colour */
+.jx-meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: auto;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(29, 30, 28, 0.08);
+}
+.jx-meta > div {
+  min-width: 0;
+}
+.jx-meta > div + div {
+  padding-left: 0.9rem;
+  border-left: 1px solid rgba(29, 30, 28, 0.08);
+}
+.jx-meta dt {
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-stone);
+}
+.jx-meta dd {
+  margin-top: 0.2rem;
+  font-family: var(--font-sans); /* Poppins (loaded 300-600) */
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: 0;
+  white-space: nowrap;
+  color: var(--color-charcoal);
+}
+.jx-meta .jx-pay {
+  font-weight: 600;
+  color: var(--color-olive);
+}
+.jx-plus {
+  margin-inline: 0.3em;
+  font-weight: 400;
+  color: rgba(66, 96, 1, 0.6);
+}
+/* room between the description and the facts' hairline */
+.jx-desc {
+  margin-bottom: 0.9rem;
+}
+/* the lead card: picture left fading into the words on the right */
+.jx-lead .jx-title {
+  font-size: clamp(1.3rem, 2vw, 1.85rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.jx-lead .jx-desc {
+  max-width: 28rem;
+  margin-top: 0.55rem;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+@media (min-width: 768px) {
+  .jx-lead {
+    flex-direction: row;
+    min-height: 16rem;
+  }
+  .jx-lead .jx-media {
+    flex: 0 0 46%;
+    aspect-ratio: auto;
+  }
+  .jx-lead .jx-media::after {
+    inset: 0 0 0 auto;
+    width: 30%;
+    height: auto;
+    background: linear-gradient(to right, rgb(255 255 255 / 0), #fff);
+  }
+  .jx-lead .jx-body {
+    padding: 1.6rem 1.75rem 1.25rem 1.5rem;
+  }
+  .jx-lead .jx-meta {
+    max-width: 28rem;
+    padding-top: 0.9rem;
+  }
+  .jx-lead .jx-meta dd {
+    font-size: 1rem;
+  }
+}
+@media (min-width: 1024px) {
+  .jx-lead {
+    min-height: 18rem;
+  }
+  .jx-lead .jx-body {
+    padding: 2rem 2.25rem 1.5rem 1.75rem;
+  }
+}
+/* phones: the three stages as compact rows - picture left fading into the words */
+@media (max-width: 767px) {
+  .jx-item {
+    flex-direction: row;
+  }
+  .jx-item .jx-media {
+    flex: 0 0 34%;
+    min-height: 7.25rem;
+    aspect-ratio: auto;
+  }
+  .jx-item .jx-media::after {
+    inset: 0 0 0 auto;
+    width: 32%;
+    height: auto;
+    background: linear-gradient(to right, rgb(255 255 255 / 0), #fff);
+  }
+  .jx-item .jx-body {
+    padding: 0.8rem 0.9rem 0.85rem 0.55rem;
+  }
+  .jx-item .jx-title {
+    font-size: 16px;
+  }
+  .jx-item .jx-meta {
+    padding-top: 0.6rem;
+  }
+  .jx-item .jx-desc {
+    margin-bottom: 0.7rem;
+  }
+}
+
+/* gallery: tall cards with a sand panel on hover / focus */
+.gl-portrait-img {
+  transition: transform 1.2s var(--ease-luxe);
+}
+.gl-portrait-name {
+  transition: opacity 0.4s;
+}
+.gl-portrait-panel {
+  transform: translateY(calc(100% + 1rem));
+  transition: transform 0.6s var(--ease-luxe);
+  box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.5);
+}
+.gl-portrait:hover .gl-portrait-img,
+.gl-portrait:focus-within .gl-portrait-img {
+  transform: scale(1.06);
+}
+.gl-portrait:hover .gl-portrait-name,
+.gl-portrait:focus-within .gl-portrait-name {
+  opacity: 0;
+}
+.gl-portrait:hover .gl-portrait-panel,
+.gl-portrait:focus-within .gl-portrait-panel {
+  transform: none;
+}
+@media (hover: none) {
+  .gl-portrait-panel {
+    display: none;
+  }
+}
+
+/* ── Scroll reveals (useRevealAll): [data-rv] animates in once it enters the viewport ──
+   (animations, not transitions, so they never clash with an element's own transitions) */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-rv]:not([data-rv-in]) {
+    opacity: 0;
+  }
+  .js [data-rv='curtain']:not([data-rv-in]) {
+    opacity: 1;
+    clip-path: inset(0 0 100% 0 round 1.5rem);
+  }
+  .js [data-rv][data-rv-in] {
+    animation: rv-up 1s var(--ease-luxe) calc(var(--rv-i, 0) * 90ms) backwards;
+  }
+  .js [data-rv='scale'][data-rv-in] {
+    animation-name: rv-scale;
+  }
+  .js [data-rv='left'][data-rv-in] {
+    animation-name: rv-left;
+  }
+  .js [data-rv='right'][data-rv-in] {
+    animation-name: rv-right;
+  }
+  .js [data-rv='curtain'][data-rv-in] {
+    animation: rv-curtain 1.2s var(--ease-luxe) backwards;
+  }
+  /* FAQ rows rise one after another once the list is in view */
+  .js .rv-faq[data-rv] > li {
+    transition: opacity 0.7s var(--ease-luxe), transform 0.9s var(--ease-luxe), background-color 0.45s ease;
+  }
+  .js .rv-faq[data-rv]:not([data-rv-in]) > li {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  .js .rv-faq[data-rv-in] > li:nth-child(2) { transition-delay: 0.08s, 0.08s, 0s; }
+  .js .rv-faq[data-rv-in] > li:nth-child(3) { transition-delay: 0.16s, 0.16s, 0s; }
+  .js .rv-faq[data-rv-in] > li:nth-child(4) { transition-delay: 0.24s, 0.24s, 0s; }
+  .js .rv-faq[data-rv-in] > li:nth-child(5) { transition-delay: 0.32s, 0.32s, 0s; }
+  .js .rv-faq[data-rv-in] > li:nth-child(n + 6) { transition-delay: 0.4s, 0.4s, 0s; }
+}
+
+/* small closing CTA */
+.cta-talk-glow {
+  background: radial-gradient(closest-side, rgba(168, 196, 92, 0.22), transparent);
+}
+.cta-talk-title .duo-main {
+  font-size: clamp(1.75rem, 3.1vw, 2.65rem);
+}
+.cta-talk-title .duo-sub {
+  font-size: clamp(1.15rem, 1.8vw, 1.6rem);
+}
+
+@keyframes rv-up {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+}
+@keyframes rv-scale {
+  from {
+    opacity: 0;
+    transform: scale(0.93);
+  }
+}
+@keyframes rv-left {
+  from {
+    opacity: 0;
+    transform: translateX(-48px);
+  }
+}
+@keyframes rv-right {
+  from {
+    opacity: 0;
+    transform: translateX(60px);
+  }
+}
+@keyframes rv-curtain {
+  from {
+    clip-path: inset(0 0 100% 0 round 1.5rem);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 1.5rem);
+  }
+}
+
+/* photos that may still be downloading fade in once decoded instead of popping */
+.js .fade-img {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.js .fade-img.is-loaded {
+  opacity: 1;
+}
+
+/* ── Home: "What visitors tell us" - review cards + "Write a review" (Reviews.jsx, ReviewForm.jsx, rc-*) ── */
+.rc-section {
+  overflow-x: clip; /* the row runs to the screen's edge, never past it */
+}
+/* Reviews → FAQ: a shorter hand-off (the FAQ panel has its own generous inner padding) */
+.rc-section {
+  padding-bottom: 1.5rem;
+}
+.fq-section {
+  padding-top: 1.5rem;
+}
+@media (width >= 48rem) {
+  .rc-section {
+    padding-bottom: 2rem;
+  }
+  .fq-section {
+    padding-top: 2rem;
+  }
+}
+@media (width >= 80rem) {
+  .rc-section {
+    padding-bottom: 2.25rem;
+  }
+  .fq-section {
+    padding-top: 2.25rem;
+  }
+}
+/* the row: starts at the content edge, runs off the right edge of the screen (the next card peeks) */
+.rc-carousel {
+  container-type: inline-size; /* 100cqw = the content width, for the card sizes */
+}
+.rc-row {
+  --gap: 1rem;
+  display: flex;
+  gap: var(--gap);
+  /* a scrolling row clips whatever pokes out of it, so it gets room on every side for the card's hover
+     lift and its whole shadow (≈ 40px below, 14px to the sides) - and gives that room back with
+     negative margins, so the layout doesn't move. Snapping still lines the cards up with the text. */
+  margin: -0.5rem calc(50% - 50vw) -2.75rem -1.25rem;
+  padding: 1rem calc(50vw - 50%) 3rem 1.25rem;
+  scroll-padding-inline-start: 1.25rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+}
+.rc-slot {
+  display: flex;
+  flex: 0 0 84cqw;
+  scroll-snap-align: start;
+}
+@media (min-width: 640px) {
+  .rc-slot {
+    flex-basis: calc((100cqw - var(--gap)) / 2);
+  }
+}
+@media (min-width: 1024px) {
+  .rc-row {
+    --gap: 1.25rem;
+  }
+  .rc-slot {
+    flex-basis: calc((100cqw - 2 * var(--gap)) / 3);
+  }
+}
+/* a card: stars, headline, the words, then the person */
+.rc-card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin: 0;
+  padding: 1.6rem 1.6rem 1.35rem;
+  overflow: hidden;
+  border: 1px solid rgba(29, 30, 28, 0.07);
+  border-radius: 1.4rem;
+  background: #fafaf6;
+  transition:
+    background-color 0.45s ease,
+    border-color 0.45s ease,
+    box-shadow 0.45s var(--ease-luxe),
+    transform 0.45s var(--ease-luxe);
+}
+.rc-card:hover {
+  border-color: rgba(66, 96, 1, 0.18);
+  background: #fff;
+  box-shadow: 0 24px 44px -30px rgba(29, 30, 28, 0.4);
+  transform: translateY(-3px);
+}
+/* a faint oversized quote mark in the corner */
+.rc-mark {
+  position: absolute;
+  top: -0.5rem;
+  right: 1.1rem;
+  z-index: -1;
+  font-family: var(--font-hero);
+  font-size: 7rem;
+  font-weight: 700;
+  line-height: 1;
+  color: rgba(66, 96, 1, 0.07);
+  pointer-events: none;
+  transition: color 0.45s ease;
+}
+.rc-card:hover .rc-mark {
+  color: rgba(66, 96, 1, 0.12);
+}
+/* rating: icon stars (components/ui/Stars.jsx) - brand green over a pale empty star, halves exact */
+.stars {
+  display: inline-flex;
+  gap: 0.18rem;
+}
+.stars-one {
+  position: relative;
+  display: block;
+  width: var(--star, 1rem);
+  height: var(--star, 1rem);
+}
+.stars-one > .star-ico {
+  width: 100%;
+  height: 100%;
+}
+.stars-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  overflow: hidden;
+}
+.stars-fill .star-ico {
+  width: var(--star, 1rem);
+  height: var(--star, 1rem);
+  max-width: none;
+}
+.star-ico {
+  display: block;
+  fill: rgba(66, 96, 1, 0.16);
+}
+.star-ico-on {
+  fill: #426001;
+}
+.rc-rating {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+.rc-score {
+  font-family: var(--font-hero);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #1d1e1c;
+  font-variant-numeric: tabular-nums;
+}
+.rc-title {
+  margin-top: 1rem;
+  overflow: hidden;
+  white-space: nowrap; /* one line */
+  text-overflow: ellipsis;
+  font-family: var(--font-hero);
+  font-size: 1.04rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: #1d1e1c;
+}
+.rc-quote {
+  margin: 0.5rem 0 0;
+}
+/* the words: exactly three lines, ending "…" when longer (screen readers and search get it all) */
+.rc-quote p {
+  display: -webkit-box;
+  min-height: calc(1em * 1.5 * 3); /* short reviews keep the same card height */
+  overflow: hidden;
+  font-size: 0.7rem; /* 11.2px - 4px smaller on a 125% display (18 → 14px on screen) */
+  line-height: 1.5;
+  color: #5b5d55;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+.rc-foot {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: 0.9rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid rgba(29, 30, 28, 0.07);
+}
+.rc-av {
+  flex: none;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 999px;
+  object-fit: cover;
+  background: #f3f0ea;
+  box-shadow:
+    0 0 0 2px #fff,
+    0 4px 10px -4px rgba(29, 30, 28, 0.3);
+}
+.rc-av-letter {
+  display: grid;
+  place-items: center;
+  font-family: var(--font-hero);
+  font-weight: 700;
+  color: #fff;
+  background: #426001;
+}
+.rc-name {
+  display: block;
+  font-family: var(--font-hero);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #1d1e1c;
+}
+.rc-ctx {
+  display: block;
+  margin-top: 0.1rem;
+  font-size: 0.75rem;
+  color: var(--color-stone);
+}
+/* under the row, centred: "Write a review" */
+.rc-bar {
+  display: flex;
+  justify-content: center;
+  margin-top: 0.85rem; /* close under the cards */
+}
+/* phones: the button's text 2px under the site's 16px */
+@media (width < 48rem) {
+  :root .rc-bar .btn {
+    font-size: 14px;
+  }
+}
+/* the form's star picker */
+.rc-star-pick {
+  display: grid;
+  place-items: center;
+  padding: 0.15rem;
+  cursor: pointer;
+  border-radius: 0.4rem;
+  transition: transform 0.2s var(--ease-luxe);
+}
+.rc-star-pick:hover {
+  transform: scale(1.12);
+}
+.rc-star-pick:has(input:focus-visible) {
+  outline: 2px solid #426001;
+  outline-offset: 1px;
+}
+.rc-stars-input[data-invalid] .star-ico:not(.star-ico-on) {
+  fill: rgba(192, 57, 43, 0.28);
+}
+@media (prefers-reduced-motion: reduce) {
+  .rc-card,
+  .rc-card:hover {
+    transform: none;
+  }
+}
+
+/* ── FAQ: one soft panel, rounded question rows, the open one with an iridescent edge (Faq.jsx, fq-*) ── */
+.fq-panel {
+  --iri: linear-gradient(120deg, #c5dc86 0%, #9fd6c4 25%, #b7c4ff 50%, #e2c4f0 75%, #f1e2a2 100%);
+  max-width: 72rem;
+  margin-inline: auto;
+  padding: 2.25rem 1rem 2.25rem;
+  border: 1px solid rgba(29, 30, 28, 0.05);
+  border-radius: 2rem;
+  background: linear-gradient(180deg, #f9f9f6 0%, #eeeee8 45%, #dcddd3 100%);
+  box-shadow:
+    0 40px 80px -56px rgba(29, 30, 28, 0.4),
+    inset 0 1px 0 #fff;
+}
+@media (min-width: 640px) {
+  .fq-panel {
+    padding: 2.75rem 2rem 2.5rem;
+    border-radius: 2.5rem;
+  }
+}
+@media (min-width: 1024px) {
+  .fq-panel {
+    padding: 3rem 3rem 2.75rem;
+  }
+}
+/* the questions */
+.fq-list {
+  display: grid;
+  gap: 0.6rem;
+  max-width: 55rem; /* +10% */
+  margin: 1.5rem auto 0;
+}
+@media (min-width: 1024px) {
+  .fq-list {
+    margin-top: 2rem;
+  }
+}
+.fq-item {
+  border: 2px solid transparent;
+  border-radius: 1.25rem;
+  background: rgba(255, 255, 255, 0.6);
+  box-shadow:
+    inset 0 0 0 1px rgba(29, 30, 28, 0.05),
+    0 1px 2px rgba(29, 30, 28, 0.04);
+  transition:
+    background-color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+.fq-item:hover {
+  background-color: rgba(255, 255, 255, 0.85);
+}
+/* the open row: white, with a pastel iridescent edge */
+.fq-item[data-open] {
+  background:
+    linear-gradient(#fff, #fff) padding-box,
+    var(--iri) border-box;
+  box-shadow: 0 18px 40px -26px rgba(66, 96, 1, 0.35);
+}
+.fq-q {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.9rem 0.9rem 0.9rem 1rem;
+  border-radius: 1.25rem;
+  text-align: left;
+}
+.fq-q:focus-visible {
+  outline: 2px solid #426001;
+  outline-offset: 3px;
+}
+.fq-num {
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 0.45rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #55574f;
+  background: #fff;
+  box-shadow:
+    0 1px 2px rgba(29, 30, 28, 0.08),
+    inset 0 0 0 1px rgba(29, 30, 28, 0.05);
+  font-variant-numeric: tabular-nums;
+}
+.fq-q-text {
+  font-family: var(--font-hero);
+  font-size: 0.98rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #1d1e1c;
+}
+/* the round button: logo green with a white + ; open, a white × with the iridescent ring */
+.fq-icon {
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 1.5px solid transparent;
+  border-radius: 999px;
+  color: #fff;
+  background: #426001;
+  box-shadow:
+    0 6px 14px -6px rgba(66, 96, 1, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  transition:
+    background-color 0.35s ease,
+    color 0.35s ease,
+    box-shadow 0.35s ease,
+    transform 0.3s var(--ease-luxe);
+}
+.fq-icon svg {
+  transition: transform 0.45s var(--ease-luxe);
+}
+.fq-q:hover .fq-icon {
+  transform: scale(1.06);
+}
+.fq-item[data-open] .fq-icon {
+  color: #1d1e1c;
+  background:
+    linear-gradient(#fff, #fff) padding-box,
+    var(--iri) border-box;
+  box-shadow: 0 4px 12px -6px rgba(29, 30, 28, 0.3);
+}
+.fq-item[data-open] .fq-icon svg {
+  transform: rotate(45deg); /* + → × */
+}
+@media (min-width: 640px) {
+  .fq-q {
+    gap: 0.9rem;
+    padding: 1rem 1rem 1rem 1.25rem;
+  }
+  .fq-q-text {
+    font-size: 1.02rem;
+  }
+}
+/* the answer: opens smoothly, in line with the question text */
+.fq-a {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.5s var(--ease-luxe);
+}
+.fq-item[data-open] .fq-a {
+  grid-template-rows: 1fr;
+}
+.fq-a > div {
+  min-height: 0;
+  overflow: hidden;
+}
+.fq-a p {
+  max-width: 44rem; /* +10%: every answer fits two lines on desktop */
+  padding: 0 1rem 1.2rem;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: #5b5d55;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.fq-item[data-open] .fq-a p {
+  opacity: 1;
+  transition-delay: 0.1s;
+}
+@media (min-width: 640px) {
+  .fq-a p {
+    padding: 0 4.5rem 1.35rem calc(1.25rem + 1.6rem + 0.9rem);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fq-a,
+  .fq-a p,
+  .fq-icon,
+  .fq-icon svg {
+    transition: none;
+  }
+}
+
+/* ── Closing CTA band: compact, animated ── */
+.cta-band-glow {
+  background: radial-gradient(closest-side, rgba(168, 196, 92, 0.28), transparent);
+  top: -10rem;
+  left: 40%;
+}
+.cta-band-sweep {
+  background: linear-gradient(100deg, transparent 20%, rgba(197, 220, 134, 0.09) 50%, transparent 80%);
+}
+.cta-band-line rect {
+  fill: none;
+  stroke: rgba(197, 220, 134, 0.35);
+  stroke-width: 1;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.cta-band-photo img {
+  transform: scale(1.06);
+}
+.cta-band-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: inherit;
+}
+/* a sheen passes over the booking button every few seconds */
+.cta-band-btn {
+  position: relative;
+  overflow: hidden;
+}
+.cta-band-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.55) 50%, transparent 70%);
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cta-band-glow {
+    animation: cta-drift 14s ease-in-out infinite alternate;
+  }
+  .cta-band-sweep {
+    animation: cta-sweep 7s ease-in-out 1s infinite;
+  }
+  .js .cta-band-line[data-rv-in] rect {
+    animation: cta-draw 2.4s var(--ease-luxe) both;
+  }
+  .js .cta-band-line[data-rv-in] {
+    animation: none; /* the hairline draws instead of rising */
+  }
+  .cta-band-photo img {
+    animation: cta-push 12s ease-in-out infinite alternate;
+  }
+  .cta-band-dot::after {
+    animation: cta-ping 2s ease-out infinite;
+  }
+  .cta-band-btn::after {
+    animation: cta-shine 4.5s ease-in-out 1.5s infinite;
+  }
+}
+@keyframes cta-drift {
+  to {
+    transform: translate(-14rem, 4rem);
+  }
+}
+@keyframes cta-sweep {
+  0% {
+    transform: translateX(0);
+  }
+  60%,
+  100% {
+    transform: translateX(420%);
+  }
+}
+@keyframes cta-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes cta-push {
+  from {
+    transform: scale(1.06) translateX(-2%);
+  }
+  to {
+    transform: scale(1.14) translateX(2%);
+  }
+}
+@keyframes cta-ping {
+  from {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  to {
+    transform: scale(3);
+    opacity: 0;
+  }
+}
+@keyframes cta-shine {
+  0% {
+    transform: translateX(-120%);
+  }
+  35%,
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+/* ── Phase 1: the master plan as an architect's drawing sheet ── */
+.ds-sheet {
+  background-color: #f7f3ec;
+  background-image:
+    linear-gradient(rgba(66, 96, 1, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(66, 96, 1, 0.06) 1px, transparent 1px);
+  background-size: 28px 28px;
+  box-shadow:
+    0 1px 0 rgba(29, 30, 28, 0.05),
+    0 40px 80px -50px rgba(29, 30, 28, 0.45);
+}
+/* the plan sits straight on the sheet (no card of its own) */
+.ds-sheet .plan-frame {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+.ds-frame rect {
+  fill: none;
+  stroke: rgba(168, 196, 92, 0.75);
+  stroke-width: 1;
+}
+.ds-frame .ds-frame-inner {
+  stroke: rgba(168, 196, 92, 0.35);
+}
+.ds-crop {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-color: #426001;
+  pointer-events: none;
+}
+.ds-crop-tl {
+  top: 22px;
+  left: 22px;
+  border-top: 1.5px solid;
+  border-left: 1.5px solid;
+}
+.ds-crop-tr {
+  top: 22px;
+  right: 22px;
+  border-top: 1.5px solid;
+  border-right: 1.5px solid;
+}
+.ds-crop-bl {
+  bottom: 22px;
+  left: 22px;
+  border-bottom: 1.5px solid;
+  border-left: 1.5px solid;
+}
+.ds-crop-br {
+  bottom: 22px;
+  right: 22px;
+  border-bottom: 1.5px solid;
+  border-right: 1.5px solid;
+}
+.ds-title {
+  background: rgba(250, 248, 244, 0.85);
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* frame lines draw themselves when the sheet comes into view */
+  .js .ds-frame[data-rv-in] {
+    animation: none;
+  }
+  .js .ds-frame[data-rv-in] rect {
+    stroke-dasharray: 1;
+    animation: cta-draw 2.2s var(--ease-luxe) both;
+  }
+  .js .ds-frame-2[data-rv-in] rect {
+    animation-delay: 0.35s;
+  }
+  .js .ds-sheet[data-rv-in] .ds-crop {
+    animation: ds-crop 0.9s var(--ease-luxe) 0.6s both;
+  }
+  .js .ds-sheet[data-rv-in] .ds-cell {
+    animation: gp-rise 0.7s var(--ease-luxe) calc(0.9s + var(--c, 0) * 0.1s) backwards;
+  }
+}
+@keyframes ds-crop {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+/* the plan reads as printed on the sheet: its white paper multiplies into the sheet's tone */
+.ds-sheet .plan-frame {
+  background-color: #f7f3ec !important;
+  background-image:
+    linear-gradient(rgba(66, 96, 1, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(66, 96, 1, 0.06) 1px, transparent 1px) !important;
+  background-size: 28px 28px !important;
+}
+.ds-sheet .plan-frame img {
+  mix-blend-mode: multiply;
+}
+@media (width < 40rem) {
+  .ds-crop,
+  .ds-frame-2 {
+    display: none;
+  }
+  .ds-sheet {
+    padding-inline: 1.25rem;
+    padding-top: 1.5rem;
+  }
+}
+
+/* ── Home: "What you'll see when you visit" - a walk told by scrolling (SiteWalk.jsx, sw-*) ── */
+.sw-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #c5dc86;
+}
+/* without JavaScript the stage sits in the page: a landscape frame on desktop
+   (--r = frame height ÷ plan height at k=1 = (3/4) / (817/482)); with it, the frame fills the stage */
+@media (min-width: 1024px) {
+  .walk-view.sw-view {
+    aspect-ratio: 4 / 3;
+    --r: 0.4425;
+  }
+}
+
+/* the section: 40% less padding than the standard section-pad; full-bleed - edge to edge, square
+   corners (opts out of the framed "screen" look the other dark sections get) */
+.sw-section {
+  margin: 0;
+  border-radius: 0;
+  padding-block: 2.7rem;
+}
+@media (width >= 48rem) {
+  .sw-section {
+    padding-block: 3.6rem;
+  }
+}
+@media (width >= 80rem) {
+  .sw-section {
+    padding-block: 4.5rem;
+  }
+}
+/* the track: one stage height plus one stretch of scroll per stop; the stage sticks under the header */
+.sw-track {
+  --sw-top: 4.5rem; /* the header, once scrolled */
+  --sw-bottom: 0px;
+  --sw-step: 24svh; /* scroll per stop */
+  --sw-stage: calc(100svh - var(--sw-top) - var(--sw-bottom));
+}
+@media (max-width: 767px) {
+  .sw-track {
+    --sw-bottom: 3.85rem; /* above the phone's Call · WhatsApp · Book bar */
+    --sw-step: 28svh;
+  }
+}
+/* desktop: a 40% smaller stage (60% of the room under the header), held centred in that room */
+@media (min-width: 1024px) {
+  .sw-track {
+    --sw-stage: max((100svh - var(--sw-top) - var(--sw-bottom)) * 0.6, min(20rem, 100svh - var(--sw-top) - var(--sw-bottom)));
+  }
+}
+.js .sw-track {
+  height: calc(var(--sw-stage) + var(--stops) * var(--sw-step));
+}
+/* folded (reached from below): one ordinary section - the stage sits in the page, nothing pins */
+.js .sw-track[data-flat] {
+  height: auto;
+}
+.js .sw-track[data-flat] .sw-stage {
+  position: relative;
+  top: auto;
+}
+.js .sw-stage {
+  position: sticky;
+  top: calc(var(--sw-top) + (100svh - var(--sw-top) - var(--sw-bottom) - var(--sw-stage)) / 2);
+  display: flex;
+  flex-direction: column;
+  height: var(--sw-stage);
+  padding-block: 0.75rem;
+}
+@media (min-width: 1024px) {
+  .js .sw-stage {
+    padding-block: 1.25rem;
+  }
+}
+.sw-stage-grid {
+  display: grid;
+  gap: 1rem;
+  width: 100%;
+}
+.js .sw-stage-grid {
+  flex: 1;
+  min-height: 0;
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+@media (min-width: 1024px) {
+  .sw-stage-grid {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: 3.5rem;
+  }
+  .js .sw-stage-grid {
+    grid-template-rows: minmax(0, 1fr);
+  }
+}
+.js .sw-stage .walk-view {
+  aspect-ratio: auto;
+  height: 100%;
+  min-height: 0;
+}
+
+/* the plan glides between stops at half the old speed, easing in and out (no jolt at either end) */
+.sw-view .walk-plan {
+  transition: transform 2s cubic-bezier(0.45, 0, 0.2, 1);
+}
+/* the side: only what matters for the stop you're at - where you are, the stop, the route, two actions */
+.sw-side {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-height: 0;
+}
+@media (min-width: 1024px) {
+  .sw-side {
+    justify-content: space-between;
+    gap: 1.25rem;
+    padding-block: 0.25rem;
+  }
+}
+.sw-side-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+/* every stop in one cell, so the side never changes height */
+.sw-now {
+  display: grid;
+}
+@media (min-width: 1024px) {
+  .sw-now {
+    flex: 1;
+    align-content: center;
+  }
+}
+.sw-now-item {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.7s ease,
+    visibility 0s linear 0.7s;
+}
+.sw-now-item[data-state='now'] {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.7s ease;
+}
+.sw-now-name {
+  padding-bottom: 0.08em;
+  overflow: hidden;
+}
+.sw-now-name > span {
+  display: block;
+  font-family: var(--font-hero);
+  font-size: clamp(1.65rem, 2.5vw, 2.3rem);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  color: #f1ece3;
+}
+.sw-now-text {
+  margin-top: 0.5rem;
+  max-width: 27rem;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: rgba(241, 236, 227, 0.66);
+}
+/* distance + time, as two quiet figures */
+.sw-stats {
+  display: flex;
+  gap: 1.75rem;
+  margin-top: 0.9rem;
+}
+.sw-stats > div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.15rem;
+}
+.sw-stats > div + div {
+  padding-left: 1.75rem;
+  border-left: 1px solid rgba(241, 236, 227, 0.12);
+}
+.sw-stats dd {
+  font-family: var(--font-hero);
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #c5dc86;
+  font-variant-numeric: tabular-nums;
+}
+.sw-stats dt {
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(241, 236, 227, 0.45);
+}
+@media (min-width: 1024px) {
+  .sw-now-text {
+    margin-top: 0.7rem;
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+  .sw-stats {
+    margin-top: 1.2rem;
+  }
+}
+/* the route line: dots from the entrance to the lake, filled up to where you are (--pn from JS) */
+.sw-line {
+  --dot: 1.6rem;
+  position: relative;
+}
+.sw-line-track {
+  position: absolute;
+  top: calc(var(--dot) / 2 - 1px);
+  left: calc(var(--dot) / 2);
+  right: calc(var(--dot) / 2);
+  height: 2px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgba(241, 236, 227, 0.14);
+}
+.sw-line-fill {
+  position: absolute;
+  inset: 0;
+  background: #c5dc86;
+  transform-origin: left;
+  transform: scaleX(clamp(0, calc((var(--pn, 0) - 0.5) / (var(--stops, 10) - 1)), 1));
+}
+.sw-line-dots {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+}
+.sw-stop {
+  display: grid;
+  place-items: center;
+  width: var(--dot);
+  height: var(--dot);
+  border-radius: 999px;
+}
+/* a small dot until it's the stop you're at - then it grows and shows its letter */
+.sw-stop > span {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border: 1.5px solid rgba(241, 236, 227, 0.35);
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: transparent;
+  background: #151613;
+  transform: scale(0.42);
+  transition:
+    transform 0.6s var(--ease-luxe),
+    background-color 0.4s ease,
+    border-color 0.4s ease,
+    color 0.3s ease,
+    box-shadow 0.4s ease;
+}
+.sw-stop[data-state='past'] > span {
+  border-color: #c5dc86;
+  background: #c5dc86;
+}
+.sw-stop[data-state='now'] > span {
+  border-color: #c5dc86;
+  color: #151514;
+  background: #c5dc86;
+  box-shadow: 0 0 0 5px rgba(197, 220, 134, 0.16);
+  transform: none;
+}
+.sw-stop:not([data-state='now']):hover > span {
+  transform: scale(0.62);
+  border-color: #c5dc86;
+}
+.sw-stop:focus-visible {
+  outline: 2px solid #c5dc86;
+  outline-offset: 2px;
+}
+.sw-line-ends {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.45rem;
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(241, 236, 227, 0.4);
+}
+/* two actions, one weight apart */
+.sw-side-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1.1rem;
+}
+.sw-skip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2.5rem;
+  padding-inline: 1.25rem;
+  border: 1px solid rgba(241, 236, 227, 0.28);
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #f1ece3;
+  transition:
+    border-color 0.3s ease,
+    color 0.3s ease,
+    background-color 0.3s ease;
+}
+.sw-skip:hover {
+  border-color: #c5dc86;
+  color: #c5dc86;
+}
+.sw-skip:focus-visible {
+  outline: 2px solid #c5dc86;
+  outline-offset: 3px;
+}
+/* laptops with short screens (the 60% stage is under ~450px): a compact side, so it all fits */
+@media (min-width: 1024px) and (max-height: 820px) {
+  .js .sw-stage {
+    padding-block: 0.75rem;
+  }
+  .sw-side {
+    gap: 0.75rem;
+    padding-block: 0;
+  }
+  .sw-now-name > span {
+    font-size: 1.85rem;
+  }
+  .sw-now-text {
+    margin-top: 0.4rem;
+    font-size: 0.84rem;
+    line-height: 1.55;
+  }
+  .sw-stats {
+    margin-top: 0.6rem;
+  }
+  .sw-stats dd {
+    font-size: 1rem;
+  }
+  .sw-line {
+    --dot: 1.45rem;
+  }
+  .sw-side-actions {
+    margin-top: 0.7rem;
+  }
+}
+/* phones: the bottom bar already has "Book Visit" - skip stays */
+@media (max-width: 767px) {
+  .sw-book {
+    display: none;
+  }
+  .sw-side-actions {
+    margin-top: 0.6rem;
+  }
+  .sw-line-ends {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* the stop's name slides up out of a mask, the rest follows; scrolling back runs it in reverse */
+  .sw-now-name > span {
+    transform: translateY(105%);
+    transition: transform 1.15s cubic-bezier(0.45, 0, 0.2, 1);
+  }
+  .sw-now-item[data-state='past'] .sw-now-name > span {
+    transform: translateY(-105%);
+  }
+  .sw-now-item[data-state='now'] .sw-now-name > span {
+    transform: none;
+    transition-delay: 0.12s;
+  }
+  .sw-now-item :is(.sw-now-text, .sw-stats) {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      transform 1.05s cubic-bezier(0.45, 0, 0.2, 1),
+      opacity 0.75s ease;
+  }
+  .sw-now-item[data-state='past'] :is(.sw-now-text, .sw-stats) {
+    transform: translateY(-14px);
+  }
+  .sw-now-item[data-state='now'] :is(.sw-now-text, .sw-stats) {
+    opacity: 1;
+    transform: none;
+  }
+  .sw-now-item[data-state='now'] .sw-now-text {
+    transition-delay: 0.3s;
+  }
+  .sw-now-item[data-state='now'] .sw-stats {
+    transition-delay: 0.42s;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sw-now-item {
+    transition: none;
+  }
+}
+
+/* ── Inner-page CTA: "the visit pass" ── */
+.vp-cta-photo {
+  transform: scale(1.08);
+  opacity: 0.55;
+}
+.vp-cta-shade {
+  background:
+    linear-gradient(90deg, rgba(21, 21, 20, 0.97) 0%, rgba(21, 21, 20, 0.86) 45%, rgba(21, 21, 20, 0.55) 100%),
+    linear-gradient(to top, rgba(21, 21, 20, 0.6), transparent 40%);
+}
+.vp-cta-glow {
+  width: 34rem;
+  height: 34rem;
+  right: 6%;
+  top: 50%;
+  margin-top: -17rem;
+  border-radius: 9999px;
+  background: radial-gradient(closest-side, rgba(197, 220, 134, 0.22), transparent);
+}
+.vp-cta-title .duo-main {
+  font-size: clamp(1.75rem, 3.4vw, 2.9rem);
+}
+/* the pass: ivory ticket, notched at the tear line, slight tilt that straightens on hover */
+.vp-pass {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  background: linear-gradient(160deg, #fbf8f2, #efe8dc);
+  box-shadow:
+    0 0 0 1px rgba(197, 220, 134, 0.5),
+    0 40px 80px -30px rgba(0, 0, 0, 0.75);
+  transform: rotate(-2.5deg);
+  transition:
+    transform 0.6s var(--ease-luxe),
+    box-shadow 0.6s var(--ease-luxe);
+}
+.vp-pass:hover,
+.vp-pass:focus-visible {
+  transform: rotate(0deg) translateY(-6px);
+  box-shadow:
+    0 0 0 1px rgba(168, 196, 92, 0.9),
+    0 50px 90px -30px rgba(0, 0, 0, 0.8);
+}
+.vp-pass-tear {
+  margin: 0 1.25rem;
+  background-image: linear-gradient(90deg, rgba(29, 30, 28, 0.28) 50%, transparent 50%);
+  background-size: 10px 1px;
+}
+.vp-pass-tear::before,
+.vp-pass-tear::after {
+  content: '';
+  position: absolute;
+  top: -0.6rem;
+  width: 1.2rem;
+  height: 1.2rem;
+  border-radius: 9999px;
+  background: #151514;
+}
+.vp-pass-tear::before {
+  left: -1.85rem;
+}
+.vp-pass-tear::after {
+  right: -1.85rem;
+}
+/* decorative code strip */
+.vp-pass-code {
+  background: repeating-linear-gradient(
+    90deg,
+    #1d1e1c 0 2px,
+    transparent 2px 4px,
+    #1d1e1c 4px 5px,
+    transparent 5px 8px,
+    #1d1e1c 8px 11px,
+    transparent 11px 13px
+  );
+  opacity: 0.8;
+  border-radius: 2px;
+}
+.vp-pass-sheen {
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.75) 50%, transparent 65%);
+  transform: translateX(-120%);
+  z-index: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .vp-cta-photo {
+    animation: cta-push 16s ease-in-out infinite alternate;
+  }
+  .vp-cta-glow {
+    animation: vp-breathe 7s ease-in-out infinite alternate;
+  }
+  /* the pass floats gently and a sheen crosses it every few seconds */
+  .vp-pass-wrap[data-rv-in] .vp-pass-float {
+    animation: vp-float 6s ease-in-out 1.2s infinite alternate;
+  }
+  .vp-pass-sheen {
+    animation: cta-shine 5s ease-in-out 2s infinite;
+  }
+}
+@keyframes vp-float {
+  to {
+    transform: translateY(-10px);
+  }
+}
+@keyframes vp-breathe {
+  from {
+    opacity: 0.6;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+/* ── Living plan (shared): PlanLife / PlanClouds on the home + Phase 1 map, the walk, plot pages ── */
+.pl-flow {
+  fill: none;
+  stroke: rgba(226, 244, 255, 0.95);
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-dasharray: 0.016 0.049;
+  filter: drop-shadow(0 0 1.2px rgba(150, 210, 255, 0.95));
+}
+.pl-flow-2 {
+  stroke-width: 0.7;
+  stroke-dasharray: 0.006 0.059;
+  opacity: 0.65;
+}
+.pl-car {
+  fill: none;
+  stroke: #fff4d8;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-dasharray: 0.014 0.986;
+  stroke-dashoffset: 0.014;
+  opacity: 0;
+  filter: drop-shadow(0 0 1px #ffd98a) drop-shadow(0 0 3px rgba(255, 186, 82, 0.85));
+}
+/* slow cloud shadows drifting over the estate (the layer is twice as wide and slides by half).
+   soft-light: darkens the greens, leaves the near-white paper around the plan untouched. */
+.pl-clouds {
+  right: auto !important;
+  width: 200%;
+  background:
+    radial-gradient(13% 24% at 14% 28%, rgba(0, 12, 0, 0.55), transparent 70%),
+    radial-gradient(10% 19% at 36% 70%, rgba(0, 12, 0, 0.45), transparent 70%),
+    radial-gradient(15% 28% at 63% 38%, rgba(0, 12, 0, 0.5), transparent 70%),
+    radial-gradient(11% 21% at 86% 76%, rgba(0, 12, 0, 0.42), transparent 70%);
+  background-size: 50% 100%;
+  background-repeat: repeat-x;
+  mix-blend-mode: soft-light;
+  opacity: 0;
+  transition: opacity 2s ease;
+}
+.pl-clouds-dark {
+  opacity: 0.8;
+}
+
+/* home walk: the leg just walked */
+.sw-trail-line {
+  fill: none;
+  stroke: #f4f9e4;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-dasharray: 0.012 0.022;
+}
+.sw-trail-glow {
+  fill: none;
+  stroke: rgba(197, 220, 134, 0.55);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.sw-walker {
+  fill: #fff;
+  stroke: #426001;
+  stroke-width: 1.6;
+  filter: drop-shadow(0 0 3px rgba(197, 220, 134, 0.95));
+}
+.walk-near {
+  stroke-dasharray: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .pl-flow {
+    animation: gp-flow 34s linear infinite;
+  }
+  .js .pl-flow-2 {
+    animation-duration: 21s;
+  }
+  .js .pl-car {
+    animation: gp-car 15s cubic-bezier(0.45, 0.05, 0.55, 0.95) calc(1.2s + var(--r, 0) * 3.5s) infinite backwards;
+  }
+  .js .pl-car-2 {
+    animation-delay: calc(8.5s + var(--r, 0) * 3.5s);
+  }
+  .js .pl-clouds {
+    opacity: 1;
+    animation: gp-clouds 110s linear infinite;
+  }
+  .js .pl-clouds-dark {
+    opacity: 0.8;
+  }
+
+  /* home / Phase 1 map: the plan comes into focus as it scrolls in, then the outlines draw */
+  .js figure[data-anim] .plan-rot img {
+    transition:
+      opacity 0.9s ease,
+      transform 1.6s var(--ease-luxe),
+      filter 1.1s ease;
+  }
+  .js figure[data-anim='pending'] .plan-rot img {
+    opacity: 0.35;
+    transform: scale(1.05);
+    filter: blur(6px) saturate(0.6);
+  }
+
+  /* walk: trail draws, walker travels, then both settle */
+  .js .sw-trail-glow {
+    stroke-dashoffset: 1;
+    animation:
+      sw-draw 2s cubic-bezier(0.45, 0, 0.2, 1) forwards,
+      sw-fade 1.4s ease 2.9s forwards;
+  }
+  .js .sw-trail-line {
+    animation: sw-trail-in 0.45s ease 1.7s backwards;
+  }
+  .js .sw-walker {
+    animation: sw-fade 0.8s ease 2.7s forwards;
+  }
+  .js .walk-near {
+    animation:
+      sw-draw 1.8s cubic-bezier(0.45, 0, 0.2, 1) calc(1.6s + var(--n, 0) * 0.25s) backwards,
+      sw-near 3.2s ease-in-out calc(3.6s + var(--n, 0) * 0.4s) infinite;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pl-life,
+  .pl-clouds,
+  .sw-walker,
+  .sw-trail-glow {
+    display: none;
+  }
+}
+@keyframes sw-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes sw-fade {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes sw-trail-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes sw-near {
+  50% {
+    fill: rgba(168, 196, 92, 0.45);
+  }
+}
+
+/* ── Home hero: headline + the laptop film (Hero.jsx, hq-* / lp-*) ─────────────────────────────────── */
+/* home hero headline: bold Plus Jakarta Sans (font-size-adjust off - sized directly) */
+.hq-title .duo-main {
+  font-family: var(--font-hero);
+  font-weight: 700;
+  font-size-adjust: none;
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.hq-title .duo-sub {
+  font-size: clamp(1.2rem, 2vw, 1.7rem);
+}
+
+
+/* pill badge: a live "available" dot */
+.hq-badge-dot {
+  position: relative;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: #4f7a5a;
+}
+.hq-badge-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: inherit;
+}
+
+/* the laptop (Hero.jsx <Laptop>), drawn in CSS: a dark lid with a camera, a 16:10 screen and a slim
+   metal base. Sizes are in cqw (the laptop's own width), so it scales as one piece on any screen. */
+.lp {
+  position: relative;
+  width: min(100%, 77.44rem, 142.78svh); /* 64rem / 118svh, +10% twice */
+  margin-inline: auto;
+  container-type: inline-size;
+}
+/* a soft shadow pooling under it */
+.lp::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  right: 6%;
+  bottom: -2.4cqw;
+  left: 6%;
+  height: 4.4cqw;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(29, 30, 28, 0.32), transparent);
+  filter: blur(6px);
+}
+.lp-lid {
+  position: relative;
+  width: 84%;
+  margin-inline: auto;
+  padding: 1.7cqw 1.15cqw 1.15cqw;
+  border-radius: 2.2cqw 2.2cqw 0.45cqw 0.45cqw;
+  background: #0d0e0f;
+  box-shadow:
+    inset 0 0 0 0.12cqw #34353a,
+    inset 0 0 0 0.32cqw #0a0a0b,
+    0 3cqw 6cqw -3.4cqw rgba(0, 0, 0, 0.5);
+  transform-origin: 50% 100%;
+}
+.lp-screen {
+  position: relative;
+  aspect-ratio: 16 / 9; /* the film's own shape - nothing cropped */
+  overflow: hidden;
+  border-radius: 0.45cqw;
+  background: #000;
+}
+/* a faint glare across the glass */
+.lp-screen::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(118deg, rgba(255, 255, 255, 0.07), transparent 32%);
+  pointer-events: none;
+}
+.lp-poster {
+  position: absolute;
+  z-index: 1; /* over the player: hides anything YouTube shows of its own */
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.9s ease;
+}
+.lp[data-ready] .lp-poster {
+  opacity: 0;
+  pointer-events: none;
+}
+/* the player is laid out at full HD (its size set inline: 1920 × 1080, or 1280 × 720 on phones) and
+   scaled down to the screen (--lp-s, from JS) - YouTube streams the quality of the laid-out size */
+.lp-video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border: 0;
+  /* scaled to fit the screen exactly - the whole film, nothing cropped */
+  transform: translate(-50%, -50%) scale(var(--lp-s, 0.5));
+  transform-origin: 50% 50%;
+  pointer-events: none;
+}
+/* a film with its own video file: a plain <video>, nothing but the film */
+.lp-native {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #000;
+}
+.lp-sound,
+.lp-play {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  transition:
+    background-color 0.3s ease,
+    transform 0.3s var(--ease-luxe);
+}
+.lp-sound {
+  right: 1.4cqw;
+  bottom: 1.4cqw;
+  width: clamp(2rem, 4cqw, 2.5rem); /* scales with the laptop */
+  height: clamp(2rem, 4cqw, 2.5rem);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #fff;
+  background: rgba(17, 18, 16, 0.5);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.lp-sound:hover {
+  background: rgba(17, 18, 16, 0.75);
+}
+.lp-play {
+  top: 50%;
+  left: 50%;
+  width: 4.25rem;
+  height: 4.25rem;
+  color: #426001;
+  background: #fff;
+  box-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.6);
+  transform: translate(-50%, -50%);
+}
+.lp-play:hover {
+  transform: translate(-50%, -50%) scale(1.06);
+}
+.lp-sound:focus-visible,
+.lp-play:focus-visible {
+  outline: 2px solid #c5dc86;
+  outline-offset: 3px;
+}
+.lp-base {
+  position: relative;
+  height: 1.6cqw;
+  border-radius: 0 0 1.4cqw 1.4cqw / 0 0 1.2cqw 1.2cqw;
+  background: linear-gradient(180deg, #5a5c60 0%, #303135 34%, #18191b 100%);
+  box-shadow: inset 0 0.14cqw 0 rgba(255, 255, 255, 0.2);
+}
+/* the other films, under the laptop: pick one and it plays in the laptop */
+.lp-list {
+  display: flex;
+  justify-content: center;
+  gap: 0.9rem;
+  width: min(100%, 64rem);
+  margin: 2.25rem auto 0;
+  padding: 0.3rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.lp-list::-webkit-scrollbar {
+  display: none;
+}
+@media (max-width: 767px) {
+  .lp-list {
+    justify-content: flex-start;
+  }
+}
+.lp-list > li {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+}
+.lp-pick {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  width: 10.5rem;
+  text-align: left;
+}
+.lp-pick-img {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 0.8rem;
+  background: #e9e9e4;
+  box-shadow:
+    0 0 0 1px rgba(29, 30, 28, 0.08),
+    0 10px 22px -16px rgba(29, 30, 28, 0.45);
+  transition: box-shadow 0.35s ease;
+}
+.lp-pick-img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease-luxe);
+}
+.lp-pick:hover .lp-pick-img img {
+  transform: scale(1.05);
+}
+.lp-pick[data-on] .lp-pick-img {
+  box-shadow:
+    0 0 0 2.5px #426001,
+    0 12px 26px -14px rgba(66, 96, 1, 0.55);
+}
+.lp-pick-play {
+  position: absolute;
+  bottom: 0.45rem;
+  left: 0.45rem;
+  display: grid;
+  place-items: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 999px;
+  color: #fff;
+  background: rgba(17, 18, 16, 0.55);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  transition: background-color 0.3s ease;
+}
+.lp-pick[data-on] .lp-pick-play {
+  background: #426001;
+}
+.lp-pick-label {
+  padding-inline: 0.15rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: #55574f;
+}
+.lp-pick[data-on] .lp-pick-label {
+  font-weight: 600;
+  color: #1d1e1c;
+}
+.lp-pick:focus-visible {
+  outline: 2px solid #426001;
+  outline-offset: 4px;
+  border-radius: 0.9rem;
+}
+.lp-notch {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 14%;
+  height: 0.62cqw;
+  border-radius: 0 0 0.8cqw 0.8cqw;
+  background: linear-gradient(180deg, #111214, #2b2c30);
+  transform: translateX(-50%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .hq-badge,
+  .js .hq-sub,
+  .js .hq-ctas {
+    animation: hq-rise 0.9s var(--ease-luxe) backwards;
+  }
+  .js .hq-sub {
+    animation-delay: 0.12s;
+  }
+  .js .hq-ctas {
+    animation-delay: 0.22s;
+  }
+  /* the laptop rises in and its lid opens */
+  .js .lp {
+    animation: hq-rise 1s var(--ease-luxe) 0.3s backwards;
+  }
+  .js .lp-lid {
+    animation: lp-open 1.6s var(--ease-luxe) 0.35s backwards;
+  }
+  .hq-badge-dot::after {
+    animation: hq-ping 2.2s ease-out infinite;
+  }
+}
+@keyframes hq-rise {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+@keyframes lp-open {
+  from {
+    transform: perspective(1800px) rotateX(-58deg);
+  }
+}
+@keyframes hq-ping {
+  from {
+    scale: 1;
+    opacity: 0.7;
+  }
+  to {
+    scale: 3;
+    opacity: 0;
+  }
+}
+
+/* ── Home: "Which plot" bento (PlotPicker.jsx) ───────────────────────────────────── */
+.pk-glow {
+  position: absolute;
+  top: -30%;
+  right: -30%;
+  width: 80%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(197, 220, 134, 0.22), transparent);
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .pk-card-light.reveal.is-visible:hover,
+  .pk-card-dark.reveal.is-visible:hover {
+    transform: translateY(-4px);
+    transition-delay: 0s;
+  }
+  .pk-card-light.reveal.is-visible:hover {
+    box-shadow: 0 34px 70px -40px rgba(29, 30, 28, 0.55);
+  }
+}
+/* timeline bar: the six steps fill in turn (static = full) */
+.pk-step > span {
+  transform-origin: left;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .is-visible .pk-widget-a {
+    animation:
+      pk-pop 0.9s var(--ease-luxe) 0.35s backwards,
+      pk-float 6s ease-in-out 1.3s infinite;
+  }
+  .js .is-visible .pk-widget-b {
+    animation:
+      pk-pop 0.9s var(--ease-luxe) 0.6s backwards,
+      pk-float 6s ease-in-out 1.6s infinite reverse;
+  }
+  .js .is-visible .pk-avatar {
+    animation: pk-avatar 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) calc(0.9s + var(--n) * 0.12s) backwards;
+  }
+  .js .is-visible .pk-step > span {
+    animation: pk-fill 7.2s var(--ease-luxe) calc(1.2s + var(--n) * 0.45s) infinite;
+  }
+  .js .pk-chip {
+    animation: pk-chip 0.5s var(--ease-luxe) calc(var(--n) * 0.05s) backwards;
+  }
+  .js .pk-count {
+    animation: pk-chip 0.5s var(--ease-luxe) backwards;
+  }
+  .js .is-visible .pk-glow {
+    animation: pk-glow 8s ease-in-out infinite alternate;
+  }
+}
+@keyframes pk-pop {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+    scale: 0.94;
+  }
+}
+@keyframes pk-float {
+  50% {
+    translate: 0 -7px;
+  }
+}
+@keyframes pk-avatar {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+}
+@keyframes pk-fill {
+  0% {
+    transform: scaleX(0);
+  }
+  12%,
+  85% {
+    transform: scaleX(1);
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0.35;
+  }
+}
+@keyframes pk-chip {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+@keyframes pk-glow {
+  to {
+    translate: -18% 22%;
+    opacity: 0.6;
+  }
+}
+
+/* ── Amenities: dark tile picker (Amenities.jsx, am2-*) - home, /amenities, plot pages ── */
+.am2-glow {
+  position: absolute;
+  z-index: -1;
+  left: -12rem;
+  bottom: -14rem;
+  width: 40rem;
+  height: 40rem;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(168, 196, 92, 0.16), transparent);
+  pointer-events: none;
+}
+.am2-card {
+  border: 1px solid rgba(243, 240, 234, 0.1);
+  box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.9);
+}
+.am2-img {
+  opacity: 0;
+  transform: scale(1.06);
+  transition:
+    opacity 0.9s ease,
+    transform 1.6s var(--ease-luxe);
+}
+.am2-img[data-on] {
+  opacity: 1;
+  transform: none;
+}
+.am2-tile {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(243, 240, 234, 0.1);
+  background: rgba(243, 240, 234, 0.035);
+  color: #f3f0ea;
+  cursor: pointer;
+  transition:
+    border-color 0.4s ease,
+    background-color 0.4s ease,
+    transform 0.4s var(--ease-luxe);
+}
+.am2-tile-icon {
+  border: 1px solid rgba(243, 240, 234, 0.2);
+  color: #c5dc86;
+  transition:
+    background-color 0.4s ease,
+    color 0.4s ease,
+    border-color 0.4s ease;
+}
+@media (hover: hover) {
+  .am2-tile:hover {
+    border-color: rgba(243, 240, 234, 0.28);
+    transform: translateY(-2px);
+  }
+}
+.am2-tile[data-on] {
+  border-color: rgba(168, 196, 92, 0.75);
+  background: linear-gradient(160deg, rgba(168, 196, 92, 0.22), rgba(168, 196, 92, 0.06));
+  box-shadow: inset 0 0 0 1px rgba(197, 220, 134, 0.12);
+}
+.am2-tile[data-on] .am2-tile-icon {
+  border-color: transparent;
+  background: #a8c45c;
+  color: #151514;
+}
+.am2-tile:focus-visible {
+  outline: 2px solid #c5dc86;
+  outline-offset: 2px;
+}
+/* auto-advance: a thin bar fills along the bottom of the chosen tile */
+.am2-tile::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 100%;
+  background: #c5dc86;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .am2[data-auto] .am2-tile[data-on]::after {
+    animation: am2-bar 4.2s linear forwards;
+  }
+  .js .am2-cap {
+    animation: am2-cap 0.7s var(--ease-luxe) backwards;
+  }
+  .js .am2-cap > * {
+    animation: am2-cap 0.7s var(--ease-luxe) backwards;
+  }
+  .js .am2-cap > :nth-child(2) {
+    animation-delay: 0.06s;
+  }
+  .js .am2-cap > :nth-child(3) {
+    animation-delay: 0.12s;
+  }
+  .js .am2-cap > :nth-child(4) {
+    animation-delay: 0.18s;
+  }
+  .am2-glow {
+    animation: am2-glow 12s ease-in-out infinite alternate;
+  }
+}
+@keyframes am2-bar {
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes am2-cap {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
+@keyframes am2-glow {
+  to {
+    translate: 6rem -4rem;
+  }
+}
+
+/* ── Home: "What's on the estate" - a phone on a shelf of app tiles (AmenitiesBento.jsx, ae-*) ── */
+.ae {
+  --pw: 230px; /* phone width - everything on the stage scales from it */
+  --t: 66px; /* side tile size */
+  --gap: 14px;
+  --tuck: 22px; /* how much of the first tile hides behind the phone */
+}
+@media (min-width: 640px) {
+  .ae {
+    --pw: 260px;
+    --t: 92px;
+    --gap: 22px;
+    --tuck: 30px;
+  }
+}
+@media (min-width: 1024px) {
+  .ae {
+    --pw: 280px;
+    --t: 100px;
+    --gap: 26px;
+    --tuck: 32px;
+  }
+}
+/* a compact section: less padding than the shared section-pad */
+.ae {
+  padding-block: 2.25rem;
+}
+@media (width >= 48rem) {
+  .ae {
+    padding-block: 2.75rem;
+  }
+}
+@media (width >= 80rem) {
+  .ae {
+    padding-block: 3.25rem;
+  }
+}
+.ae-title {
+  font-weight: 700;
+  font-size: clamp(1.6rem, 2.7vw, 2.375rem); /* ≈ 38px on desktop, like every section title */
+  font-size-adjust: none;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+}
+/* the phone is cropped just under the walk pill (a little lower on small screens, where the why
+   line runs to three lines) */
+.ae-stage {
+  height: calc(var(--pw) * 1.38);
+}
+@media (min-width: 1024px) {
+  .ae-stage {
+    height: calc(var(--pw) * 1.3);
+  }
+}
+.ae-floor {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: min(80%, 62rem);
+  height: 75%;
+  translate: -50% 0;
+  background: radial-gradient(50% 60% at 50% 100%, rgba(29, 30, 28, 0.08), transparent 72%);
+  pointer-events: none;
+}
+
+/* the conveyor: every amenity tile sits in a slot (data-x = |slot|, --dir = side). Slot 0 is
+   inside the phone (behind it, shrunk); 1 tucks against the phone; 2 and 3 step outwards. */
+.ae-tile {
+  --off: calc(var(--pw) / 2 - var(--tuck) + var(--t) / 2 + (var(--x) - 1) * (var(--t) + var(--gap)));
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: calc(4px + var(--pw) * 0.545); /* level with the phone's icon (see the card spacing below) */
+  width: var(--t);
+  aspect-ratio: 1;
+  translate: calc(-50% + var(--dir) * var(--off)) -50%;
+  cursor: pointer;
+  transition:
+    translate 1s var(--ease-luxe),
+    scale 1s var(--ease-luxe),
+    opacity 0.6s ease;
+}
+.ae-tile[data-x='0'] {
+  scale: 0.5;
+  cursor: default;
+}
+.ae-tile[data-x='4'],
+.ae-tile[data-x='5'],
+.ae-tile[data-x='6'] {
+  opacity: 0;
+  pointer-events: none;
+}
+@media (width < 75rem) {
+  .ae-tile[data-x='3'] {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+@media (width < 40rem) {
+  .ae-tile[data-x='2'] {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+.ae-tile-face {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 23%;
+  color: #fff;
+  /* gloss on the top half, over the colour */
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0) 50%),
+    linear-gradient(180deg, var(--c1), var(--c2));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 22px 34px -18px rgba(29, 30, 28, 0.45);
+}
+/* a glint that passes now and then - a band slid across with transform (GPU only, no repaint) */
+.ae-tile-face::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 250%;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, 0.38) 50%, transparent 62%);
+  transform: translateX(90%);
+}
+.ae-tile-glyph {
+  width: 50%;
+  height: 50%;
+}
+
+/* the phone (a generic handset, cropped by the stage) */
+.ae-phone {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 4px;
+  width: var(--pw);
+  height: calc(var(--pw) * 2.05);
+  translate: -50% 0;
+  padding: calc(var(--pw) * 0.034);
+  border-radius: calc(var(--pw) * 0.165);
+  background: linear-gradient(160deg, #3a3b38, #141513 40%, #1d1e1c);
+  box-shadow:
+    0 0 0 1.5px #d9dad5,
+    0 0 0 3px #a5a69f,
+    0 40px 70px -30px rgba(20, 22, 18, 0.55);
+  transition:
+    translate 1.1s var(--ease-luxe),
+    opacity 0.9s ease;
+}
+.ae-screen {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: calc(var(--pw) * 0.135);
+  container-type: inline-size;
+  background: #2b3a1f url('/images/stock/hero-aerial-mobile.webp') center 30% / cover;
+}
+.ae-screen::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10, 12, 8, 0.4), rgba(10, 12, 8, 0.18) 35%, rgba(10, 12, 8, 0.5));
+}
+.ae-status,
+.ae-from,
+.ae-stagecard {
+  position: relative;
+}
+.ae-island {
+  position: absolute;
+  z-index: 1;
+  top: 3.2cqi;
+  left: 50%;
+  translate: -50% 0;
+  width: 33cqi;
+  height: 9cqi;
+  border-radius: 999px;
+  background: #050505;
+}
+.ae-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5cqi 8cqi 0;
+  font-size: 4.2cqi;
+  line-height: 1.4;
+  font-weight: 600;
+  color: #fff;
+}
+.ae-battery {
+  width: 8.5cqi;
+  height: 4.2cqi;
+  padding: 0.7cqi;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 1.3cqi;
+  background: linear-gradient(90deg, #fff 72%, transparent 72%) content-box;
+}
+.ae-from {
+  display: flex;
+  align-items: center;
+  gap: 1.6cqi;
+  width: fit-content;
+  margin: 9cqi auto 0;
+  padding: 1.8cqi 4.2cqi;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 999px;
+  font-size: 3.6cqi;
+  line-height: 1.4;
+  font-weight: 500;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.16);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+/* inside the phone: one amenity at a time */
+.ae-screen {
+  touch-action: pan-y;
+  user-select: none;
+}
+.ae-stagecard {
+  height: 96cqi;
+  margin-top: 4cqi;
+  overflow: clip;
+}
+.ae-card {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 3cqi 6cqi 0;
+  text-align: center;
+  color: #fff;
+}
+.ae-card-glow {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 84cqi;
+  height: 62cqi;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--c1), transparent);
+  opacity: 0.55;
+  filter: blur(5cqi);
+}
+.ae-card-icon {
+  /* its edge: a thin white ring with a shimmer running round it (GlowRing) */
+  --glow-w: 2px;
+  --glow-r: 26%;
+  --glow-base: rgba(255, 255, 255, 0.22);
+  --glow-mid: rgba(255, 255, 255, 0.75);
+  --glow-hi: #fff;
+  --glow-dot-w: 90px;
+  --glow-dot-h: 22px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 37.2cqi;
+  aspect-ratio: 1;
+  border-radius: 24%;
+  color: #fff;
+  background: linear-gradient(180deg, var(--c1), var(--c2));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 4cqi 9cqi -3cqi rgba(0, 0, 0, 0.55);
+}
+.ae-card-name {
+  position: relative;
+  max-width: 100%;
+  margin-top: 5.5cqi;
+  overflow: hidden;
+  font-family: var(--font-hero);
+  font-size: min(6.6cqi, calc(145cqi / var(--chars, 16)));
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-weight: 700;
+  line-height: 7.6cqi; /* fixed line box (6.6cqi × 1.15), so a shrunk long name doesn't move what's below */
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+.ae-card-why {
+  position: relative;
+  display: -webkit-box;
+  max-width: 84cqi;
+  min-height: calc(var(--why-lines, 2) * 1.45em);
+  margin-top: 1.8cqi;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--why-lines, 2);
+  font-size: max(4.3cqi, 0.72rem);
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.86);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+@container (width < 250px) {
+  .ae-card-why {
+    --why-lines: 3;
+  }
+}
+.ae-walk-label {
+  position: relative;
+  display: inline-flex;
+  margin-top: 4.6cqi;
+  align-items: center;
+  gap: 1.6cqi;
+  padding: 1.5cqi 3.6cqi;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  border-radius: 999px;
+  font-size: max(4cqi, 0.7rem);
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.16);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+/* card motion: the icon flies in from the side its tile came from, then floats; text rises in;
+   the meter fills; the previous card slides away the other way */
+.ae-card.is-in .ae-card-icon {
+  animation:
+    ae-fly-in 0.95s cubic-bezier(0.2, 0.9, 0.25, 1.15) both,
+    ae-bob 4s ease-in-out 0.95s infinite alternate;
+}
+.ae-card.is-in .ae-card-glow {
+  animation: ae-glow-in 0.9s ease both;
+}
+.ae-card.is-in .ae-card-name {
+  animation: ae-rise 0.6s var(--ease-luxe) 0.2s both;
+}
+.ae-card.is-in .ae-card-why {
+  animation: ae-rise 0.6s var(--ease-luxe) 0.3s both;
+}
+.ae-card.is-in .ae-walk-label {
+  animation: ae-rise 0.6s var(--ease-luxe) 0.4s both;
+}
+/* "formation": the glyph draws itself, line by line, as the tile lands */
+.ae-card.is-in .ae-card-icon svg > * {
+  stroke-dasharray: 80;
+  stroke-dashoffset: 80;
+  animation: ae-draw 1.3s cubic-bezier(0.65, 0, 0.35, 1) 0.4s forwards;
+}
+.ae-card.is-out {
+  animation: ae-out 0.6s var(--ease-luxe) both;
+}
+
+/* under the phone: the numbers → intro + action */
+.ae-stats {
+  grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
+}
+.ae-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.25rem 0.6rem;
+  text-align: center;
+}
+.ae-stat + .ae-stat {
+  border-left: 1px solid rgba(29, 30, 28, 0.1);
+}
+.ae-stat dd {
+  font-family: var(--font-hero);
+  font-weight: 600;
+  font-size: clamp(1.35rem, 3.4vw, 2.4rem);
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--color-forest);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.ae-stat dt {
+  order: 2;
+  max-width: 13.5rem;
+  margin-top: 0.65rem;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--color-stone);
+}
+@media (min-width: 640px) {
+  .ae-stat {
+    padding-inline: 1.5rem;
+  }
+}
+
+/* entrance (JS only, so no-JS visitors see everything): the phone rises, tiles slide out from
+   behind it */
+.js .ae:not([data-in]) .ae-phone {
+  translate: -50% 48px;
+  opacity: 0;
+}
+.js .ae:not([data-in]) .ae-tile {
+  translate: calc(-50% + var(--dir) * var(--pw) * 0.18) -50%;
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ae-tile-face {
+    animation: ae-float 5.5s ease-in-out calc(var(--x) * -1.4s + var(--dir) * 0.5s) infinite alternate;
+  }
+  .ae-tile-face::after {
+    animation: ae-glint 7s ease-in-out calc(1.6s + var(--x) * 0.9s + var(--dir) * 0.35s) infinite;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ae-tile,
+  .ae-phone {
+    transition: none;
+  }
+  /* no card motion (auto-advance is off too, in AmenitiesBento) - the icon shows fully drawn */
+  .ae-card.is-out {
+    display: none;
+  }
+  .ae-card.is-in * {
+    animation: none !important;
+  }
+  .ae-card-icon svg > * {
+    stroke-dasharray: none;
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes ae-float {
+  from {
+    transform: translateY(-7px) rotate(-1.5deg);
+  }
+  to {
+    transform: translateY(7px) rotate(1.5deg);
+  }
+}
+@keyframes ae-glint {
+  0%,
+  72% {
+    transform: translateX(90%);
+  }
+  100% {
+    transform: translateX(-150%);
+  }
+}
+@keyframes ae-fly-in {
+  from {
+    opacity: 0;
+    transform: translateX(calc(var(--dir) * 62cqi)) scale(0.5) rotate(calc(var(--dir) * 14deg));
+  }
+  55% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes ae-bob {
+  from {
+    translate: 0 -1.2cqi;
+  }
+  to {
+    translate: 0 1.2cqi;
+  }
+}
+@keyframes ae-glow-in {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+}
+@keyframes ae-rise {
+  from {
+    opacity: 0;
+    transform: translateY(3cqi);
+  }
+}
+@keyframes ae-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes ae-out {
+  to {
+    opacity: 0;
+    transform: translateX(calc(var(--dir) * -45cqi)) scale(0.92);
+  }
+}
+
+/* ── Contact (Contact.jsx, ct-*): the mark and a centred heading over a faint grid, four small
+   contact cards (icon, title, one line, one link), the one main action, then the FAQ ── */
+/* a faint square grid, fading out from the middle (the Contact hero, About's closing section) */
+.ct-hero::before,
+.ct-grid::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(29, 30, 28, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(29, 30, 28, 0.055) 1px, transparent 1px);
+  background-position: center top;
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(ellipse 60% 75% at 50% 35%, #000 25%, transparent 75%);
+  mask-image: radial-gradient(ellipse 60% 75% at 50% 35%, #000 25%, transparent 75%);
+}
+/* mid-page (About), the grid fades out before every edge of the section - no hard line where it starts
+   or ends - and the lights sit fully inside it, so nothing is cut off */
+.ct-grid::before {
+  -webkit-mask-image: radial-gradient(ellipse 50% 42% at 50% 42%, #000 15%, rgba(0, 0, 0, 0.55) 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse 50% 42% at 50% 42%, #000 15%, rgba(0, 0, 0, 0.55) 55%, transparent 100%);
+}
+.ct-grid .ct-glow {
+  top: 0;
+}
+.ct-grid .ct-glow-b {
+  top: 2.5rem;
+}
+/* two soft lights behind the grid - one faintly olive, one warm sand - drifting very slowly.
+   Soft by their own gradients (no blur filter); they move with transform only, on their own layers. */
+.ct-glow {
+  position: absolute;
+  z-index: -2;
+  top: -9rem;
+  width: min(36rem, 105vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform;
+}
+.ct-glow-a {
+  left: calc(50% - 31rem);
+  background: radial-gradient(closest-side, rgba(197, 220, 134, 0.24), rgba(197, 220, 134, 0));
+}
+.ct-glow-b {
+  right: calc(50% - 31rem);
+  top: -6rem;
+  background: radial-gradient(closest-side, rgba(236, 224, 199, 0.75), rgba(236, 224, 199, 0));
+}
+/* the light that follows the pointer over the grid (Contact.jsx moves it; desktop only) */
+.ct-spot {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  width: 30rem;
+  height: 30rem;
+  margin: -15rem 0 0 -15rem;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(66, 96, 1, 0.1), rgba(66, 96, 1, 0));
+  opacity: 0;
+  transform: translate3d(50vw, 12rem, 0);
+  transition:
+    opacity 0.6s ease,
+    transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+  pointer-events: none;
+  will-change: transform;
+}
+.ct-hero[data-spot] .ct-spot {
+  opacity: 1;
+}
+/* the mark, in a floating glass tile like an app icon */
+.ct-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 4.75rem;
+  height: 4.75rem;
+  border-radius: 1.4rem;
+  background: linear-gradient(180deg, #fff 0%, #f5f6f0 100%);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 0 0 1px rgba(29, 30, 28, 0.07),
+    0 1px 2px rgba(29, 30, 28, 0.06),
+    0 22px 40px -20px rgba(66, 96, 1, 0.32);
+}
+.ct-mark img {
+  width: auto;
+  height: 2.5rem;
+}
+/* the name in the heading, in a soft olive gradient */
+.ct-brand {
+  white-space: nowrap;
+  color: var(--color-olive);
+  background: linear-gradient(100deg, #2c4100 0%, #426001 45%, #7f9e30 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ct-glow-a {
+    animation: ct-drift-a 19s ease-in-out infinite alternate;
+  }
+  .ct-glow-b {
+    animation: ct-drift-b 23s ease-in-out infinite alternate;
+  }
+  .ct-mark {
+    animation: ct-float 6s ease-in-out infinite alternate;
+  }
+}
+@keyframes ct-drift-a {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(7rem, 3rem, 0) scale(1.1);
+  }
+}
+@keyframes ct-drift-b {
+  from {
+    transform: translate3d(0, 0, 0) scale(1.05);
+  }
+  to {
+    transform: translate3d(-6rem, 4rem, 0) scale(0.95);
+  }
+}
+@keyframes ct-float {
+  from {
+    transform: translate3d(0, -3px, 0);
+  }
+  to {
+    transform: translate3d(0, 3px, 0);
+  }
+}
+.ct-cards {
+  display: grid;
+  gap: 0.85rem;
+  max-width: 58rem;
+  margin-inline: auto;
+}
+@media (min-width: 640px) {
+  .ct-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .ct-cards {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
+.ct-card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  height: 100%;
+  padding: 1rem 1.05rem 1.1rem;
+  border-radius: 1.1rem;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgba(29, 30, 28, 0.08),
+    0 1px 2px rgba(29, 30, 28, 0.04),
+    0 20px 40px -32px rgba(29, 30, 28, 0.3);
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+/* the hover shadow on its own layer - it fades in (opacity) rather than re-painting the shadow each frame */
+.ct-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  border-radius: inherit;
+  box-shadow:
+    0 0 0 1px rgba(66, 96, 1, 0.16),
+    0 30px 50px -28px rgba(66, 96, 1, 0.34);
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  pointer-events: none;
+}
+/* the light inside the card, sitting where the cursor is (moved by transform, clipped to the card) */
+.ct-shine {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.ct-shine::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 17rem;
+  height: 17rem;
+  margin: -8.5rem 0 0 -8.5rem;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(197, 220, 134, 0.36), rgba(197, 220, 134, 0));
+  transform: translate3d(var(--mx, 0px), var(--my, 0px), 0);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  will-change: transform;
+}
+.ct-icon {
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 0.62rem;
+  color: var(--color-olive);
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgba(29, 30, 28, 0.1),
+    0 1px 2px rgba(29, 30, 28, 0.06);
+  transition:
+    color 0.3s ease,
+    background-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+/* hover (mouse only): the card lifts, the light follows the cursor, the icon fills with olive */
+@media (hover: hover) and (pointer: fine) {
+  .ct-card:hover::after,
+  .ct-card:hover .ct-shine::before {
+    opacity: 1;
+  }
+  .ct-card:hover .ct-icon {
+    color: #fff;
+    background-color: var(--color-olive);
+    box-shadow:
+      0 0 0 1px var(--color-olive),
+      0 10px 20px -10px rgba(66, 96, 1, 0.7);
+  }
+  .ct-card:hover .ct-btn {
+    border-color: rgba(29, 30, 28, 0.34);
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .ct-card:hover {
+    transform: translate3d(0, -4px, 0);
+  }
+}
+.ct-title {
+  margin-top: 1.1rem;
+  font-family: var(--font-sans);
+  font-size: 1.02rem;
+  font-size-adjust: none;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  word-spacing: 0;
+  color: var(--color-charcoal);
+}
+.ct-text {
+  margin-top: 0.2rem;
+  margin-bottom: 0.9rem;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--color-stone);
+}
+/* the card's one button - white with a hairline, filling graphite on hover; it sits at the foot of the
+   card so the four buttons line up */
+.ct-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  margin-top: auto;
+  height: 2.4rem;
+  padding: 0 1rem;
+  border: 1px solid rgba(29, 30, 28, 0.16);
+  border-radius: 999px;
+  background: #fff;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--color-charcoal);
+  cursor: pointer;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.2s ease;
+}
+.ct-btn:hover {
+  border-color: var(--color-forest);
+  background: var(--color-forest);
+  color: #fff;
+}
+.ct-btn:active {
+  transform: scale(0.98);
+}
+.ct-btn:focus-visible {
+  outline: 2px solid var(--color-olive);
+  outline-offset: 3px;
+}
+
+/* the animated icons (AnimatedIcons.jsx): each acts out its meaning for about a second, then rests;
+   the cards take turns (--rv-i is the card's place in the row). Parts move with transform. */
+.ct-ico {
+  width: 1.15rem;
+  height: 1.15rem;
+  overflow: visible;
+}
+.ai-handset,
+.ai-bubble,
+.ai-hand,
+.ai-turn {
+  transform-box: view-box;
+  transform-origin: 12px 12px;
+}
+.ai-flap {
+  transform-box: view-box;
+  transform-origin: 12px 7px;
+}
+.ai-drop,
+.ai-hop {
+  transform-box: view-box;
+  transform-origin: 12px 22px;
+}
+.ai-sand-a {
+  transform-box: view-box;
+  transform-origin: 12px 16.8px;
+}
+.ai-sand-b {
+  transform-box: view-box;
+  transform-origin: 12px 3.4px;
+  transform: scale(0);
+}
+.ai-road {
+  opacity: 0.55;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ai-handset,
+  .ai-wave,
+  .ai-bubble,
+  .ai-flap,
+  .ai-drop,
+  .ai-hand,
+  .ai-body,
+  .ai-road,
+  .ai-turn,
+  .ai-sand,
+  .ai-hop {
+    animation-duration: 4.8s;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+    animation-fill-mode: backwards;
+    animation-delay: calc(var(--rv-i, 0) * 1.2s + 0.8s);
+  }
+  .ai-handset {
+    animation-name: ai-ring;
+  }
+  .ai-wave-1 {
+    animation-name: ai-wave-1;
+  }
+  .ai-wave-2 {
+    animation-name: ai-wave-2;
+  }
+  .ai-bubble {
+    animation-name: ai-pop;
+  }
+  .ai-flap {
+    animation-name: ai-flap;
+  }
+  .ai-drop {
+    animation-name: ai-drop;
+  }
+  .ai-hand {
+    animation-name: ai-sweep;
+  }
+  .ai-body {
+    animation-name: ai-drive;
+  }
+  .ai-road {
+    animation-name: ai-road;
+    animation-timing-function: linear;
+  }
+  .ai-turn {
+    animation-name: ai-turn;
+  }
+  .ai-sand-a {
+    animation-name: ai-drain;
+    animation-timing-function: linear;
+  }
+  .ai-sand-b {
+    animation-name: ai-fill;
+    animation-timing-function: linear;
+  }
+  .ai-hop {
+    animation-name: ai-hop;
+  }
+}
+/* the phone rings: a quick shake while the two waves flicker */
+@keyframes ai-ring {
+  0%,
+  28%,
+  100% {
+    transform: rotate(0);
+  }
+  4% {
+    transform: rotate(-14deg);
+  }
+  8% {
+    transform: rotate(12deg);
+  }
+  12% {
+    transform: rotate(-12deg);
+  }
+  16% {
+    transform: rotate(9deg);
+  }
+  20% {
+    transform: rotate(-5deg);
+  }
+  24% {
+    transform: rotate(2deg);
+  }
+}
+@keyframes ai-wave-1 {
+  0%,
+  26%,
+  100% {
+    opacity: 1;
+  }
+  6%,
+  16% {
+    opacity: 0;
+  }
+  11%,
+  21% {
+    opacity: 1;
+  }
+}
+@keyframes ai-wave-2 {
+  0%,
+  28%,
+  100% {
+    opacity: 1;
+  }
+  8%,
+  18% {
+    opacity: 0;
+  }
+  13%,
+  23% {
+    opacity: 1;
+  }
+}
+/* the chat bubble pops */
+@keyframes ai-pop {
+  0%,
+  26%,
+  100% {
+    transform: scale(1) rotate(0);
+  }
+  6% {
+    transform: scale(0.84) rotate(0);
+  }
+  13% {
+    transform: scale(1.12) rotate(-10deg);
+  }
+  19% {
+    transform: scale(0.97) rotate(4deg);
+  }
+}
+/* the envelope opens, then closes */
+@keyframes ai-flap {
+  0%,
+  34%,
+  100% {
+    transform: scaleY(1);
+  }
+  9%,
+  25% {
+    transform: scaleY(-1);
+  }
+}
+/* the pin lifts and drops, with a little squash */
+@keyframes ai-drop {
+  0%,
+  30%,
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+  8% {
+    transform: translateY(-4px) scale(1, 1);
+  }
+  15% {
+    transform: translateY(0) scale(1.08, 0.88);
+  }
+  20% {
+    transform: translateY(-1.5px) scale(1, 1);
+  }
+  25% {
+    transform: translateY(0) scale(1, 1);
+  }
+}
+/* the minute hand sweeps a full hour */
+@keyframes ai-sweep {
+  0% {
+    transform: rotate(0);
+  }
+  28%,
+  100% {
+    transform: rotate(360deg);
+  }
+}
+/* the car bobs along while the road runs past */
+@keyframes ai-drive {
+  0%,
+  10%,
+  20%,
+  30%,
+  100% {
+    transform: translateY(0);
+  }
+  5%,
+  15%,
+  25% {
+    transform: translateY(-0.8px);
+  }
+}
+@keyframes ai-road {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  30%,
+  100% {
+    stroke-dashoffset: 12;
+  }
+}
+/* the hourglass turns over, then the sand runs through (the end looks exactly like the start) */
+@keyframes ai-turn {
+  0% {
+    transform: rotate(0);
+  }
+  10%,
+  100% {
+    transform: rotate(180deg);
+  }
+}
+@keyframes ai-drain {
+  0%,
+  10% {
+    transform: scale(1);
+  }
+  92%,
+  100% {
+    transform: scale(0);
+  }
+}
+@keyframes ai-fill {
+  0%,
+  12% {
+    transform: scale(0);
+  }
+  94%,
+  100% {
+    transform: scale(1);
+  }
+}
+/* the backpack hops */
+@keyframes ai-hop {
+  0%,
+  28%,
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+  6% {
+    transform: translateY(0) scale(1.06, 0.9);
+  }
+  13% {
+    transform: translateY(-3.5px) scale(0.96, 1.05);
+  }
+  20% {
+    transform: translateY(0) scale(1.05, 0.92);
+  }
+  25% {
+    transform: translateY(0) scale(1, 1);
+  }
+}
+/* phones: the same type scale as the rest of the site */
+@media (width < 48rem) {
+  :root .ct-title {
+    font-size: 16px;
+  }
+  :root .ct-text,
+  :root .ct-book p {
+    font-size: 12px;
+  }
+  :root .ct-btn {
+    font-size: 16px;
+  }
+  .ct-mark {
+    width: 4rem;
+    height: 4rem;
+    border-radius: 1.2rem;
+  }
+  .ct-mark img {
+    height: 2.1rem;
+  }
+  /* the lights closer in, so a narrow screen still sees them */
+  .ct-glow-a {
+    left: -50%;
+  }
+  .ct-glow-b {
+    right: -50%;
+  }
+}
+/* small phones (one card per row): compact rows - the icon on the left, the words beside it */
+@media (max-width: 639px) {
+  .ct-card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 0.8rem;
+    align-items: start;
+    padding: 0.8rem 0.95rem 0.85rem;
+  }
+  .ct-icon {
+    grid-row: 1 / span 2;
+  }
+  .ct-title {
+    margin-top: 0;
+  }
+  .ct-text {
+    margin-top: 0.1rem;
+    margin-bottom: 0;
+  }
+  /* the button runs the full width of the card, under the icon and the words */
+  .ct-btn {
+    grid-column: 1 / -1;
+    margin-top: 0.75rem;
+    height: 2.6rem;
+  }
+}
+
+/* ── Phones: the floating action dock (FloatingActions.jsx, mb-*) ──
+   Three icon tiles (Map, Chat, About) and the main action, "Book a site visit", on a frosted-glass dock that
+   floats a little above the foot of the screen (and the home indicator). */
+.mb-dock {
+  position: fixed;
+  z-index: 40;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: calc(0.65rem + env(safe-area-inset-bottom));
+  display: flex;
+  align-items: stretch;
+  gap: 0.4rem;
+  padding: 0.4rem;
+  border-radius: 1.5rem;
+  /* frosted glass: translucent white, the page blurred behind it (a small area, so cheap to redraw) */
+  background: rgba(255, 255, 255, 0.74);
+  -webkit-backdrop-filter: blur(28px) saturate(1.4);
+  backdrop-filter: blur(28px) saturate(1.4);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.55),
+    0 0 0 1px rgba(29, 30, 28, 0.06),
+    0 18px 40px -14px rgba(29, 30, 28, 0.38);
+}
+/* no blur support: stay solid enough to read */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .mb-dock {
+    background: rgba(255, 255, 255, 0.94);
+  }
+}
+.mb-tile {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  width: 3.25rem;
+  height: 3.35rem;
+  border-radius: 1.15rem;
+  color: var(--color-olive);
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: inset 0 0 0 1px rgba(29, 30, 28, 0.05);
+  transition: transform 0.2s ease;
+}
+.mb-tile span {
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--color-charcoal);
+}
+.mb-book {
+  display: inline-flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-width: 0;
+  height: 3.35rem;
+  padding: 0 0.75rem;
+  border-radius: 1.15rem;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: #fff;
+  background: linear-gradient(180deg, #4d6f06 0%, var(--color-olive) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 10px 20px -10px rgba(66, 96, 1, 0.7);
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+.mb-tile:active,
+.mb-book:active {
+  transform: scale(0.97);
+}
+.mb-tile:focus-visible,
+.mb-book:focus-visible {
+  outline: 2px solid var(--color-olive);
+  outline-offset: 2px;
+}
+/* phones only (unlayered CSS outranks the md:hidden utility, so it is said here) */
+@media (min-width: 48rem) {
+  .mb-dock {
+    display: none;
+  }
+}
+
+/* ── Lead form: "Number of people" as equal segments (LeadForm.jsx, lf-*) ── */
+.lf-people {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.lf-seg {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+.lf-seg-opt {
+  position: relative;
+  min-width: 0;
+}
+.lf-seg-opt span {
+  display: grid;
+  place-items: center;
+  height: 3rem;
+  border: 1px solid rgba(29, 30, 28, 0.18);
+  border-radius: 0.75rem;
+  background: rgba(255, 255, 255, 0.7);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-charcoal);
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+.lf-seg-opt input:checked + span {
+  border-color: var(--color-olive);
+  background: var(--color-olive);
+  color: #fff;
+}
+.lf-seg-opt input:focus-visible + span {
+  outline: 2px solid var(--color-olive);
+  outline-offset: 2px;
+}
+.lf-people[data-tone='dark'] .lf-seg-opt span {
+  border-color: rgba(243, 240, 234, 0.25);
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--color-sand);
+}
+.lf-people[data-tone='dark'] .lf-seg-opt input:checked + span {
+  border-color: #c5dc86;
+  background: #c5dc86;
+  color: #151514;
+}
+
+/* ── The site-visit card (Modal variant="card" + LeadModalContext, mf-*) ──
+   A pale sage header fading to white with the title and a line centred (on the thank-you, a check in a
+   white tile above them); then the three fields and a full-width olive Submit. */
+.mf-panel {
+  border-radius: 1.5rem 1.5rem 0 0;
+}
+@media (min-width: 640px) {
+  .mf-panel {
+    border-radius: 1.5rem;
+  }
+}
+.mf-head {
+  position: relative;
+  overflow: hidden;
+  padding: 2.4rem 1.5rem 0.4rem;
+  text-align: center;
+  background: linear-gradient(180deg, #dfe9cb 0%, #edf2e1 45%, #fff 100%);
+}
+.mf-iconrow {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+.mf-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 4.25rem;
+  height: 4.25rem;
+  border-radius: 1.15rem;
+  color: var(--color-olive);
+  background: linear-gradient(180deg, #fff 0%, #f8f9f4 100%);
+  box-shadow:
+    inset 0 -3px 0 rgba(29, 30, 28, 0.04),
+    0 0 0 1px rgba(29, 30, 28, 0.05),
+    0 14px 26px -12px rgba(29, 30, 28, 0.35);
+}
+.mf-title {
+  margin-top: 1.1rem;
+}
+.mf-title:first-child {
+  margin-top: 0;
+}
+.mf-title {
+  font-family: var(--font-hero);
+  font-size: 1.6rem;
+  font-size-adjust: none;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--color-charcoal);
+}
+.mf-desc {
+  max-width: 24rem;
+  margin: 0.55rem auto 0;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--color-stone);
+}
+.mf-body {
+  padding: 1.4rem 1.5rem 1.75rem;
+}
+@media (min-width: 640px) {
+  .mf-body {
+    padding: 1.5rem 2.25rem 2.1rem;
+  }
+}
+/* fields inside the card: quiet labels, softer frames (as the reference) */
+.mf-body label.block,
+.mf-body legend {
+  font-weight: 500;
+}
+.mf-body .lf-submit {
+  border-radius: 0.9rem;
+}
+@media (width < 48rem) {
+  .mf-title {
+    font-size: 22px;
+  }
+  .mf-desc {
+    font-size: 14px;
+  }
+}
+
+/* ── Forms in the landing page's type - the site-visit card and every lead form: the title in Plus
+   Jakarta Sans (as the landing headings), everything else in Poppins; sentence-case button text ── */
+.lf,
+.lf input,
+.lf select,
+.lf button,
+.mf-desc {
+  font-family: var(--font-sans);
+}
+.mf-title {
+  font-family: var(--font-hero);
+  font-size-adjust: none;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  word-spacing: 1px; /* the headings' 4px, less 3px */
+}
+.mf-desc {
+  font-weight: 400;
+  color: var(--color-stone);
+}
+.lf label.block,
+.lf legend {
+  font-weight: 500;
+}
+.lf input,
+.lf select {
+  font-weight: 400;
+}
+:root .lf .lf-submit {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+/* the privacy line: short, centred, one line where it fits */
+.lf-consent {
+  line-height: 1.4;
+  text-align: center;
+}
+
+/* the site visit, once requested: Done, and a way to correct details by phone */
+.mf-done-note {
+  margin-top: 0.9rem;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: var(--color-stone);
+}
+.mf-done-note a {
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--color-charcoal);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

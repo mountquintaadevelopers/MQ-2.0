@@ -1,0 +1,906 @@
+/* ── Plot page hero (/view-plots/plot-N): scroll-driven scene on the HD master plan ───────── */
+/* --p (0 → 1) is the scene's scroll progress, set by PlanStage. Without the desktop scene it is 1. */
+/* below the navbar, never under it, with the page frame's gap between them (the header sits on white
+   here). Only the scene card is dark - the tall section around it is see-through, so the white navbar
+   never has dark page behind it */
+.ph {
+  margin-top: calc(5rem + var(--frame, 12px));
+  background: transparent;
+}
+@media (min-width: 1024px) {
+  .ph {
+    margin-top: calc(6rem + var(--frame, 16px));
+  }
+}
+/* the scene card: a soft light stone (the home page's light panels) */
+.ph-sticky {
+  position: relative;
+  border-radius: inherit;
+  background: #f3f4ee;
+}
+.ph-stage {
+  position: relative;
+  height: 58svh;
+  min-height: 22rem;
+  overflow: clip;
+}
+/* the words, in the landing page's type: Plus Jakarta Sans for the name (bold, tight - like the hero),
+   Poppins for everything else; quiet caps for labels; green only for "Available" and the booking amount */
+.ph-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-stone);
+}
+.ph-open {
+  color: var(--color-olive);
+}
+.ph-title {
+  margin-top: 0.6rem;
+  font-family: var(--font-hero);
+  font-size: 28px;
+  font-size-adjust: none;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--color-charcoal);
+}
+.ph-line {
+  margin-top: 0.6rem;
+  max-width: 26rem;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-stone);
+}
+/* the facts: small caps labels over Poppins values, hairline between columns (the Journey's row) */
+.ph-facts {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: start;
+  width: max-content; /* the hairline ends with the facts */
+  max-width: 100%;
+  margin-top: 1.4rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(29, 30, 28, 0.1);
+}
+.ph-facts > div + div {
+  margin-left: 1.1rem;
+  padding-left: 1.1rem;
+  border-left: 1px solid rgba(29, 30, 28, 0.1);
+}
+.ph-facts dt {
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-stone);
+}
+.ph-facts dd {
+  margin-top: 0.3rem;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--color-charcoal);
+}
+.ph-facts dd.is-accent {
+  font-weight: 600;
+  color: var(--color-olive);
+}
+.ph-unit {
+  margin-left: 0.3em;
+  font-size: 0.82em;
+  font-weight: 400;
+  color: var(--color-stone);
+}
+/* the two actions: one shape - same height, same caps lettering */
+.ph-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.4rem;
+}
+.ph-btn {
+  height: 3rem;
+  padding-inline: 1.6rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* phones: the stage, then the words (rising a little over its foot), then the details - all centred.
+   The words' block fades from clear to the card's colour, so the foot of the map (and its edge) melts
+   away under them; the facts sit in a small white card, three equal centred columns. */
+@media (width < 48rem) {
+  .ph-stage {
+    height: round(down, 58svh, 1px); /* a whole pixel: no hairline of map at its edge */
+  }
+  .ph-copy {
+    position: relative;
+    z-index: 10;
+    margin-top: -6.5rem;
+    padding-top: 1.5rem;
+    padding-bottom: 2.5rem;
+    text-align: center;
+    background: linear-gradient(180deg, rgba(243, 244, 238, 0) 0, rgba(243, 244, 238, 0.85) 2.75rem, #f3f4ee 5rem);
+  }
+  .ph-line {
+    margin-inline: auto;
+  }
+  .ph-facts {
+    width: 100%;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: 1.4rem;
+    padding: 0.9rem 0.25rem;
+    border-top: 0;
+    border-radius: 1rem;
+    background: #fff;
+    box-shadow:
+      0 0 0 1px rgba(29, 30, 28, 0.06),
+      0 12px 26px -20px rgba(29, 30, 28, 0.35);
+  }
+  .ph-facts > div {
+    text-align: center;
+  }
+  .ph-facts > div + div {
+    margin-left: 0;
+    padding-left: 0;
+  }
+  .ph-actions {
+    justify-content: center;
+    margin-top: 1.1rem;
+  }
+  /* the two actions, one full-width row each */
+  .ph-btn {
+    flex: 1 1 100%;
+  }
+}
+
+@media (width >= 48rem) {
+  /* the screen below the (scrolled, 4.5rem) navbar, a frame's gap above and below */
+  .ph-sticky {
+    height: max(36rem, calc(100svh - 4.5rem - 2 * var(--frame, 16px)));
+    overflow: clip;
+    display: flex;
+    align-items: center;
+    border-radius: inherit;
+  }
+  .ph-stage {
+    position: absolute;
+    inset: 0;
+    height: auto;
+  }
+  .ph-eyebrow {
+    font-size: 0.68rem;
+  }
+  .ph-title {
+    margin-top: 0.85rem;
+    font-size: clamp(3.25rem, 5.4vw, 5rem);
+    line-height: 1;
+  }
+  .ph-line {
+    margin-top: 1rem;
+    font-size: 1.05rem;
+  }
+  .ph-facts {
+    margin-top: 2rem;
+    padding-top: 1.1rem;
+  }
+  .ph-facts > div + div {
+    margin-left: 1.5rem;
+    padding-left: 1.5rem;
+  }
+  .ph-facts dt {
+    font-size: 0.62rem;
+  }
+  .ph-facts dd {
+    margin-top: 0.4rem;
+    font-size: 1.15rem;
+  }
+  .ph-actions {
+    margin-top: 1.75rem;
+  }
+  /* the words: a column on the left, centred top to bottom; the plan is on the right */
+  .ph-copy {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+  }
+  .ph-intro-main,
+  .ph-details {
+    max-width: 31rem;
+  }
+  /* the size and the two actions show up as the camera arrives on the plot (their room is kept,
+     so nothing above them moves) */
+  .ph-details {
+    --q: clamp(0, calc((var(--p, 1) - 0.52) * 5), 1);
+    opacity: var(--q);
+    transform: translateY(calc((1 - var(--q)) * 24px));
+  }
+}
+@media (width >= 80rem) {
+  .ph-intro-main,
+  .ph-details {
+    max-width: 34rem;
+  }
+}
+/* the details only take clicks once they're shown; the column itself lets clicks through to the plan below */
+.ph-copy {
+  pointer-events: none;
+}
+.ph-intro-main,
+.ph-details {
+  pointer-events: auto;
+}
+.js .ph[data-scrub]:not([data-step='2']) .ph-details {
+  pointer-events: none;
+}
+
+/* the scene: tall section, pinned stage (desktop, motion allowed) */
+@media (width >= 48rem) and (prefers-reduced-motion: no-preference) {
+  .js .ph {
+    --p: 0;
+    height: calc(max(36rem, calc(100svh - 4.5rem - 2 * var(--frame, 16px))) + 150svh);
+  }
+  /* pinned under the navbar with a gap, not behind it */
+  .js .ph-sticky {
+    position: sticky;
+    top: calc(4.5rem + var(--frame, 16px));
+  }
+}
+
+/* plan layer: pointer parallax on the wrapper, the camera (translate + scale) on the plan */
+.ph-par {
+  position: absolute;
+  inset: 0;
+  transform: translate3d(calc(var(--px, 0) * -18px), calc(var(--py, 0) * -12px), 0);
+  transition: transform 1.2s var(--ease-luxe);
+}
+.ph-plan {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  will-change: transform;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent), linear-gradient(180deg, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent), linear-gradient(180deg, transparent, #000 8%, #000 92%, transparent);
+  mask-composite: intersect;
+}
+.js .ph-plan {
+  opacity: 0;
+  transition:
+    transform 2.6s cubic-bezier(0.65, 0, 0.2, 1),
+    opacity 1s ease;
+}
+.js .ph[data-scrub] .ph-plan {
+  transition: opacity 1s ease; /* the scroll drives the camera directly */
+}
+.js .ph-stage[data-ready] .ph-plan {
+  opacity: 1;
+}
+/* the plan in its own colours (no darkening on the light card) */
+.ph-img {
+  filter: saturate(0.96) contrast(1.02);
+}
+/* the plan melts into the light card: at the foot on phones (the words sit there), on the left on
+   wider screens (the words column) */
+.ph-shade {
+  background: linear-gradient(180deg, rgba(243, 244, 238, 0.5) 0%, transparent 22%, transparent 52%, #f3f4ee 90%);
+}
+@media (width >= 48rem) {
+  .ph-shade {
+    background:
+      linear-gradient(90deg, rgba(243, 244, 238, 0.97) 0%, rgba(243, 244, 238, 0.9) 30%, rgba(243, 244, 238, 0.4) 52%, rgba(243, 244, 238, 0) 68%),
+      linear-gradient(180deg, rgba(243, 244, 238, 0.55) 0%, rgba(243, 244, 238, 0) 18%, rgba(243, 244, 238, 0) 80%, rgba(243, 244, 238, 0.65) 100%);
+  }
+}
+.ph-sweep {
+  background: linear-gradient(100deg, transparent 20%, rgba(197, 220, 134, 0.16) 50%, transparent 80%);
+  opacity: 0;
+}
+
+/* other plots: small white pins, click to jump */
+.ph-pin {
+  pointer-events: none; /* labels only - the page stays on this plot */
+  opacity: 0.85;
+  transform-box: fill-box;
+  transform-origin: center;
+  filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.45));
+  transition: scale 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.ph-pin-dot {
+  fill: #faf8f4;
+}
+.ph-pin[data-status='reserved'] .ph-pin-dot {
+  fill: #e2d5bd;
+}
+.ph-pin[data-status='sold'] .ph-pin-dot {
+  fill: #5d5a54;
+}
+.ph-pin-num {
+  font-weight: 700;
+  fill: #151514;
+  pointer-events: none;
+}
+.ph-pin[data-status='sold'] .ph-pin-num {
+  fill: #e2ddd4;
+}
+
+/* this plot */
+.ph-fill {
+  fill: rgba(197, 220, 134, 0.3);
+}
+.ph-outline {
+  fill: none;
+  stroke: #faf8f4;
+  stroke-width: 0.9;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 1.5px rgba(255, 236, 200, 0.85));
+}
+.ph-me {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.ph-me-dot {
+  fill: #d9b54f;
+  stroke: #faf8f4;
+  stroke-width: 0.9;
+}
+.ph-me-num {
+  font-weight: 700;
+  fill: #151514;
+}
+.ph-me-ring {
+  fill: none;
+  stroke: #faf8f4;
+  stroke-width: 0.6;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* living plan */
+.ph-flow {
+  fill: none;
+  stroke: rgba(214, 238, 255, 0.8);
+  stroke-width: 0.7;
+  stroke-linecap: round;
+  stroke-dasharray: 0.016 0.049;
+  filter: drop-shadow(0 0 0.8px rgba(190, 230, 255, 0.9));
+}
+.ph-car {
+  fill: none;
+  stroke: #fff1cf;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-dasharray: 0.014 0.986;
+  stroke-dashoffset: 0.014;
+  opacity: 0;
+  filter: drop-shadow(0 0 1px #ffd98a) drop-shadow(0 0 2.5px rgba(255, 196, 102, 0.75));
+}
+
+/* sand card beside the plot */
+.ph-card {
+  background: #ebe6dc;
+  color: #1d1e1c;
+  padding: 0.9rem 1rem 0.85rem;
+  border-radius: 3px;
+  box-shadow: 0 24px 50px -18px rgba(0, 0, 0, 0.6);
+  transition: opacity 0.5s ease;
+}
+.ph-stage[data-mode='whole'] .ph-card {
+  opacity: 0 !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .ph-pin {
+    animation: ph-pin-in 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) calc(1.6s + var(--i, 0) * 60ms) backwards;
+  }
+  .js .ph-fill {
+    animation:
+      ph-fill-in 1.2s ease 2.6s backwards,
+      ph-glow 3.2s ease-in-out 4s infinite;
+  }
+  .js .ph-outline {
+    stroke-dasharray: 1;
+    animation: ph-draw 1.8s var(--ease-luxe) 2.3s backwards;
+  }
+  .js .ph-me {
+    animation: ph-drop 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 2.5s backwards;
+  }
+  .js .ph-me-ring {
+    animation: ph-ring 2.8s ease-out 3.3s infinite;
+  }
+  .js .ph-me-ring-2 {
+    animation-delay: 4.7s;
+  }
+  .js .ph-flow {
+    animation: gp-flow 34s linear infinite;
+  }
+  .js .ph-car {
+    animation: gp-car 15s cubic-bezier(0.45, 0.05, 0.55, 0.95) calc(3s + var(--r, 0) * 4s) infinite backwards;
+  }
+  .js .ph-sweep {
+    animation: gp-sweep 2.6s var(--ease-luxe) 2.8s forwards;
+  }
+  .js .ph-card {
+    animation: ph-card-in 0.8s var(--ease-luxe) 3s backwards;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ph-life {
+    display: none;
+  }
+}
+@keyframes ph-pin-in {
+  from {
+    opacity: 0;
+    scale: 0.3;
+  }
+}
+@keyframes ph-fill-in {
+  from {
+    fill: rgba(197, 220, 134, 0);
+  }
+}
+@keyframes ph-glow {
+  50% {
+    fill: rgba(197, 220, 134, 0.14);
+  }
+}
+@keyframes ph-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes ph-drop {
+  from {
+    opacity: 0;
+    translate: 0 -10px;
+    scale: 0.4;
+  }
+}
+@keyframes ph-ring {
+  0% {
+    opacity: 0.9;
+    scale: 1;
+  }
+  100% {
+    opacity: 0;
+    scale: 2.8;
+  }
+}
+@keyframes ph-card-in {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+    translate: 0 10px;
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    translate: 0 0;
+  }
+}
+
+/* desktop scene: the plot's highlight follows the scroll instead of a timer */
+@media (width >= 48rem) and (prefers-reduced-motion: no-preference) {
+  .js .ph[data-scrub] .ph-outline {
+    animation: none;
+    stroke-dasharray: 1;
+    stroke-dashoffset: calc(1 - clamp(0, calc((var(--p) - 0.28) * 4), 1));
+  }
+  .js .ph[data-scrub] .ph-fill {
+    animation: ph-glow 3.2s ease-in-out infinite;
+    opacity: clamp(0, calc((var(--p) - 0.36) * 5), 1);
+  }
+  .js .ph[data-scrub] .ph-me {
+    animation: none;
+    opacity: clamp(0, calc((var(--p) - 0.32) * 6), 1);
+    scale: calc(0.5 + 0.5 * clamp(0, calc((var(--p) - 0.32) * 6), 1));
+  }
+  .js .ph[data-scrub] .ph-sweep {
+    animation: none;
+  }
+  .js .ph[data-scrub] .ph-card {
+    animation: none;
+    opacity: clamp(0, calc((var(--p) - 0.5) * 6), 1);
+    translate: 0 calc((1 - clamp(0, calc((var(--p) - 0.5) * 6), 1)) * 14px);
+  }
+}
+
+/* ── Nearby: the road out ─────────────────────────────────────────────────── */
+.nr-glow {
+  background: radial-gradient(closest-side, rgba(168, 196, 92, 0.2), transparent);
+}
+.nr-big {
+  font-size: clamp(4rem, 9vw, 7.5rem);
+}
+.nr-line {
+  background: linear-gradient(90deg, #c5dc86, rgba(197, 220, 134, 0.25));
+  transform-origin: left;
+}
+.nr-car {
+  left: 0;
+  width: 3.5rem;
+  height: 3px;
+  margin-top: -1px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, #fff1cf);
+  box-shadow: 0 0 12px 2px rgba(255, 214, 140, 0.6);
+  opacity: 0;
+}
+.nr-tick {
+  width: 1px;
+  height: 0.6rem;
+  margin-top: -0.3rem;
+  background: rgba(243, 240, 234, 0.3);
+}
+.nr-tick > span {
+  position: absolute;
+  top: 1.1rem;
+  left: 50%;
+  translate: -50% 0;
+  white-space: nowrap;
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(243, 240, 234, 0.4);
+}
+.nr-home {
+  translate: -30% -50%;
+}
+.nr-home-dot {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 999px;
+  background: #d9b54f;
+  color: #151514;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  box-shadow: 0 0 0 6px rgba(217, 181, 79, 0.18);
+}
+.nr-stop {
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  outline: none;
+}
+.nr-stop-dot {
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 999px;
+  background: #faf8f4;
+  border: 2px solid #d9b54f;
+  transition:
+    scale 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+    background-color 0.3s;
+}
+.nr-stop-label {
+  position: absolute;
+  bottom: calc(100% + 0.55rem);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 300;
+  color: rgba(243, 240, 234, 0.85);
+  transition: color 0.3s;
+}
+/* every other stop's label sits a level higher, on a thin stem, so close stops don't collide */
+.nr-stop-hi .nr-stop-label {
+  bottom: calc(100% + 2.4rem);
+}
+.nr-stop-hi::before {
+  content: '';
+  position: absolute;
+  bottom: calc(100% + 0.3rem);
+  left: 50%;
+  width: 1px;
+  height: 2rem;
+  background: rgba(197, 220, 134, 0.3);
+}
+.nr-stop-count {
+  display: grid;
+  place-items: center;
+  min-width: 1.15rem;
+  height: 1.15rem;
+  padding: 0 0.3rem;
+  border-radius: 999px;
+  background: rgba(197, 220, 134, 0.2);
+  font-family: var(--font-sans, inherit);
+  font-size: 0.6rem;
+  font-weight: 700;
+}
+.nr-stop:hover .nr-stop-dot,
+.nr-stop:focus-visible .nr-stop-dot,
+.nr-stop[data-on] .nr-stop-dot {
+  scale: 1.5;
+  background: #d9b54f;
+}
+.nr-stop[data-on] .nr-stop-label,
+.nr-stop:focus-visible .nr-stop-label {
+  color: #faf8f4;
+}
+.nr-place {
+  outline: none;
+  box-shadow: 0 1px 0 rgba(29, 30, 28, 0.04);
+  transition:
+    transform 0.6s var(--ease-luxe),
+    box-shadow 0.6s var(--ease-luxe),
+    background-color 0.4s;
+}
+.nr-place[data-on],
+.nr-place:focus-visible {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 44px -24px rgba(29, 30, 28, 0.45);
+  background: #fff;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nr-in {
+    animation: gp-rise 0.8s var(--ease-luxe) calc(0.08s + var(--k, 0) * 0.08s) backwards;
+  }
+  .nr-line {
+    animation: nr-draw 1.4s var(--ease-luxe) backwards;
+  }
+  .nr-stop {
+    animation: nr-pop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) calc(0.25s + var(--x) * 1.2s) backwards;
+  }
+  .nr-tick {
+    animation: gp-fade 0.8s ease 0.3s backwards;
+  }
+  .nr-car {
+    animation: nr-drive 6s cubic-bezier(0.45, 0.05, 0.55, 0.95) 1.6s infinite;
+  }
+  .nr-place {
+    animation: gp-rise 0.7s var(--ease-luxe) calc(var(--n, 0) * 60ms) backwards;
+  }
+}
+@keyframes nr-draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes nr-pop {
+  from {
+    opacity: 0;
+    scale: 0.3;
+  }
+}
+@keyframes nr-drive {
+  0% {
+    left: 0;
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    left: calc(100% - 3.5rem);
+    opacity: 0;
+  }
+}
+
+/* ── Plot page #around (PlotSurroundings.jsx, ap-*) ──
+   A summary card on the left - the insight first: "everything here is within N min walk", the figure
+   large in Plus Jakarta Sans (the section's only green), one line, the nearest place at its foot - and
+   the places beside it as a two-column grid of row cards: an icon tile, the name with its point on the
+   plan, the walk on the right. Phones: the summary, then the places as a compact list. Static. */
+.ap-wrap {
+  display: grid;
+  gap: 0.85rem;
+}
+@media (min-width: 1024px) {
+  .ap-wrap {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 2fr);
+    gap: 1rem;
+  }
+}
+.ap-sum {
+  display: flex;
+  flex-direction: column;
+  padding: 1.6rem 1.6rem 1.4rem;
+  border-radius: 1.3rem;
+  background: linear-gradient(160deg, #f2f5e8 0%, #f7f8f2 55%, #fafaf7 100%);
+  box-shadow: 0 0 0 1px rgba(66, 96, 1, 0.12);
+}
+.ap-sum-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 10px; /* 2px smaller, kept readable */
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-stone);
+}
+.ap-sum-fig {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  margin-top: 0.9rem;
+}
+.ap-sum-num {
+  font-family: var(--font-hero);
+  font-size: calc(clamp(4rem, 6vw, 5.5rem) - 2px);
+  font-size-adjust: none;
+  font-weight: 600;
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+  color: var(--color-olive);
+}
+.ap-sum-unit {
+  font-family: var(--font-sans);
+  font-size: calc(1rem - 2px);
+  font-weight: 500;
+  color: var(--color-charcoal);
+}
+.ap-sum-text {
+  margin-top: 1.1rem;
+  max-width: 19rem;
+  font-family: var(--font-sans);
+  font-size: calc(0.92rem - 2px);
+  line-height: 1.6;
+  color: var(--color-stone);
+}
+.ap-sum-near {
+  margin-top: auto;
+  padding-top: 1.4rem;
+  font-family: var(--font-sans);
+  font-size: calc(0.82rem - 2px);
+  font-weight: 500;
+  color: var(--color-charcoal);
+}
+/* the places: row cards, two columns */
+.ap-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.ap-list > li {
+  min-width: 0;
+}
+.ap-item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.95rem;
+  height: 100%;
+  padding: 1rem 1.15rem;
+  border-radius: 1.1rem;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgba(29, 30, 28, 0.07),
+    0 1px 2px rgba(29, 30, 28, 0.04),
+    0 18px 34px -30px rgba(29, 30, 28, 0.32);
+}
+.ap-icon {
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 0.72rem;
+  color: var(--color-olive);
+  background: #f3f4ef;
+}
+.ap-body {
+  min-width: 0;
+}
+.ap-name {
+  font-family: var(--font-sans);
+  font-size: calc(1rem - 2px);
+  font-size-adjust: none;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  word-spacing: 0;
+  color: var(--color-charcoal);
+}
+.ap-point {
+  display: block;
+  margin-top: 0.15rem;
+  font-family: var(--font-sans);
+  font-size: 10px; /* 2px smaller */
+  color: var(--color-stone);
+}
+.ap-time {
+  display: flex;
+  align-items: baseline;
+  gap: 0.25rem;
+}
+.ap-num {
+  font-family: var(--font-hero);
+  font-size: calc(1.65rem - 2px);
+  font-size-adjust: none;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--color-charcoal);
+}
+.ap-item.is-near .ap-num {
+  color: var(--color-olive);
+}
+.ap-min {
+  font-family: var(--font-sans);
+  font-size: calc(0.78rem - 2px);
+  color: var(--color-stone);
+}
+/* phones: the summary, then one compact row per place; the site's type scale */
+@media (width < 48rem) {
+  .ap-sum {
+    padding: 1.2rem 1.2rem 1.1rem;
+    border-radius: 1.1rem;
+  }
+  .ap-sum-eyebrow {
+    font-size: 10.5px;
+  }
+  .ap-sum-num {
+    font-size: 44px;
+  }
+  .ap-sum-unit {
+    font-size: 14px;
+  }
+  .ap-sum-text {
+    margin-top: 0.75rem;
+    font-size: 12px;
+  }
+  .ap-sum-near {
+    padding-top: 0.9rem;
+    font-size: 12px;
+  }
+  .ap-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.55rem;
+  }
+  .ap-item {
+    gap: 0.8rem;
+    padding: 0.8rem 0.95rem;
+    border-radius: 0.95rem;
+  }
+  .ap-icon {
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 0.62rem;
+  }
+  .ap-name {
+    font-size: 16px;
+  }
+  .ap-point {
+    font-size: 12px;
+  }
+  .ap-num {
+    font-size: 22px;
+  }
+  .ap-min {
+    font-size: 12px;
+  }
+}
+
+/* ── Plot page, from "Around Plot N" down (PlotSurroundings.jsx, .ps-pad): 50px more room at each side
+   on tablets and laptops (phones keep the site's own gutters) ── */
+@media (min-width: 768px) {
+  .ps-pad .container-luxe {
+    padding-inline: calc(1.5rem + 50px);
+  }
+}
+@media (min-width: 1024px) {
+  .ps-pad .container-luxe {
+    padding-inline: calc(2.5rem + 50px);
+  }
+}
