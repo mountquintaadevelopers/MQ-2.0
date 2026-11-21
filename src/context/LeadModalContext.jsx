@@ -20,7 +20,7 @@ import { getVisitRequest } from '../lib/visitRequest.js'
  *   openLead('priceSheet')         → LeadForm (incl. budget) → price-sheet PDF download
  *   openLead('plot', { plot })     → enquiry with the plot number prefilled
  *   openLead('tour')               → 360° virtual tour player
- *   openLead('exitIntent')         → soft "take the brochure" prompt (on a timer - layout/ExitIntent.jsx)
+ * (The timed popup - layout/ExitIntent.jsx - opens 'visit'.)
  */
 const LeadModalContext = createContext({ openLead: () => {}, closeLead: () => {}, isOpen: false })
 
@@ -62,16 +62,6 @@ const config = {
     submitLabel: 'Request Reservation',
     formType: 'plotEnquiry',
     fields: [...SHORT_FIELDS, 'plot'],
-  },
-  exitIntent: {
-    title: 'Before You Go - Take the Brochure',
-    description: 'Everything about Mount Quintaa in one PDF, to read at your own pace.',
-    submitLabel: 'Send Me the Brochure',
-    formType: 'exitIntentBrochure',
-    fields: SHORT_FIELDS,
-    // two fields per row from tablet width, so the popup fits the screen without scrolling
-    layout: 'grid',
-    download: () => site.downloads.brochure,
   },
 }
 
@@ -119,7 +109,7 @@ export function LeadModalProvider({ children }) {
               fields={cfg.fields}
               submitLabel={cfg.submitLabel}
               initial={plot ? { plot: `Plot ${plot.id}` } : {}}
-              layout={cfg.layout || (type === 'visit' ? 'pair' : 'stack')}
+              layout={type === 'visit' ? 'pair' : 'stack'}
               {...(type === 'visit' ? { submitVariant: 'olive' } : {})}
               onSuccess={(v) => {
                 if (cfg.download) triggerDownload(cfg.download())

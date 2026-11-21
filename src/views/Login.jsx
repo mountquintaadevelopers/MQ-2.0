@@ -35,7 +35,8 @@ export function Login({ next = '', linkError = false, connected = true }) {
     >
       {!connected && <AuthMessage>Supabase isn’t connected yet, so logging in doesn’t work yet.</AuthMessage>}
       {linkError && <AuthMessage tone="error">That link has expired or was already used. Please log in.</AuthMessage>}
-      {state.message && <AuthMessage tone="error">{state.message}</AuthMessage>}
+      {/* not connected: the note above already says so - don't repeat it in red */}
+      {state.message && connected && <AuthMessage tone="error">{state.message}</AuthMessage>}
 
       <form action={action} noValidate className="grid gap-4">
         <input type="hidden" name="next" value={next} />

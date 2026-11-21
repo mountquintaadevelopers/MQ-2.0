@@ -89,10 +89,11 @@ export const site = {
     googleSiteVerification: '', // Search Console HTML-tag token
   },
 
-  /* The "Take the Brochure" popup (components/layout/ExitIntent.jsx): opens `firstDelaySeconds` after
-     the page loads, again `againAfterSeconds` after each close, at most `maxPerPageLoad` times (a refresh
-     starts over). Never once the visitor has sent any form this visit. On phones too. */
-  exitIntent: { enabled: true, firstDelaySeconds: 10, againAfterSeconds: 30, maxPerPageLoad: 3 },
+  /* The timed "Book a Site Visit" popup (components/layout/ExitIntent.jsx): opens `firstDelaySeconds` after
+     the page loads, once more `againAfterSeconds` after it's closed, at most `maxPerPageLoad` times (a refresh
+     starts over). Never once the visitor has sent any form this visit, or booked a visit from this browser.
+     On phones too. */
+  exitIntent: { enabled: true, firstDelaySeconds: 20, againAfterSeconds: 30, maxPerPageLoad: 2 },
 }
 
 /** Returns the value only if it's real - "[PLACEHOLDER]", "XXXX" and empty values give null, so

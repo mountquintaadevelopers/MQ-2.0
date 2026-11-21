@@ -23,7 +23,7 @@ const SOURCES = {
   brochure: 'brochure',
   priceSheet: 'price_sheet',
   plotEnquiry: 'plot_enquiry',
-  exitIntentBrochure: 'exit_intent',
+  // ('exit_intent' - the old brochure popup, now removed - stays in the database for earlier leads)
 }
 const PER_HOUR = 3
 const LIMIT_MESSAGE = 'You’ve already sent us your details a few times in the last hour. Our team will call you soon - or call us directly.'

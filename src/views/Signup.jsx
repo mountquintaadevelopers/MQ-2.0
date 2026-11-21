@@ -43,7 +43,8 @@ export function Signup({ connected = true }) {
   return (
     <AuthCard title="Create an account" description="Your name and number help our team reach you." footer={loginLink}>
       {!connected && <AuthMessage>Supabase isn’t connected yet, so sign-up doesn’t work yet.</AuthMessage>}
-      {state.message && <AuthMessage tone="error">{state.message}</AuthMessage>}
+      {/* not connected: the note above already says so - don't repeat it in red */}
+      {state.message && connected && <AuthMessage tone="error">{state.message}</AuthMessage>}
 
       <form action={action} noValidate className="grid gap-4">
         <FormField label="Full name" name="fullName" autoComplete="name" value={values.fullName} onChange={set('fullName')} error={errors.fullName} required />
