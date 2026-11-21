@@ -11,7 +11,13 @@ import { ChangePasswordDialog } from './ChangePasswordDialog.jsx'
  */
 const ROLE_LABELS = { admin: 'Admin', manager: 'Manager', seo: 'SEO writer' }
 
-export function UserMenu({ profile, showAlerts, alertsOn, setAlertsOn }) {
+// shown under the switch when alerts are on but the desktop part can't work
+const PERMISSION_NOTES = {
+  denied: 'Desktop notifications are blocked. Allow them for this site in your browser (the icon left of the address bar), then reload.',
+  unsupported: 'This browser can’t show desktop notifications – the sound and the in-page card still work.',
+}
+
+export function UserMenu({ profile, showAlerts, alertsOn, setAlertsOn, notifyPermission }) {
   const [open, setOpen] = useState(false)
   const [changingPassword, setChangingPassword] = useState(false)
   const ref = useRef(null)
@@ -50,6 +56,11 @@ export function UserMenu({ profile, showAlerts, alertsOn, setAlertsOn }) {
                   {alertsOn ? 'On' : 'Off'}
                 </span>
               </button>
+            )}
+            {showAlerts && alertsOn && PERMISSION_NOTES[notifyPermission] && (
+              <p className="dash-menu-note" role="status">
+                {PERMISSION_NOTES[notifyPermission]}
+              </p>
             )}
             <button
               type="button"

@@ -11,7 +11,10 @@ import { sourceLabel } from '../lib/leadQueries.js'
  *     "New lead – {name} · {source}" (clicking it opens the lead), and onNewLead(lead) for the in-page card.
  * The On/Off choice is remembered per browser (localStorage).
  *
- *   const { alertsOn, setAlertsOn } = useLeadAlerts({ enabled, onChange, onNewLead, onView })
+ * Desktop notifications need the browser's "Allow": it is asked when alerts are switched on, or - since they
+ * are on by default - on the first click in the dashboard. `permission` tells the user menu if it's blocked.
+ *
+ *   const { alertsOn, setAlertsOn, permission } = useLeadAlerts({ enabled, onChange, onNewLead, onView })
  * enabled: false → nothing is listened to (the SEO writer has no leads).
  */
 const STORAGE_KEY = 'mq_lead_alerts'
@@ -49,24 +52,62 @@ function playChime() {
   }
 }
 
+/** The browser's answer for desktop notifications: 'granted' | 'denied' | 'default' (not asked yet) | 'unsupported'. */
+const readPermission = () => (typeof window !== 'undefined' && 'Notification' in window ? Notification.permission : 'unsupported')
+
 export function useLeadAlerts({ enabled = true, onChange, onNewLead, onView }) {
   const [alertsOn, setAlertsOnState] = useState(true)
+  const [permission, setPermission] = useState('default')
+  const asking = useRef(false)
   // the latest callbacks and setting, without re-subscribing to Realtime every render
   const latest = useRef({ onChange, onNewLead, onView, alertsOn })
   latest.current = { onChange, onNewLead, onView, alertsOn }
 
-  useEffect(() => setAlertsOnState(readAlertsOn()), [])
-
-  const setAlertsOn = useCallback((on) => {
-    setAlertsOnState(on)
-    try {
-      localStorage.setItem(STORAGE_KEY, on ? 'on' : 'off')
-    } catch {
-      /* storage blocked - the choice lasts until the page is closed */
-    }
-    // desktop notifications need the browser's permission, asked once when alerts are switched on
-    if (on && 'Notification' in window && Notification.permission === 'default') Notification.requestPermission()
+  useEffect(() => {
+    setAlertsOnState(readAlertsOn())
+    setPermission(readPermission())
   }, [])
+
+  /** Ask "Allow notifications?" - browsers only allow this right after a click. */
+  const askPermission = useCallback(() => {
+    if (readPermission() !== 'default' || asking.current) return
+    asking.current = true
+    Notification.requestPermission()
+      .then((answer) => setPermission(answer))
+      .catch(() => setPermission(readPermission()))
+      .finally(() => {
+        asking.current = false
+      })
+  }, [])
+
+  const setAlertsOn = useCallback(
+    (on) => {
+      setAlertsOnState(on)
+      try {
+        localStorage.setItem(STORAGE_KEY, on ? 'on' : 'off')
+      } catch {
+        /* storage blocked - the choice lasts until the page is closed */
+      }
+      if (on) askPermission()
+    },
+    [askPermission]
+  )
+
+  // Alerts are on (the default) but the browser was never asked: ask on the first click anywhere in the dashboard
+  useEffect(() => {
+    if (!enabled || !alertsOn || permission !== 'default') return
+    const onFirstClick = () => askPermission()
+    document.addEventListener('pointerdown', onFirstClick, { once: true, capture: true })
+    return () => document.removeEventListener('pointerdown', onFirstClick, { capture: true })
+  }, [enabled, alertsOn, permission, askPermission])
+
+  // Allowed or blocked in the browser's settings meanwhile? Re-read it whenever the tab is back in front.
+  useEffect(() => {
+    if (!enabled) return
+    const refresh = () => setPermission(readPermission())
+    window.addEventListener('focus', refresh)
+    return () => window.removeEventListener('focus', refresh)
+  }, [enabled])
 
   useEffect(() => {
     if (!enabled) return // the SEO writer: no leads, so no live channel
@@ -99,5 +140,5 @@ export function useLeadAlerts({ enabled = true, onChange, onNewLead, onView }) {
     }
   }, [enabled])
 
-  return { alertsOn, setAlertsOn }
+  return { alertsOn, setAlertsOn, permission }
 }

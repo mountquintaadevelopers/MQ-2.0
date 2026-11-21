@@ -58,7 +58,7 @@ export function DashboardShell({ profile, children }) {
     setLiveVersion((v) => v + 1) // the NEW tags in the list go too
   }, [refreshBell])
 
-  const { alertsOn, setAlertsOn } = useLeadAlerts({
+  const { alertsOn, setAlertsOn, permission } = useLeadAlerts({
     enabled: leadsAccess,
     onChange: () => {
       setLiveVersion((v) => v + 1)
@@ -94,6 +94,7 @@ export function DashboardShell({ profile, children }) {
             onMarkAllSeen={markAllSeen}
             alertsOn={alertsOn}
             setAlertsOn={setAlertsOn}
+            notifyPermission={permission}
           />
           <main id="main" className="dash-content">
             {children}

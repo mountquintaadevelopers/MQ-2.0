@@ -534,6 +534,16 @@ a.dash-nav-link:hover {
   background: var(--color-olive);
   color: #fff;
 }
+/* under "Sound & desktop alerts" when the browser blocks the desktop part */
+.dash-menu-note {
+  margin: 0 0.75rem 0.4rem;
+  padding: 0.5rem 0.65rem;
+  border-radius: 0.6rem;
+  background: #fdf5dc;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  color: #4d3b00;
+}
 
 /* the live "New lead" card */
 .dash-new-lead-alert {
