@@ -9,13 +9,13 @@ import { mailUrl, telUrl } from '../../lib/links.js'
 /**
  * Site footer - shared by every page. Name, address and phone come from one config entry
  * (NAP consistency for local SEO). No "#" links.
- * Below the columns, "Farmland near Bangalore": 18 links (3 columns × 6 rows) related to the page being read
- * - its own locality and side of Bangalore first (on a search page, the pages for the same search) - or,
- * on pages outside that set, the most-searched ones. Picked from the page address, so the links are in
- * the server-rendered HTML too. Left-aligned throughout; phones: one column, the first twelve and a button
- * to all of them.
+ * Below the columns, "Farmland near Bangalore": eight sectors ("From your side of Bangalore", "Near where you
+ * work"…), four links each - in every sector the four most related to the page being read (its own locality
+ * and side of Bangalore first; on a search page, the pages for the same search), elsewhere the most-searched.
+ * Picked from the page address, so the links are in the server-rendered HTML too. Four sectors a row on
+ * laptops, two below; left-aligned.
  */
-const PER_PAGE = 18
+const PER_SECTOR = 4
 
 /** Where a page belongs: [group, locality] - from its own link, or (pages kept out of Google, the hub) ctx. */
 const contextOf = (places, path) => {
@@ -23,22 +23,27 @@ const contextOf = (places, path) => {
   return own ? [own.a, own.s] : places.ctx[path]
 }
 
-/** The links most related to `path`: same locality (4), same group (2), a main area (1); ties keep list order. */
-function relatedLinks(places, path) {
+/** Each sector's four links most related to `path`: same locality (4), same group (2), a main area (1); ties
+ *  keep the list order (most-searched first). Never the page itself. */
+function sectorLinks(places, path) {
   const me = contextOf(places, path)
-  if (!me || me[0] === 'hub') return places.popular.map((i) => places.links[i])
-  const [group, locality] = me
-  return places.links
-    .map((l, i) => ({ l, i, score: (locality && l.s === locality ? 4 : 0) + (l.a === group ? 2 : 0) + (l.t ? 1 : 0) }))
-    .filter((x) => x.l.h !== path)
-    .sort((x, y) => y.score - x.score || x.i - y.i)
-    .slice(0, PER_PAGE)
-    .map((x) => x.l)
+  const [group, locality] = me && me[0] !== 'hub' ? me : []
+  return places.sectors
+    .map((title, g) => ({
+      title,
+      links: places.links
+        .map((l, i) => ({ l, i, score: (locality && l.s === locality ? 4 : 0) + (group && l.a === group ? 2 : 0) + (l.t ? 1 : 0) }))
+        .filter((x) => x.l.g === g && x.l.h !== path)
+        .sort((x, y) => y.score - x.score || x.i - y.i)
+        .slice(0, PER_SECTOR)
+        .map((x) => x.l),
+    }))
+    .filter((s) => s.links.length)
 }
 
 export function Footer({ places }) {
   const pathname = usePathname()
-  const related = places?.links?.length ? relatedLinks(places, pathname) : []
+  const sectors = places?.links?.length ? sectorLinks(places, pathname) : []
   const { openLead } = useLeadModal()
   const { contact, legal } = site
   const linkCls = 'text-sm text-sand/75 transition-colors hover:text-gold-light'
@@ -139,7 +144,7 @@ export function Footer({ places }) {
           </div>
         </div>
 
-        {related.length > 0 && (
+        {sectors.length > 0 && (
           <nav aria-labelledby="footer-places" className="mt-12 sm:mt-16">
             <p className="mb-1.5 font-sans text-[10.7px] font-semibold uppercase tracking-[0.22em] text-gold-light">
               {contextOf(places, pathname) && pathname !== '/farmland' ? 'Related searches' : 'Popular searches'}
@@ -147,23 +152,23 @@ export function Footer({ places }) {
             <h3 id="footer-places" className="font-hero text-[20.7px] font-medium tracking-[-0.01em] text-sand [font-size-adjust:none] [word-spacing:2px] sm:text-[28.3px]">
               {places.title}
             </h3>
-            {/* 3 columns × 6 rows (tablets and laptops); phones: one column, the first twelve - all left-aligned */}
-            <ul className="mt-6 grid grid-cols-1 gap-y-3 sm:mt-8 sm:grid-cols-2 sm:gap-x-6 md:grid-cols-3 lg:gap-x-10 lg:gap-y-4 max-md:[&>li:nth-child(n+13)]:hidden">
-              {related.map((l) => (
-                <li key={l.h}>
-                  <Link href={l.h} className={linkCls}>
-                    {l.l}
-                  </Link>
-                </li>
+            {/* eight sectors, four links each: 4 a row on laptops, 2 below - all left-aligned */}
+            <div className="mt-6 grid grid-cols-2 gap-x-6 gap-y-8 sm:mt-8 lg:grid-cols-4 lg:gap-x-10 lg:gap-y-10">
+              {sectors.map((s) => (
+                <div key={s.title}>
+                  {/* Poppins at its normal spacing - the global h4 (tight heading face, shrunk) squashed the words */}
+                  <h4 className="mb-3 font-sans text-sm font-semibold tracking-normal text-sand [font-size-adjust:none]">{s.title}</h4>
+                  <ul className="space-y-2.5">
+                    {s.links.map((l) => (
+                      <li key={l.h}>
+                        <Link href={l.h} className={linkCls}>
+                          {l.l}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               ))}
-            </ul>
-            <div className="mt-7 flex md:hidden">
-              <Link
-                href="/farmland"
-                className="inline-flex h-11 items-center rounded-full border border-sand/25 px-6 text-sm font-semibold text-sand transition-colors hover:border-gold-light hover:text-gold-light"
-              >
-                View all {places.total}
-              </Link>
             </div>
           </nav>
         )}

@@ -1103,13 +1103,14 @@ const hubPage = {
 }
 for (const kw of KEYWORDS) for (const ph of kw.split(/\s*\/\s*/)) if (!pageForPhrase(ph)) hubPage.keywords.push(ph.trim())
 
-/* the footer's "Farmland near Bangalore" block: 18 links related to the page being read (components/layout/
-   Footer.jsx picks them). app/layout.jsx hands it, compact:
-     links   every page in Google - { h: path, l: label, a: group (side of Bangalore / Sarjapur Road / the
+/* the footer's "Farmland near Bangalore" block: the pages in Google in eight sectors ("From your side of
+   Bangalore", "Near where you work"…), four links each - on every page the four most related to it
+   (components/layout/Footer.jsx picks them). app/(site)/layout.jsx hands it, compact:
+     sectors the sector titles, in order
+     links   every page in Google, sector by sector, the most-searched first in each - { h: path, l: short label
+             under its sector ("Electronic City"), g: sector, a: group (side of Bangalore / Sarjapur Road / the
              intent), s: locality (homes and the locality they're in), t: 1 = a main area }
-     ctx     every pSEO page's own group and locality - { path: [a, s] } - so related ones can be found
-     popular the links for pages outside the pSEO set (home, about…): the pages the research's search-demand
-             keywords point to, then the main areas, the routes and the search pages */
+     ctx     every pSEO page's own group and locality - { path: [a, s] } - so related ones can be found */
 const homeOf = new Map(homePages.map((pg) => [pg, homes.find((h) => h.slug === pg.slug)]))
 const groupOf = (pg) => {
   if (pg.kind === 'intent' || pg.kind === 'visit') return [`i:${pg.intent || 'visit'}`, null]
@@ -1131,18 +1132,49 @@ const footerPages = [
   ...intentPages,
   visitPage,
 ].filter((p, i, all) => p && !p.noindex && all.indexOf(p) === i)
-const footerLinks = footerPages.map((pg) => {
-  const [a, s] = groupOf(pg)
-  return { h: pg.path, l: pg.h1, a, ...(s && { s }), ...(MAIN.has(pg) && { t: 1 }) }
-})
-const searched = footerPages.filter((pg) => pg.keywords?.length) // what the search-demand list points at
-const popular = [...new Set([...searched, ...MAIN, ...routePages, ...intentPages])]
-  .map((pg) => footerPages.indexOf(pg))
-  .filter((i) => i >= 0)
-  .slice(0, 18)
+const FOOTER_SECTORS = [
+  'From your side of Bangalore',
+  'Getting there',
+  'Near where you work',
+  'By locality',
+  'Near your home',
+  'Investment',
+  'Weekend homes',
+  'Rental income and Airbnb',
+]
+const INTENT_SECTOR = { 'Property investment': 5, 'Weekend homes': 6, 'Villa rental / Airbnb': 7 }
+const hosurPage = byPath.get(placePath('hosur'))
+const sectorOf = (pg) => {
+  if (pg.kind === 'area' || pg.kind === 'corridor') return 0
+  if (pg.kind === 'route' || pg.kind === 'visit' || pg === hosurPage) return 1
+  if (pg.kind === 'workplace') return 2
+  if (pg.kind === 'locality') return 3
+  if (pg.kind === 'home') return 4
+  return INTENT_SECTOR[pg.intent] ?? 5
+}
+// the sector heading says what kind of place it is, so the link is just the place ("Electronic City");
+// the search pages keep their own phrase ("Farm plots near Bangalore for investment")
+const FOOTER_LABEL = { 'sarjapur-road': 'Sarjapur' } // the Sarjapur Road page reads just "Sarjapur" in the footer
+const shortOf = (pg) => {
+  const l =
+    (pg.kind === 'corridor' && FOOTER_LABEL[pg.slug]) ||
+    (pg.kind === 'visit' ? 'Site visit from Bangalore' : pg.kind === 'intent' ? pg.h1 : pg.kind === 'route' ? pg.crumb : pg.name || pg.h1)
+  return l[0].toUpperCase() + l.slice(1) // "the Outer Ring Road tech parks" starts a line here
+}
+const searchedFirst = (pg) => (pg.keywords?.length ? 0 : 1) // what the research's search-demand list points at
+// "From your side of Bangalore" in a set order: Sarjapur Road among the first four, Hebbal and Manyata fifth
+const SIDE_ORDER = ['electronic-city', 'attibele', 'whitefield', 'sarjapur-road', 'hebbal']
+const sideRank = (pg) => (sectorOf(pg) === 0 ? (SIDE_ORDER.indexOf(pg.slug) + 1 || 99) : 0)
+const footerLinks = footerPages
+  .map((pg, i) => ({ pg, i, g: sectorOf(pg) }))
+  .sort((x, y) => x.g - y.g || sideRank(x.pg) - sideRank(y.pg) || searchedFirst(x.pg) - searchedFirst(y.pg) || x.i - y.i)
+  .map(({ pg, g }) => {
+    const [a, s] = groupOf(pg)
+    return { h: pg.path, l: shortOf(pg), g, a, ...(s && { s }), ...(MAIN.has(pg) && { t: 1 }) }
+  })
 export const pseoFooter = {
   title: HUB_LABEL,
-  total: footerPages.length,
+  sectors: FOOTER_SECTORS,
   links: footerLinks,
   // pages in `links` carry their own group; this is only for the rest (kept out of Google) and the hub
   ctx: Object.fromEntries(
@@ -1151,7 +1183,6 @@ export const pseoFooter = {
       .map((pg) => [pg.path, groupOf(pg)])
       .concat([[HUB, ['hub', null]]])
   ),
-  popular,
 }
 
 /* the hero headline - the home page's "Managed farm plots near Hosur and Bangalore", with each page's own
