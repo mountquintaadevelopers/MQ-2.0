@@ -90,10 +90,10 @@ export const site = {
   },
 
   /* The timed "Book a Site Visit" popup (components/layout/ExitIntent.jsx): opens `firstDelaySeconds` after
-     the page loads, once more `againAfterSeconds` after it's closed, at most `maxPerPageLoad` times (a refresh
-     starts over). Never once the visitor has sent any form this visit, or booked a visit from this browser.
-     On phones too. */
-  exitIntent: { enabled: true, firstDelaySeconds: 20, againAfterSeconds: 30, maxPerPageLoad: 2 },
+     the page loads, and only `maxPerPageLoad` times - once: closed, it doesn't come back (a refresh starts over).
+     (`againAfterSeconds` is the gap before a next showing - unused while maxPerPageLoad is 1.)
+     Never once the visitor has sent any form this visit, or booked a visit from this browser. On phones too. */
+  exitIntent: { enabled: true, firstDelaySeconds: 15, againAfterSeconds: 30, maxPerPageLoad: 1 },
 }
 
 /** Returns the value only if it's real - "[PLACEHOLDER]", "XXXX" and empty values give null, so
