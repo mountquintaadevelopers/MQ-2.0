@@ -13,8 +13,8 @@ const nextConfig = {
   // "not found", so those clicks land somewhere real and Google moves to the new address (308, permanent).
   async redirects() {
     return [
-      { source: '/projects', destination: '/farmland', permanent: true },
-      { source: '/projects/:path*', destination: '/farmland', permanent: true },
+      // Only /projects itself: /projects/phase-1 is a real page (the "Projects" breadcrumb points there too)
+      { source: '/projects', destination: '/projects/phase-1', permanent: true },
       { source: '/blogs', destination: '/blog', permanent: true },
       { source: '/blogs/:path*', destination: '/blog', permanent: true },
     ]
