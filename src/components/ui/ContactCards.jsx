@@ -2,8 +2,9 @@
 
 import Link from 'next/link'
 
-/** The light inside a card sits where the cursor is (CSS moves it with transform only). */
-function onCardMove(e) {
+/** The light inside a card sits where the cursor is (CSS moves it with transform only). Also used by the
+ *  contact page's own cards (views/Contact.jsx). */
+export function onCardMove(e) {
   const el = e.currentTarget
   const r = el.getBoundingClientRect()
   el.style.setProperty('--mx', `${e.clientX - r.left}px`)

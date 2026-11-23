@@ -212,8 +212,8 @@ export const pages = {
     priority: '0.2',
   },
   '/terms': {
-    title: 'Terms of Use | Mount Quintaa',
-    description: 'The terms for using the Mount Quintaa website: the information shown, prices and availability, links to other sites and your enquiries.',
+    title: 'Terms and Conditions | Mount Quintaa',
+    description: 'The terms for using the Mount Quintaa website: the information shown, prices and availability, bookings, contacting you, links to other sites and governing law.',
     crumb: 'Terms',
     priority: '0.2',
   },

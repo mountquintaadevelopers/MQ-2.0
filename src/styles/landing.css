@@ -2964,10 +2964,9 @@
   }
 }
 
-/* ── Contact (Contact.jsx, ct-*): the mark and a centred heading over a faint grid, four small
-   contact cards (icon, title, one line, one link), the one main action, then the FAQ ── */
-/* a faint square grid, fading out from the middle (the Contact hero, About's closing section) */
-.ct-hero::before,
+/* ── Contact cards and their backdrop (ct-*): About's closing section (a faint grid with two soft lights,
+   the mark in a glass tile, ContactCards.jsx) - and the card style the Contact page's cards share ── */
+/* a faint square grid, fading out from the middle (About's closing section) */
 .ct-grid::before {
   content: '';
   position: absolute;
@@ -3015,28 +3014,6 @@
   top: -6rem;
   background: radial-gradient(closest-side, rgba(236, 224, 199, 0.75), rgba(236, 224, 199, 0));
 }
-/* the light that follows the pointer over the grid (Contact.jsx moves it; desktop only) */
-.ct-spot {
-  position: absolute;
-  z-index: -1;
-  top: 0;
-  left: 0;
-  width: 30rem;
-  height: 30rem;
-  margin: -15rem 0 0 -15rem;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(66, 96, 1, 0.1), rgba(66, 96, 1, 0));
-  opacity: 0;
-  transform: translate3d(50vw, 12rem, 0);
-  transition:
-    opacity 0.6s ease,
-    transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
-  pointer-events: none;
-  will-change: transform;
-}
-.ct-hero[data-spot] .ct-spot {
-  opacity: 1;
-}
 /* the mark, in a floating glass tile like an app icon */
 .ct-mark {
   display: inline-grid;
@@ -3054,15 +3031,6 @@
 .ct-mark img {
   width: auto;
   height: 2.5rem;
-}
-/* the name in the heading, in a soft olive gradient */
-.ct-brand {
-  white-space: nowrap;
-  color: var(--color-olive);
-  background: linear-gradient(100deg, #2c4100 0%, #426001 45%, #7f9e30 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
 }
 @media (prefers-reduced-motion: no-preference) {
   .ct-glow-a {
@@ -3261,6 +3229,116 @@
   transform: scale(0.98);
 }
 .ct-btn:focus-visible {
+  outline: 2px solid var(--color-olive);
+  outline-offset: 3px;
+}
+
+/* ── Contact page (views/Contact.jsx, cx-*) ──
+   One large white panel just below the navbar, centred: a small line, the heading, one line, then four equal
+   cards - Call us on, Email us on, Office hours, Visit the land - each its icon beside the title, then a light
+   line and a bold line (links where there's a number, the email or directions). The cards are .ct-card. */
+.cx-panel {
+  margin: calc(5rem + var(--frame)) var(--frame) 0;
+  padding: 2.5rem 0 1.25rem;
+  border-radius: var(--frame-r);
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgba(29, 30, 28, 0.07),
+    0 30px 70px -48px rgba(29, 30, 28, 0.4);
+}
+@media (min-width: 1024px) {
+  .cx-panel {
+    margin-top: calc(6rem + var(--frame));
+    padding: 3.75rem 0 3rem;
+  }
+}
+.cx-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--color-stone);
+}
+/* the heading's second line on its own line */
+.cx-line2 {
+  display: block;
+}
+.cx-cards {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 78rem;
+  margin: 2.25rem auto 0;
+}
+@media (min-width: 640px) {
+  .cx-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .cx-cards {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin-top: 3rem;
+  }
+}
+/* centred, like the reference: icon beside the title, then the two lines */
+.ct-card.cx-card {
+  display: flex; /* not the small-phone .ct-card grid */
+  flex-direction: column;
+  align-items: center; /* top-aligned (the default), so the four titles line up */
+  padding: 1.5rem 1.1rem 1.6rem;
+  text-align: center;
+}
+@media (min-width: 1024px) {
+  .ct-card.cx-card {
+    padding: 2rem 1.25rem 2.1rem;
+  }
+}
+.cx-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-hero);
+  font-size: 1.15rem;
+  font-size-adjust: none;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  word-spacing: 0;
+  color: var(--color-charcoal);
+}
+.cx-ico {
+  width: 1.35rem;
+  height: 1.35rem;
+  flex: none;
+  overflow: visible;
+  color: var(--color-olive);
+}
+.cx-light {
+  margin-top: 0.85rem;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  text-wrap: balance; /* "Near Veppanapalli, / 2 min off NH-44" - never one word alone on a line */
+  color: var(--color-stone);
+}
+.cx-bold {
+  margin-top: 0.2rem;
+  max-width: 100%;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--color-charcoal);
+}
+.cx-open {
+  color: var(--color-olive);
+}
+.cx-card a {
+  border-radius: 0.25rem;
+  transition: color 0.2s ease;
+}
+.cx-card a:hover {
+  color: var(--color-olive);
+}
+.cx-card a:focus-visible {
   outline: 2px solid var(--color-olive);
   outline-offset: 3px;
 }
@@ -3555,12 +3633,26 @@
   :root .ct-title {
     font-size: 16px;
   }
-  :root .ct-text,
-  :root .ct-book p {
+  :root .ct-text {
     font-size: 12px;
   }
   :root .ct-btn {
     font-size: 16px;
+  }
+  /* contact page cards: title 16 · lines 12 / 14 */
+  :root .cx-title {
+    font-size: 16px;
+  }
+  :root .cx-light,
+  :root .cx-eyebrow {
+    font-size: 12px;
+  }
+  :root .cx-bold {
+    font-size: 14px;
+  }
+  .cx-ico {
+    width: 1.15rem;
+    height: 1.15rem;
   }
   .ct-mark {
     width: 4rem;
