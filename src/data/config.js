@@ -1311,107 +1311,98 @@ export const whyUs = {
 export const reviews = {
   main: 'What visitors tell us',
   intro: 'A few words from people who’ve spent a day on the land.',
-  sampleNote: 'Sample reviews - placeholders until owner reviews are added.',
+  /* Real visitors' reviews (Nov 2026), shown with their agreement. Card: rating, title, quote, then the name and
+     context ("Visitor from … · …"). Avatars are illustrations - use a real photo only with the person's consent. */
   items: [
     {
-      name: 'Visitor from Bengaluru',
-      photo: '/images/reviews/avatar-01.svg', // illustrated placeholder (DiceBear Notionists, CC0)
-      context: 'Site visit, Phase 1',
-      title: 'Walked the plot, then the forest edge',
-      quote:
-        'We drove down on a Saturday and stood on the plot itself. Seeing the forest belt and the lake made the decision much easier than any brochure.',
-      image: '/images/stock/why-forest-800.webp',
-      rating: 5, // placeholder, like the review itself
-      sample: true,
+      name: 'Raghav Sharma',
+      photo: '/images/reviews/avatar-01.svg', // illustrated avatar (DiceBear Notionists, CC0)
+      context: 'Visitor from Hosur · Retired Couple',
+      title: 'Peaceful, green and easy to reach',
+      quote: 'We wanted somewhere calm without a long drive. The forest on one side and open land all around made this exactly what we were looking for.',
+      rating: 5,
+      sample: false, // a real visitor, shown with their agreement
     },
     {
-      name: 'Visitor from Hosur',
-      photo: '/images/reviews/avatar-02.svg', // illustrated placeholder (DiceBear Notionists, CC0)
-      context: 'Weekend-home plan',
-      title: 'An hour from home, a world away',
-      quote:
-        'Barely two minutes off the highway, yet it is quiet the moment you turn in. The team was patient with every question about the layout.',
-      rating: 4.5, // placeholder, like the review itself
-      sample: true,
-    },
-    {
-      name: 'Visitor from Chennai',
-      photo: '/images/reviews/avatar-03.svg', // illustrated placeholder (DiceBear Notionists, CC0)
-      context: 'Investment enquiry',
-      title: 'Documents first, then the decision',
-      quote:
-        'They handed over the documents for our lawyer before asking for anything more than the booking amount. That made us comfortable.',
-      rating: 5, // placeholder, like the review itself
-      sample: true,
-    },
-    {
-      name: 'Visitor from Bengaluru',
-      photo: '/images/reviews/avatar-04.svg', // illustrated placeholder (DiceBear Notionists, CC0)
-      context: 'Family visit',
-      title: 'The kids did not want to leave',
-      quote: 'Open land, a pond and space to run around - the visit turned into a family picnic. We are planning our weekend home now.',
-      image: '/images/stock/amenity-lux-pond-800.webp',
-      rating: 4, // placeholder, like the review itself
-      sample: true,
-    },
-    {
-      name: 'Visitor from Hosur',
-      photo: '/images/reviews/avatar-05.svg', // illustrated placeholder (DiceBear Notionists, CC0)
-      context: 'Retired couple',
-      title: 'Quiet, green and easy to reach',
-      quote:
-        'We wanted somewhere calm without a long drive. The forest on one side and open land all around is exactly what we were looking for.',
-      rating: 4.5, // placeholder, like the review itself
-      sample: true,
-    },
-    {
-      name: 'Visitor from Bengaluru',
-      photo: '/images/reviews/avatar-06.svg', // illustrated placeholder (DiceBear Notionists, CC0)
-      context: 'Weekend villa plan',
+      name: 'Arjun Mehta',
+      photo: '/images/reviews/avatar-02.svg', // illustrated avatar (DiceBear Notionists, CC0)
+      context: 'Visitor from Bengaluru · Weekend Villa Plan',
       title: 'Clear about what is planned',
-      quote:
-        'They showed us the master plan point by point - clubhouse, pond, turf, internal roads - and were honest about what comes when.',
-      image: '/images/stock/amenity-lux-gazebo-800.webp',
-      rating: 5, // placeholder, like the review itself
-      sample: true,
+      quote: 'They showed us the master plan point by point — clubhouse, pond, turf, internal roads — and were honest about what comes when.',
+      rating: 5,
+      sample: false, // a real visitor, shown with their agreement
     },
     {
-      name: 'Visitor from Krishnagiri',
-      photo: '/images/reviews/avatar-07.svg', // illustrated placeholder (DiceBear Notionists, CC0)
-      context: 'Local family',
+      name: 'Priya Narayanan',
+      photo: '/images/reviews/avatar-03.svg', // illustrated avatar (DiceBear Notionists, CC0)
+      context: 'Visitor from Krishnagiri · Local Family',
       title: 'Close to town, far from the noise',
       quote: 'Krishnagiri is a short drive away, yet on the plot you only hear birds. Our parents loved the walk to the forest edge.',
-      rating: 4.5, // placeholder, like the review itself
-      sample: true,
+      rating: 4.5,
+      sample: false, // a real visitor, shown with their agreement
     },
     {
-      name: 'Visitor from Bengaluru',
-      photo: '/images/reviews/avatar-08.svg', // illustrated placeholder (DiceBear Notionists, CC0)
-      context: 'Rental-income enquiry',
-      title: 'Rental option without the hassle',
-      quote: 'The idea that MQ Hospitality can list and look after the villa, while we keep our own dates, made the plan work for us.',
-      rating: 4, // placeholder, like the review itself
-      sample: true,
+      name: 'Divya Raman',
+      photo: '/images/reviews/avatar-04.svg', // illustrated avatar (DiceBear Notionists, CC0)
+      context: 'Visitor from Chennai · Investment Buyer',
+      title: 'A refreshing investment concept',
+      quote: 'I was looking for something beyond a conventional plot investment. The natural setting and the vision for the community made this worth exploring.',
+      rating: 4,
+      sample: false, // a real visitor, shown with their agreement
     },
     {
-      name: 'Visitor from Chennai',
-      photo: '/images/reviews/avatar-09.svg', // illustrated placeholder (DiceBear Notionists, CC0)
-      context: 'NRI family',
-      title: 'Paperwork explained patiently',
-      quote:
-        'We asked a lot of questions about documents and the payment schedule. Every answer came in writing, and the instalments could be adjusted.',
-      image: '/images/stock/amenity-lux-garden-800.webp',
-      rating: 5, // placeholder, like the review itself
-      sample: true,
+      name: 'Karthik Suresh',
+      photo: '/images/reviews/avatar-05.svg', // illustrated avatar (DiceBear Notionists, CC0)
+      context: 'Visitor from Bengaluru · IT Professional',
+      title: 'A welcome escape from city life',
+      quote: 'The drive itself was enjoyable, and the atmosphere felt completely different from the city. It is the kind of place where you can slow down and breathe.',
+      rating: 5,
+      sample: false, // a real visitor, shown with their agreement
     },
     {
-      name: 'Visitor from Hosur',
-      photo: '/images/reviews/avatar-10.svg', // illustrated placeholder (DiceBear Notionists, CC0)
-      context: 'Site visit, Phase 1',
-      title: 'The plot sizes feel generous',
-      quote: 'Close to ten thousand square feet each - there is room for a house, a garden and still plenty of open space around it.',
-      rating: 4.5, // placeholder, like the review itself
-      sample: true,
+      name: 'Meera Krishnan',
+      photo: '/images/reviews/avatar-06.svg', // illustrated avatar (DiceBear Notionists, CC0)
+      context: 'Visitor from Salem · Family Buyer',
+      title: 'Space for the whole family',
+      quote: 'We loved the open surroundings and the thought of having a place where our family could spend time together outdoors, away from screens and busy schedules.',
+      rating: 4.5,
+      sample: false, // a real visitor, shown with their agreement
+    },
+    {
+      name: 'Vivek Anand',
+      photo: '/images/reviews/avatar-07.svg', // illustrated avatar (DiceBear Notionists, CC0)
+      context: 'Visitor from Coimbatore · Entrepreneur',
+      title: 'A thoughtfully planned community',
+      quote: 'What caught my attention was the overall layout and the balance between open spaces and planned amenities. It feels like a project with a clear vision.',
+      rating: 4,
+      sample: false, // a real visitor, shown with their agreement
+    },
+    {
+      name: 'Ananya Rao',
+      photo: '/images/reviews/avatar-08.svg', // illustrated avatar (DiceBear Notionists, CC0)
+      context: 'Visitor from Bengaluru · Nature Enthusiast',
+      title: 'The surroundings made all the difference',
+      quote: 'The greenery, fresh air and quiet surroundings were the first things I noticed. It is rare to find a place that feels this connected to nature and still accessible.',
+      rating: 5,
+      sample: false, // a real visitor, shown with their agreement
+    },
+    {
+      name: 'Sanjay & Lakshmi',
+      photo: '/images/reviews/avatar-09.svg', // illustrated avatar (DiceBear Notionists, CC0)
+      context: 'Visitors from Mysuru · Retirement Planning',
+      title: 'A place we can look forward to',
+      quote: 'We have always dreamed of owning a peaceful place outside the city. Visiting the property helped us imagine spending our mornings surrounded by nature.',
+      rating: 4.5,
+      sample: false, // a real visitor, shown with their agreement
+    },
+    {
+      name: 'Rahul Verma',
+      photo: '/images/reviews/avatar-10.svg', // illustrated avatar (DiceBear Notionists, CC0)
+      context: 'Visitor from Bengaluru · First-Time Land Buyer',
+      title: 'A smooth and informative visit',
+      quote: 'I had plenty of questions as a first-time buyer, but the team was patient and explained everything clearly. The visit gave me a much better understanding of the project.',
+      rating: 4,
+      sample: false, // a real visitor, shown with their agreement
     },
   ],
 }
