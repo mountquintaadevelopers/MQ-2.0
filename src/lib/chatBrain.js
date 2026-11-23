@@ -31,6 +31,7 @@ import {
   plotFacings,
 } from '../data/config.js'
 import { directionsUrl, mailUrl, telUrl, whatsappUrl } from './links.js'
+import { isValidPhone } from './validation.js'
 
 const { contact } = site
 const { reservation } = pricing
@@ -562,7 +563,7 @@ const TOPICS = [
     group: 'help',
     free: true, // not a real question - doesn't count towards the phone-number step
     // "what type of job you do", "what is ur role", "what do u do"
-    boost: (t) => (/ ((your|ur) (job|work|role|purpose)|(job|work) (do )?(you|u) do|what (do|can) (you|u) do)\b/.test(t) ? 5 : 0),
+    boost: (t) => (/ ((your|ur) (job|work|role|purpose)|(job|work) (do )?(you|u) do|what (do|can|will|would) (you|u) do)\b/.test(t) ? 5 : 0),
     kw: [['your job', 5], ['what can you do', 5], ['what do you do', 5], ['how can you help', 5], ['what can i ask', 5], ['help$', 2]],
     reply: () => ({
       text: 'I answer questions about Mount Quintaa - prices, plot sizes, location, amenities, booking and site visits. What would you like to know?',
@@ -678,7 +679,9 @@ const BYE = /^ (bye|goodbye|good bye|see you|tata|cya|good night|gn)\b/
 // "not interested", "no" - checked before the topics ("interested" is a topic word)
 const NOPE = /^ (not interested|no thanks|no thank you|nope|no|nah|not now|maybe later)( now)? $/
 // "yes", "hmm" - nothing to answer yet
-const NUDGE = /^ (yes|yeah|yep|ya|haan|hmm+|hm+|umm+|ok so|so)( please)? $/
+const NUDGE = /^ (yes|yeah|yep|ya|haan|hmm+|hm+|umm+|ok so|so|oh+|ohh+|oh ok|oki+|okie|okey|okk+|ah+|aha|i see|achha|accha)( please)? $/
+// "see", "show", "open" right after a plot answer - that plot's page
+const SEE = /^ (see|show|show me|open|view|link|see it|show it|open it|view it|go)( (it|that|the plot|this plot|page|the page))? $/
 // "the principal's personal number", "an employee's private WhatsApp" - never share; give the official contacts
 const PRIVATE =
   / ((personal|private|direct|own) (mobile|phone|number|whatsapp|contact|email|mail)|(principal|owner|ceo|md|director|founder|manager|employee|staff|chairman)s? (s )?(mobile|phone|number|whatsapp|contact|email))/
@@ -834,12 +837,17 @@ export function answer(raw, { lead = false, memory = {} } = {}) {
   if (BYE.test(t)) return { msgs: [{ text: `Thanks for stopping by. You can reach us anytime on ${contact.phoneDisplay}.` }], counts: false }
 
   // "tell me more" - more on the last topic (or the last plot), where there is more to say
-  if (MORE_ASK.test(t)) {
+  if (MORE_ASK.test(t) || SEE.test(t)) {
     if (memory.topic === 'plot' && memory.plot) {
       const p = plots.find((x) => x.id === memory.plot)
       if (p) return { msgs: [{ text: `Plot ${p.id}’s page shows it on the map with everything around it.`, actions: [{ label: `See Plot ${p.id}`, to: plotPath(p) }] }], counts: true }
     }
     if (MORE[memory.topic]) return { msgs: [MORE[memory.topic]()], counts: true }
+    // "details", "plot details" with nothing before it - an overview of the plots
+    if (MORE_ASK.test(t)) {
+      memory.topic = 'size'
+      return { msgs: [TOPICS.find((x) => x.id === 'size').reply({ t: '' }), TOPICS.find((x) => x.id === 'available').reply({ t: '' })], counts: true }
+    }
   }
 
   return {
@@ -860,24 +868,55 @@ export function answer(raw, { lead = false, memory = {} } = {}) {
 /* ── the phone-number step (after two answers) ── */
 export const FREE_ANSWERS = 2
 
+/* A lead needs BOTH a name and a phone number. They can come in one message ("Hari 9876543210") or one
+ * at a time - the bot asks for whichever is still missing, and only saves the lead once it has both. */
 export const ASK_PHONE = {
-  text: 'Before we go on - may I have your phone number? Our team will call with the price sheet and anything else you need.',
+  text: 'Before we go on - may I have your name and phone number? Our team will call with the price sheet and anything else you need.',
 }
-export const PHONE_FIRST = { text: 'I’ll answer that as soon as I have your phone number.' }
+export const ASK_NAME = { text: 'Thanks! And your name, please?' }
+export const askNumber = (name) => ({ text: `Thanks, ${name}! And your phone number?` })
+/** `need`: 'both' | 'name' | 'phone' - what's still missing */
+export const phoneFirst = (need) => ({
+  text: `I’ll answer that as soon as I have your ${need === 'name' ? 'name' : need === 'phone' ? 'phone number' : 'name and phone number'}.`,
+})
 export const PHONE_INVALID = {
   text: 'That number doesn’t look right. Please enter a 10-digit mobile number, or your +country code if you live abroad.',
 }
 export const PHONE_DECLINED = {
-  text: `No problem. Whenever you’re ready, just type your number - or call us on ${contact.phoneDisplay}.`,
+  text: `No problem. Whenever you’re ready, just type your name and number - or call us on ${contact.phoneDisplay}.`,
   actions: [A.call],
 }
 export const PHONE_FAILED = {
   text: `Sorry, that didn’t go through. Please try again, or call us on ${contact.phoneDisplay}.`,
   actions: [A.call],
 }
-export const phoneThanks = (phone, more) => ({
-  text: `Thank you! Our team will call you on ${phone} soon.${more ? '' : ' What else would you like to know?'}`,
+export const phoneThanks = (phone, more, name) => ({
+  text: `Thank you${name ? `, ${name}` : ''}! Our team will call you on ${phone} soon.${more ? '' : ' What else would you like to know?'}`,
 })
+
+// words that are never a name - small talk, questions, and anything the topics know ("price", "plot")
+const NOT_NAME = /^ (hi+|hello|hey|ok|okay|yes|no|thanks?|thank you|sure|fine|good|nice|bye|later|skip)( |$)| (what|how|where|when|why|which|who|is|are|can|do|does|will|price|plot|plots|cost|visit|book|location|amenit)\b/
+const NAME_LEAD_IN = /^(?:(?:(?:my|the)\s+)?name\s+is|name\s*[:-]?|i\s*am|i'm|im|this\s+is|it's|its|me)\s+/i
+
+/** Pull a name and/or a phone number out of one message.
+ *  → { phone: '98765 43210' | null, badPhone: true when digits were typed but aren't a valid number, name: 'Hari' | null } */
+export function readContact(raw = '') {
+  const m = raw.match(/\+?\d[\d\s-]{5,}\d/)
+  const phone = m && isValidPhone(m[0]) ? m[0].trim() : null
+  const badPhone = !!m && !phone
+  let rest = (m ? raw.replace(m[0], ' ') : raw)
+    .replace(/[,;:.!?()]+/g, ' ')
+    .replace(/\b(?:my\s+)?(?:mobile|phone|contact)?\s*(?:number|no)(?:\s+is)?\b/gi, ' ') // "my number is"
+    .replace(/\band\b/gi, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+  rest = rest.replace(NAME_LEAD_IN, '').replace(/\s+here$/i, '').trim() // "my name is Hari", "Hari here"
+  const words = rest.split(' ').filter(Boolean)
+  const looksLikeName =
+    /^[a-z][a-z .'-]{1,39}$/i.test(rest) && words.length <= 4 && !NOT_NAME.test(clean(rest)) && !TOPICS.some((tp) => score(clean(rest), tp) >= 3)
+  const name = looksLikeName ? words.map((w) => w[0].toUpperCase() + w.slice(1)).join(' ') : null
+  return { phone, badPhone, name }
+}
 
 /** Mostly digits - meant as a phone number (valid or not). `min`: digits needed (fewer once we've asked). */
 export const looksLikePhone = (s, min = 7) => {

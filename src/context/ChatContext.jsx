@@ -7,27 +7,31 @@ import { BotFace } from '../components/ui/BotFace.jsx'
 import { useLeadModal } from './LeadModalContext.jsx'
 import { hasSubmittedLead, submitLead } from '../lib/submitLead.js'
 import { getVisitRequest } from '../lib/visitRequest.js'
-import { isValidPhone, normalisePhone } from '../lib/validation.js'
+import { normalisePhone } from '../lib/validation.js'
 import {
   answer,
+  ASK_NAME,
   ASK_PHONE,
+  askNumber,
   declines,
   FREE_ANSWERS,
   looksLikePhone,
   PHONE_DECLINED,
   PHONE_FAILED,
-  PHONE_FIRST,
+  phoneFirst,
   PHONE_INVALID,
   phoneThanks,
+  readContact,
 } from '../lib/chatBrain.js'
 import { consentText } from '../data/config.js'
 
 /**
  * The chat assistant - answers questions about Mount Quintaa from the site's own facts (lib/chatBrain.js,
  * no AI service). The first two questions are answered straight away; then it asks for the visitor's
- * phone number (sent as a "chatbot" lead with the questions asked) before it carries on. A question
- * asked while it waits for the number is answered as soon as the number is in. Once a number is given
- * (or the site-visit form was filled in this browser) it never asks again.
+ * name AND phone number (in one message or one at a time - only both together make a "chatbot" lead,
+ * sent with the questions asked) before it carries on. A question asked while it waits is answered as
+ * soon as both are in. Once a lead is sent (or the site-visit form was filled in this browser) it never
+ * asks again.
  *
  *   const { openChat } = useChat()   - the phone dock's "Chat" tile; laptops get a round launcher
  *
@@ -69,8 +73,9 @@ function useConversation() {
   const [msgs, setMsgs] = useState([])
   const [typing, setTyping] = useState(false)
   const [askPhone, setAskPhoneState] = useState(false)
+  const [need, setNeed] = useState('both') // what the contact step still needs: 'both' | 'name' | 'phone'
   const askRef = useRef(false)
-  const gate = useRef(null) // { asked, lead, pending, questions }
+  const gate = useRef(null) // { asked, lead, pending, questions, contact: { name, phone } }
   const timers = useRef([])
   const nextId = useRef(0)
   const busy = useRef(false)
@@ -83,16 +88,24 @@ function useConversation() {
   const state = () => {
     if (!gate.current) {
       const s = load()
-      gate.current = { asked: s.asked || 0, lead: !!s.lead || !!getVisitRequest() || hasSubmittedLead(), pending: null, questions: [] }
+      gate.current = {
+        asked: s.asked || 0,
+        lead: !!s.lead || !!getVisitRequest() || hasSubmittedLead(),
+        pending: null,
+        questions: [],
+        contact: { name: null, phone: null }, // a lead needs both - kept until it's sent
+      }
     }
     return gate.current
   }
+  const stillNeeds = (c) => (!c.name && !c.phone ? 'both' : !c.name ? 'name' : 'phone')
   const persist = () => save({ asked: gate.current.asked, lead: gate.current.lead })
 
   // on opening: someone who used up the free answers last time starts at the number step
   const prepare = useCallback(() => {
     const s = state()
     setAskPhone(!s.lead && s.asked >= FREE_ANSWERS)
+    setNeed(stillNeeds(s.contact))
   }, [])
 
   const push = (m) => setMsgs((list) => [...list, { id: ++nextId.current, ...m }])
@@ -110,18 +123,26 @@ function useConversation() {
       )
     })
 
-  const takeNumber = async (raw) => {
+  // both the name and the number are in - save the "Chatbot" lead
+  const takeDetails = async () => {
     const s = state()
+    const { name, phone } = s.contact
     setTyping(true)
     try {
       await submitLead('chatbot', {
-        name: '',
-        phone: normalisePhone(raw),
+        name,
+        phone: normalisePhone(phone),
         interest: s.questions.join(' | ').slice(0, 900), // what they asked, for the call
       })
-    } catch {
+    } catch (err) {
       setTyping(false)
-      return say(PHONE_FAILED, 200)
+      // "We already have your details" (3 in an hour from this number) - the team has it, so carry on
+      if (!err?.userMessage) return say(PHONE_FAILED, 200)
+      await say({ text: err.userMessage }, 200)
+      s.lead = true
+      persist()
+      setAskPhone(false)
+      return
     }
     setTyping(false)
     s.lead = true
@@ -129,7 +150,7 @@ function useConversation() {
     setAskPhone(false)
     const pending = s.pending
     s.pending = null
-    await say(phoneThanks(raw.trim(), !!pending), 250)
+    await say(phoneThanks(phone.trim(), !!pending, name), 250)
     if (pending) for (const m of answer(pending, { lead: true, memory: memory.current }).msgs) await say(m)
   }
 
@@ -141,15 +162,24 @@ function useConversation() {
       const s = state()
       push({ from: 'user', text })
 
-      // the number - asked for, or offered unprompted
+      // the name + number step - asked for, or a number offered unprompted. A lead needs BOTH: they can
+      // come in one message ("Hari 98765 43210") or one at a time; we ask for whatever is still missing.
       if (!s.lead && (askRef.current || looksLikePhone(text))) {
-        if (isValidPhone(text)) return await takeNumber(text)
+        const got = readContact(text)
+        if (got.phone) s.contact.phone = got.phone
+        if (got.name) s.contact.name = got.name
+        if (got.phone || got.name) {
+          setNeed(stillNeeds(s.contact))
+          if (s.contact.name && s.contact.phone) return await takeDetails()
+          setAskPhone(true)
+          return await say(s.contact.phone ? ASK_NAME : askNumber(s.contact.name))
+        }
         if (askRef.current) {
-          if (looksLikePhone(text, 3)) return await say(PHONE_INVALID)
+          if (got.badPhone || looksLikePhone(text, 3)) return await say(PHONE_INVALID)
           if (declines(text)) return await say(PHONE_DECLINED)
-          s.pending = text // a question while we wait - answered once the number is in
+          s.pending = text // a question while we wait - answered once the name and number are in
           s.questions.push(text)
-          return await say(PHONE_FIRST)
+          return await say(phoneFirst(stillNeeds(s.contact)))
         }
       }
 
@@ -182,7 +212,7 @@ function useConversation() {
 
   useEffect(() => () => timers.current.forEach(clearTimeout), [])
 
-  return { msgs, typing, askPhone, send, reset, prepare }
+  return { msgs, typing, askPhone, need, send, reset, prepare }
 }
 
 export function ChatProvider({ children }) {
@@ -220,7 +250,10 @@ export function ChatProvider({ children }) {
 }
 
 function ChatPanel({ convo, closing, onClose, onClosed }) {
-  const { msgs, typing, askPhone, send, reset } = convo
+  const { msgs, typing, askPhone, need, send, reset } = convo
+  // the input while the contact step waits: name, number, or both in one line
+  const askLabel = need === 'name' ? 'Your name' : need === 'phone' ? 'Your phone number' : 'Your name and phone number'
+  const askingPhoneOnly = askPhone && need === 'phone'
   const { openLead, isOpen: leadOpen } = useLeadModal()
   const [text, setText] = useState('')
   const [phone, setPhone] = useState(false) // the full-screen phone layout
@@ -348,7 +381,7 @@ function ChatPanel({ convo, closing, onClose, onClosed }) {
                 <BotFace full live entrance="hop" />
               </div>
               <h2 className="ch-hello-title">What can I help you with?</h2>
-              <p className="ch-hello-sub">{askPhone ? 'Share your phone number below to carry on.' : 'Ask about the plots, prices or visits.'}</p>
+              <p className="ch-hello-sub">{askPhone ? 'Share your name and phone number below to carry on.' : 'Ask about the plots, prices or visits.'}</p>
             </div>
             <ul className="ch-chips">
               {SUGGESTIONS.map(({ icon: Icon, label, q }) => (
@@ -414,7 +447,7 @@ function ChatPanel({ convo, closing, onClose, onClosed }) {
       <form className="ch-bar" onSubmit={submit}>
         <div className="ch-field">
           <label htmlFor="ch-input" className="sr-only">
-            {askPhone ? 'Your phone number' : 'Your question'}
+            {askPhone ? askLabel : 'Your question'}
           </label>
           <input
             ref={inputRef}
@@ -422,10 +455,10 @@ function ChatPanel({ convo, closing, onClose, onClosed }) {
             className="ch-input"
             value={text}
             onChange={(e) => setText(e.target.value)}
-            placeholder={askPhone ? 'Your phone number' : listening ? 'Listening…' : 'Ask anything about the plots'}
-            autoComplete={askPhone ? 'tel' : 'off'}
-            type={askPhone ? 'tel' : 'text'}
-            inputMode={askPhone ? 'tel' : 'text'}
+            placeholder={askPhone ? askLabel : listening ? 'Listening…' : 'Ask anything about the plots'}
+            autoComplete={askingPhoneOnly ? 'tel' : askPhone && need === 'name' ? 'name' : 'off'}
+            type={askingPhoneOnly ? 'tel' : 'text'}
+            inputMode={askingPhoneOnly ? 'tel' : 'text'}
             enterKeyHint="send"
             maxLength={300}
           />

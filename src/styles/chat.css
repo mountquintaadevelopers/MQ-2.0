@@ -74,8 +74,11 @@
     top: auto;
     right: 1.5rem;
     bottom: 1.5rem;
-    width: 24.5rem;
-    height: min(40rem, calc(100dvh - 8.5rem));
+    /* a share of the screen, not fixed pixels: the same balance at every browser zoom.
+       Matched to the old size at 100% on a 1536 px-wide page (a 1920 screen at 125% Windows scaling):
+       24.5rem wide, and as tall as 100dvh - 8.5rem. clamp only stops it getting unusably small or huge. */
+    width: clamp(16rem, 25.5vw, 36rem);
+    height: clamp(20rem, 80dvh, calc(100dvh - 3rem));
     border-radius: 1.6rem;
     box-shadow:
       0 0 0 1px rgba(29, 30, 28, 0.07),
