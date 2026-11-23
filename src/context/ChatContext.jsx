@@ -80,6 +80,7 @@ function useConversation() {
   const nextId = useRef(0)
   const busy = useRef(false)
   const memory = useRef({}) // the last topic / plot, for follow-ups ("is it available?") - see lib/chatBrain.js
+  const blog = useRef(null) // published blog FAQs/summaries from /api/chat-blog (a promise while loading)
 
   const setAskPhone = (v) => {
     askRef.current = v
@@ -106,7 +107,15 @@ function useConversation() {
     const s = state()
     setAskPhone(!s.lead && s.asked >= FREE_ANSWERS)
     setNeed(stillNeeds(s.contact))
+    // the blog's published FAQs and summaries, once per page visit (answers fall back to them - lib/chatBlog.js)
+    if (!blog.current)
+      blog.current = fetch('/api/chat-blog')
+        .then((r) => (r.ok ? r.json() : { posts: [] }))
+        .then((d) => (blog.current = Array.isArray(d.posts) ? d.posts : []))
+        .catch(() => (blog.current = []))
   }, [])
+  // the posts once loaded ([] while loading or if the blog can't be read)
+  const blogPosts = () => (Array.isArray(blog.current) ? blog.current : [])
 
   const push = (m) => setMsgs((list) => [...list, { id: ++nextId.current, ...m }])
   // the bot "types" for a moment (longer answers a little longer), then the message appears
@@ -151,7 +160,7 @@ function useConversation() {
     const pending = s.pending
     s.pending = null
     await say(phoneThanks(phone.trim(), !!pending, name), 250)
-    if (pending) for (const m of answer(pending, { lead: true, memory: memory.current }).msgs) await say(m)
+    if (pending) for (const m of answer(pending, { lead: true, memory: memory.current, blog: blogPosts() }).msgs) await say(m)
   }
 
   const send = async (raw) => {
@@ -183,7 +192,7 @@ function useConversation() {
         }
       }
 
-      const r = answer(text, { lead: s.lead, memory: memory.current })
+      const r = answer(text, { lead: s.lead, memory: memory.current, blog: blogPosts() })
       if (r.counts) {
         s.questions.push(text)
         if (!s.lead) s.asked += 1

@@ -32,6 +32,7 @@ import {
 } from '../data/config.js'
 import { directionsUrl, mailUrl, telUrl, whatsappUrl } from './links.js'
 import { isValidPhone } from './validation.js'
+import { findInBlog } from './chatBlog.js'
 
 const { contact } = site
 const { reservation } = pricing
@@ -760,7 +761,7 @@ const MORE = {
   stay: () => ({ text: estateAmenities.find((a) => a.name === 'Clubhouse + Stay')?.text || stay.text }),
 }
 
-export function answer(raw, { lead = false, memory = {} } = {}) {
+export function answer(raw, { lead = false, memory = {}, blog = [] } = {}) {
   raw = dropNegated(raw)
   const t = clean(raw)
   if (PRIVATE.test(t))
@@ -818,6 +819,23 @@ export function answer(raw, { lead = false, memory = {} } = {}) {
     return { msgs: [a], counts: true }
   }
 
+  // the published blog (lib/chatBlog.js) - never for out-of-scope subjects ("helicopter parking", "salary").
+  // A post that clearly covers the question beats a WEAK match of our own ("how is farmland taxed" isn't
+  // the charges topic just because of "tax"): a FAQ with 2+ of the question's words over a weak match, 3+
+  // over a middling one; a post summary with 3+ over a weak one. Strong built-in answers always win.
+  const fromBlog = !unknown.length && !UNKNOWN_PEOPLE.test(t) ? findInBlog(raw, blog) : null
+  const top = ranked.length ? ranked[0].s : 0
+  const blogWins =
+    !!fromBlog &&
+    top > 0 &&
+    (fromBlog.faq
+      ? fromBlog.share >= 0.75 && ((fromBlog.hits >= 2 && top < STRONG) || (fromBlog.hits >= 3 && top < 6))
+      : fromBlog.share >= 0.8 && fromBlog.hits >= 3 && top < STRONG)
+  if (blogWins) {
+    memory.topic = 'blog'
+    return { msgs: [{ text: fromBlog.text }], counts: true }
+  }
+
   if (ranked.length) {
     const [top] = ranked
     const prev = memory.topic // the last question's topic - some answers build on it
@@ -848,6 +866,13 @@ export function answer(raw, { lead = false, memory = {} } = {}) {
       memory.topic = 'size'
       return { msgs: [TOPICS.find((x) => x.id === 'size').reply({ t: '' }), TOPICS.find((x) => x.id === 'available').reply({ t: '' })], counts: true }
     }
+  }
+
+  // nothing of our own - the published blog posts' FAQs and summaries (lib/chatBlog.js), never for
+  // out-of-scope subjects ("helicopter parking", "salary")
+  if (fromBlog) {
+    memory.topic = 'blog'
+    return { msgs: [{ text: fromBlog.text }], counts: true }
   }
 
   return {
