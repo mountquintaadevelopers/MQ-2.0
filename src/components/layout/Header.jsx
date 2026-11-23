@@ -9,8 +9,9 @@ import { nav } from '../../data/config.js'
 
 /**
  * Site header - shared by every page.
- *  • Sticky. Transparent with light text over each page's dark hero (dark text over the light home
- *    hero) → frosted white with a soft shadow once scrolled.
+ *  • Sticky. Transparent with dark text at the top of every page (nothing ever sits under the navbar:
+ *    each page's first dark block starts below it - `.below-nav`) → frosted white with a soft shadow
+ *    once scrolled.
  *  • Laptops (xl): logo on the left; on the right, plain sentence-case links (grey, darker when active)
  *    followed by an outlined white "Book a Site Visit" button.
  *  • Below that: no menu - just the logo (and Book a Site Visit from 640px); on phones the map, chat,
@@ -19,23 +20,15 @@ import { nav } from '../../data/config.js'
  */
 const CHILD_ICONS = { '/view-map': MapIcon, '/view-map/premium-plots': Crown, '/view-map/mountain-view': Mountain }
 
-// pages whose header sits on white (dark header text): white heroes, and View Plots and each plot's
-// page, whose dark heroes start below the navbar instead of running under it
-const LIGHT_HERO = new Set(['/', '/about', '/contact', '/view-plots'])
-const onWhite = (path) => LIGHT_HERO.has(path) || path.startsWith('/view-plots/') || path.startsWith('/farmland')
-
 /** Desktop top-level link / dropdown trigger: small sentence-case text, grey → dark on hover / when active. */
-const navItemClass = (active, light) =>
-  `inline-flex items-center gap-1 whitespace-nowrap py-2 text-sm transition-colors duration-300 ${active ? 'font-medium' : ''} ${
-    light ? (active ? 'text-white' : 'text-sand/75 hover:text-white') : active ? 'text-charcoal' : 'text-stone hover:text-charcoal'
+const navItemClass = (active) =>
+  `inline-flex items-center gap-1 whitespace-nowrap py-2 text-sm transition-colors duration-300 ${
+    active ? 'font-medium text-charcoal' : 'text-stone hover:text-charcoal'
   }`
 
 export function Header() {
   const scrolled = useScrolled(40)
   const pathname = usePathname()
-  // pages with a light (white) hero get dark header text; every other page hero is dark
-  const lightHero = onWhite(pathname)
-  const light = !scrolled && !lightHero
   const { openLead } = useLeadModal()
 
   // Signed in? Supabase keeps the sign-in in a "sb-…-auth-token" cookie (removed on Log out). Checked in the
@@ -58,7 +51,7 @@ export function Header() {
         <div
           className={`container-luxe flex items-center justify-between gap-5 transition-[height] duration-500 ${scrolled ? 'h-[4.5rem]' : 'h-20 lg:h-24'}`}
         >
-          <Logo tone={light ? 'light' : 'dark'} className={scrolled ? 'h-14' : 'h-14 lg:h-[4.25rem]'} />
+          <Logo className={scrolled ? 'h-14' : 'h-14 lg:h-[4.25rem]'} />
 
           <div className="flex items-center gap-3 sm:gap-4 xl:gap-12">
             <nav aria-label="Primary" className="hidden xl:block">
@@ -66,11 +59,11 @@ export function Header() {
                 {nav.map((item) =>
                   item.children ? (
                     <li key={item.to}>
-                      <NavDropdown item={item} light={light} />
+                      <NavDropdown item={item} />
                     </li>
                   ) : (
                     <li key={item.to}>
-                      <NavLink to={item.to} end={item.to === '/'} className={({ isActive }) => navItemClass(isActive, light)}>
+                      <NavLink to={item.to} end={item.to === '/'} className={({ isActive }) => navItemClass(isActive)}>
                         {item.label}
                       </NavLink>
                     </li>
@@ -83,7 +76,7 @@ export function Header() {
                 Signed in (any role) → "Dashboard"; /dashboard then sends each role to its own page (Leads, Blogs,
                 or a client's account). Logged out → "Log in". */}
             <div className="hidden xl:block">
-              <NavLink to={signedIn ? '/dashboard' : '/login'} className={({ isActive }) => navItemClass(isActive, light)}>
+              <NavLink to={signedIn ? '/dashboard' : '/login'} className={({ isActive }) => navItemClass(isActive)}>
                 {signedIn ? 'Dashboard' : 'Log in'}
               </NavLink>
             </div>
@@ -103,7 +96,7 @@ export function Header() {
 }
 
 /** Desktop nav dropdown (hover or click; Esc / outside click / navigation closes it). */
-function NavDropdown({ item, light }) {
+function NavDropdown({ item }) {
   const [open, setOpen] = useState(false)
   const pathname = usePathname()
   const ref = useRef(null)
@@ -144,7 +137,7 @@ function NavDropdown({ item, light }) {
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((o) => !o)}
-        className={navItemClass(active || open, light)}
+        className={navItemClass(active || open)}
       >
         {item.label}
         <ChevronDown className={`size-3.5 transition-transform duration-300 ${open ? 'rotate-180' : ''}`} aria-hidden="true" />

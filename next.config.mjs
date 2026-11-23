@@ -13,8 +13,9 @@ const nextConfig = {
   // "not found", so those clicks land somewhere real and Google moves to the new address (308, permanent).
   async redirects() {
     return [
-      // Only /projects itself: /projects/phase-1 is a real page (the "Projects" breadcrumb points there too)
-      { source: '/projects', destination: '/projects/phase-1', permanent: true },
+      // the Projects pages were removed: every /projects address goes to View Plots (the same 33 plots)
+      { source: '/projects', destination: '/view-plots', permanent: true },
+      { source: '/projects/:path*', destination: '/view-plots', permanent: true },
       { source: '/blogs', destination: '/blog', permanent: true },
       { source: '/blogs/:path*', destination: '/blog', permanent: true },
     ]

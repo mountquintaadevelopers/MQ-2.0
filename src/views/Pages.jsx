@@ -5,10 +5,10 @@
  * end-to-end); replace placeholder content as it becomes available. Each page has exactly one
  * <h1> (in PageHero) and its meta/schema come from `pages` in data/config.js.
  */
+import Link from 'next/link'
 import { FileText } from 'lucide-react'
 import PlaceholderPage from './PlaceholderPage.jsx'
 import { PageHero } from '../components/layout/PageHero.jsx'
-import { PlotsExplorer } from '../components/plots/PlotsExplorer.jsx'
 import { ViewPlots } from '../components/plots/ViewPlots.jsx'
 import { ViewPlotsHero } from '../components/plots/ViewPlotsHero.jsx'
 import { PlotSpotlight } from '../components/plots/PlotSpotlight.jsx'
@@ -23,28 +23,6 @@ import { amenities, fullAddress, known, plotPath, plots, site } from '../data/co
 
 /** About - redesigned page lives in its own module. */
 export { About } from './About.jsx'
-
-export function Phase1() {
-  return (
-    <>
-      <PageHero
-        path="/projects/phase-1"
-        eyebrow="Projects"
-        title="The Phase 1 plan, and what’s still available"
-        intro="All 33 plots on the master plan - size, facing and live status, plus how booking and payment work."
-      />
-      <section aria-labelledby="phase1-plots" className="section-pad bg-white">
-        <div className="container-luxe">
-          <h2 id="phase1-plots" className="sr-only">
-            Phase 1 plots, master plan and 360° tour
-          </h2>
-          <PlotsExplorer />
-        </div>
-      </section>
-      <CtaSection />
-    </>
-  )
-}
 
 /** "View Plots" - the aerial film, then every plot on the master plan. */
 export function ViewPlotsPage() {
@@ -219,20 +197,31 @@ export function Terms() {
   )
 }
 
+/** 404 - light and centred like the home page's top: "4 (the logo's circle) 4", the title, one line, Back to
+ *  home and View plots. Starts below the navbar. Styles: index.css → nf-*. */
 export function NotFound() {
   return (
-    <>
-      <PageHero
-        path="/404"
-        eyebrow="404"
-        title="We couldn’t find that page"
-        intro="The page you’re looking for has moved or doesn’t exist."
-      />
-      <section className="section-pad">
-        <div className="container-luxe flex justify-center">
-          <Button to="/">Return Home</Button>
+    <section aria-labelledby="nf-title" className="nf bg-white">
+      <div className="container-luxe text-center">
+        <p className="nf-code" aria-hidden="true">
+          4
+          <img src={site.logo.mark} alt="" width={182} height={160} decoding="async" className="nf-mark" />4
+        </p>
+        <h1 id="nf-title" className="duo hq-title mx-auto max-w-3xl">
+          <span className="duo-main block text-forest">We couldn’t find that page</span>
+        </h1>
+        <p className="hq-sub mx-auto mt-5 max-w-xl font-sans text-[0.95rem] leading-7 text-stone">
+          The link may be old or mistyped, or the page has moved.
+        </p>
+        <div className="hq-ctas mt-7 flex flex-wrap justify-center gap-3">
+          <Link href="/" className="btn glass-btn glass-light inline-flex h-11 items-center rounded-full border border-transparent px-6 text-sm font-semibold active:scale-[0.98]">
+            Back to home
+          </Link>
+          <Link href="/view-plots" className="btn glass-btn glass-olive inline-flex h-11 items-center rounded-full border border-transparent px-6 text-sm font-semibold active:scale-[0.98]">
+            View plots
+          </Link>
         </div>
-      </section>
-    </>
+      </div>
+    </section>
   )
 }

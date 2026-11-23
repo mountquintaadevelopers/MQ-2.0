@@ -37,8 +37,6 @@ export function getRouteSchemas(path) {
   switch (path) {
     case '/':
       return [organizationSchema(), localBusinessSchema(), websiteSchema(), realEstateListingSchema(), faqSchema(), ...videoSchemas()]
-    case '/projects/phase-1':
-      return [realEstateListingSchema(), crumbs]
     case '/contact':
       return [localBusinessSchema(), crumbs]
     default: {

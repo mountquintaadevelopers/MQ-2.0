@@ -22,7 +22,7 @@ const fmt = new Intl.NumberFormat('en-IN')
  *   [360° Virtual Tour]
  * Filters and the compare shortlist (up to 3 plots) are shared by the plan and the list.
  * On phones, tapping a plot opens a bottom card (price + Enquire) so the plan stays in view.
- * Used on the home page and /projects/phase-1.
+ * Used by sections/home/Plots.jsx (not on any page at the moment - it was on the removed /projects/phase-1).
  */
 export function PlotsExplorer({ heading }) {
   const { openLead } = useLeadModal()

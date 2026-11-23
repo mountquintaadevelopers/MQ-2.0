@@ -128,10 +128,11 @@ export const realEstateListingSchema = () => {
   return {
     '@context': 'https://schema.org',
     '@type': 'RealEstateListing',
-    '@id': `${site.url}/projects/phase-1#listing`,
+    // the plots live on View Plots (the old /projects/phase-1 page was removed and redirects there)
+    '@id': `${site.url}/view-plots#listing`,
     name: `${site.name} Phase 1 - ${masterPlan.totalPlots} managed farm plots across ${masterPlan.phaseAcres} acres`,
     description: hero.subtext,
-    url: abs('/projects/phase-1'),
+    url: abs('/view-plots'),
     image: abs(hero.video.poster || site.defaultOgImage),
     datePosted: '2026-01-01', // PLACEHOLDER - listing launch date
     offers: {

@@ -33,7 +33,7 @@ export default function Home() {
 
 /**
  * The landing page, shared: the home page uses it as it is; every farmland page (views/Pseo.jsx) passes its
- * own headline, line and questions - and the /farmland hub its list of pages (`children`, under the hero).
+ * own headline, line and questions. (`children`, if any, go under the hero - nothing uses it now.)
  */
 export function Landing({ heroTitle, heroSub, heroSubShort, faqs, children }) {
   return (

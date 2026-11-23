@@ -1257,8 +1257,7 @@ hubPage.description = D155([
 /* ───────────────────────── register: metadata, sitemap, breadcrumbs, FAQ schema ───────────────────────── */
 // last updated: the research date for pages built on it (homes, Sarjapur Road), the JSON's date for the rest
 const MODIFIED = { data: source.generated_on, research: verified.asOf }
-// the links a page lists (structured data: CollectionPage + ItemList) - only the hub lists any now
-const itemListOf = (pg) => (pg.kind === 'hub' ? pg.groups.flatMap((g) => g.links) : null)
+// (no page shows a list of links any more - the hub's list was removed - so no CollectionPage / ItemList)
 pages[HUB] = {
   title: hubPage.title,
   description: hubPage.description,
@@ -1267,7 +1266,6 @@ pages[HUB] = {
   keywords: hubPage.keywords,
   pseo: true,
   modified: MODIFIED.research,
-  itemList: itemListOf(hubPage),
 }
 for (const pg of list_)
   pages[pg.path] = {
@@ -1281,7 +1279,6 @@ for (const pg of list_)
     keywords: pg.keywords,
     pseo: true,
     modified: pg.kind === 'home' || pg.kind === 'corridor' ? MODIFIED.research : MODIFIED.data,
-    itemList: itemListOf(pg),
   }
 
 export const pseoHub = hubPage

@@ -261,17 +261,25 @@
 }
 
 /* ── /blog/<slug>: the cover hero ── */
+/* a rounded card just below the navbar (never under it), with the site's frame gap around it */
 .blog-hero {
   position: relative;
   isolation: isolate;
   display: flex;
-  height: 65svh;
-  min-height: 28rem;
-  max-height: 54rem;
+  height: 60svh;
+  min-height: 26rem;
+  max-height: 50rem;
+  margin: calc(5rem + var(--frame)) var(--frame) 0;
+  border-radius: var(--frame-r);
   align-items: flex-end;
   overflow: hidden;
   background: var(--blog-category-color, var(--color-forest));
   color: var(--color-sand);
+}
+@media (min-width: 1024px) {
+  .blog-hero {
+    margin-top: calc(6rem + var(--frame));
+  }
 }
 .blog-hero-image {
   position: absolute;
@@ -285,13 +293,11 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  /* darker at the foot for the title, and at the top for the header's light links */
-  background:
-    linear-gradient(180deg, rgba(17, 18, 16, 0.55) 0%, rgba(17, 18, 16, 0) 30%),
-    linear-gradient(0deg, rgba(17, 18, 16, 0.88) 0%, rgba(17, 18, 16, 0.45) 45%, rgba(17, 18, 16, 0) 80%);
+  /* darker at the foot for the title */
+  background: linear-gradient(0deg, rgba(17, 18, 16, 0.88) 0%, rgba(17, 18, 16, 0.45) 45%, rgba(17, 18, 16, 0) 80%);
 }
 .blog-hero-content {
-  padding-top: 8rem;
+  padding-top: 3rem;
   padding-bottom: 3rem;
 }
 @media (min-width: 64rem) {

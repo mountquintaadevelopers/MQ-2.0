@@ -295,9 +295,10 @@ function GalleryHero() {
   for (let k = 0; mixed.length < 15 && k < 30; k++) for (const l of lists) if (l[k] && mixed.length < 15) mixed.push(l[k])
   const cols = [0, 1, 2].map((c) => mixed.filter((_, i) => i % 3 === c))
   return (
-    <section aria-labelledby="gallery-title" className="gx-hero relative isolate overflow-hidden bg-forest-deep text-sand">
+    // below-nav: starts under the navbar, never behind it; on laptops the card fills the rest of the screen
+    <section aria-labelledby="gallery-title" className="gx-hero below-nav relative isolate overflow-hidden bg-forest-deep text-sand">
       <span className="gx-hero-glow absolute -z-10" aria-hidden="true" />
-      <div className="container-luxe grid min-h-[max(38rem,88svh)] items-center gap-12 pt-32 pb-14 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:pb-0">
+      <div className="container-luxe grid min-h-[34rem] items-center gap-12 pt-14 pb-14 lg:min-h-[max(34rem,calc(100svh-8rem))] lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:pt-0 lg:pb-0">
         <div className="relative z-10">
           <h1 id="gallery-title" className="gx-title mt-5">
             {g.title}
@@ -322,7 +323,7 @@ function GalleryHero() {
         </div>
 
         {/* drifting photo columns (decorative) */}
-        <div className="gx-cols relative h-[22rem] sm:h-[28rem] lg:h-[88svh]" aria-hidden="true">
+        <div className="gx-cols relative h-[22rem] sm:h-[28rem] lg:h-[max(34rem,calc(100svh-8rem))]" aria-hidden="true">
           {cols.map((col, c) => (
             <div key={c} className={`gx-col gx-col-${c}`}>
               <div className="gx-col-track">
@@ -470,7 +471,7 @@ export function GalleryAlbum({ slug }) {
       </Suspense>
 
       {/* album hero - the cover, full-bleed */}
-      <section className="gl-album-hero relative isolate flex min-h-[78svh] items-end overflow-hidden bg-forest text-sand lg:min-h-[86svh]">
+      <section className="gl-album-hero below-nav relative isolate flex min-h-[70svh] items-end overflow-hidden bg-forest text-sand lg:min-h-[max(34rem,calc(100svh-8rem))]">
         <picture>
           {album.coverMobile && <source media="(max-width: 640px)" srcSet={album.coverMobile} />}
           <img
@@ -485,7 +486,7 @@ export function GalleryAlbum({ slug }) {
           className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(10,10,9,0.55)_0%,rgba(10,10,9,0.1)_35%,rgba(10,10,9,0.35)_65%,rgba(8,8,7,0.88)_100%)]"
           aria-hidden="true"
         />
-        <div className="container-luxe relative w-full pt-36 pb-12 lg:pb-16">
+        <div className="container-luxe relative w-full pt-16 pb-12 lg:pb-16">
           <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-3xl">
               <h1 className="mt-4 font-display text-5xl leading-[1.02] font-light tracking-[-0.03em] sm:text-6xl lg:text-[5.5rem]">

@@ -156,13 +156,6 @@ export const pages = {
     crumb: 'About',
     priority: '0.7',
   },
-  '/projects/phase-1': {
-    title: 'Phase 1: 33 Farm Plots near Shoolagiri | Mount Quintaa',
-    description: '', // from the plot data - below the plots
-    crumb: 'Phase 1',
-    parent: { label: 'Projects', path: '/projects/phase-1' },
-    priority: '0.9',
-  },
   '/view-plots': {
     title: 'Plot Map: 33 Farm Plots near Hosur | Mount Quintaa',
     description: '', // from the plot data - below the plots
@@ -784,9 +777,7 @@ for (const p of plots) {
   // What Google shows under the home page's title: one clean sentence that answers "farm plots near Bangalore"
   // (what, where and the price - said once), then the scarcity. Under 155 characters, so it isn't cut.
   pages['/'].description = `Own a managed farm plot near Bangalore and Hosur at ${RATE_META} pre-launch - about 10,000 sq ft beside a forest belt, ${NH44_TIME} off NH-44. Only ${total} plots.`
-  pages['/view-plots'].description = `See all ${total} Phase 1 plots on the master plan, ${span} each, and tap any plot for its size, its position on the estate and what’s around it.`
-  pages['/projects/phase-1'].description = `The Phase 1 master plan: ${total} farm plots of ${span} across ${masterPlan.phaseAcres} acres near Shoolagiri, and how to reserve one with ${ADVANCE_META}.`
-}
+  pages['/view-plots'].description = `See all ${total} Phase 1 plots on the master plan, ${span} each, and tap any plot for its size, its position on the estate and what’s around it.`}
 
 /* ────────────────────────────────────── HERO ────────────────────────────────────── */
 
