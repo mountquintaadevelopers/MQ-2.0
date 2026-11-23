@@ -1486,6 +1486,17 @@
   -webkit-mask-image: linear-gradient(180deg, #000 40%, rgba(0, 0, 0, 0.25) 100%);
   mask-image: linear-gradient(180deg, #000 40%, rgba(0, 0, 0, 0.25) 100%);
 }
+/* The inner pages' dark title band (layout/PageHero.jsx): the word stays whole inside the band - in from the
+   right edge and the rounded corner, and high enough for the tail of a "g". Short words ("Blog") stay large;
+   long ones ("Legal Documents") shrink to fit: about 0.56em per letter must fit the band's width (100cqi)
+   less its side padding, and never taller than 16% of the band's width. */
+.giant-word.page-hero-word {
+  right: clamp(1rem, 3cqi, 2.5rem);
+  bottom: max(0.5rem, 0.06em); /* lifts more as the word grows, so a "g" never touches the edge */
+  font-size: min(calc((100cqi - 5rem) / (var(--page-hero-word-letters) * 0.56)), 16cqi);
+  line-height: 1.3;
+  padding-bottom: 0;
+}
 /* phones: a little brighter (smaller letters need the contrast) */
 @media (width < 48rem) {
   .giant-word {

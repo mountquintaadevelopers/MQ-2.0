@@ -11,10 +11,14 @@ export function PageHero({ path, title, eyebrow, intro }) {
   if (page?.parent && page.parent.path !== path) crumbs.push({ label: page.parent.label })
   if (page?.crumb) crumbs.push({ label: page.crumb })
 
+  const word = page?.crumb || 'Mount Quintaa'
+
   return (
-    <section className="grain relative isolate overflow-hidden bg-forest text-sand">
-      <p className="giant-word absolute -right-2 -bottom-4 -z-10 text-[clamp(5rem,20vw,17rem)] sm:-bottom-8" aria-hidden="true">
-        {page?.crumb || 'Mount Quintaa'}
+    // container-type: the big word below is sized against this band's own width (100cqi)
+    <section className="grain relative isolate overflow-hidden bg-forest text-sand [container-type:inline-size]">
+      {/* the big faded word, kept whole inside the band - sized by its letter count (index.css → .page-hero-word) */}
+      <p className="giant-word page-hero-word absolute -z-10" style={{ '--page-hero-word-letters': word.length }} aria-hidden="true">
+        {word}
       </p>
       <div className="container-luxe relative z-10 pb-16 pt-36 lg:pb-24 lg:pt-44">
         <h1 className="max-w-4xl text-5xl leading-[1.05] sm:text-6xl lg:text-7xl">{title}</h1>
