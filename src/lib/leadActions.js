@@ -23,8 +23,14 @@ const SOURCES = {
   brochure: 'brochure',
   priceSheet: 'price_sheet',
   plotEnquiry: 'plot_enquiry',
+  // the chat assistant (context/ChatContext.jsx): phone only, no name - see CHATBOT below
+  chatbot: 'chatbot',
   // ('exit_intent' - the old brochure popup, now removed - stays in the database for earlier leads)
 }
+
+// The chatbot asks only for a phone number: its leads get this name (leads.name can't be empty), and keep up
+// to 900 characters of `interest` - the questions the visitor asked, joined with " | " - instead of 60.
+const CHATBOT = { name: 'Chat visitor', interestMax: 900 }
 const PER_HOUR = 3
 const LIMIT_MESSAGE = 'You’ve already sent us your details a few times in the last hour. Our team will call you soon - or call us directly.'
 
@@ -36,7 +42,9 @@ export async function saveLead(input = {}) {
   if (input.company) return { ok: true, saved: false }
 
   const source = SOURCES[input.formType]
-  const name = clip(input.name, 120)
+  const isChatbot = source === 'chatbot'
+  // every form needs a name (2+ characters); only the chatbot may send none
+  const name = clip(input.name, 120) || (isChatbot ? CHATBOT.name : null)
   const email = clip(input.email, 200)?.toLowerCase() || null
   if (!source || !name || name.length < 2 || !isValidPhone(input.phone || '') || (email && !isValidEmail(email))) {
     return { ok: false, error: 'invalid' }
@@ -70,7 +78,7 @@ export async function saveLead(input = {}) {
     plot: clip(input.plotId, 40),
     visit_date: /^\d{4}-\d{2}-\d{2}$/.test(input.date || '') ? input.date : null,
     visitors: clip(input.visitors, 10),
-    interest: clip(input.interest, 60),
+    interest: clip(input.interest, isChatbot ? CHATBOT.interestMax : 60),
     callback: typeof input.callback === 'boolean' ? input.callback : null,
     source,
     page_path: clip(input.page, 500),

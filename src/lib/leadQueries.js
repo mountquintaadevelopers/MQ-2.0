@@ -29,6 +29,8 @@ export const LEAD_SOURCES = [
   { value: 'exit_intent', label: 'Brochure popup' },
   // a website sign-up (added by the database - supabase/migrations/007_signup_leads.sql)
   { value: 'signup', label: 'Sign-up' },
+  // the chat assistant (phone only - saved as "Chat visitor"; supabase/migrations/008_chatbot_lead_source.sql)
+  { value: 'chatbot', label: 'Chatbot' },
 ]
 export const RANGES = [
   { value: 'all', label: 'All' },
