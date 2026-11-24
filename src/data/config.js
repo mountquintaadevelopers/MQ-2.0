@@ -733,7 +733,8 @@ export const nearby = {
         { name: 'Krishnagiri town', time: '25 min' },
         { name: 'Hosur', time: '75 min' },
         { name: 'Hosur Railway Station', q: 'Hosur Railway Station, Hosur, Tamil Nadu' },
-        { name: 'Bengaluru - Electronic City', time: '105 min', q: 'Electronic City, Bengaluru, Karnataka' },
+        // the area research's Saturday-morning drive: 50-70 min to Shoolagiri, then about 30 min to the gate
+        { name: 'Bengaluru - Electronic City', time: '80-100 min', q: 'Electronic City, Bengaluru, Karnataka' },
         { name: 'Kempegowda International Airport', time: '165 min', q: 'Kempegowda International Airport, Bengaluru' },
       ],
     },
@@ -987,7 +988,7 @@ export const location = {
   // Drive times from the site, in minutes (estimates - replace with your own timed drives). Add the nearest hospital and school names if you want them shown.
   driveTimes: [
     { icon: 'car', place: 'Hosur', time: '75 min' },
-    { icon: 'building', place: 'Bangalore - Electronic City', time: '105 min' },
+    { icon: 'building', place: 'Bangalore - Electronic City', time: '80-100 min' },
     { icon: 'plane', place: 'Bangalore Airport (KIA)', time: '165 min' },
     { icon: 'mapPin', place: 'Krishnagiri town', time: '25 min' },
     { icon: 'route', place: 'NH-44', time: '2 min' },
@@ -2099,7 +2100,7 @@ export const faqs = {
   items: [
     {
       q: 'How long is the drive from Hosur and Bangalore?',
-      a: 'About 75 min from Hosur, 105 min from Electronic City and 165 min from the airport. Krishnagiri is 25 min away; NH-44 and a hospital are 2 min.',
+      a: 'About 75 min from Hosur, 80-100 min from Electronic City and 165 min from the airport. Krishnagiri is 25 min away; NH-44 and a hospital are 2 min.',
     },
     {
       q: 'What is the plot size?',

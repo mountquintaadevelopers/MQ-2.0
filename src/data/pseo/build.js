@@ -27,6 +27,7 @@ import source from './source.json' with { type: 'json' }
 // their sources) - see research.json → "about"
 import verified from './research.json' with { type: 'json' }
 import { AREA_COPY, INTENT_COPY, INTENT_DEFAULTS, TITLE_FIXES } from './copy.js'
+import { LANDMARKS } from './landmarks.js'
 import {
   estateAmenities,
   faqs,
@@ -84,7 +85,7 @@ const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 const faqA = (start) => faqs.items.find((f) => f.q.startsWith(start))?.a || ''
 const group = (id) => nearby.groups.find((g) => g.id === id)?.items || []
 const timeOf = (re) => nearby.groups.flatMap((g) => g.items).find((i) => re.test(i.name))?.time
-const isTimed = (i) => /^\d+ min$/.test(i.time || '')
+const isTimed = (i) => /^\d+(-\d+)? min$/.test(i.time || '') // "25 min" or a range, "80-100 min"
 const shortName = (name) => name.replace(/\s*\(.*?\)/, '').replace(/\s+-\s+[a-z].*$/, '')
 
 const RATE = pricing.pricePerSqft
@@ -317,6 +318,40 @@ for (const z of sarjapur.apartments.zones)
     if (p && !p.zone) Object.assign(p, { zone: zonePhrase(z.zone_name), zoneNo: z.zone_number })
   }
 
+/* ── researched localities (research.json → "localities"), for the four areas the site focuses on: landmarks
+   each checked against a public source (the sources stay in the research file). A locality we already had gets
+   the landmarks it lacked (enough of them and its page goes live); a new one gets a page of its own. ── */
+const RESEARCH_CAT = {
+  school: 'schools',
+  hospital: 'hospitals',
+  'tech park': 'work',
+  lake: 'spots',
+  temple: 'places',
+  mall: 'spots',
+  market: 'spots',
+  'railway station': 'places',
+  'metro station': 'places',
+  road: 'places',
+  landmark: 'places',
+}
+const FOCUS_AREAS = new Set(['sarjapur-road', 'whitefield', 'electronic-city', 'attibele'])
+for (const r of verified.localities || []) {
+  if (!FOCUS_AREAS.has(r.area) || !r.landmarks?.length) continue
+  const name = nameOf(r.name)
+  const slug = slugify(name)
+  const p = places.get(slug) || place(slug, { kind: 'locality', name, area: r.area })
+  addKeys(p, keysOf(r.name))
+  p.sources.push(`Research: ${r.name}`)
+  if (r.pin && !p.pin) p.pin = String(r.pin).match(/\d{6}/)?.[0]
+  if (r.where && !p.where) p.where = ucFirst(clean(r.where).replace(/\.$/, '')) // → the section's line, not the opening
+  // the same place under two spellings ("Whitefield (Kadugodi) metro terminal" / "… metro station") is listed once
+  const known = () => [...p.landmarks, ...p.items.keys()].map((n) => n.toLowerCase().slice(0, 24))
+  for (const l of r.landmarks) {
+    const n = l.name && clean(l.name)
+    if (n && !known().includes(n.toLowerCase().slice(0, 24))) p.items.set(n, RESEARCH_CAT[l.category] || 'places')
+  }
+}
+
 /* ── things around each place: tech parks, schools, hospitals, spots, homes - attached by name ── */
 const DEVELOPERS = /prestige|sobha|mana |assetz|brigade|nambiar|purva|shriram|ozone|adarsh|mantri|sjr |sumadhura|godrej|lodha|birla|confident|vaswani/i
 const items = []
@@ -506,6 +541,33 @@ function aroundSection(p, title) {
   }
   return groups.length ? { type: 'list', title, groups } : null
 }
+
+/* ── `near` - a place page's own facts: where it is, the drive, a few facts (a home's details, an area's pin
+   codes) and what's around it. It's what makes each place page its own, not a copy of the next; it's shown as
+   questions in the page's FAQ (see "each place page's own facts, as questions" below). `near.around` items are
+   names; the ones with a page of their own (a landmark, a home) get their link once every page is built. ── */
+const AROUND_MAX = 6
+function aroundGroups(p, skip = new Set()) {
+  const by = new Map()
+  // a landmark isn't listed around itself - also not under a longer spelling ("… metro station (Purple Line terminus)")
+  const skipped = (n) => [...skip].some((s) => n.toLowerCase().startsWith(s))
+  const put = (title, names) => {
+    for (const n of names) {
+      if (!n || skipped(n)) continue
+      const list = by.get(title) || by.set(title, []).get(title)
+      if (!list.includes(n)) list.push(n)
+    }
+  }
+  put('Landmarks', p.landmarks)
+  put('Companies here', p.companies)
+  put('What’s here', p.sectors)
+  for (const cat of Object.keys(CAT_TITLES)) put(CAT_TITLES[cat], [...p.items].filter(([, c]) => c === cat).map(([n]) => n))
+  const groups = [...by].map(([title, names]) => ({ title, items: names.slice(0, AROUND_MAX).map((label) => ({ label })) }))
+  const homesHere = (p.homes || []).filter((h) => h.show)
+  if (homesHere.length) groups.push({ title: 'Homes', items: homesHere.slice(0, AROUND_MAX).map((h) => ({ label: h.name, href: placePath(h.slug) })) })
+  return groups.slice(0, 4)
+}
+const aroundCount = (groups) => groups.reduce((n, g) => n + g.items.length, 0)
 
 function compareSection(a, title) {
   const rows = []
@@ -811,6 +873,27 @@ function placePage(p) {
   if (p.kind === 'corridor') faqs.push(FAQ.nri())
   faqs.push(FAQ.visit())
 
+  // the section of its own: where it is, the drive, an area's pin codes and metro, what's around it
+  const near = {
+    title: `From ${name} to Mount Quintaa`,
+    where: p.zone ? `${ucFirst(name)} is in ${p.zone}.` : p.where ? `${p.where}.` : null,
+    drive: drive.rows,
+    facts:
+      p.kind === 'area' && a
+        ? [
+            { label: 'Pin codes', value: a.pins },
+            { label: 'Metro', value: a.metro },
+          ].filter((r) => r.value)
+        : p.kind === 'corridor'
+          ? verified.sarjapur.facts.slice(0, 3).map((f) => ({ label: f.label, value: f.value, hint: f.source }))
+          : p.pin
+            ? [{ label: 'Pin code', value: p.pin }]
+            : null,
+    factsTitle: p.kind === 'corridor' ? 'Sarjapur Road today' : p.kind === 'area' && a ? `${a.short} at a glance` : `${ucFirst(name)} at a glance`,
+    aroundTitle: `Around ${name}`,
+    around: aroundGroups(p),
+  }
+
   return {
     kind: p.kind,
     path: p.path,
@@ -841,6 +924,7 @@ function placePage(p) {
     intro,
     drive, // → the phone line (removed again once it's written)
     sections,
+    near,
     faqs: dedupeFaqs(faqs),
   }
 }
@@ -897,7 +981,7 @@ function homePage(h) {
     { label: 'Type', value: typeLabel(h.type) },
     h.configurations && { label: 'Homes', value: ucFirst(h.configurations) },
     h.show && h.sizes && { label: 'Home sizes', value: `${h.sizes} sq ft` },
-    h.show && (h.acres || h.units) && { label: 'Size', value: [h.acres && `About ${n(h.acres)} acres`, h.units && `about ${fmt(h.units)} homes`].filter(Boolean).join(', ') },
+    h.show && (h.acres || h.units) && { label: 'Size', value: [h.acres && `About ${n(h.acres)} acre${n(h.acres) === '1' ? '' : 's'}`, h.units && `about ${fmt(h.units)} homes`].filter(Boolean).join(', ') },
     ...(h.show ? (h.parts || []).filter((x) => x.units).map((x) => ({ label: typeLabel(x.type), value: `About ${fmt(x.units)} homes` })) : []),
     h.show && h.status && { label: 'Status', value: ucFirst(h.status) + (h.year ? `, ${h.year}` : '') },
   ].filter(Boolean)
@@ -947,10 +1031,71 @@ function homePage(h) {
     intro: `${name} is ${typePhrase(h.type)}${dev ? ` by ${dev}` : ''} ${where}. For a weekend place of your own, Mount Quintaa is ${drive.leadIs || drive.lead}: ${TOTAL} managed farm plots of about 10,000 sq ft, at ₹${RATE} per sq ft.`,
     drive, // → the phone line
     sections,
+    near: {
+      title: `From ${name} to Mount Quintaa`,
+      where: null,
+      drive: drive.rows,
+      facts: rows,
+      factsTitle: `About ${name}`,
+      factsNote: `From public listings, November 2026 - Mount Quintaa isn’t connected with ${name}.`,
+      aroundTitle: `Also ${where}`,
+      around: neighbours.filter((x) => x.show).length
+        ? [{ title: 'Homes', items: neighbours.filter((x) => x.show).slice(0, AROUND_MAX).map((x) => ({ label: x.name, href: placePath(x.slug) })) }]
+        : [],
+    },
     faqs: dedupeFaqs([FAQ.placeDrive({ name }, drive), FAQ.price(), FAQ.visit()]),
   }
 }
 const homePages = homes.map((h) => add(homePage(h)))
+
+/* ── landmark pages (landmarks.js): tech parks, schools, hospitals, malls and stations in the four areas the
+   site focuses on - each with the drive and what's around it from the place it sits in ── */
+const LANDMARK_OPENING = {
+  office: (n, w, d) => `Work at ${n} ${w}? For a weekend place of your own, Mount Quintaa is ${d}.`,
+  school: (n, w, d) => `${ucFirst(n)} is ${w}. For families around it looking for a weekend place, Mount Quintaa is ${d}.`,
+  hospital: (n, w, d) => `${ucFirst(n)} is ${w}. If you live or work around it, Mount Quintaa is ${d}.`,
+  station: (n, w, d) => `${ucFirst(n)} is ${w}. From around it, Mount Quintaa is ${d}.`,
+  default: (n, w, d) => `Live near ${n}, ${w}? Mount Quintaa is ${d}.`,
+}
+const landmarkPages = LANDMARKS.map((L) => {
+  const parent = places.get(L.at)
+  if (!parent) throw new Error(`landmarks.js: "${L.slug}" sits in "${L.at}", which has no page`)
+  const area = parent.kind === 'area' ? parent.slug : parent.kind === 'corridor' ? 'sarjapur-road' : parent.area
+  const drive = driveFor(parent.drive || (isAreaId(area) || area === 'sarjapur-road' ? area : null))
+  const parentPage = byPath.get(parent.path)
+  const around = [
+    { title: 'The wider area', items: [{ label: parentPage.h1, href: parent.path }] },
+    ...aroundGroups(parent, new Set([L.raw.toLowerCase(), L.name.toLowerCase()])),
+  ].slice(0, 4)
+  const facts = aroundCount(around) // the place it's in + what's around it
+  const opening = (LANDMARK_OPENING[L.kind] || LANDMARK_OPENING.default)(L.name, L.where, drive.leadIs || drive.lead)
+  return add({
+    kind: 'landmark',
+    landmarkKind: L.kind,
+    path: placePath(L.slug),
+    slug: L.slug,
+    name: L.name,
+    titleName: L.titleName,
+    raw: L.raw,
+    at: L.at,
+    area,
+    noindex: facts < MIN_FACTS,
+    facts,
+    h1: `Farmland near ${L.name}`,
+    crumb: `Farmland near ${L.titleName || L.name}`,
+    intro: `${opening} ${TOTAL} managed farm plots of about 10,000 sq ft beside a forest belt, at ₹${RATE} per sq ft.`,
+    drive,
+    sections: [],
+    near: {
+      title: `From ${L.name} to Mount Quintaa`,
+      where: `${ucFirst(L.name)} is ${L.where}.`,
+      drive: drive.rows,
+      aroundTitle: `Around ${L.titleName || L.name}`,
+      around,
+    },
+    faqs: dedupeFaqs([FAQ.placeDrive({ name: L.name }, drive), FAQ.price(), FAQ.visit()]),
+  })
+})
 
 /* the two routes in the keyword list */
 const placesMatching = (re) => placeList.filter((p) => p.kind !== 'area' && [...p.landmarks, ...p.notes, ...p.keys].some((t) => re.test(t.toLowerCase())))
@@ -1017,6 +1162,22 @@ const routePages = [
   }),
 ]
 
+// the routes' own section: the drive along them, and the pages of the places on them
+for (const pg of routePages) {
+  const [driveSec, ...rest] = pg.sections
+  const links = rest.filter((s) => s.type === 'links' && s.links.length)
+  const facts = rest.find((s) => s.type === 'rows')
+  pg.near = {
+    title: pg.path.endsWith('strr') ? 'The drive, once the STRR opens' : 'Down NH-44 to Mount Quintaa',
+    where: null,
+    drive: driveSec.rows,
+    facts: facts?.rows || null,
+    factsTitle: facts?.title,
+    aroundTitle: links[0]?.title || '',
+    around: links.map((s) => ({ title: 'Places', items: s.links.filter((l) => !byPath.get(l.href)?.noindex).slice(0, 8).map((l) => ({ label: l.label, href: l.href })) })),
+  }
+}
+
 /* intent pages: their sections, FAQs and related pages */
 for (const pg of [...intentPages, visitPage]) {
   pg.sections = pg.sectionIds.map((id) => SECTIONS[id]?.()).filter(Boolean)
@@ -1059,10 +1220,73 @@ for (const pg of homePages) {
   ]
 }
 
+/* "near me" pages - the searches Google answers from where the searcher is. Each shows the drive from every side
+   of Bangalore and Hosur (the areas' own drive times), so a visitor finds theirs; the headline says "near you". */
+const NEAR_ME = [
+  {
+    keyword: 'farmland near me',
+    h1: 'Farmland near me',
+    heroTitle: 'Farmland near you',
+    titles: [`Farmland Near Me | ₹${RATE}/sq ft Managed Farm Plots`, `Farmland Near Me | Mount Quintaa`],
+    intro: `Looking for farmland near you? Mount Quintaa’s ${TOTAL} managed farm plots, about 10,000 sq ft each at ₹${RATE} per sq ft, sit ${T.nh44} off NH-44 near Shoolagiri. Here’s how far that is from your side of Bangalore and Hosur.`,
+    description: `Farmland near you, from any side of Bangalore or Hosur: ${TOTAL} managed farm plots of about 10,000 sq ft at ₹${RATE}/sq ft, ${T.nh44} off NH-44. See your drive time.`,
+  },
+  {
+    keyword: 'farm plots for sale near me',
+    h1: 'Farm plots for sale near me',
+    heroTitle: 'Farm plots for sale near you',
+    titles: [`Farm Plots for Sale Near Me | ₹${RATE}/sq ft | Mount Quintaa`, `Farm Plots for Sale Near Me | Mount Quintaa`],
+    intro: `Farm plots for sale, a weekend drive from you: ${TOTAL} managed plots of about 10,000 sq ft at the pre-launch rate of ₹${RATE} per sq ft, in a gated estate off NH-44 near Shoolagiri. Find the drive from your side of the city below.`,
+    description: `Farm plots for sale near you: ${TOTAL} managed plots of about 10,000 sq ft at ₹${RATE}/sq ft in a gated estate off NH-44 near Shoolagiri. Find your drive time.`,
+  },
+  {
+    keyword: 'plots for sale near me',
+    h1: 'Plots for sale near me',
+    heroTitle: 'Plots for sale near you',
+    titles: [`Plots for Sale Near Me | Farm Plots at ₹${RATE}/sq ft`, `Plots for Sale Near Me | Mount Quintaa`],
+    intro: `Plots for sale near you, at a fraction of city prices: ${TOTAL} managed farm plots of about 10,000 sq ft at ₹${RATE} per sq ft, ${T.nh44} off NH-44 near Shoolagiri - with the drive from every side of Bangalore below.`,
+    description: `Plots for sale near you at ₹${RATE}/sq ft: ${TOTAL} managed farm plots of about 10,000 sq ft, ${T.nh44} off NH-44 near Shoolagiri. See the drive from your side.`,
+  },
+]
+// the drive from every side: each area's Saturday-morning time to Shoolagiri, Sarjapur Road via Attibele, Hosur
+const fromEverySide = () => [
+  ...AREA_ORDER.map((id) => areaById[id]).map((a) => ({ label: `${a.short} side to Shoolagiri`, value: `${a.today.min} min`, hint: a.today.via ? `Saturday morning, via ${a.today.via}` : 'Saturday morning' })),
+  { label: 'Sarjapur Road', value: 'Via Attibele', hint: `Then ${attibele.today.min} min to Shoolagiri` },
+  ...(T.hosur ? [{ label: 'Hosur to the estate', value: T.hosur, hint: 'Down NH-44, past Shoolagiri' }] : []),
+  { label: 'Shoolagiri to the estate', value: `About ${T.shoolagiri}` },
+]
+const nearMePages = NEAR_ME.map((n) =>
+  add({
+    kind: 'nearme',
+    keyword: n.keyword,
+    path: intentPath(slugify(n.keyword)),
+    h1: n.h1,
+    heroTitle: n.heroTitle,
+    crumb: n.h1,
+    titles: n.titles,
+    description: n.description,
+    intro: n.intro,
+    sections: [],
+    near: {
+      title: 'How far it is from you',
+      where: 'Saturday-morning drive times from each side of Bangalore to Shoolagiri - the estate is just past it.',
+      drive: fromEverySide(),
+      aroundTitle: 'Find your side',
+      around: [
+        { title: 'Sides of Bangalore', items: [...areaPages, corridorPage].map((a) => ({ label: a.name, href: a.path })) },
+        { title: 'Along the way', items: [byPath.get(placePath('hosur')), ...routePages].filter(Boolean).map((p) => ({ label: p.name, href: p.path })) },
+      ],
+    },
+    // (no general drive question: the page's own one gives the drive from every side)
+    faqs: dedupeFaqs(faqList(['price', 'book', 'visit'])),
+  })
+)
+
 /* the search keywords (Area research) - each one points at the page that answers it */
 const KEYWORDS = research.search_demand_keywords.rows.map((r) => r.keyword_candidate)
 function pageForPhrase(ph) {
   const t = ph.toLowerCase().trim()
+  if (/near me\b/.test(t)) return nearMePages.find((n) => n.keyword === t) || nearMePages[0]
   if (/strr|satellite/.test(t)) return byPath.get(placePath('strr'))
   if (/hosur road|nh44|nh-44/.test(t)) return byPath.get(placePath('hosur-road-nh-44'))
   if (/site visit/.test(t)) return visitPage
@@ -1111,10 +1335,85 @@ for (const kw of KEYWORDS) for (const ph of kw.split(/\s*\/\s*/)) if (!pageForPh
              under its sector ("Electronic City"), g: sector, a: group (side of Bangalore / Sarjapur Road / the
              intent), s: locality (homes and the locality they're in), t: 1 = a main area }
      ctx     every pSEO page's own group and locality - { path: [a, s] } - so related ones can be found */
+/* the names in each page's "around" that have a page of their own become links - a landmark, a home, a place
+   (pages in Google only; never the page itself). Every name starts with a capital, as a line of its own. */
+const pageByName = new Map()
+for (const pg of [...placePages, ...homePages, ...landmarkPages])
+  if (!pg.noindex) for (const n of [pg.name, pg.raw]) if (n) pageByName.set(n.toLowerCase(), pg.path)
+const landmarkKeys = landmarkPages.filter((pg) => !pg.noindex).map((pg) => [pg.raw.toLowerCase(), pg.path])
+const pathForName = (label) => {
+  const t = label.toLowerCase()
+  return pageByName.get(t) || landmarkKeys.find(([k]) => t.startsWith(`${k} `))?.[1] // "Phoenix Marketcity area"
+}
+for (const pg of list_) {
+  if (!pg.near) continue
+  for (const g of pg.near.around)
+    for (const it of g.items) {
+      it.label = ucFirst(it.label)
+      const href = it.href || pathForName(it.label)
+      if (href && href !== pg.path) it.href = href
+      else delete it.href
+    }
+}
+
+/* ── each place page's own facts, as questions in its FAQ - not a section of their own (the owner wants the page
+   to look like the landing page). Closed until tapped, but in the HTML and in the FAQ schema, so search engines
+   and AI answers read all of it; the nearby places with a page of their own are linked under the answer.
+   The drive question is already there (FAQ.placeDrive) - these go right after it: where it is, what's near it,
+   a home's details, the drive from every side (the "near me" pages). ── */
+// rows as sentences: "Attibele to Shoolagiri: 35-45 min (Saturday morning, via NH-44)." - the small linking words
+// lower case mid-sentence ("about 30 min", "via Attibele (then 35-45 min …)"); names keep their capitals
+const midSentence = (s) => String(s).replace(/^(About|Via|At|Then|Down|By|Once) /, (w) => w.toLowerCase())
+const rowsText = (rows) => rows.map((r) => `${r.label}: ${midSentence(r.value)}${r.hint ? ` (${midSentence(r.hint)})` : ''}`).join('. ') + '.'
+const linksOf = (groups) =>
+  groups
+    .flatMap((g) => g.items)
+    .filter((i) => i.href)
+    .filter((i, k, all) => all.findIndex((x) => x.href === i.href) === k)
+    .slice(0, 8)
+    .map(({ label, href }) => ({ label, href }))
+for (const pg of list_) {
+  const n = pg.near
+  if (!n) continue
+  const extra = []
+  const around = n.around.filter((g) => g.items.length)
+  if (pg.kind === 'nearme') {
+    extra.push({ q: 'How far is Mount Quintaa from my side of Bangalore?', a: `${n.where} ${rowsText(n.drive)}`, links: linksOf(around), linksLabel: 'Your side' })
+  } else if (pg.kind === 'route') {
+    extra.push({ q: pg.path.endsWith('strr') ? 'How much quicker will the drive be once the STRR opens?' : 'How long is the drive down NH-44?', a: rowsText(n.drive) })
+    if (n.facts?.length) extra.push({ q: 'Where does the STRR stand today?', a: rowsText(n.facts) })
+    if (around.length) extra.push({ q: `Which places are ${lcFirst(n.aroundTitle)}?`, a: `${around.flatMap((g) => g.items.map((i) => i.label)).join(', ')}.`, links: linksOf(around) })
+  } else if (pg.kind === 'home') {
+    if (n.facts?.length) extra.push({ q: `What are the homes at ${pg.name} like?`, a: `${rowsText(n.facts)} ${n.factsNote}` })
+    if (around.length)
+      extra.push({ q: `Which other homes are near ${pg.name}?`, a: `${around.flatMap((g) => g.items.map((i) => i.label)).join(', ')} - ${lcFirst(n.aroundTitle)}.`, links: linksOf(around) })
+  } else if (pg.kind !== 'corridor') {
+    // where it is: the line, then a locality's pin code or an area's pin codes and metro
+    const where = [n.where, n.facts?.length ? rowsText(n.facts) : null].filter(Boolean).join(' ')
+    if (where) extra.push({ q: `Where is ${pg.name}?`, a: where })
+    // what's near it, group by group (a landmark's "wider area" is only the link to its place's page)
+    const groups = around.filter((g) => g.title !== 'The wider area')
+    if (groups.length)
+      extra.push({
+        q: `What’s near ${pg.titleName || pg.name}?`,
+        a: groups.map((g) => `${g.title}: ${g.items.map((i) => i.label).join(', ')}.`).join(' '),
+        links: linksOf(around),
+      })
+  } else if (around.length) {
+    extra.push({ q: 'What’s along Sarjapur Road?', a: around.map((g) => `${g.title}: ${g.items.map((i) => i.label).join(', ')}.`).join(' '), links: linksOf(around) })
+  }
+  for (const f of extra) if (!f.links?.length) delete f.links
+  // after the drive question (or first, on the "near me" pages, which have none)
+  const at = pg.kind === 'nearme' ? 0 : 1
+  pg.faqs = dedupeFaqs([...pg.faqs.slice(0, at), ...extra, ...pg.faqs.slice(at)])
+}
+
 const homeOf = new Map(homePages.map((pg) => [pg, homes.find((h) => h.slug === pg.slug)]))
 const groupOf = (pg) => {
   if (pg.kind === 'intent' || pg.kind === 'visit') return [`i:${pg.intent || 'visit'}`, null]
+  if (pg.kind === 'nearme') return ['i:nearme', null]
   if (pg.kind === 'route') return ['route', null]
+  if (pg.kind === 'landmark') return [pg.area, pg.at] // its side of Bangalore, and the place it sits in
   if (pg.kind === 'home') {
     const at = homeOf.get(pg).at
     return [at.kind === 'corridor' ? 'sarjapur-road' : at.area || 'sarjapur-road', at.slug]
@@ -1131,6 +1430,8 @@ const footerPages = [
   ...homePages,
   ...intentPages,
   visitPage,
+  ...nearMePages,
+  ...landmarkPages.filter((p) => p.landmarkKind === 'office'), // the offices sit with "Near where you work"
 ].filter((p, i, all) => p && !p.noindex && all.indexOf(p) === i)
 const FOOTER_SECTORS = [
   'From your side of Bangalore',
@@ -1146,8 +1447,8 @@ const INTENT_SECTOR = { 'Property investment': 5, 'Weekend homes': 6, 'Villa ren
 const hosurPage = byPath.get(placePath('hosur'))
 const sectorOf = (pg) => {
   if (pg.kind === 'area' || pg.kind === 'corridor') return 0
-  if (pg.kind === 'route' || pg.kind === 'visit' || pg === hosurPage) return 1
-  if (pg.kind === 'workplace') return 2
+  if (pg.kind === 'route' || pg.kind === 'visit' || pg.kind === 'nearme' || pg === hosurPage) return 1
+  if (pg.kind === 'workplace' || pg.kind === 'landmark') return 2
   if (pg.kind === 'locality') return 3
   if (pg.kind === 'home') return 4
   return INTENT_SECTOR[pg.intent] ?? 5
@@ -1158,13 +1459,21 @@ const FOOTER_LABEL = { 'sarjapur-road': 'Sarjapur' } // the Sarjapur Road page r
 const shortOf = (pg) => {
   const l =
     (pg.kind === 'corridor' && FOOTER_LABEL[pg.slug]) ||
-    (pg.kind === 'visit' ? 'Site visit from Bangalore' : pg.kind === 'intent' ? pg.h1 : pg.kind === 'route' ? pg.crumb : pg.name || pg.h1)
+    (pg.kind === 'visit' ? 'Site visit from Bangalore' : pg.kind === 'intent' || pg.kind === 'nearme' ? pg.h1 : pg.kind === 'route' ? pg.crumb : pg.kind === 'landmark' ? pg.titleName || pg.name : pg.name || pg.h1)
   return l[0].toUpperCase() + l.slice(1) // "the Outer Ring Road tech parks" starts a line here
 }
 const searchedFirst = (pg) => (pg.keywords?.length ? 0 : 1) // what the research's search-demand list points at
-// "From your side of Bangalore" in a set order: Sarjapur Road among the first four, Hebbal and Manyata fifth
+// "From your side of Bangalore" in a set order: Sarjapur Road among the first four, Hebbal and Manyata fifth;
+// "Getting there": Hosur, the two routes and the site visit first, the "near me" pages after them; in "Near
+// where you work", the landmark offices after the tech-park pages (they surface on their own area's pages)
 const SIDE_ORDER = ['electronic-city', 'attibele', 'whitefield', 'sarjapur-road', 'hebbal']
-const sideRank = (pg) => (sectorOf(pg) === 0 ? (SIDE_ORDER.indexOf(pg.slug) + 1 || 99) : 0)
+const sideRank = (pg) => {
+  const g = sectorOf(pg)
+  if (g === 0) return SIDE_ORDER.indexOf(pg.slug) + 1 || 99
+  if (g === 1) return pg.kind === 'nearme' ? 2 : 1
+  if (g === 2) return pg.kind === 'landmark' ? 2 : 1
+  return 0
+}
 const footerLinks = footerPages
   .map((pg, i) => ({ pg, i, g: sectorOf(pg) }))
   .sort((x, y) => x.g - y.g || sideRank(x.pg) - sideRank(y.pg) || searchedFirst(x.pg) - searchedFirst(y.pg) || x.i - y.i)
@@ -1188,7 +1497,7 @@ export const pseoFooter = {
 /* the hero headline - the home page's "Managed farm plots near Hosur and Bangalore", with each page's own
    place in it ("…near Electronic City", "…near Sobha Neopolis"). Pages built around a search (investment,
    weekend homes, rentals) keep their own keyword headline. Links and breadcrumbs keep "Farmland near …". */
-const NEAR_KINDS = new Set(['area', 'corridor', 'locality', 'workplace', 'home'])
+const NEAR_KINDS = new Set(['area', 'corridor', 'locality', 'workplace', 'home', 'landmark'])
 // phones get one short line under the headline, as the home hero does (the full line stays in the HTML)
 const firstSentence = (s) => (s.match(/^(.+?[.!?])\s/) || [null, s])[1]
 const phoneLine = (drive) => `${TOTAL} managed farm plots near Shoolagiri at ₹${RATE} per sq ft - ${drive.phone}.`
@@ -1202,9 +1511,9 @@ for (const pg of list_) {
 hubPage.heroTitle = 'Managed farm plots near Bangalore'
 hubPage.introShort = `${TOTAL} managed farm plots near Shoolagiri at ₹${RATE} per sq ft - the drive and prices from your side of Bangalore.`
 
-/* every farmland page is the landing page (views/Home.jsx → Landing) with only its own headline, line and
-   questions - no section of its own (the drive, prices and homes each page builds in `sections` are not
-   shown). The hub lists every page under its hero. */
+/* every farmland page is the landing page (views/Home.jsx → Landing) with its own headline, line and questions;
+   a place page's `near` facts are among those questions (where it is, what's near it, a home's details). The
+   other things each page builds in `sections` (prices, homes by stretch…) are not shown. */
 
 /* ── search titles and descriptions (what Google shows): the search phrase first, the page's own fact
    (drive time, land prices) + the price + an action; titles within 60 characters, descriptions 120-155 ── */
@@ -1266,6 +1575,17 @@ function metaFor(pg) {
               `Mount Quintaa is ${T.nh44} off NH-44 - Bangalore’s Hosur Road, carried on past Attibele, Hosur and Shoolagiri. Managed farm plots at ₹${RATE}/sq ft.`,
             ]),
           }
+    case 'landmark': {
+      const t = pg.titleName || ucFirst(name)
+      const ask = pg.landmarkKind === 'office' ? `Work at ${name}?` : pg.landmarkKind === 'school' ? `Family near ${name}?` : `Live near ${name}?`
+      const lead = `${ask} Own a weekend farm plot of about 10,000 sq ft at ₹${RATE}/sq ft near Shoolagiri - ${drive}.`
+      return {
+        title: T60([`Farmland Near ${t} | ₹${RATE}/sq ft | ${SITE}`, `Farmland Near ${t} | ${SITE}`, `Farmland Near ${t}`]),
+        description: D155([lead + BOOK, lead, `${ask} Weekend farm plots of about 10,000 sq ft at ₹${RATE}/sq ft, ${drive}.`, `Farmland near ${t}: managed farm plots of about 10,000 sq ft at ₹${RATE}/sq ft near Shoolagiri.`]),
+      }
+    }
+    case 'nearme':
+      return { title: T60(pg.titles), description: D155([pg.description + BOOK, pg.description]) }
     case 'visit':
       return {
         title: T60([`Site Visit from Bangalore with Free Pickup | ${SITE}`, `Farmland Site Visit from Bangalore | ${SITE}`]),
@@ -1304,7 +1624,7 @@ for (const pg of list_)
     description: pg.description,
     crumb: pg.crumb,
     parent: { label: HUB_LABEL, path: HUB },
-    priority: pg.kind === 'intent' || pg.kind === 'area' || pg.kind === 'corridor' ? '0.7' : '0.6',
+    priority: pg.kind === 'intent' || pg.kind === 'nearme' || pg.kind === 'area' || pg.kind === 'corridor' ? '0.7' : '0.6',
     noindex: !!pg.noindex,
     faqs: pg.faqs,
     keywords: pg.keywords,
@@ -1314,5 +1634,11 @@ for (const pg of list_)
 
 export const pseoHub = hubPage
 export const pseoPages = list_
+/** The drive facts every page is built on - for /llms.txt (app/llms.txt/route.js), so it says what the pages say. */
+export const pseoDrive = {
+  estate: { nh44: T.nh44, hosur: T.hosur, krishnagiri: T.krishnagiri, shoolagiri: T.shoolagiri },
+  sides: AREA_ORDER.map((id) => areaById[id]).map((a) => ({ name: a.short, min: a.today.min, via: a.today.via || null, later: a.later?.min || null })),
+  attibele: attibele.today.min,
+}
 export const getPseoPage = (path) => byPath.get(path) || null
 export const pseoSlugs = (prefix) => list_.filter((p) => p.path.startsWith(`${prefix}/`)).map((p) => p.path.slice(prefix.length + 1))

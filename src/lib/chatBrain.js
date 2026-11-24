@@ -41,7 +41,8 @@ const lcFirst = (s) => s.charAt(0).toLowerCase() + s.slice(1)
 const list = (a) => (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`)
 const faq = (start) => faqs.items.find((f) => f.q.startsWith(start))?.a || ''
 const group = (id) => nearby.groups.find((g) => g.id === id)?.items || []
-const mins = (t) => (/^\d+ min$/.test(t || '') ? parseInt(t, 10) : null)
+// "25 min" → 25; a range "80-100 min" → 80 (its start, for sorting)
+const mins = (t) => (/^\d+(-\d+)? min$/.test(t || '') ? parseInt(t, 10) : null)
 // "NH-44 (Bengaluru-Krishnagiri corridor)" → "NH-44", "Thali - scenic hill & valley" → "Thali"
 // (a capitalised tail stays: "Bengaluru - Electronic City")
 const shortName = (name) => name.replace(/\s*\(.*?\)/, '').replace(/\s+-\s+[a-z].*$/, '')

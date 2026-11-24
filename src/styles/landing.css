@@ -1036,6 +1036,23 @@
   opacity: 1;
   transition-delay: 0.1s;
 }
+/* the pages an answer mentions (farmland pages' "What's near" questions), a small line under it */
+.fq-links {
+  display: block;
+  margin-top: 0.45rem;
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+.fq-links a {
+  font-weight: 500;
+  color: var(--color-charcoal);
+  text-decoration: underline;
+  text-decoration-color: rgba(66, 96, 1, 0.3);
+  text-underline-offset: 3px;
+}
+.fq-links a:hover {
+  text-decoration-color: var(--color-olive);
+}
 @media (min-width: 640px) {
   .fq-a p {
     padding: 0 4.5rem 1.35rem calc(1.25rem + 1.6rem + 0.9rem);

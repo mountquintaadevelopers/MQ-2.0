@@ -1,4 +1,5 @@
-import { useId, useState } from 'react'
+import { Fragment, useId, useState } from 'react'
+import Link from 'next/link'
 import { Plus } from 'lucide-react'
 import { DuoTitle } from '../../ui/DuoTitle.jsx'
 import { faqs } from '../../../data/config.js'
@@ -14,6 +15,8 @@ import { faqs } from '../../../data/config.js'
  *    them all; the FAQPage schema is built from the same data. Rows rise in as the list comes into view.
  *  • Defaults to the site FAQ; a page can pass its own `items`, `title`, `sub` and a section `className`
  *    (each plot's page shows six questions about reserving).
+ *  • An item can carry `links` ([{ label, href }], and an optional `linksLabel`): the pages it mentions, as a small
+ *    line under the answer ("Nearby pages: Bellandur, RMZ Ecospace…") - the farmland pages' "What's near" questions.
  */
 export function Faq({
   items = faqs.items,
@@ -60,7 +63,20 @@ export function Faq({
                   </h3>
                   <div id={panel} role="region" aria-labelledby={btn} className="fq-a">
                     <div inert={!isOpen}>
-                      <p>{item.a}</p>
+                      <p>
+                        {item.a}
+                        {item.links?.length > 0 && (
+                          <span className="fq-links">
+                            {item.linksLabel || 'Nearby pages'}:{' '}
+                            {item.links.map((l, k) => (
+                              <Fragment key={l.href}>
+                                {k > 0 && ', '}
+                                <Link href={l.href}>{l.label}</Link>
+                              </Fragment>
+                            ))}
+                          </span>
+                        )}
+                      </p>
                     </div>
                   </div>
                 </li>

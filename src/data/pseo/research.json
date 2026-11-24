@@ -2129,5 +2129,855 @@
    "why": "outside the Sarjapur Road area",
    "locality": "Whitefield (Hope Farm / Kannamangala area)"
   }
+ ],
+ "localities": [
+  {
+   "name": "Kadugodi",
+   "area": "whitefield",
+   "pin": "560067",
+   "where": "Eastern end of Whitefield, around Whitefield railway station and the Purple Line terminus; neighbours include Hoodi, Belathur, Seegehalli and Channasandra",
+   "where_source": "https://en.wikipedia.org/wiki/Kadugodi",
+   "landmarks": [
+    {
+     "name": "Whitefield (Kadugodi) metro station (Purple Line terminus)",
+     "category": "metro station",
+     "source": "https://en.wikipedia.org/wiki/Whitefield_(Kadugodi)_metro_station"
+    },
+    {
+     "name": "Whitefield railway station",
+     "category": "railway station",
+     "source": "https://en.wikipedia.org/wiki/Kadugodi"
+    },
+    {
+     "name": "Kadugodi Tree Park",
+     "category": "landmark",
+     "source": "https://en.wikipedia.org/wiki/Kadugodi_Tree_Park_metro_station"
+    },
+    {
+     "name": "Sri Sathya Sai Baba's Brindavan Ashram",
+     "category": "landmark",
+     "source": "https://en.wikipedia.org/wiki/Kadugodi"
+    },
+    {
+     "name": "Kashi Vishweshwara Swamy Temple, Kadugodi village",
+     "category": "temple",
+     "source": "https://en.wikipedia.org/wiki/Kadugodi"
+    },
+    {
+     "name": "Hope Farm Junction",
+     "category": "road",
+     "source": "https://en.wikipedia.org/wiki/Kadugodi"
+    }
+   ]
+  },
+  {
+   "name": "Kundalahalli",
+   "area": "whitefield",
+   "pin": "560037",
+   "where": "On ITPL Main Road beside Brookefield and AECS Layout, on the Marathahalli side of Whitefield",
+   "where_source": "https://www.nobroker.in/locality-iq/kundalahalli-brookefield-bangalore-liqlt",
+   "landmarks": [
+    {
+     "name": "Kundalahalli metro station (Purple Line)",
+     "category": "metro station",
+     "source": "https://en.wikipedia.org/wiki/Kundalahalli"
+    },
+    {
+     "name": "Kundalahalli Lake",
+     "category": "lake",
+     "source": "https://thebetterindia.com/124920/kundalahalli-lake-sewage-treatment-plant-bengaluru"
+    },
+    {
+     "name": "Brigade Tech Gardens",
+     "category": "tech park",
+     "source": "https://www.brigadegroup.com/commercial/projects/bengaluru/brigade-tech-gardens"
+    },
+    {
+     "name": "Ryan International School, Kundalahalli",
+     "category": "school",
+     "source": "https://www.ryangroup.org/ryaninternational/icse/bangalore/ryan-international-school-kundalahalli/about/about-school"
+    },
+    {
+     "name": "CMR Institute of Technology",
+     "category": "school",
+     "source": "https://www.nobroker.in/locality-iq/kundalahalli-brookefield-bangalore-liqlt"
+    },
+    {
+     "name": "Brookefield Mall",
+     "category": "mall",
+     "source": "https://www.nobroker.in/locality-iq/kundalahalli-brookefield-bangalore-liqlt"
+    }
+   ]
+  },
+  {
+   "name": "Ramagondanahalli",
+   "area": "whitefield",
+   "pin": "560066",
+   "where": "On Varthur Main Road (Whitefield Main Road) south of Whitefield, between Siddapura and Varthur Kodi",
+   "where_source": "https://en.wikipedia.org/wiki/Varthur",
+   "landmarks": [
+    {
+     "name": "Manipal Hospital Varthur Road",
+     "category": "hospital",
+     "source": "https://www.manipalhospitals.com/varthurroad/about-us/"
+    },
+    {
+     "name": "Sigma Tech Park",
+     "category": "tech park",
+     "source": "https://en.wikipedia.org/wiki/Ramagondanahalli"
+    },
+    {
+     "name": "Palm Meadows gated community",
+     "category": "landmark",
+     "source": "https://en.wikipedia.org/wiki/Ramagondanahalli"
+    },
+    {
+     "name": "Varthur Kodi junction",
+     "category": "road",
+     "source": "https://www.manipalhospitals.com/varthurroad/about-us/"
+    }
+   ]
+  },
+  {
+   "name": "Nallurhalli",
+   "area": "whitefield",
+   "pin": "560066",
+   "where": "Off Whitefield Main Road beside the EPIP (KIADB Export Promotion) industrial area, around Nallurhalli metro station",
+   "where_source": "https://en.wikipedia.org/wiki/Nallurhalli_metro_station",
+   "landmarks": [
+    {
+     "name": "Nallurhalli metro station (Purple Line)",
+     "category": "metro station",
+     "source": "https://en.wikipedia.org/wiki/Nallurhalli_metro_station"
+    },
+    {
+     "name": "Vydehi Hospital (Vydehi Institute of Medical Sciences and Research Centre)",
+     "category": "hospital",
+     "source": "https://en.wikipedia.org/wiki/Vydehi_Institute_of_Medical_Sciences_and_Research_Centre"
+    },
+    {
+     "name": "Nallurahalli Lake",
+     "category": "lake",
+     "source": "https://citizenmatters.in/info-bbmp-ward-84-hagadur-bangalore/"
+    },
+    {
+     "name": "GE HealthCare campus",
+     "category": "tech park",
+     "source": "https://en.wikipedia.org/wiki/Nallurhalli_metro_station"
+    },
+    {
+     "name": "Whitefield TTMC bus stop",
+     "category": "landmark",
+     "source": "https://en.wikipedia.org/wiki/Nallurhalli_metro_station"
+    }
+   ]
+  },
+  {
+   "name": "Channasandra",
+   "area": "whitefield",
+   "pin": "560067",
+   "where": "Next to Kadugodi on the eastern edge of Whitefield, along Channasandra Main Road off ITPL Main Road",
+   "where_source": "https://mvjce.edu.in/admissions-open",
+   "landmarks": [
+    {
+     "name": "Hopefarm Channasandra metro station (Purple Line)",
+     "category": "metro station",
+     "source": "https://en.wikipedia.org/wiki/Hopefarm_Channasandra_metro_station"
+    },
+    {
+     "name": "MVJ College of Engineering",
+     "category": "school",
+     "source": "https://mvjce.edu.in/admissions-open"
+    },
+    {
+     "name": "Whitefield railway station",
+     "category": "railway station",
+     "source": "https://en.wikipedia.org/wiki/Channasandra"
+    },
+    {
+     "name": "Channasandra Main Road",
+     "category": "road",
+     "source": "https://mvjce.edu.in/admissions-open"
+    }
+   ]
+  },
+  {
+   "name": "Hagadur and Immadihalli",
+   "area": "whitefield",
+   "pin": "560066",
+   "where": "Off Whitefield Main Road along Hagadur Main Road, which continues as Immadihalli Main Road",
+   "where_source": "https://www.schoolmykids.com/school/delhi-public-school-kindergarten-whitefield-bengaluru-bangalore-urban-karnataka-india-s10015753",
+   "landmarks": [
+    {
+     "name": "Delhi Public School Whitefield Kindergarten, Hagadur Main Road",
+     "category": "school",
+     "source": "https://www.schoolmykids.com/school/delhi-public-school-kindergarten-whitefield-bengaluru-bangalore-urban-karnataka-india-s10015753"
+    },
+    {
+     "name": "K.S.V.K. English Medium High School, Hagadur",
+     "category": "school",
+     "source": "https://www.indiastudychannel.com/schools/60783-ksvk-english-medium-high-school-bangalore"
+    },
+    {
+     "name": "Sri Venkataramana Swamy Temple, Immadihalli",
+     "category": "temple",
+     "source": "https://en.wikipedia.org/wiki/Immadihalli"
+    },
+    {
+     "name": "Hagadur Main Road / Immadihalli Main Road",
+     "category": "road",
+     "source": "https://www.nobroker.in/locality-iq/hagadur-whitefield-bangalore-liqlt"
+    }
+   ]
+  },
+  {
+   "name": "Thubarahalli",
+   "area": "whitefield",
+   "pin": "560066",
+   "where": "On Varthur Main Road between Kundalahalli and Siddapura, on the Marathahalli side of Whitefield",
+   "where_source": "https://en.wikipedia.org/wiki/Varthur",
+   "landmarks": [
+    {
+     "name": "VIBGYOR High, Thubarahalli (Marathahalli campus)",
+     "category": "school",
+     "source": "https://www.schooldekho.org/details/Vibgyor-High-14078"
+    },
+    {
+     "name": "Narayana e-Techno School, Thubarahalli",
+     "category": "school",
+     "source": "https://yellowslate.com/school/bengaluru/narayana-e-techno-school-thubarahalli-munnekollal"
+    },
+    {
+     "name": "BEML Layout Lake",
+     "category": "lake",
+     "source": "https://yappe.in/karnataka/bengaluru/beml-layout-lake/2186716"
+    },
+    {
+     "name": "Varthur Main Road",
+     "category": "road",
+     "source": "https://en.wikipedia.org/wiki/Varthur"
+    }
+   ]
+  },
+  {
+   "name": "Begur and Hulimavu",
+   "area": "electronic-city",
+   "pin": null,
+   "where": "Hulimavu is on Bannerghatta Road; Begur sits off Hosur Road, with Begur Road as its main road",
+   "where_source": "https://en.wikipedia.org/wiki/Begur,_Bangalore",
+   "landmarks": [
+    {
+     "name": "Hulimavu metro station (Pink Line)",
+     "category": "metro station",
+     "source": "https://en.wikipedia.org/wiki/Hulimavu_metro_station"
+    },
+    {
+     "name": "Hulimavu Lake",
+     "category": "lake",
+     "source": "https://en.wikipedia.org/wiki/Hulimavu"
+    },
+    {
+     "name": "Royal Meenakshi Mall",
+     "category": "mall",
+     "source": "https://en.wikipedia.org/wiki/Hulimavu"
+    },
+    {
+     "name": "Christ University, Bannerghatta Road campus",
+     "category": "school",
+     "source": "https://en.wikipedia.org/wiki/Hulimavu_metro_station"
+    },
+    {
+     "name": "Sri Ramalingeshwara Cave Temple",
+     "category": "temple",
+     "source": "https://en.wikipedia.org/wiki/Hulimavu"
+    },
+    {
+     "name": "Begur Lake",
+     "category": "lake",
+     "source": "https://www.deccanherald.com/city/begur-lake-have-towering-shiva-690304.html"
+    },
+    {
+     "name": "Panchalingeshwara (Nageshwara) Temple, Begur",
+     "category": "temple",
+     "source": "https://en.wikipedia.org/wiki/Begur,_Bangalore"
+    }
+   ]
+  },
+  {
+   "name": "Kudlu Gate and Singasandra",
+   "area": "electronic-city",
+   "pin": "560068",
+   "where": "On Hosur Road (NH-44) between Hongasandra and Hosa Road, on the way to Electronic City",
+   "where_source": "https://en.wikipedia.org/wiki/Kudlu_Gate_metro_station",
+   "landmarks": [
+    {
+     "name": "Kudlu Gate metro station (Yellow Line)",
+     "category": "metro station",
+     "source": "https://en.wikipedia.org/wiki/Kudlu_Gate_metro_station"
+    },
+    {
+     "name": "Singasandra metro station (Yellow Line)",
+     "category": "metro station",
+     "source": "https://en.wikipedia.org/wiki/Singasandra_metro_station"
+    },
+    {
+     "name": "Dayananda Sagar University, City Innovation Campus (Kudlu Gate)",
+     "category": "school",
+     "source": "https://dsu.edu.in/admission/helpline"
+    },
+    {
+     "name": "AKR Tech Park",
+     "category": "tech park",
+     "source": "https://www.nobroker.in/locality-iq/kudlu-gate-bangalore-liqlt"
+    },
+    {
+     "name": "Novel Tech Park",
+     "category": "tech park",
+     "source": "https://www.nobroker.in/locality-iq/kudlu-gate-bangalore-liqlt"
+    },
+    {
+     "name": "Ozone Manay Tech Park",
+     "category": "tech park",
+     "source": "https://property.jll.co.in/listings/ozone-manay-tech-park-block-a-hosur-main-road-kudlu-gate"
+    }
+   ]
+  },
+  {
+   "name": "Konappana Agrahara",
+   "area": "electronic-city",
+   "pin": "560100",
+   "where": "On Hosur Road between Electronic City Phase 1 and Phase 2; Electronic City itself was first built on Konappana Agrahara and Doddathogur village land",
+   "where_source": "https://en.wikipedia.org/wiki/Infosys_Foundation_Konappana_Agrahara_metro_station",
+   "landmarks": [
+    {
+     "name": "Infosys Foundation Konappana Agrahara metro station (Yellow Line)",
+     "category": "metro station",
+     "source": "https://en.wikipedia.org/wiki/Infosys_Foundation_Konappana_Agrahara_metro_station"
+    },
+    {
+     "name": "Infosys Electronic City campus",
+     "category": "tech park",
+     "source": "https://en.wikipedia.org/wiki/Infosys_Foundation_Konappana_Agrahara_metro_station"
+    },
+    {
+     "name": "Kauvery Hospital Electronic City",
+     "category": "hospital",
+     "source": "https://www.kauveryhospital.com/our-locations/bengaluru/"
+    },
+    {
+     "name": "PES University, Electronic City Campus",
+     "category": "school",
+     "source": "https://www.targetadmission.com/colleges/9524-pes-institute-of-technology-bangalore-south-campus-bengaluru"
+    }
+   ]
+  },
+  {
+   "name": "Neeladri Nagar and Doddathoguru",
+   "area": "electronic-city",
+   "pin": "560100",
+   "where": "Residential pocket of Electronic City Phase 1 along Neeladri Road, bordered by Karuna Nagar and Bettadasanapura",
+   "where_source": "https://www.nobroker.in/locality-iq/neeladri-nagar-electronic-city-bangalore-liqlt",
+   "landmarks": [
+    {
+     "name": "Cloudnine Hospital, Electronic City (Neeladri Road)",
+     "category": "hospital",
+     "source": "https://cloudninecare.com/centre/electronic-city"
+    },
+    {
+     "name": "Doddathoguru Lake",
+     "category": "lake",
+     "source": "https://www.infosys.com/newsroom/features/2025/drives-major-ecological-renewal-doddathoguru.html"
+    },
+    {
+     "name": "Sattva (Salarpuria) Infozone",
+     "category": "tech park",
+     "source": "https://myhq.in/office-space-for-rent/salarpuria-infozone--block-a-electroniccity"
+    },
+    {
+     "name": "Neeladri Road",
+     "category": "road",
+     "source": "https://www.nobroker.in/locality-iq/neeladri-nagar-electronic-city-bangalore-liqlt"
+    }
+   ]
+  },
+  {
+   "name": "Bettadasanapura",
+   "area": "electronic-city",
+   "pin": null,
+   "where": "Next to Neeladri Nagar and Doddathoguru near Electronic City Phase 1, on the way to Begur-Koppa Road",
+   "where_source": "https://electronic-city.in/travel/bengaluru/thimmarayaswamy-temple.php",
+   "landmarks": [
+    {
+     "name": "Sri Thimmarayaswamy Fort Temple (hilltop temple)",
+     "category": "temple",
+     "source": "https://electronic-city.in/travel/bengaluru/thimmarayaswamy-temple.php"
+    },
+    {
+     "name": "Delhi Public School, Electronic City",
+     "category": "school",
+     "source": "https://school.careers360.com/schools/delhi-public-school-electronic-city-bettadasanapura-bangalore"
+    },
+    {
+     "name": "Government Higher Primary School, Bettadasanapura",
+     "category": "school",
+     "source": "https://www.nobroker.in/locality-iq/bettadasanapura-bangalore-liqlt"
+    },
+    {
+     "name": "Bettadasanapura Main Road",
+     "category": "road",
+     "source": "https://www.nobroker.in/locality-iq/bettadasanapura-bangalore-liqlt"
+    }
+   ]
+  },
+  {
+   "name": "Hulimangala",
+   "area": "electronic-city",
+   "pin": null,
+   "where": "Panchayat village next to Electronic City, in Anekal taluk (Hulimangala Post)",
+   "where_source": "https://school.careers360.com/schools/treamis-world-school-hulimangala-bangalore",
+   "landmarks": [
+    {
+     "name": "Treamis World School",
+     "category": "school",
+     "source": "https://school.careers360.com/schools/treamis-world-school-hulimangala-bangalore"
+    },
+    {
+     "name": "Global Academy for Learning (Saibaba Road)",
+     "category": "school",
+     "source": "https://www.uniapply.com/school/global-academy-for-learning-hulimangala-electronic-city-bangalore"
+    },
+    {
+     "name": "Shikaripalya Lake",
+     "category": "lake",
+     "source": "https://assets.thehansindia.com/news/cities/bengaluru/bengaluru-shikaripalya-lake-gasps-for-survival-as-netas-fail-to-keep-election-promise-678437"
+    }
+   ]
+  },
+  {
+   "name": "Neralur",
+   "area": "attibele",
+   "pin": "562107",
+   "where": "Village on Hosur Road (NH-44) near Attibele and Chandapura; part of the Attibele industrial area lies on its land",
+   "where_source": "https://en.wikipedia.org/wiki/Neralur",
+   "landmarks": [
+    {
+     "name": "Aggu Muneshwara Temple",
+     "category": "temple",
+     "source": "https://en.wikipedia.org/wiki/Neralur"
+    },
+    {
+     "name": "Kashi Vishwanatha Temple (Eeshwarana Gudi)",
+     "category": "temple",
+     "source": "https://en.wikipedia.org/wiki/Neralur"
+    },
+    {
+     "name": "Renuka Yellamma Devi Temple",
+     "category": "temple",
+     "source": "https://en.wikipedia.org/wiki/Neralur"
+    },
+    {
+     "name": "Government Higher Primary School, Neralur",
+     "category": "school",
+     "source": "https://en.wikipedia.org/wiki/Neralur"
+    },
+    {
+     "name": "Attibele Industrial Area",
+     "category": "landmark",
+     "source": "https://en.wikipedia.org/wiki/Neralur"
+    },
+    {
+     "name": "Hosur Road (NH-44) bus stop at Neralur",
+     "category": "road",
+     "source": "https://en.wikipedia.org/wiki/Neralur"
+    }
+   ]
+  },
+  {
+   "name": "Yadavanahalli",
+   "area": "attibele",
+   "pin": "562107",
+   "where": "Off Hosur Road (NH-44) at Yadavanahalli Gate near Attibele, in Attibele hobli of Anekal taluk",
+   "where_source": "https://www.uniapply.com/school/prashasthi-international-school-krishnasagara-attibele-bangalore/",
+   "landmarks": [
+    {
+     "name": "The Oxford Medical College, Hospital & Research Centre",
+     "category": "hospital",
+     "source": "https://theoxford.edu/medicine-programs.html"
+    },
+    {
+     "name": "Prashasthi International School",
+     "category": "school",
+     "source": "https://www.uniapply.com/school/prashasthi-international-school-krishnasagara-attibele-bangalore/"
+    },
+    {
+     "name": "Yadavanahalli Gate (Hosur Road junction)",
+     "category": "road",
+     "source": "https://www.uniapply.com/school/prashasthi-international-school-krishnasagara-attibele-bangalore/"
+    }
+   ]
+  },
+  {
+   "name": "Bidaraguppe",
+   "area": "sarjapur-road",
+   "pin": "562107",
+   "where": "On the Sarjapura-Attibele Road, between Sarjapur and Attibele",
+   "where_source": "https://www.nobroker.in/locality-iq/bidaraguppe-bangalore-liqlt",
+   "landmarks": [
+    {
+     "name": "BRS Global School (Attibele campus)",
+     "category": "school",
+     "source": "https://www.brsglobalschool.edu.in/"
+    },
+    {
+     "name": "Sarjapura-Attibele Road",
+     "category": "road",
+     "source": "https://www.brsglobalschool.edu.in/"
+    },
+    {
+     "name": "Gayatri Temple",
+     "category": "temple",
+     "source": "https://hindupad.com/tag/temples-in-bidaraguppe/"
+    },
+    {
+     "name": "Kodandarama Swamy Temple",
+     "category": "temple",
+     "source": "https://hindupad.com/tag/temples-in-bidaraguppe/"
+    }
+   ]
+  },
+  {
+   "name": "Halanayakanahalli",
+   "area": "sarjapur-road",
+   "pin": "560035",
+   "where": "Off Sarjapur Road, close to Gattahalli",
+   "where_source": "https://www.nobroker.in/locality-iq/halanayakanahalli-bangalore-liqlt",
+   "landmarks": [
+    {
+     "name": "Halanayakanahalli Lake",
+     "category": "lake",
+     "source": "https://citizenmatters.in/halanayakanahalli-lake-walkathon-connect-the-lake/"
+    },
+    {
+     "name": "Rainbow Drive",
+     "category": "landmark",
+     "source": "https://mygate.com/bengaluru/rainbow-drive-2a.html"
+    },
+    {
+     "name": "Narayana Olympiad School, Halanayakanahalli",
+     "category": "school",
+     "source": "https://school.careers360.com/schools/narayana-olympiad-school-halanayakanahalli-bangalore"
+    },
+    {
+     "name": "Sarjapur Road",
+     "category": "road",
+     "source": "https://www.nobroker.in/locality-iq/halanayakanahalli-bangalore-liqlt"
+    }
+   ]
+  },
+  {
+   "name": "Junnasandra",
+   "area": "sarjapur-road",
+   "pin": "560035",
+   "where": "Off Sarjapur Road, opposite the Wipro SEZ",
+   "where_source": "https://newskarnataka.com/bengaluru/residents-frustrated-as-sarjapur-road-works-drag-on-for-months/28062026/",
+   "landmarks": [
+    {
+     "name": "Junnasandra Lake",
+     "category": "lake",
+     "source": "https://www.thenewsminute.com/article/bengaluru-civic-body-files-complaint-against-city-resident-encroaching-lake-151644"
+    },
+    {
+     "name": "Wipro SEZ and Corporate Office, Doddakannelli",
+     "category": "tech park",
+     "source": "https://newskarnataka.com/bengaluru/residents-frustrated-as-sarjapur-road-works-drag-on-for-months/28062026/"
+    },
+    {
+     "name": "Sarjapur Road",
+     "category": "road",
+     "source": "https://newskarnataka.com/bengaluru/residents-frustrated-as-sarjapur-road-works-drag-on-for-months/28062026/"
+    }
+   ]
+  },
+  {
+   "name": "HSR Layout",
+   "area": "sarjapur-road",
+   "pin": "560102",
+   "where": "Between Hosur Road and Sarjapur Road",
+   "where_source": "https://en.wikipedia.org/wiki/HSR_Layout",
+   "landmarks": [
+    {
+     "name": "Agara Lake",
+     "category": "lake",
+     "source": "https://en.wikipedia.org/wiki/HSR_Layout"
+    },
+    {
+     "name": "HSR BDA Complex",
+     "category": "landmark",
+     "source": "https://en.wikipedia.org/wiki/HSR_Layout"
+    },
+    {
+     "name": "Narayana Multispeciality Hospital, HSR Layout",
+     "category": "hospital",
+     "source": "https://en.wikipedia.org/wiki/HSR_Layout"
+    },
+    {
+     "name": "NIFT Bengaluru",
+     "category": "school",
+     "source": "https://www.nift.ac.in/bengaluru/"
+    },
+    {
+     "name": "27th Main Road",
+     "category": "road",
+     "source": "https://www.nobroker.in/locality-iq/hsr-layout-bangalore-liqlt"
+    },
+    {
+     "name": "Central Silk Board Metro Station (Yellow Line)",
+     "category": "metro station",
+     "source": "https://www.nobroker.in/locality-iq/hsr-layout-bangalore-liqlt"
+    }
+   ]
+  },
+  {
+   "name": "Agara",
+   "area": "sarjapur-road",
+   "pin": "560102",
+   "where": "On the Outer Ring Road, near Koramangala and HSR Layout",
+   "where_source": "https://en.wikipedia.org/wiki/Agara,_Bangalore",
+   "landmarks": [
+    {
+     "name": "Agara Lake",
+     "category": "lake",
+     "source": "https://en.wikipedia.org/wiki/Agara_Lake"
+    },
+    {
+     "name": "Abhayanjaneya Temple (giant Hanuman statue)",
+     "category": "temple",
+     "source": "https://en.wikipedia.org/wiki/Agara,_Bangalore"
+    },
+    {
+     "name": "Sri Jagannatha Swamy Temple, Agara",
+     "category": "temple",
+     "source": "https://en.wikipedia.org/wiki/Agara,_Bangalore"
+    },
+    {
+     "name": "Outer Ring Road",
+     "category": "road",
+     "source": "https://en.wikipedia.org/wiki/Agara,_Bangalore"
+    }
+   ]
+  },
+  {
+   "name": "Koramangala",
+   "area": "sarjapur-road",
+   "pin": "560034",
+   "where": "South-east Bengaluru, split into blocks 1-4 and 5-8 by the Inner Ring Road",
+   "where_source": "https://en.wikipedia.org/wiki/Koramangala",
+   "landmarks": [
+    {
+     "name": "Nexus Koramangala (formerly The Forum)",
+     "category": "mall",
+     "source": "https://en.wikipedia.org/wiki/List_of_shopping_malls_in_Bangalore"
+    },
+    {
+     "name": "St. John's Medical College Hospital",
+     "category": "hospital",
+     "source": "https://en.wikipedia.org/wiki/St._John%27s_Medical_College"
+    },
+    {
+     "name": "Koramangala Indoor Stadium",
+     "category": "landmark",
+     "source": "https://en.wikipedia.org/wiki/Koramangala_Indoor_Stadium"
+    },
+    {
+     "name": "Jyoti Nivas College",
+     "category": "school",
+     "source": "https://en.wikipedia.org/wiki/Jyoti_Nivas_College"
+    },
+    {
+     "name": "Inner Ring Road",
+     "category": "road",
+     "source": "https://en.wikipedia.org/wiki/Koramangala"
+    },
+    {
+     "name": "Hosur Road",
+     "category": "road",
+     "source": "https://en.wikipedia.org/wiki/Koramangala"
+    }
+   ]
+  },
+  {
+   "name": "Bhoganhalli",
+   "area": "sarjapur-road",
+   "pin": "560103",
+   "where": "Bordered by Chikkabellandur, Kadubeesanahalli and Bellandur",
+   "where_source": "https://www.nobroker.in/locality-iq/bhoganhalli-bangalore-liqlt",
+   "landmarks": [
+    {
+     "name": "Bhoganahalli Lake",
+     "category": "lake",
+     "source": "https://en.wikipedia.org/wiki/Bellandur"
+    },
+    {
+     "name": "Belandur Road Railway Station",
+     "category": "railway station",
+     "source": "https://en.wikipedia.org/wiki/Belandur_Road_railway_station"
+    },
+    {
+     "name": "Panathur Main Road",
+     "category": "road",
+     "source": "https://www.nobroker.in/locality-iq/bhoganhalli-bangalore-liqlt"
+    }
+   ]
+  },
+  {
+   "name": "Kudlu",
+   "area": "sarjapur-road",
+   "pin": "560068",
+   "where": "In south Bengaluru, linked to Hosur Road and Haralur Main Road",
+   "where_source": "https://www.squareyards.com/kudlu-in-bangalore-overview-625",
+   "landmarks": [
+    {
+     "name": "Kudlu Lake (Kudlu Chikkakere)",
+     "category": "lake",
+     "source": "https://indiaenvironmentportal.org.in/in-court/report-on-kudlu-chikkakere-lake-bengaluru-urban-district-karnataka-12062020"
+    },
+    {
+     "name": "Kudlu Gate Metro Station (Yellow Line)",
+     "category": "metro station",
+     "source": "https://en.wikipedia.org/wiki/Kudlu_Gate_metro_station"
+    },
+    {
+     "name": "National Public School, Kudlu",
+     "category": "school",
+     "source": "https://school.careers360.com/schools/national-public-school-kudlu-bangalore"
+    },
+    {
+     "name": "Haralur Main Road",
+     "category": "road",
+     "source": "https://www.squareyards.com/kudlu-in-bangalore-overview-625"
+    },
+    {
+     "name": "Hosur Road",
+     "category": "road",
+     "source": "https://www.squareyards.com/kudlu-in-bangalore-overview-625"
+    }
+   ]
+  },
+  {
+   "name": "Sulikunte",
+   "area": "sarjapur-road",
+   "pin": null,
+   "where": "Off Sarjapur Road, near Kodathi and Dommasandra",
+   "where_source": "https://www.nobroker.in/locality-iq/sulikunte-bangalore-liqlt",
+   "landmarks": [
+    {
+     "name": "Delhi Public School Bangalore East",
+     "category": "school",
+     "source": "https://dpsbangaloreeast.edu.in/"
+    },
+    {
+     "name": "The Grandeur International School",
+     "category": "school",
+     "source": "https://www.tgisb.com/"
+    },
+    {
+     "name": "Sarjapur Main Road",
+     "category": "road",
+     "source": "https://www.tgisb.com/"
+    },
+    {
+     "name": "Sulikunte Lake",
+     "category": "lake",
+     "source": "https://www.nobroker.in/locality-iq/sulikunte-bangalore-liqlt"
+    }
+   ]
+  },
+  {
+   "name": "Huskur",
+   "area": "sarjapur-road",
+   "pin": "560099",
+   "where": "Anekal-taluk village with Avalahalli to the north and Gattahalli to the north-west",
+   "where_source": "https://villageinfo.in/karnataka/bengaluru-urban/anekal/huskur/",
+   "landmarks": [
+    {
+     "name": "Sri Madduramma Temple",
+     "category": "temple",
+     "source": "https://en.wikipedia.org/wiki/Sri_Madduramma_Temple"
+    },
+    {
+     "name": "Huskur Lake (Huskur Kere)",
+     "category": "lake",
+     "source": "https://www.nobroker.in/locality-iq/huskur-bangalore-liqlt"
+    },
+    {
+     "name": "Huskur Road",
+     "category": "road",
+     "source": "https://www.nobroker.in/locality-iq/huskur-bangalore-liqlt"
+    }
+   ]
+  },
+  {
+   "name": "Sompura",
+   "area": "sarjapur-road",
+   "pin": "562125",
+   "where": "Off Sarjapur Road in south-east Bengaluru",
+   "where_source": "https://www.nobroker.in/locality-iq/sompura-bangalore-liqlt",
+   "landmarks": [
+    {
+     "name": "Saandeepani Academy for Excellence",
+     "category": "school",
+     "source": "https://saandeepani.in/"
+    },
+    {
+     "name": "Spandana Heart and Super Speciality Hospital",
+     "category": "hospital",
+     "source": "https://www.hexahealth.com/bangalore/hospital/spandana-heart-and-super-speciality-hospital-sompura"
+    },
+    {
+     "name": "Sompura Lake",
+     "category": "lake",
+     "source": "https://www.thenewsminute.com/article/bengaluru-lake-being-quietly-encroached-sake-road-78290"
+    },
+    {
+     "name": "Sarjapur Main Road (Sompura Gate)",
+     "category": "road",
+     "source": "https://www.hexahealth.com/bangalore/hospital/spandana-heart-and-super-speciality-hospital-sompura"
+    }
+   ]
+  },
+  {
+   "name": "Billapura",
+   "area": "sarjapur-road",
+   "pin": null,
+   "where": "On the Sarjapura-Attibele Road, just south of Sarjapur town",
+   "where_source": "https://villageinfo.in/karnataka/bengaluru-urban/anekal/billapura/",
+   "landmarks": [
+    {
+     "name": "Indus International School Bangalore",
+     "category": "school",
+     "source": "https://bangalore.indusschool.com/"
+    },
+    {
+     "name": "Billapura Cross",
+     "category": "road",
+     "source": "https://bangalore.indusschool.com/"
+    },
+    {
+     "name": "Sarjapura-Attibele Road",
+     "category": "road",
+     "source": "https://bangalore.indusschool.com/"
+    },
+    {
+     "name": "The Bishop Cotton Academy",
+     "category": "school",
+     "source": "https://school.careers360.com/schools/the-bishop-cotton-academy-billapura-bangalore"
+    },
+    {
+     "name": "Billapura Lake",
+     "category": "lake",
+     "source": "https://www.nobroker.in/locality-iq/billapura-bangalore-liqlt"
+    }
+   ]
+  }
  ]
 }
