@@ -47,9 +47,18 @@
   display: inline-flex;
   gap: 0.1rem;
 }
-.blog-admin-action-off {
-  opacity: 0.25;
-  cursor: default;
+.blog-admin-actions-heading {
+  width: 1%; /* as narrow as its buttons */
+  white-space: nowrap;
+}
+.blog-admin-actions .dash-button {
+  margin-right: 0.25rem;
+}
+/* the Recycle bin's one-line explanation above the list */
+.blog-bin-note {
+  margin: -0.25rem 0 0.75rem;
+  font-size: 0.82rem;
+  color: var(--color-stone);
 }
 .blog-admin-table td {
   font-size: 0.85rem;

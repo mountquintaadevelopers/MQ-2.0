@@ -8,8 +8,9 @@ import { AddBlockButton, BlockEditor, BlockToolbar } from '../components/dashboa
 import { FaqEditor } from '../components/dashboard/blog/FaqEditor.jsx'
 import { SeoPanel } from '../components/dashboard/blog/SeoPanel.jsx'
 import { ConfirmDialog, DoneDialog, ImportDialog, ScheduleDialog } from '../components/dashboard/blog/BlogDialogs.jsx'
+import { VIEW_ON_SITE_KEY } from '../components/blog/BlogSitePreview.jsx'
 import { deletePost, savePost } from '../lib/blogActions.js'
-import { displayStatus, newBlock, slugify } from '../lib/blogSeo.js'
+import { BIN_DAYS, displayStatus, newBlock, slugify } from '../lib/blogSeo.js'
 
 /**
  * /dashboard/blogs/<id> - the blog editor (SEO writers only).
@@ -273,8 +274,39 @@ export function BlogEditor({ initialPost }) {
       setConfirm(null)
       if (!r.ok) return setNotice(r.message || 'Couldn’t delete the post.')
       allowLeave.current = true
-      setDone({ title: 'Blog deleted', message: 'The post is gone.', afterDone: '/dashboard/blogs' })
+      setDone({
+        title: 'Moved to the Recycle bin',
+        message: `You can restore it from the Recycle bin for ${BIN_DAYS} days.`,
+        afterDone: '/dashboard/blogs',
+      })
     })
+  /**
+   * "View on site": the post inside the real website, in a new tab. The tab is opened at once (a tab opened
+   * after waiting for a save would be blocked as a pop-up), then pointed at /blog/preview/<id> once a draft is
+   * saved. A live post's unsaved changes go along in localStorage (shared with the new tab).
+   */
+  const viewOnSite = () => {
+    const tab = window.open('about:blank', '_blank')
+    run(async () => {
+      if (!live && dirty) {
+        const r = await save('draft')
+        if (!r.ok && r.error !== 'slug') {
+          tab?.close()
+          return
+        }
+      }
+      try {
+        if (live && dirty) localStorage.setItem(VIEW_ON_SITE_KEY(id), JSON.stringify({ base: updatedAt.current, post: toPayload(postRef.current) }))
+        else localStorage.removeItem(VIEW_ON_SITE_KEY(id))
+      } catch {
+        /* storage unavailable - the saved version is shown */
+      }
+      const url = `/blog/preview/${id}`
+      if (tab) tab.location.href = url
+      else window.open(url, '_blank') // the browser blocked the early tab - try once more
+    })
+  }
+
   const preview = () =>
     run(async () => {
       if (!live && dirty) {
@@ -298,6 +330,7 @@ export function BlogEditor({ initialPost }) {
         onBack={() => (dirty ? setConfirm({ leaveTo: '/dashboard/blogs' }) : leave('/dashboard/blogs'))}
         onImport={() => setImportOpen(true)}
         onPreview={preview}
+        onViewSite={viewOnSite}
         onDelete={() => setConfirm('delete')}
         onSaveDraft={() => run(() => save('draft'))}
         onPublish={publishNow}
@@ -378,8 +411,12 @@ export function BlogEditor({ initialPost }) {
 
       <ConfirmDialog
         open={confirm === 'delete'}
-        title={live ? 'Delete this post?' : 'Delete this draft?'}
-        message={live ? `“${post.title || 'This post'}” will be deleted for good and will disappear from the website.` : 'This draft will be deleted for good.'}
+        title="Move to the Recycle bin?"
+        message={
+          live
+            ? `“${post.title || 'This post'}” will disappear from the website. You can restore it from the Recycle bin for ${BIN_DAYS} days.`
+            : `You can restore it from the Recycle bin for ${BIN_DAYS} days.`
+        }
         confirmLabel="Delete"
         danger
         busy={busy}

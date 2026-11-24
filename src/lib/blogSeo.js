@@ -151,3 +151,11 @@ export const displayStatus = (post, now = Date.now()) =>
   post.status !== 'published' ? 'draft' : new Date(post.published_at).getTime() > now ? 'scheduled' : 'published'
 
 export const STATUS_LABELS = { draft: 'Draft', scheduled: 'Scheduled', published: 'Published' }
+
+/* ── The Recycle bin ── */
+
+/** Days a deleted post stays in the Recycle bin before the database removes it (009_blog_recycle_bin.sql). */
+export const BIN_DAYS = 15
+
+/** When a post in the bin will be deleted for good. */
+export const purgeDate = (deletedAt) => new Date(new Date(deletedAt).getTime() + BIN_DAYS * 24 * 60 * 60 * 1000)

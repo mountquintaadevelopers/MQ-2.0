@@ -6,7 +6,7 @@ import { Header } from './Header.jsx'
 import { Footer } from './Footer.jsx'
 import { MobileBottomBar } from './FloatingActions.jsx'
 import { ExitIntent } from './ExitIntent.jsx'
-import { initSmoothScroll, scrollToY } from '../../lib/smoothScroll.js'
+import { initSmoothScroll, scrollToY, stopSmoothScroll } from '../../lib/smoothScroll.js'
 import { rememberScroll, restoreScroll } from '../../lib/scrollMemory.js'
 import { useRevealAll } from '../../hooks/useRevealAll.js'
 import { usePauseOffscreen } from '../../hooks/usePauseOffscreen.js'
@@ -30,12 +30,16 @@ export function Layout({ children, footerPlaces }) {
   // Looping animations pause while their section is off screen (smooth scrolling on lighter laptops).
   usePauseOffscreen(pathname)
 
-  // Inertial smooth scrolling for the whole site (loads after first paint).
+  // Inertial smooth scrolling for the whole site (loads after first paint) - and off again when the visitor
+  // leaves the website pages (the dashboard and the login pages scroll natively).
   useEffect(() => {
     const start = () => initSmoothScroll()
     if (document.readyState === 'complete') start()
     else window.addEventListener('load', start, { once: true })
-    return () => window.removeEventListener('load', start)
+    return () => {
+      window.removeEventListener('load', start)
+      stopSmoothScroll()
+    }
   }, [])
 
   // Remember the scroll position of every page, so a refresh returns to it.

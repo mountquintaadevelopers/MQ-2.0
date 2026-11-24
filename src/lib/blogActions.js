@@ -13,7 +13,7 @@ import { BLOCK_TYPES, countWords, publishBlockedMessage, publishProblems, readMi
  *    still the one the editor loaded (else { error: 'conflict' });
  *  • publishing needs the essentials (title, address, excerpt, category, cover alt text).
  * Text is cleaned (known block types only, length limits, links only "/…" or "https://…").
- * Publishing, updating, unpublishing and deleting refresh the cached /blog pages at once.
+ * Publishing, updating, unpublishing, deleting (to the Recycle bin) and restoring refresh the cached /blog pages at once.
  *
  *   savePost(id, post, { mode, expectedUpdatedAt, publishAt })
  *     mode: 'draft' (autosave / Save draft) · 'publish' · 'schedule' · 'update' (a live post) · 'unpublish'
@@ -133,8 +133,9 @@ export async function savePost(id, input, { mode = 'draft', expectedUpdatedAt, p
   const supabase = await writerClient()
   if (!supabase) return { ok: false, error: 'forbidden', message: 'Only SEO writers can edit posts.' }
 
-  const { data: current } = await supabase.from('blog_posts').select('id, slug, status, published_at, updated_at').eq('id', id).maybeSingle()
+  const { data: current } = await supabase.from('blog_posts').select('id, slug, status, published_at, updated_at, deleted_at').eq('id', id).maybeSingle()
   if (!current) return { ok: false, error: 'missing', message: 'This post no longer exists.' }
+  if (current.deleted_at) return { ok: false, error: 'in-bin', message: 'This post is in the Recycle bin – restore it first.' }
   if (expectedUpdatedAt && current.updated_at !== expectedUpdatedAt) {
     return { ok: false, error: 'conflict', message: 'Someone else updated this post. Reload to see their changes.' }
   }
@@ -206,11 +207,50 @@ export async function savePost(id, input, { mode = 'draft', expectedUpdatedAt, p
   return { ok: true, post: saved, slugMessage, suggestion }
 }
 
+/* ── The Recycle bin (supabase/migrations/009_blog_recycle_bin.sql) ──
+   "Delete" moves a post to the bin: off the website at once, restorable, and deleted for good by the database
+   15 days later (BIN_DAYS in lib/blogSeo.js). A post keeps its address (slug) while it's in the bin. */
+
+/** "Delete": move the post to the Recycle bin. */
 export async function deletePost(id) {
+  const { profile } = await getSessionProfile()
   const supabase = await writerClient()
   if (!supabase) return { ok: false, error: 'forbidden' }
-  const { data, error } = await supabase.from('blog_posts').delete().eq('id', id).select('slug, status').maybeSingle()
+  const { data, error } = await supabase
+    .from('blog_posts')
+    .update({ deleted_at: new Date().toISOString(), deleted_by: profile.id })
+    .eq('id', id)
+    .is('deleted_at', null)
+    .select('slug, status')
+    .maybeSingle()
   if (error) return { ok: false, error: 'failed', message: error.message }
   if (data?.status === 'published') refreshPages(data.slug)
+  return { ok: true }
+}
+
+/** Take a post out of the Recycle bin - exactly as it was (a live post is back on the website). */
+export async function restorePost(id) {
+  const supabase = await writerClient()
+  if (!supabase) return { ok: false, error: 'forbidden' }
+  const { data, error } = await supabase
+    .from('blog_posts')
+    .update({ deleted_at: null, deleted_by: null })
+    .eq('id', id)
+    .not('deleted_at', 'is', null)
+    .select('slug, status, published_at')
+    .maybeSingle()
+  if (error) return { ok: false, error: 'failed', message: error.message }
+  if (!data) return { ok: false, error: 'missing', message: 'This post is no longer in the Recycle bin.' }
+  const live = data.status === 'published' && new Date(data.published_at).getTime() <= Date.now()
+  if (data.status === 'published') refreshPages(data.slug)
+  return { ok: true, live, slug: data.slug }
+}
+
+/** "Delete for good" - only for a post that's already in the Recycle bin. Can't be undone. */
+export async function deletePostForever(id) {
+  const supabase = await writerClient()
+  if (!supabase) return { ok: false, error: 'forbidden' }
+  const { error } = await supabase.from('blog_posts').delete().eq('id', id).not('deleted_at', 'is', null)
+  if (error) return { ok: false, error: 'failed', message: error.message }
   return { ok: true }
 }

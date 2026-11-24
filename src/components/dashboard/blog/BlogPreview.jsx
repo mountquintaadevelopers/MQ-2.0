@@ -24,7 +24,8 @@ export function BlogPreview({ post }) {
   }, [post])
 
   return (
-    <div className="blog-preview-overlay">
+    // data-lenis-prevent: this panel scrolls by itself, even if the website's smooth scrolling is running
+    <div className="blog-preview-overlay" data-lenis-prevent>
       <div className="blog-preview-bar" role="status">
         <Eye className="size-4 shrink-0" aria-hidden="true" />
         <p>Preview – this is how the post will look on the website</p>

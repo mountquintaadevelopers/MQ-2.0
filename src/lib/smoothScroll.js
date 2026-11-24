@@ -8,6 +8,8 @@
  */
 let lenis = null
 let starting = null
+let wanted = false // false once stopSmoothScroll() ran - a Lenis still loading is then never started
+let bodyWatcher = null
 const frameSubs = new Set()
 
 export const getLenis = () => lenis
@@ -23,9 +25,16 @@ export function onScrollFrame(cb) {
 }
 
 export function initSmoothScroll() {
-  if (typeof window === 'undefined' || lenis || starting) return starting
+  if (typeof window === 'undefined') return null
+  wanted = true
+  if (lenis || starting) return starting
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return null
   starting = import('lenis').then(({ default: Lenis }) => {
+    if (!wanted) {
+      // the visitor already left the website pages while Lenis was loading
+      starting = null
+      return null
+    }
     lenis = new Lenis({
       // Apple-style glide: frame-rate-independent damping that follows the wheel/trackpad continuously
       // (a fixed duration restarted on every wheel tick felt floaty). Lower = silkier, higher = tighter.
@@ -39,12 +48,30 @@ export function initSmoothScroll() {
     })
     lenis.on('scroll', () => frameSubs.forEach((f) => f()))
     document.documentElement.classList.add('has-lenis')
-    const sync = () => (document.body.style.overflow === 'hidden' ? lenis.stop() : lenis.start())
-    new MutationObserver(sync).observe(document.body, { attributes: true, attributeFilter: ['style'] })
+    const sync = () => lenis && (document.body.style.overflow === 'hidden' ? lenis.stop() : lenis.start())
+    bodyWatcher = new MutationObserver(sync)
+    bodyWatcher.observe(document.body, { attributes: true, attributeFilter: ['style'] })
     sync()
     return lenis
   })
   return starting
+}
+
+/**
+ * Switch smooth scrolling off - when the visitor leaves the website pages (the website's Layout unmounts,
+ * e.g. Header → "Dashboard"). Without this, Lenis stayed on in the dashboard and took the mouse wheel away
+ * from panels that scroll by themselves (the blog preview, the lead panel), so they seemed stuck.
+ */
+export function stopSmoothScroll() {
+  wanted = false
+  bodyWatcher?.disconnect()
+  bodyWatcher = null
+  if (lenis) {
+    lenis.destroy()
+    lenis = null
+    starting = null
+  }
+  document.documentElement.classList.remove('has-lenis')
 }
 
 /** Scroll the window to y (px) - through Lenis when it's running, natively otherwise. */

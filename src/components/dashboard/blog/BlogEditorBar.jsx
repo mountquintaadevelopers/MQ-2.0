@@ -1,14 +1,14 @@
 import { useRef, useState } from 'react'
-import { ArrowLeft, CalendarClock, ChevronDown, Eye, FileInput, Send, Trash2 } from 'lucide-react'
+import { ArrowLeft, CalendarClock, ChevronDown, ExternalLink, Eye, FileInput, Send, Trash2 } from 'lucide-react'
 import { useClickOutside } from '../../../hooks/useClickOutside.js'
 import { STATUS_LABELS } from '../../../lib/blogSeo.js'
 
 /**
  * The editor's sticky top bar: ← Blogs · status pill · "Saving… / Saved / Unsaved changes" ·
- * Import from template · Preview · Delete draft (Delete post) · Save draft · the Publish split button
+ * Import from template · Preview · View on site · Delete draft (Delete post) · Save draft · the Publish split button
  * (Publish now / Schedule…). Once live: Update and Unpublish (back to draft) instead.
  */
-export function BlogEditorBar({ status, saveState, busy, onPreview, onBack, onImport, onDelete, onSaveDraft, onPublish, onSchedule, onUpdate, onUnpublish }) {
+export function BlogEditorBar({ status, saveState, busy, onPreview, onViewSite, onBack, onImport, onDelete, onSaveDraft, onPublish, onSchedule, onUpdate, onUnpublish }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const menuRef = useRef(null)
   useClickOutside(menuRef, menuOpen, () => setMenuOpen(false))
@@ -33,6 +33,10 @@ export function BlogEditorBar({ status, saveState, busy, onPreview, onBack, onIm
         </button>
         <button type="button" className="dash-button dash-button-secondary dash-button-small" disabled={busy} onClick={onPreview}>
           <Eye className="size-4" aria-hidden="true" /> Preview
+        </button>
+        {/* the post inside the real website (header, footer…), in a new tab - before it's published */}
+        <button type="button" className="dash-button dash-button-secondary dash-button-small" disabled={busy} onClick={onViewSite}>
+          <ExternalLink className="size-4" aria-hidden="true" /> View on site
         </button>
         <button type="button" className="dash-button dash-button-secondary dash-button-small" onClick={onDelete}>
           <Trash2 className="size-4" aria-hidden="true" /> <span className="blog-hide-narrow">{live ? 'Delete post' : 'Delete draft'}</span>
