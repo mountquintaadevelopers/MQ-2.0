@@ -55,6 +55,13 @@
   color: var(--color-olive-dark);
 }
 
+/* Password boxes have their own eye button (components/ui/FormField.jsx): hide Edge's built-in one so
+   there are never two */
+input[type='password']::-ms-reveal,
+input[type='password']::-ms-clear {
+  display: none;
+}
+
 /* "Forgot password?" and its answer */
 .auth-forgot {
   font-size: 0.85rem;
