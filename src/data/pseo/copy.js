@@ -1,7 +1,7 @@
 /**
  * Hand-written copy for the pSEO pages (build.js). Facts in {braces} are filled from the JSON and
  * config.js at build time, so the numbers can't drift from the rest of the site:
- *   {rate} ₹499 · {min}/{max} plot sizes · {from}/{upto} smallest/largest plot price · {total} plots ·
+ *   {rate} ₹530 (config.js → pricing) · {min}/{max} plot sizes · {from}/{upto} smallest/largest plot price · {total} plots ·
  *   {acres} · {under50} plots under ₹50 lakh · {advance} · {hosur} {nh44} {shoolagiri} drive times ·
  *   {plotRange} plot prices around Bangalore (area profiles) · area pages: {flatArea} {areaPlot}
  *

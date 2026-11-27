@@ -2,6 +2,7 @@ import { ImageResponse } from 'next/og'
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import sharp from 'sharp'
+import { pricing } from '../data/config.js'
 
 /**
  * Share images for the pSEO pages (src/app/farmland…/opengraph-image.jsx) - what WhatsApp, Facebook, X and
@@ -14,8 +15,8 @@ import sharp from 'sharp'
  */
 export const OG_SIZE = { width: 1200, height: 630 }
 // "Rs", as in the meta titles: satori doesn't fall back to another font file for a missing glyph, and
-// Poppins' Latin set has no ₹
-export const OG_LINE = 'Managed farm plots from Rs 499 per sq ft - off NH-44, near Shoolagiri'
+// Poppins' Latin set has no ₹. The rate comes from config.js, like every other price on the site.
+export const OG_LINE = `Managed farm plots from Rs ${pricing.pricePerSqft} per sq ft - off NH-44, near Shoolagiri`
 
 let assets // loaded once per build
 async function load() {

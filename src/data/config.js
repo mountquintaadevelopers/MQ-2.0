@@ -225,7 +225,7 @@ export const pricing = {
   /* Plot prices are NOT shown anywhere in the master plan & availability section (they're given on
      request / on the price sheet). pricePerSqft is kept only for the meta description, the price FAQ
      and the structured data - remove it there too if prices should be hidden site-wide. */
-  pricePerSqft: 499, // pre-launch rate, ₹ per sq ft
+  pricePerSqft: 530, // pre-launch rate, ₹ per sq ft (was ₹499 until 27 Nov 2026) - every price on the site comes from this
   label: 'Pre-launch',
   currency: 'INR',
   /* How a plot is reserved and paid for - from the official "Client Payment Schedule".
@@ -263,7 +263,7 @@ export const pricing = {
     note: 'Secure your preferred plot at the exclusive pre-launch rate before the next price revision.',
     whyTitle: 'Early owners, better choices.',
     why: [
-      '₹499 / sq ft pre-launch price',
+      '₹530 / sq ft pre-launch price',
       'Choose your preferred facing',
       'Better choice of premium locations',
       'Early plot selection priority',
