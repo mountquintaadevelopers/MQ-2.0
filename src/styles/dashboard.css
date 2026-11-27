@@ -19,7 +19,7 @@
   background: var(--color-sand);
   color: var(--color-charcoal);
   font-family: var(--font-sans);
-  font-size: 0.9375rem;
+  font-size: calc(0.9375rem - 1.5px);
 }
 .dash-main {
   display: flex;
@@ -80,7 +80,7 @@
   gap: 0.7rem;
   padding: 0.65rem 0.8rem;
   border-radius: 0.7rem;
-  font-size: 0.9rem;
+  font-size: calc(0.9rem - 1.5px);
   font-weight: 500;
   color: rgba(243, 240, 234, 0.8);
   transition: background 0.2s, color 0.2s;
@@ -102,7 +102,7 @@ a.dash-nav-link:hover {
   padding: 0.1rem 0.45rem;
   border: 1px solid rgba(243, 240, 234, 0.3);
   border-radius: 999px;
-  font-size: 0.62rem;
+  font-size: calc(0.62rem - 1.5px);
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -112,7 +112,7 @@ a.dash-nav-link:hover {
   align-items: center;
   gap: 0.45rem;
   padding: 0.65rem 0.8rem;
-  font-size: 0.82rem;
+  font-size: calc(0.82rem - 1.5px);
   color: rgba(243, 240, 234, 0.7);
   transition: color 0.2s;
 }
@@ -188,7 +188,7 @@ a.dash-nav-link:hover {
   gap: 0.45rem;
   padding: 0 1.25rem;
   border-radius: 999px;
-  font-size: 0.9rem;
+  font-size: calc(0.9rem - 1.5px);
   font-weight: 600;
   white-space: nowrap;
   transition: background 0.2s, border-color 0.2s, color 0.2s;
@@ -215,7 +215,7 @@ a.dash-nav-link:hover {
 .dash-button-small {
   height: 2.25rem;
   padding: 0 0.95rem;
-  font-size: 0.82rem;
+  font-size: calc(0.82rem - 1.5px);
 }
 .dash-icon-button {
   display: grid;
@@ -235,7 +235,7 @@ a.dash-nav-link:hover {
   opacity: 0.3;
 }
 .dash-text-button {
-  font-size: 0.85rem;
+  font-size: calc(0.85rem - 1.5px);
   font-weight: 600;
   color: var(--color-olive);
   text-decoration: underline;
@@ -254,7 +254,7 @@ a.dash-nav-link:hover {
   border: 1px solid var(--dash-line-strong);
   border-radius: 999px;
   background: #fff;
-  font-size: 0.82rem;
+  font-size: calc(0.82rem - 1.5px);
   font-weight: 500;
   transition: background 0.2s, color 0.2s, border-color 0.2s;
 }
@@ -270,7 +270,7 @@ a.dash-nav-link:hover {
 .dash-textarea {
   border: 1px solid var(--dash-line-strong);
   background-color: #fff;
-  font-size: 0.875rem;
+  font-size: calc(0.875rem - 1.5px);
   color: var(--color-charcoal);
   outline: none;
   transition: border-color 0.2s, box-shadow 0.2s;
@@ -298,7 +298,7 @@ a.dash-nav-link:hover {
   border: 1px solid var(--dash-line-strong);
   border-radius: 999px;
   background: #fff;
-  font-size: 0.875rem;
+  font-size: calc(0.875rem - 1.5px);
   color: var(--color-charcoal);
   transition: border-color 0.2s, box-shadow 0.2s;
 }
@@ -334,7 +334,7 @@ a.dash-nav-link:hover {
   gap: 0.5rem;
   padding: 0.5rem 0.7rem;
   border-radius: 0.6rem;
-  font-size: 0.85rem;
+  font-size: calc(0.85rem - 1.5px);
   text-align: left;
   white-space: nowrap;
 }
@@ -385,7 +385,7 @@ a.dash-nav-link:hover {
   border-bottom: 1px solid var(--dash-line);
 }
 .dash-dropdown-title {
-  font-size: 0.9rem;
+  font-size: calc(0.9rem - 1.5px);
   font-weight: 600;
 }
 .dash-bell-button {
@@ -403,7 +403,7 @@ a.dash-nav-link:hover {
   border-radius: 999px;
   background: var(--color-olive);
   color: #fff;
-  font-size: 0.62rem;
+  font-size: calc(0.62rem - 1.5px);
   font-weight: 700;
 }
 .dash-bell-panel {
@@ -427,17 +427,17 @@ a.dash-nav-link:hover {
   background: var(--dash-hover);
 }
 .dash-bell-item-name {
-  font-size: 0.875rem;
+  font-size: calc(0.875rem - 1.5px);
   font-weight: 600;
 }
 .dash-bell-item-meta {
-  font-size: 0.75rem;
+  font-size: calc(0.75rem - 1.5px);
   color: var(--color-stone);
 }
 .dash-bell-empty {
   padding: 1.75rem 1rem;
   text-align: center;
-  font-size: 0.875rem;
+  font-size: calc(0.875rem - 1.5px);
   color: var(--color-stone);
 }
 .dash-user-button {
@@ -460,13 +460,13 @@ a.dash-nav-link:hover {
   border-radius: 999px;
   background: var(--color-olive);
   color: #fff;
-  font-size: 0.72rem;
+  font-size: calc(0.72rem - 1.5px);
   font-weight: 700;
 }
 .dash-user-button-name {
   max-width: 10rem;
   overflow: hidden;
-  font-size: 0.85rem;
+  font-size: calc(0.85rem - 1.5px);
   font-weight: 600;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -488,7 +488,7 @@ a.dash-nav-link:hover {
 }
 .dash-user-email {
   overflow: hidden;
-  font-size: 0.8rem;
+  font-size: calc(0.8rem - 1.5px);
   color: var(--color-stone);
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -500,7 +500,7 @@ a.dash-nav-link:hover {
   border-radius: 999px;
   background: var(--color-champagne);
   color: var(--color-olive-dark);
-  font-size: 0.68rem;
+  font-size: calc(0.68rem - 1.5px);
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -516,7 +516,7 @@ a.dash-nav-link:hover {
   gap: 0.75rem;
   padding: 0.6rem 0.75rem;
   border-radius: 0.6rem;
-  font-size: 0.875rem;
+  font-size: calc(0.875rem - 1.5px);
   text-align: left;
 }
 .dash-menu-item:hover {
@@ -527,7 +527,7 @@ a.dash-nav-link:hover {
   border-radius: 999px;
   background: rgba(29, 30, 28, 0.08);
   color: var(--color-stone);
-  font-size: 0.72rem;
+  font-size: calc(0.72rem - 1.5px);
   font-weight: 700;
 }
 .dash-switch[data-on] {
@@ -540,7 +540,7 @@ a.dash-nav-link:hover {
   padding: 0.5rem 0.65rem;
   border-radius: 0.6rem;
   background: #fdf5dc;
-  font-size: 0.75rem;
+  font-size: calc(0.75rem - 1.5px);
   line-height: 1.45;
   color: #4d3b00;
 }
@@ -573,10 +573,10 @@ a.dash-nav-link:hover {
   display: flex;
   min-width: 0;
   flex-direction: column;
-  font-size: 0.875rem;
+  font-size: calc(0.875rem - 1.5px);
 }
 .dash-new-lead-alert-text span {
-  font-size: 0.75rem;
+  font-size: calc(0.75rem - 1.5px);
   opacity: 0.75;
 }
 .dash-new-lead-alert .dash-icon-button {
@@ -597,7 +597,7 @@ a.dash-nav-link:hover {
 }
 .dash-page-title {
   font-family: var(--font-hero);
-  font-size: 1.75rem;
+  font-size: calc(1.75rem - 1.5px);
   font-size-adjust: none;
   font-weight: 600;
   letter-spacing: -0.02em;
@@ -625,13 +625,13 @@ a.dash-nav-link:hover {
 }
 .dash-card-title {
   font-family: var(--font-hero);
-  font-size: 1rem;
+  font-size: calc(1rem - 1.5px);
   font-size-adjust: none;
   font-weight: 600;
   letter-spacing: -0.01em;
 }
 .dash-card-note {
-  font-size: 0.78rem;
+  font-size: calc(0.78rem - 1.5px);
   color: var(--color-stone);
 }
 
@@ -648,13 +648,13 @@ a.dash-nav-link:hover {
   background: #fff;
 }
 .dash-stat-label {
-  font-size: 0.78rem;
+  font-size: calc(0.78rem - 1.5px);
   color: var(--color-stone);
 }
 .dash-stat-value {
   margin-top: 0.15rem;
   font-family: var(--font-hero);
-  font-size: 1.75rem;
+  font-size: calc(1.75rem - 1.5px);
   font-weight: 600;
   letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
@@ -673,7 +673,7 @@ a.dash-nav-link:hover {
   position: absolute;
   top: -0.35rem;
   left: 0;
-  font-size: 0.68rem;
+  font-size: calc(0.68rem - 1.5px);
   color: var(--color-stone);
 }
 .dash-chart-bars {
@@ -725,7 +725,7 @@ a.dash-nav-link:hover {
   border-radius: 0.5rem;
   background: var(--color-charcoal);
   color: var(--color-sand);
-  font-size: 0.72rem;
+  font-size: calc(0.72rem - 1.5px);
   line-height: 1.3;
   white-space: nowrap;
   transform: translateX(-50%);
@@ -735,7 +735,7 @@ a.dash-nav-link:hover {
   position: absolute;
   top: calc(100% + 0.35rem);
   left: 50%;
-  font-size: 0.68rem;
+  font-size: calc(0.68rem - 1.5px);
   color: var(--color-stone);
   white-space: nowrap;
   transform: translateX(-50%);
@@ -789,7 +789,7 @@ a.dash-nav-link:hover {
   flex: 1;
   border: 0;
   background: transparent;
-  font-size: 0.875rem;
+  font-size: calc(0.875rem - 1.5px);
   color: var(--color-charcoal);
   outline: none;
 }
@@ -804,7 +804,7 @@ a.dash-nav-link:hover {
   height: 2rem;
   padding: 0 0.9rem;
   border-radius: 999px;
-  font-size: 0.82rem;
+  font-size: calc(0.82rem - 1.5px);
   font-weight: 500;
 }
 .dash-segmented button[aria-pressed='true'] {
@@ -820,12 +820,12 @@ a.dash-nav-link:hover {
 .dash-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.875rem;
+  font-size: calc(0.875rem - 1.5px);
 }
 .dash-table th {
   padding: 0.8rem 1rem;
   border-bottom: 1px solid var(--dash-line);
-  font-size: 0.7rem;
+  font-size: calc(0.7rem - 1.5px);
   font-weight: 600;
   letter-spacing: 0.07em;
   text-align: left;
@@ -833,7 +833,7 @@ a.dash-nav-link:hover {
   color: var(--color-stone);
 }
 .dash-table td {
-  padding: 0.8rem 1rem;
+  padding: 0.6rem 1rem; /* compact rows - the lead panel shows everything */
   border-bottom: 1px solid rgba(29, 30, 28, 0.06);
   vertical-align: middle;
 }
@@ -867,7 +867,7 @@ a.dash-nav-link:hover {
 .dash-tag {
   padding: 0.1rem 0.45rem;
   border-radius: 0.35rem;
-  font-size: 0.66rem;
+  font-size: calc(0.66rem - 1.5px);
   font-weight: 700;
   letter-spacing: 0.03em;
 }
@@ -896,12 +896,70 @@ a.dash-nav-link:hover {
   display: block;
 }
 .dash-contact-email {
-  font-size: 0.78rem;
+  font-size: calc(0.78rem - 1.5px);
   color: var(--color-stone);
-  overflow-wrap: anywhere;
 }
 .dash-table time {
   white-space: nowrap;
+}
+
+/* ── Neat tables whatever people type: fixed columns, one-line names and emails cut with "…"
+   (the full text shows on hover, and in full in the lead panel / editor) ── */
+.dash-row-name,
+.dash-contact-phone,
+.dash-contact-email,
+.blog-admin-slug {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (min-width: 48rem) {
+  /* Standard columns: a share of the width each, the same on every screen - the name no longer takes
+     all the spare room (long ones end in "…"; the lead panel / editor shows everything) */
+  .dash-leads-table,
+  .blog-admin-table {
+    table-layout: fixed;
+  }
+  .dash-leads-table th:nth-child(1) {
+    width: 24%; /* Name */
+  }
+  .dash-leads-table th:nth-child(2) {
+    width: 24%; /* Contact */
+  }
+  .dash-leads-table th:nth-child(3) {
+    width: 18%; /* Source */
+  }
+  .dash-leads-table th:nth-child(4) {
+    width: 16%; /* Received */
+  }
+  .dash-leads-table th:nth-child(5) {
+    width: 18%; /* Status */
+  }
+  .blog-admin-table th:nth-child(1) {
+    width: 32%; /* Title */
+  }
+  .blog-admin-table th:nth-child(2) {
+    width: 13%; /* Status */
+  }
+  .blog-admin-table th:nth-child(3) {
+    width: 19%; /* Published / Deleted */
+  }
+  .blog-admin-table th:nth-child(4) {
+    width: 15%; /* Last edited / Deleted for good on */
+  }
+  .blog-admin-table th:nth-child(5) {
+    width: 21%; /* Actions */
+  }
+  .dash-table td {
+    overflow: hidden;
+  }
+  /* (dropdowns and menus inside a row must not be cut off by that) */
+  .dash-table td[data-label='Status'],
+  .dash-table td[data-label='Actions'] {
+    overflow: visible;
+  }
 }
 
 /* phones: each row becomes a card with labels */
@@ -933,7 +991,7 @@ a.dash-nav-link:hover {
   }
   .dash-table td::before {
     content: attr(data-label);
-    font-size: 0.75rem;
+    font-size: calc(0.75rem - 1.5px);
     color: var(--color-stone);
   }
   .dash-table .dash-table-name-cell {
@@ -958,7 +1016,7 @@ a.dash-nav-link:hover {
   gap: 0.3rem;
   padding: 0 0.7rem;
   border-radius: 999px;
-  font-size: 0.78rem;
+  font-size: calc(0.78rem - 1.5px);
   font-weight: 600;
   white-space: nowrap;
 }
@@ -985,7 +1043,7 @@ a.dash-nav-link:hover {
   gap: 0.55rem;
   padding: 0.5rem 0.65rem;
   border-radius: 0.6rem;
-  font-size: 0.85rem;
+  font-size: calc(0.85rem - 1.5px);
 }
 .dash-status-option:hover {
   background: var(--dash-hover);
@@ -1037,7 +1095,7 @@ a.dash-nav-link:hover {
   margin-top: 1rem;
 }
 .dash-pagination-count {
-  font-size: 0.85rem;
+  font-size: calc(0.85rem - 1.5px);
   color: var(--color-stone);
   font-variant-numeric: tabular-nums;
 }
@@ -1058,13 +1116,13 @@ a.dash-nav-link:hover {
 .dash-empty-title {
   margin-top: 0.75rem;
   font-family: var(--font-hero);
-  font-size: 1.1rem;
+  font-size: calc(1.1rem - 1.5px);
   font-weight: 600;
 }
 .dash-empty-text {
   max-width: 26rem;
   margin: 0.35rem auto 0;
-  font-size: 0.875rem;
+  font-size: calc(0.875rem - 1.5px);
   color: var(--color-stone);
 }
 .dash-empty .dash-button {
@@ -1089,7 +1147,7 @@ a.dash-nav-link:hover {
   justify-content: space-between;
 }
 .dash-calendar-month {
-  font-size: 0.95rem;
+  font-size: calc(0.95rem - 1.5px);
   font-weight: 600;
 }
 .dash-calendar-grid {
@@ -1100,7 +1158,7 @@ a.dash-nav-link:hover {
 }
 .dash-calendar-weekday {
   padding: 0.3rem 0;
-  font-size: 0.68rem;
+  font-size: calc(0.68rem - 1.5px);
   font-weight: 600;
   text-align: center;
   color: var(--color-stone);
@@ -1108,7 +1166,7 @@ a.dash-nav-link:hover {
 .dash-calendar-day {
   height: 2.25rem;
   border-radius: 0.6rem;
-  font-size: 0.82rem;
+  font-size: calc(0.82rem - 1.5px);
   font-variant-numeric: tabular-nums;
   transition: background 0.15s;
 }
@@ -1133,7 +1191,7 @@ a.dash-nav-link:hover {
 }
 .dash-calendar-hint {
   margin-top: 0.6rem;
-  font-size: 0.78rem;
+  font-size: calc(0.78rem - 1.5px);
   text-align: center;
   color: var(--color-stone);
 }
@@ -1191,7 +1249,7 @@ a.dash-nav-link:hover {
 }
 .dash-panel-title {
   font-family: var(--font-hero);
-  font-size: 1.5rem;
+  font-size: calc(1.5rem - 1.5px);
   font-size-adjust: none;
   font-weight: 600;
   letter-spacing: -0.02em;
@@ -1200,7 +1258,7 @@ a.dash-nav-link:hover {
 }
 .dash-panel-archived {
   margin-top: 0.25rem;
-  font-size: 0.78rem;
+  font-size: calc(0.78rem - 1.5px);
   color: var(--color-stone);
 }
 .dash-quick-actions {
@@ -1225,7 +1283,7 @@ a.dash-nav-link:hover {
 .dash-panel-label {
   display: block;
   margin-bottom: 0.35rem;
-  font-size: 0.75rem;
+  font-size: calc(0.75rem - 1.5px);
   color: var(--color-stone);
 }
 .dash-follow-up-row {
@@ -1240,7 +1298,7 @@ a.dash-nav-link:hover {
 .dash-panel-heading {
   margin-bottom: 0.65rem;
   font-family: var(--font-sans);
-  font-size: 0.72rem;
+  font-size: calc(0.72rem - 1.5px);
   font-size-adjust: none;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -1255,7 +1313,7 @@ a.dash-nav-link:hover {
   display: grid;
   grid-template-columns: 7rem 1fr;
   gap: 0.75rem;
-  font-size: 0.85rem;
+  font-size: calc(0.85rem - 1.5px);
 }
 .dash-detail dt {
   color: var(--color-stone);
@@ -1279,13 +1337,13 @@ a.dash-nav-link:hover {
   background: var(--dash-hover);
 }
 .dash-note-body {
-  font-size: 0.875rem;
+  font-size: calc(0.875rem - 1.5px);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
 .dash-note-meta {
   margin-top: 0.35rem;
-  font-size: 0.72rem;
+  font-size: calc(0.72rem - 1.5px);
   color: var(--color-stone);
 }
 .dash-history {
@@ -1310,10 +1368,10 @@ a.dash-nav-link:hover {
   background: var(--color-gold);
 }
 .dash-history-text {
-  font-size: 0.85rem;
+  font-size: calc(0.85rem - 1.5px);
 }
 .dash-history-time {
-  font-size: 0.72rem;
+  font-size: calc(0.72rem - 1.5px);
   color: var(--color-stone);
 }
 .dash-panel-admin {

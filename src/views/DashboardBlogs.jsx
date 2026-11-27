@@ -204,14 +204,19 @@ export function DashboardBlogs() {
                 return (
                   <tr key={p.id}>
                     <td className="dash-table-name-cell">
+                      {/* long titles / addresses are cut with "…" - the whole text on hover */}
                       {view === 'bin' ? (
-                        <span className="dash-row-name">{p.title || 'Untitled draft'}</span>
+                        <span className="dash-row-name" title={p.title}>
+                          {p.title || 'Untitled draft'}
+                        </span>
                       ) : (
-                        <Link href={`/dashboard/blogs/${p.id}`} className="dash-row-name">
+                        <Link href={`/dashboard/blogs/${p.id}`} className="dash-row-name" title={p.title}>
                           {p.title || 'Untitled draft'}
                         </Link>
                       )}
-                      <span className="blog-admin-slug">/blog/{p.slug}</span>
+                      <span className="blog-admin-slug" title={`/blog/${p.slug}`}>
+                        /blog/{p.slug}
+                      </span>
                     </td>
                     <td data-label="Status">
                       <span className="blog-status-pill" data-status={status}>

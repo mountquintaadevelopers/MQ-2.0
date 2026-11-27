@@ -1,7 +1,7 @@
 'use server'
 
 import { createSupabaseAdmin } from './supabaseAdmin.js'
-import { formatPhoneForSaving, isValidEmail, isValidPhone } from './validation.js'
+import { formatPhoneForSaving, isValidEmail, isValidPhone, nameProblem } from './validation.js'
 
 /**
  * Saves a website lead in Supabase (the `leads` table) - called by lib/submitLead.js for every form.
@@ -46,7 +46,8 @@ export async function saveLead(input = {}) {
   // every form needs a name (2+ characters); only the chatbot may send none
   const name = clip(input.name, 120) || (isChatbot ? CHATBOT.name : null)
   const email = clip(input.email, 200)?.toLowerCase() || null
-  if (!source || !name || name.length < 2 || !isValidPhone(input.phone || '') || (email && !isValidEmail(email))) {
+  // the name: 2–60 characters and no web links (spam bots paste links there) - lib/validation.js → nameProblem
+  if (!source || nameProblem(name || '') || !isValidPhone(input.phone || '') || (email && !isValidEmail(email))) {
     return { ok: false, error: 'invalid' }
   }
   const phone = formatPhoneForSaving(input.phone)

@@ -6,7 +6,8 @@ import { businessDate, followUpTag, formatDateTime, sourceLabel, timeAgo } from 
  * The leads list: Name (with its tags), Contact, Source, Received, Status (changed right in the row).
  * Tags: NEW (this person hasn't opened it yet), Repeat (same phone or email as an earlier lead), and on
  * follow-ups "Follow up {date}" / "Due today" / "Overdue". Clicking a row opens the lead panel.
- * On phones each row becomes a card (styles/dashboard.css).
+ * On phones each row becomes a card (styles/dashboard.css). Columns have fixed widths, so long names and emails
+ * are cut with "…" on one line (the full text on hover, and in full in the lead panel).
  *
  * empty: 'none' (no leads yet) | 'filtered' (nothing matches) | 'archived' (no archived leads)
  */
@@ -45,7 +46,7 @@ export function LeadsTable({ rows, repeatIds, loading, error, empty, activeId, o
   const today = businessDate()
   return (
     <div className="dash-card dash-table-card" aria-busy={loading}>
-      <table className="dash-table">
+      <table className="dash-table dash-leads-table">
         <thead>
           <tr>
             <th scope="col">Name</th>
@@ -65,6 +66,7 @@ export function LeadsTable({ rows, repeatIds, loading, error, empty, activeId, o
                   <button
                     type="button"
                     className="dash-row-name"
+                    title={lead.name}
                     onClick={(e) => {
                       e.stopPropagation()
                       onOpen(lead.id)
@@ -94,7 +96,11 @@ export function LeadsTable({ rows, repeatIds, loading, error, empty, activeId, o
                 </td>
                 <td data-label="Contact">
                   <span className="dash-contact-phone">{lead.phone}</span>
-                  {lead.email && <span className="dash-contact-email">{lead.email}</span>}
+                  {lead.email && (
+                    <span className="dash-contact-email" title={lead.email}>
+                      {lead.email}
+                    </span>
+                  )}
                 </td>
                 <td data-label="Source">{sourceLabel(lead.source)}</td>
                 <td data-label="Received">
