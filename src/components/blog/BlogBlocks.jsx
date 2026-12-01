@@ -4,7 +4,7 @@ import { ArrowRight } from 'lucide-react'
 import { Button } from '../ui/Button.jsx'
 
 /**
- * A post's content (blog_posts.content - an array of blocks) as the website shows it. Used by the public
+ * A post content (blog_posts.content - an array of blocks) as the website shows it. Used by the public
  * post page and the editor's preview, so both look exactly the same.
  *
  *   intro { text } · h2 { text } · h3 { text } · paragraph { text } · quote { text }
