@@ -2,11 +2,13 @@ import Script from 'next/script'
 import { site } from '../../data/config.js'
 
 /**
- * GTM, GA4 and Meta Pixel - rendered only when their IDs are set in config.js → site.analytics.
- * Rendered once by src/app/layout.jsx. Lead conversion events fire from lib/analytics.js.
+ * GTM, GA4, the Google Ads tag and Meta Pixel - rendered only when their IDs are set in config.js →
+ * site.analytics. Rendered once by src/app/(site)/layout.jsx. Lead conversion events fire from lib/analytics.js.
+ * GA4 and Google Ads share one gtag.js: it loads once, and each ID gets its own `config`.
  */
 export function Analytics() {
-  const { gtmContainerId: gtm, ga4MeasurementId: ga4, metaPixelId: pixel } = site.analytics
+  const { gtmContainerId: gtm, ga4MeasurementId: ga4, googleAdsId: ads, metaPixelId: pixel } = site.analytics
+  const tags = [ga4, ads].filter(Boolean)
   return (
     <>
       {gtm && (
@@ -14,11 +16,11 @@ export function Analytics() {
           {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${gtm}');`}
         </Script>
       )}
-      {ga4 && (
+      {tags.length > 0 && (
         <>
-          <Script src={`https://www.googletagmanager.com/gtag/js?id=${ga4}`} strategy="afterInteractive" />
-          <Script id="ga4" strategy="afterInteractive">
-            {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${ga4}');`}
+          <Script src={`https://www.googletagmanager.com/gtag/js?id=${tags[0]}`} strategy="afterInteractive" />
+          <Script id="gtag" strategy="afterInteractive">
+            {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());${tags.map((t) => `gtag('config','${t}');`).join('')}`}
           </Script>
         </>
       )}
