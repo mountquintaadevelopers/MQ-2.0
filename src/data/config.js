@@ -86,7 +86,7 @@ export const site = {
     gtmContainerId: '', // e.g. 'GTM-XXXXXXX'
     ga4MeasurementId: '', // e.g. 'G-XXXXXXXXXX' (skip if GA4 is configured inside GTM)
     googleAdsId: 'AW-18597333023', // Google Ads tag (gtag.js) - remarketing and conversions
-    googleAdsLeadLabel: '', // the Ads "Lead" conversion's label (AW-…/<label>) - set it to count form leads in Ads
+    googleAdsLeadLabel: '2GJqCMTNgMAdEJ-Q86NF', // the "Submit lead forms" conversion (AW-…/<label>) - sent when a form is sent
     metaPixelId: '2964198677297865', // Meta (Facebook / Instagram) Pixel
     googleSiteVerification: '', // Search Console HTML-tag token
   },

@@ -13,7 +13,8 @@ export function trackLead(formType, extra = {}) {
   try {
     window.dataLayer?.push({ event: 'lead', form_type: formType, ...extra })
     window.gtag?.('event', 'generate_lead', { form_type: formType, ...extra })
-    if (googleAdsId && googleAdsLeadLabel) window.gtag?.('event', 'conversion', { send_to: `${googleAdsId}/${googleAdsLeadLabel}` })
+    // the "Submit lead forms" conversion, as Google Ads' event snippet sends it (value 1, in rupees)
+    if (googleAdsId && googleAdsLeadLabel) window.gtag?.('event', 'conversion', { send_to: `${googleAdsId}/${googleAdsLeadLabel}`, value: 1.0, currency: 'INR' })
     window.fbq?.('track', 'Lead', { content_name: formType })
   } catch {
     /* never let analytics break a form */
