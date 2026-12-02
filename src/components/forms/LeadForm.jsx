@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import Link from 'next/link'
+import Link from '@/components/ui/Link.jsx' // no prefetch on scroll - fetched on hover / touch (Vercel free plan)
 import { CircleCheck, Loader2 } from 'lucide-react'
 import { Button } from '../ui/Button.jsx'
 import { FormField, Honeypot } from '../ui/FormField.jsx'

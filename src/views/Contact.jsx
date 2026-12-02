@@ -23,7 +23,7 @@ function openNow({ opens, closes }) {
   return { open: false, rest: now < mins(opens) ? `opens at ${clock(opens)}` : `opens tomorrow at ${clock(opens)}` }
 }
 
-const NH44 = nearby.groups.flatMap((g) => g.items).find((i) => /^NH-44/.test(i.name))?.time || '2 min'
+const KRISHNAGIRI = nearby.groups.flatMap((g) => g.items).find((i) => /^Krishnagiri town$/.test(i.name))?.time || '25 min'
 
 /** An email address may break before the @ on a narrow card, never mid-word. */
 const breakAt = (s) =>
@@ -89,7 +89,7 @@ export function Contact() {
     {
       Ico: PinIcon,
       title: 'Visit the land',
-      light: { text: `Near Veppanapalli, ${NH44} off NH-44` },
+      light: { text: `Near Veppanapalli, ${KRISHNAGIRI} from Krishnagiri` },
       bold: { text: 'Get directions', href: directionsUrl, external: true, aria: 'Get directions to the estate' },
     },
   ]

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import Link from 'next/link'
+import Link from '@/components/ui/Link.jsx' // no prefetch on scroll - fetched on hover / touch (Vercel free plan)
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
 import { Button } from '../../ui/Button.jsx'
 import { Reveal } from '../../ui/Reveal.jsx'

@@ -7,4 +7,19 @@ Disallow: /login
 Disallow: /signup
 Disallow: /auth/
 
+# SEO-tool and scraper crawlers: they crawl all 800 pages over and over, send no visitors, and every page they
+# fetch counts against the free hosting plan. Search engines (Google, Bing) and AI assistants (ChatGPT, Claude,
+# Perplexity, Gemini) are still welcome. Remove a block below if the team starts using that tool.
+User-agent: AhrefsBot
+User-agent: SemrushBot
+User-agent: MJ12bot
+User-agent: DotBot
+User-agent: BLEXBot
+User-agent: DataForSeoBot
+User-agent: Barkrowler
+User-agent: serpstatbot
+User-agent: PetalBot
+User-agent: Bytespider
+Disallow: /
+
 Sitemap: https://www.mountquintaa.com/sitemap.xml

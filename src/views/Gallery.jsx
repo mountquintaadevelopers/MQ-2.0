@@ -1,7 +1,7 @@
 'use client'
 
 import { Suspense, useEffect, useMemo, useRef, useState } from 'react'
-import Link from 'next/link'
+import Link from '@/components/ui/Link.jsx' // no prefetch on scroll - fetched on hover / touch (Vercel free plan)
 import { useSearchParams } from 'next/navigation'
 import { ArrowDown, ArrowLeft, ArrowUpRight, ChevronRight, Clock, MessageCircle, Phone, Play } from 'lucide-react'
 import { Lightbox } from '../components/gallery/Lightbox.jsx'

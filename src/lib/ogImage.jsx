@@ -16,7 +16,7 @@ import { pricing } from '../data/config.js'
 export const OG_SIZE = { width: 1200, height: 630 }
 // "Rs", as in the meta titles: satori doesn't fall back to another font file for a missing glyph, and
 // Poppins' Latin set has no ₹. The rate comes from config.js, like every other price on the site.
-export const OG_LINE = `Managed farm plots from Rs ${pricing.pricePerSqft} per sq ft - off NH-44, near Shoolagiri`
+export const OG_LINE = `Managed farm plots from Rs ${pricing.pricePerSqft} per sq ft - near Veppanapalli, Krishnagiri`
 
 let assets // loaded once per build
 async function load() {

@@ -16,6 +16,9 @@ export function StarIcon({ on = false, className = '' }) {
   )
 }
 
+/* The rating stars are drawn by CSS (the same star shape as a mask, .stars-one in landing.css), not one SVG each:
+   a page with ten reviews carried ~100 inline SVGs, repeated in every page's HTML and data on all ~800 pages
+   (storage and transfer on the free Vercel plan). Same look: the empty star in pale green, the filled part on top. */
 export function Stars({ value = 0, size = '1rem', className = '' }) {
   return (
     <span className={`stars ${className}`} role="img" aria-label={`Rated ${value} out of 5`} style={{ '--star': size }}>
@@ -23,12 +26,7 @@ export function Stars({ value = 0, size = '1rem', className = '' }) {
         const fill = Math.max(0, Math.min(1, value - k)) // 1 = whole, 0.5 = half, 0 = empty
         return (
           <span key={k} className="stars-one" aria-hidden="true">
-            <StarIcon />
-            {fill > 0 && (
-              <span className="stars-fill" style={{ width: `${fill * 100}%` }}>
-                <StarIcon on />
-              </span>
-            )}
+            {fill > 0 && <span className="stars-fill" style={fill < 1 ? { width: `${fill * 100}%` } : undefined} />}
           </span>
         )
       })}

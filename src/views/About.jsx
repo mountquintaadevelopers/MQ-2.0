@@ -1,6 +1,6 @@
 'use client'
 
-import Link from 'next/link'
+import Link from '@/components/ui/Link.jsx' // no prefetch on scroll - fetched on hover / touch (Vercel free plan)
 import { Eye, Target } from 'lucide-react'
 import { BackpackIcon, CarIcon, ClockIcon, HourglassIcon } from '../components/ui/AnimatedIcons.jsx'
 import { Button } from '../components/ui/Button.jsx'

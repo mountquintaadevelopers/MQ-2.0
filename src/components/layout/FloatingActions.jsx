@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/ui/Link.jsx' // no prefetch on scroll - fetched on hover / touch (Vercel free plan)
 import { Info, Map as MapIcon } from 'lucide-react'
 import { useLeadModal } from '../../context/LeadModalContext.jsx'
 import { useChat } from '../../context/ChatContext.jsx'

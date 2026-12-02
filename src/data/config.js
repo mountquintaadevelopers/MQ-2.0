@@ -18,7 +18,7 @@ export const site = {
   legalName: 'Mount Quintaa', // PLACEHOLDER - registered company name
   url: 'https://www.mountquintaa.com', // production origin, no trailing slash
   tagline: 'Managed farm plots beside a forest belt, a short drive from Hosur.',
-  seoFooterLine: 'Managed farm plots near Hosur, Shoolagiri and Bangalore - Krishnagiri, Tamil Nadu.',
+  seoFooterLine: 'Managed farm plots near Veppanapalli, Krishnagiri, Tamil Nadu - a weekend drive from Hosur and Bangalore.',
   themeColor: '#1d1e1c',
   /* Official logo artwork (public/images/brand, cut from the stacked logo): the mark and the wordmark,
      each in the original colours and a cream version for dark backgrounds; mq-logo = the full stacked logo. */
@@ -60,7 +60,7 @@ export const site = {
 
   legal: {
     reraNumber: '[PLACEHOLDER]', // shown as text, never an image
-    dtcpNumber: '[PLACEHOLDER]',
+    dtcpNumber: '[PLACEHOLDER]', // the owner does NOT want DTCP shown or mentioned anywhere on the site (2 Dec 2026) - leave as is
     disclaimer:
       'Images, layouts and specifications shown are indicative and for representation only. Plot sizes, prices and availability are subject to change without notice. Please refer to the agreement of sale and approved plans for final details. This website does not constitute an offer or contract.',
   },
@@ -154,7 +154,7 @@ export const pages = {
   '/about': {
     title: 'About Mount Quintaa | Managed Farmland near Bangalore',
     description:
-      'Why Mount Quintaa chose 14 acres beside a forest belt near Shoolagiri, what Phase 1 holds and how buying a managed farm plot works, step by step.',
+      'Why Mount Quintaa chose 14 acres beside a forest belt near Veppanapalli, what Phase 1 holds and how buying a managed farm plot works, step by step.',
     crumb: 'About',
     priority: '0.7',
   },
@@ -174,7 +174,7 @@ export const pages = {
   '/gallery': {
     title: 'Gallery: Villa Designs, the Land & Films | Mount Quintaa',
     description:
-      'Villa designs you could build, the countryside around Shoolagiri and drone films of Phase 1 - see Mount Quintaa from home before you visit.',
+      'Villa designs you could build, the countryside around Veppanapalli and drone films of Phase 1 - see Mount Quintaa from home before you visit.',
     crumb: 'Gallery',
     priority: '0.6',
   },
@@ -195,7 +195,7 @@ export const pages = {
   '/contact': {
     title: 'Contact & Book a Site Visit | Mount Quintaa',
     description:
-      'Book a site visit to Mount Quintaa near Shoolagiri - daily, 9:30 AM-6:30 PM, with free pickup on request. Call +91 91487 58264 or write to us.',
+      'Book a site visit to Mount Quintaa near Veppanapalli, Krishnagiri - daily, 9:30 AM-6:30 PM, free pickup on request. Call +91 91487 58264.',
     crumb: 'Contact',
     priority: '0.8',
   },
@@ -203,7 +203,7 @@ export const pages = {
     title: 'Legal Documents & Approvals | Mount Quintaa',
     // no RERA / DTCP numbers until they're confirmed (site.legal)
     description:
-      'Title deeds, the encumbrance certificate and layout approval for Mount Quintaa Phase 1 - shared with your lawyer before you pay anything, even the advance.',
+      'Title deeds, the encumbrance certificate and layout approval for Mount Quintaa Phase 1 - with your lawyer within 15 days of booking, before any further payment.',
     crumb: 'Legal Documents',
     priority: '0.6',
   },
@@ -731,7 +731,8 @@ export const nearby = {
       id: 'travel',
       title: 'Travel & connectivity',
       items: [
-        { name: 'NH-44 (Bengaluru-Krishnagiri corridor)', time: '2 min' },
+        // the estate is near Veppanapalli, not on NH-44: Shoolagiri (on NH-44) is about 30 min away (confirmed 2 Dec 2026)
+        { name: 'Shoolagiri town', time: '30 min' },
         { name: 'Krishnagiri town', time: '25 min' },
         { name: 'Hosur', time: '75 min' },
         { name: 'Hosur Railway Station', q: 'Hosur Railway Station, Hosur, Tamil Nadu' },
@@ -748,7 +749,9 @@ export const plotPath = (plot) => `/view-plots/plot-${plot.id}`
 
 /** The longest option that fits (a title in 60 characters, a description in 155). */
 const fitMeta = (options, max) => options.find((o) => o.length <= max) || options[options.length - 1]
-const NH44_TIME = nearby.groups.flatMap((g) => g.items).find((i) => /^NH-44/.test(i.name))?.time || '2 min'
+// where the estate is, in one short phrase: near Veppanapalli, so many minutes from Krishnagiri town
+const KRISHNAGIRI_TIME = nearby.groups.flatMap((g) => g.items).find((i) => /^Krishnagiri town$/.test(i.name))?.time || '25 min'
+const WHERE_META = `near Veppanapalli, ${KRISHNAGIRI_TIME} from Krishnagiri`
 const RATE_META = `₹${pricing.pricePerSqft}/sq ft`
 const ADVANCE_META = `₹${pricing.reservation.advance.toLocaleString('en-IN')}`
 
@@ -761,8 +764,8 @@ for (const p of plots) {
     title: `Plot ${p.id}: ${size} sq ft Farm Plot near Hosur | Mount Quintaa`,
     description: fitMeta(
       [
-        `Plot ${p.id} at Mount Quintaa: ${size} sq ft${where ? `, ${where},` : ''} in Phase 1 near Shoolagiri, ${NH44_TIME} off NH-44. ${RATE_META} pre-launch - reserve with ${ADVANCE_META}.`,
-        `Plot ${p.id} at Mount Quintaa: ${size} sq ft in Phase 1 near Shoolagiri, ${NH44_TIME} off NH-44. ${RATE_META} pre-launch - reserve with ${ADVANCE_META}.`,
+        `Plot ${p.id} at Mount Quintaa: ${size} sq ft${where ? `, ${where},` : ''} in Phase 1, ${WHERE_META}. ${RATE_META} pre-launch - reserve with ${ADVANCE_META}.`,
+        `Plot ${p.id} at Mount Quintaa: ${size} sq ft in Phase 1, ${WHERE_META}. ${RATE_META} pre-launch - reserve with ${ADVANCE_META}.`,
       ],
       155
     ),
@@ -779,7 +782,7 @@ for (const p of plots) {
   const total = masterPlan.totalPlots
   // What Google shows under the home page's title: one clean sentence that answers "farm plots near Bangalore"
   // (what, where and the price - said once), then the scarcity. Under 155 characters, so it isn't cut.
-  pages['/'].description = `Own a managed farm plot near Bangalore and Hosur at ${RATE_META} pre-launch - about 10,000 sq ft beside a forest belt, ${NH44_TIME} off NH-44. Only ${total} plots.`
+  pages['/'].description = `Own a managed farm plot near Bangalore and Hosur at ${RATE_META} pre-launch - about 10,000 sq ft beside a forest belt ${WHERE_META}. Only ${total} plots.`
   pages['/view-plots'].description = `See all ${total} Phase 1 plots on the master plan, ${span} each, and tap any plot for its size, its position on the estate and what’s around it.`}
 
 /* ────────────────────────────────────── HERO ────────────────────────────────────── */
@@ -795,8 +798,8 @@ export const hero = {
   taglineLead: 'Own the land.',
   rotatingWords: ['Enjoy the lifestyle.', 'Build memories.'],
   subtext:
-    'Thirty-three plots of about 10,000 sq ft on 14 acres near Shoolagiri, with a clubhouse you can stay at, a pool and a pond. A place for slow weekends with your family.',
-  subtextShort: 'Thirty-three farm plots near Shoolagiri, with a clubhouse, a pool and a pond.', // phones
+    'Thirty-three plots of about 10,000 sq ft on 14 acres near Veppanapalli, Krishnagiri, with a clubhouse you can stay at, a pool and a pond. A place for slow weekends with your family.',
+  subtextShort: 'Thirty-three farm plots near Veppanapalli, with a clubhouse, a pool and a pond.', // phones
   // the films in the hero laptop (YouTube - from the Mount Quintaa channel). The first plays on its own
   // (muted, on a loop, with a sound button); the rest sit as thumbnails under the laptop and play in it
   // when picked. `id` = the YouTube video ID; `label` = the short name under the thumbnail;
@@ -811,7 +814,7 @@ export const hero = {
     { id: 'tyvGrr234h0', label: 'Aerial view', title: 'Explore Mount Quintaa from Above | Aerial Drone View of Farmland Plots Near Shoolagiri' },
   ],
   // short paragraph at the right of the hero's bottom row
-  aside: 'A private estate at Nirmalvadi, beside a reserve forest - open land, a lake and a clubhouse with stay, a short drive off NH-44.',
+  aside: 'A private estate at Nirmalvadi, beside a reserve forest - open land, a lake and a clubhouse with stay, 25 min from Krishnagiri.',
   // Hero eyebrow + slideshow of LUXURY VILLAS - the kind of weekend home you could build on a plot.
   // ILLUSTRATIVE ONLY (free Unsplash photos & renders of villas elsewhere; slidesNote says so on the page).
   // Slide 1 paints first; the others load after the page has loaded.
@@ -955,7 +958,7 @@ export const trustBar = [
   known(site.legal.reraNumber) && { icon: 'landmark', label: `RERA No. ${site.legal.reraNumber}` },
   known(site.legal.dtcpNumber) && { icon: 'fileCheck', label: `DTCP ${site.legal.dtcpNumber}` },
   { icon: 'trees', label: 'Bordered by reserve forest' },
-  { icon: 'route', label: '2 min off NH-44' },
+  { icon: 'route', label: '25 min from Krishnagiri' },
   { icon: 'mapPin', label: 'Veppanapalli, Krishnagiri' },
   { icon: 'fileCheck', label: 'Documents before payment' },
   { icon: 'clubhouse', label: 'Clubhouse foundation laid' },
@@ -976,7 +979,7 @@ export const stats = {
     { value: masterPlan.clubhouseSqft, label: 'Sq ft clubhouse with stay' },
     { value: Math.round(plots.reduce((t, p) => t + p.size, 0) / plots.length), label: 'Sq ft, average plot' },
     { value: 12, label: 'Lifestyle amenities' },
-    { value: 1090, label: 'Metres to NH-44' },
+    { value: masterPlan.phaseAcres, label: 'Acres in Phase 1' },
   ],
 }
 
@@ -984,16 +987,16 @@ export const stats = {
 
 export const location = {
   eyebrow: 'Location & connectivity',
-  title: 'Farmland near Shoolagiri, an easy drive from Hosur',
+  title: 'Farmland near Krishnagiri, a weekend drive from Bangalore',
   intro:
-    'Just off NH-44 near Veppanapalli, these farm plots in Krishnagiri sit between Shoolagiri and the Andhra border - close enough to Hosur and Bangalore for a Friday-evening drive, far enough for quiet.',
+    'Near Veppanapalli in Krishnagiri district, these farm plots sit between Shoolagiri and the Andhra border - 25 min from Krishnagiri town, close enough to Hosur and Bangalore for a Friday-evening drive, far enough for quiet.',
   // Drive times from the site, in minutes (estimates - replace with your own timed drives). Add the nearest hospital and school names if you want them shown.
   driveTimes: [
     { icon: 'car', place: 'Hosur', time: '75 min' },
     { icon: 'building', place: 'Bangalore - Electronic City', time: '80-100 min' },
     { icon: 'plane', place: 'Bangalore Airport (KIA)', time: '165 min' },
     { icon: 'mapPin', place: 'Krishnagiri town', time: '25 min' },
-    { icon: 'route', place: 'NH-44', time: '2 min' },
+    { icon: 'route', place: 'Shoolagiri town', time: '30 min' },
     { icon: 'hospital', place: 'Nearest hospital', time: '2 min' },
     { icon: 'school', place: 'Nearest school', time: '5 min' },
   ],
@@ -1001,10 +1004,10 @@ export const location = {
   mapFacadeLabel: 'Load interactive map',
   // Catalogue ch. 05 "Key connectivity"
   keyConnectivity: [
-    ['Shoolagiri town & NH-44', 'Bengaluru-Krishnagiri corridor'],
+    ['Shoolagiri town', 'On NH-44, the Bengaluru-Krishnagiri corridor'],
     ['Hosur', 'Commercial & industrial hub'],
     ['Krishnagiri', 'Shopping, healthcare, education'],
-    ['Bengaluru', 'Via the NH-44 corridor'],
+    ['Bengaluru', 'Via Sarjapur and Bagalur, or Hosur'],
     ['Hosur Railway Station', 'Rail connectivity'],
     ['Kempegowda International Airport', 'Bengaluru airport'],
   ],
@@ -2102,7 +2105,7 @@ export const faqs = {
   items: [
     {
       q: 'How long is the drive from Hosur and Bangalore?',
-      a: 'About 75 min from Hosur, 80-100 min from Electronic City and 165 min from the airport. Krishnagiri is 25 min away; NH-44 and a hospital are 2 min.',
+      a: 'About 75 min from Hosur, 80-100 min from Electronic City and 165 min from the airport. Krishnagiri is 25 min away and Shoolagiri 30 min; the nearest hospital is 2 min.',
     },
     {
       q: 'What is the plot size?',
@@ -2117,8 +2120,8 @@ export const faqs = {
       a: 'Pay a ₹50,000 advance; your lawyer gets the documents within 15 days, with nothing to pay meanwhile. Registration follows on day 75.',
     },
     {
-      q: 'Is the project RERA/DTCP approved and are titles clear?',
-      a: `${known(site.legal.reraNumber) ? `Phase 1 is registered under RERA No. ${site.legal.reraNumber}${known(site.legal.dtcpNumber) ? ` with DTCP approval ${site.legal.dtcpNumber}` : ''}. ` : ''}Title deeds, the encumbrance certificate and layout approval go to your lawyer before you pay anything, even the ₹50,000 advance.`,
+      q: 'Is the project approved and are the titles clear?',
+      a: `${known(site.legal.reraNumber) ? `Phase 1 is registered under RERA No. ${site.legal.reraNumber}. ` : ''}Once the ₹50,000 advance blocks your plot, the title deeds, encumbrance certificate and layout approval go to your lawyer within 15 days - and nothing more is paid until your lawyer clears them.`,
     },
     {
       q: 'How does rental income through MQ Hospitality work?',

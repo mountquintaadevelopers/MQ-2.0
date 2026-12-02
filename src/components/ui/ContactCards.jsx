@@ -1,6 +1,6 @@
 'use client'
 
-import Link from 'next/link'
+import Link from '@/components/ui/Link.jsx' // no prefetch on scroll - fetched on hover / touch (Vercel free plan)
 
 /** The light inside a card sits where the cursor is (CSS moves it with transform only). Also used by the
  *  contact page's own cards (views/Contact.jsx). */

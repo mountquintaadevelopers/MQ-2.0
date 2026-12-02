@@ -51,7 +51,7 @@ export function MapEmbed({ className = '', label = 'Load interactive map', zoom 
               strokeDasharray="10 8"
             />
             <text x="520" y="128" fill="#426001" fontSize="13" fontFamily="Poppins, sans-serif" fontWeight="600">
-              NH-44
+              To Krishnagiri
             </text>
             <path d="M380 40 Q 430 60 470 30 T 590 50 L 600 0 L 360 0 Z" fill="#a9bf9b" opacity="0.8" />
           </svg>

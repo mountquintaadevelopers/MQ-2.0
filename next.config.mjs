@@ -8,6 +8,16 @@ const nextConfig = {
   poweredByHeader: false,
   images: {
     remotePatterns: [{ protocol: 'https', hostname: supabaseHost, pathname: '/storage/v1/object/public/blog-images/**' }],
+    // Vercel's free plan allows 5,000 image transformations a month: keep each one for 31 days (uploads get a new
+    // file name every time, so a long cache never shows an old picture)
+    minimumCacheTTL: 2678400,
+  },
+  // Pictures, films and downloads in /public: a returning visitor's browser keeps them for a week instead of asking
+  // Vercel again on every page (each ask is a counted request on the free plan). To change a picture, give the new
+  // file a new name - the same name may show the old one to returning visitors for up to a week.
+  async headers() {
+    const week = [{ key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=86400' }]
+    return ['/images/:path*', '/videos/:path*', '/icons/:path*', '/downloads/:path*'].map((source) => ({ source, headers: week }))
   },
   // The old website's addresses Google still shows (Search Console): send them to the new pages instead of
   // "not found", so those clicks land somewhere real and Google moves to the new address (308, permanent).

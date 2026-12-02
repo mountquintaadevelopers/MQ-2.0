@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import Link from 'next/link'
+import Link from '@/components/ui/Link.jsx' // no prefetch on scroll - fetched on hover / touch (Vercel free plan)
 import { Play, Volume2, VolumeX } from 'lucide-react'
 import { GlowRing } from '../../ui/GlowRing.jsx'
 import { PhoneText } from '../../ui/PhoneText.jsx'

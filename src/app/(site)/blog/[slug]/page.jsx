@@ -12,7 +12,7 @@ import { BlogPost } from '@/views/BlogPost.jsx'
  * SEO: canonical address, meta title / description, Open Graph + Twitter cards (the cover, or a generated
  * share image when there is none - ./share-image), and JSON-LD: BlogPosting, FAQPage, BreadcrumbList.
  */
-export const revalidate = 300
+export const revalidate = 3600 // an hour; saving a post in the dashboard refreshes it at once (blogActions.js revalidatePath)
 
 export async function generateStaticParams() {
   const posts = await getPublishedPosts()

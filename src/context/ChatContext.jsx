@@ -1,7 +1,7 @@
 'use client'
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
-import Link from 'next/link'
+import Link from '@/components/ui/Link.jsx' // no prefetch on scroll - fetched on hover / touch (Vercel free plan)
 import { Car, IndianRupee, KeyRound, Mic, Ruler, SendHorizontal, SquarePen, X } from 'lucide-react'
 import { BotFace } from '../components/ui/BotFace.jsx'
 import { useLeadModal } from './LeadModalContext.jsx'

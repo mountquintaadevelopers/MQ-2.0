@@ -26,7 +26,7 @@ import source from './source.json' with { type: 'json' }
 // the homes in the Sarjapur area map, checked against public listings (and the Sarjapur Road facts, with
 // their sources) - see research.json → "about"
 import verified from './research.json' with { type: 'json' }
-import { AREA_COPY, INTENT_COPY, INTENT_DEFAULTS, TITLE_FIXES } from './copy.js'
+import { AREA_COPY, EXTRA_META_TITLES, INTENT_COPY, INTENT_DEFAULTS, TITLE_FIXES, TOWN_DRIVE } from './copy.js'
 import { LANDMARKS } from './landmarks.js'
 import {
   estateAmenities,
@@ -99,11 +99,12 @@ const ACRES = masterPlan.phaseAcres
 const AVAIL = plotsRemaining()
 const ADVANCE = `₹${fmt(pricing.reservation.advance)}`
 const HOURS = site.contact.hours.display.replace(/^Visits daily\s*/i, '')
+/* where the estate is: near Veppanapalli - about T.shoolagiri from Shoolagiri (on NH-44) and T.krishnagiri from
+   Krishnagiri town (owner-confirmed, 2 Dec 2026). It is NOT next to NH-44 - never say "off NH-44". */
 const T = {
-  nh44: timeOf(/^NH-44/),
   hosur: timeOf(/^Hosur$/),
   krishnagiri: timeOf(/^Krishnagiri town$/),
-  shoolagiri: timeOf(/Shoolagiri$/), // Government Hospital, Shoolagiri - the town
+  shoolagiri: timeOf(/^Shoolagiri town$/) || timeOf(/Shoolagiri$/), // the town (or its hospital)
   chinnar: timeOf(/Chinnar/),
   hospital: timeOf(/^Nearest hospital/),
   school: timeOf(/^Nearest school/),
@@ -183,7 +184,7 @@ const VARS = {
   under50: UNDER50.length,
   advance: ADVANCE,
   hosur: T.hosur,
-  nh44: T.nh44,
+  krishnagiri: T.krishnagiri,
   shoolagiri: T.shoolagiri,
   plotRange: PLOT_RANGE,
 }
@@ -335,11 +336,26 @@ const RESEARCH_CAT = {
   landmark: 'places',
 }
 const FOCUS_AREAS = new Set(['sarjapur-road', 'whitefield', 'electronic-city', 'attibele'])
+// the towns and villages around the estate itself - Hosur, Krishnagiri and Kuppam sides, and Kolar district (Malur,
+// Masti): their drive is the estate's own ("near Veppanapalli"), and their search titles read "Farm land for sale near X"
+const LOCAL_AREAS = new Set(['hosur', 'krishnagiri', 'kuppam', 'kolar'])
+const ROAD_SHY = new Set(['hosur']) // keys that don't match "<key> Road" (Bangalore's Hosur Road isn't Hosur)
+// already a page of its own (the search page /farmland/farm-plots-for-sale-shoolagiri) - not a second one
+const SKIP_RESEARCH = new Set(['shoolagiri'])
 for (const r of verified.localities || []) {
-  if (!FOCUS_AREAS.has(r.area) || !r.landmarks?.length) continue
+  if (!(FOCUS_AREAS.has(r.area) || LOCAL_AREAS.has(r.area)) || !r.landmarks?.length) continue
   const name = nameOf(r.name)
   const slug = slugify(name)
+  if (SKIP_RESEARCH.has(slug)) continue
   const p = places.get(slug) || place(slug, { kind: 'locality', name, area: r.area })
+  if (LOCAL_AREAS.has(r.area)) {
+    p.drive ||= 'local'
+    p.town = true
+    // "Thally Road, Hosur" is a Hosur address, not Thally town (keyRe below)
+    if (r.kind === 'town' || r.kind === 'village') keysOf(r.name).forEach((k) => ROAD_SHY.add(k))
+  }
+  if (r.kind && !p.placeKind) p.placeKind = r.kind
+  if (r.road && !p.road) p.road = clean(r.road)
   addKeys(p, keysOf(r.name))
   p.sources.push(`Research: ${r.name}`)
   if (r.pin && !p.pin) p.pin = String(r.pin).match(/\d{6}/)?.[0]
@@ -351,6 +367,16 @@ for (const r of verified.localities || []) {
     if (n && !known().includes(n.toLowerCase().slice(0, 24))) p.items.set(n, RESEARCH_CAT[l.category] || 'places')
   }
 }
+
+if (places.has('hosur')) places.get('hosur').town = true
+
+// Budigere Cross, on Old Madras Road east of Whitefield: a cluster of large gated apartment communities (the homes
+// research, Dec 2026) - its own page, so those homes aren't filed under Sarjapur Road. Battarahalli is KR Puram's side.
+addKeys(place('budigere-cross', { kind: 'locality', name: 'Budigere Cross', area: 'whitefield' }), ['budigere', 'old madras road'])
+addKeys(places.get('mahadevapura-and-kr-puram'), ['battarahalli'])
+// Hosur's road pages also answer to the short names addresses use ("Rayakottai Road, Hosur")
+for (const [slug, keys] of [['hosur-rayakottai-road', ['rayakottai road']], ['hosur-denkanikottai-road', ['denkanikottai road']]])
+  if (places.has(slug)) addKeys(places.get(slug), keys)
 
 /* ── things around each place: tech parks, schools, hospitals, spots, homes - attached by name ── */
 const DEVELOPERS = /prestige|sobha|mana |assetz|brigade|nambiar|purva|shriram|ozone|adarsh|mantri|sjr |sumadhura|godrej|lodha|birla|confident|vaswani/i
@@ -371,7 +397,7 @@ for (const z of sarjapur.apartments.zones)
 for (const r of sarjapur.all_locations.rows)
   if (!localityNames.has(r.name.toLowerCase())) addItem(r.name, r.sub_area_note, DEVELOPERS.test(r.name) ? 'homes' : 'places')
 
-const keyRe = (k) => new RegExp(`\\b${escapeRe(k)}\\b${k === 'hosur' ? '(?!\\s+road)' : ''}`)
+const keyRe = (k) => new RegExp(`\\b${escapeRe(k)}\\b${ROAD_SHY.has(k) ? '(?!\\s+road|-[a-z]+\\s+road)' : ''}`) // "Bagalur-Sarjapur Road" is a road, not Bagalur
 const allPlaces = [...places.values()]
 for (const it of items) {
   for (const p of allPlaces) {
@@ -442,7 +468,8 @@ function placeOfText(text) {
   return best?.p || places.get('sarjapur-road')
 }
 const homes = verified.projects.map((r) => {
-  const at = placeOfText(r.locality)
+  // the address first; the town ("Hosur") only when the address names no place we know
+  const at = placeOfText([r.locality, r.city].filter(Boolean).join(", "))
   const base = slugify(r.name)
   // figures (acres, homes, sizes, status) only where the developer / RERA or two listings agree
   return {
@@ -465,16 +492,41 @@ const factsOf = (p) =>
 
 /* ───────────────────────── page parts ───────────────────────── */
 /** The drive, from a place's side of Bangalore. */
-function driveFor(areaId) {
+function driveFor(areaId, place) {
+  if (areaId === 'local') {
+    const own = place && TOWN_DRIVE[place.slug]
+    const known = [
+      { label: 'Krishnagiri town to the estate', value: T.krishnagiri },
+      { label: 'Shoolagiri to the estate', value: `About ${T.shoolagiri}` },
+      { label: 'Hosur to the estate', value: T.hosur, hint: 'Via Bagalur and Berigai' },
+    ]
+    if (own)
+      return {
+        own: true,
+        lead: `about ${own} from ${place.name}, near Veppanapalli`,
+        short: `${own} from ${place.name}`,
+        phone: `${own} from ${place.name}`,
+        meta: `${own} from ${place.name}, near Veppanapalli`,
+        rows: [{ label: `${ucFirst(place.name)} to the estate`, value: own }, ...known.filter((r) => !r.label.toLowerCase().startsWith(place.name.toLowerCase()))],
+      }
+    return {
+      local: true,
+      lead: `near Veppanapalli - ${T.krishnagiri} from Krishnagiri town, about ${T.shoolagiri} from Shoolagiri and ${T.hosur} from Hosur`,
+      short: `${T.krishnagiri} from Krishnagiri`,
+      phone: `${T.krishnagiri} from Krishnagiri`,
+      meta: `near Veppanapalli, ${T.krishnagiri} from Krishnagiri`,
+      rows: known,
+    }
+  }
   if (areaId === 'hosur' && T.hosur) {
     return {
-      lead: `${T.hosur} down NH-44, past Shoolagiri`,
+      lead: `${T.hosur} via Bagalur and Berigai`,
       short: `${T.hosur} from Hosur`,
       phone: `${T.hosur} from Hosur`,
-      meta: `${T.hosur} from Hosur, down NH-44 past Shoolagiri`,
+      meta: `${T.hosur} from Hosur, via Bagalur and Berigai`,
       rows: [
-        { label: 'Hosur to the estate', value: T.hosur, hint: 'Down NH-44, past Shoolagiri' },
-        { label: 'NH-44 to the estate gate', value: T.nh44 },
+        { label: 'Hosur to the estate', value: T.hosur, hint: 'Via Bagalur and Berigai' },
+        { label: 'Krishnagiri town to the estate', value: T.krishnagiri },
       ],
     }
   }
@@ -489,32 +541,50 @@ function driveFor(areaId) {
         { label: 'Sarjapur Road to NH-44', value: 'At Attibele', hint: 'By the Sarjapur-Attibele road' },
         { label: 'Attibele to Shoolagiri', value: `${attibele.today.min} min`, hint: `Saturday morning${attibele.today.via ? `, via ${attibele.today.via}` : ''}` },
         { label: 'Shoolagiri to the estate', value: `About ${T.shoolagiri}` },
-        { label: 'NH-44 to the estate gate', value: T.nh44 },
       ],
     }
   }
   const a = areaById[areaId]
   if (!a) {
     return {
-      lead: `${T.nh44} off NH-44 near Shoolagiri`,
-      short: `${T.nh44} off NH-44`,
-      phone: `${T.nh44} off NH-44`,
-      meta: `${T.nh44} off NH-44`,
+      lead: `near Veppanapalli, ${T.krishnagiri} from Krishnagiri town`,
+      short: `${T.krishnagiri} from Krishnagiri`,
+      phone: `${T.krishnagiri} from Krishnagiri`,
+      meta: `near Veppanapalli, ${T.krishnagiri} from Krishnagiri`,
       rows: estateDriveRows(),
     }
   }
+  const whole = plusMin(a.today.min, T.shoolagiri)
   return {
     lead: `${a.today.min} min to Shoolagiri on a Saturday morning${a.today.via ? ` via ${a.today.via}` : ''}, then about ${T.shoolagiri} to the estate`,
-    short: `${a.today.min} min to Shoolagiri`,
-    phone: `${a.today.min} min from ${a.short} to Shoolagiri`,
-    meta: `${a.today.min} min to Shoolagiri from the ${a.short} side`,
+    short: `about ${whole} min away`,
+    phone: `about ${whole} min from ${a.short}`,
+    meta: `about ${whole} min from the ${a.short} side`,
     rows: [
       { label: `${a.short} side to Shoolagiri`, value: `${a.today.min} min`, hint: `Saturday morning${a.today.via ? `, via ${a.today.via}` : ''}` },
       ...(a.later ? [{ label: 'Once the STRR opens', value: `About ${a.later.min} min`, hint: a.later.via ? `Via ${a.later.via}` : undefined }] : []),
       { label: 'Shoolagiri to the estate', value: `About ${T.shoolagiri}` },
-      { label: 'NH-44 to the estate gate', value: T.nh44 },
     ],
   }
+}
+/** "Malur is on SH95 Hoskote-Malur Road. " - not for a road's own page ("Hosur-Bagalur Road is on Hosur-Bagalur Road") */
+const roadLine = (p) => {
+  if (!p.road) return ''
+  const road = p.road.split(/s*;s*/)[0] // "SH17 …; start of SH17C …" → the first road
+  const [n, r] = [p.name.toLowerCase(), road.toLowerCase()]
+  if (n === r || (/ road$/.test(n) && (r.includes(n) || n.includes(r)))) return ''
+  // "Near SH226 …", "Junction of SH17C …", "Off Sarjapur Road": the line reads as written
+  if (/^junction of /i.test(road)) return `${ucFirst(p.name)} is at the ${lcFirst(road)}. `
+  if (/^(near|off|by|at|beside) /i.test(road)) return `${ucFirst(p.name)} is ${lcFirst(road)}. `
+  return `${ucFirst(p.name)} is on ${road}. `
+}
+/** "50-70" + "30 min" → "80-100" (a range or one number, in minutes) */
+const plusMin = (range, add) => {
+  const n = parseInt(add, 10) || 0
+  return String(range)
+    .split('-')
+    .map((x) => parseInt(x, 10) + n)
+    .join('-')
 }
 const estateDriveRows = () =>
   group('travel')
@@ -621,8 +691,7 @@ const FAQ = {
   }),
   shoolagiri: () => ({
     q: 'Where exactly is the estate?',
-    // "near Shoolagiri", as the home page says it (the address line waits for the gate's Plus Code)
-    a: `Near Shoolagiri in Krishnagiri district, Tamil Nadu - ${T.nh44} off NH-44 and about ${T.krishnagiri} from Krishnagiri town.`,
+    a: `Near Veppanapalli in Krishnagiri district, Tamil Nadu - about ${T.krishnagiri} from Krishnagiri town and ${T.shoolagiri} from Shoolagiri. ${site.contact.address.street}, ${site.contact.address.locality}.`,
   }),
   loan: () => ({ q: 'Can I get a loan for the plot?', a: `Our team can talk you through loans when they call. ${pricing.reservation.flexible}` }),
   builtSoFar: () => ({
@@ -644,7 +713,33 @@ const FAQ = {
     q: 'Why go south when North Bangalore has farmland?',
     a: `For a calmer weekend than the Nandi Hills traffic - a gated, managed estate with a clubhouse, pool and pond, at ₹${RATE} per sq ft. The drive gets quicker once the STRR opens via Hoskote.`,
   }),
-  placeDrive: (p, drive) => ({ q: `How far is Mount Quintaa from ${p.name}?`, a: `${ucFirst(drive.lead)}. The estate gate is ${T.nh44} off NH-44.` }),
+  // the questions people ask search engines and AI assistants about managed farmland (keyword research, Dec 2026) -
+  // answered from the site's own facts; no return promises
+  whatManaged: () => ({
+    q: 'What is managed farmland?',
+    a: 'Farmland you own outright, inside an estate a team looks after for you - gated security, internal roads, water, power and upkeep - so the land is cared for between your visits. At Mount Quintaa your plot of about 10,000 sq ft is yours; the estate team runs everything around it.',
+  }),
+  goodInvestment: () => ({
+    q: 'Is managed farmland a good investment?',
+    a: `It depends on what you want from it. Land is a long-term holding, not a quick return - buy it for weekends, a future home or rental income, and only after your lawyer has checked the documents. Mount Quintaa makes no return promises: after the ${ADVANCE} advance your lawyer gets the documents before any further payment, the pre-launch price is ₹${RATE} per sq ft, and rental income is an option once your villa is built.`,
+  }),
+  checkProject: () => ({
+    q: 'How do I check a managed farmland project before buying?',
+    a: `Ask for the title deed, patta, encumbrance certificate and layout approval, and have your own lawyer check them before you commit. Visit the land, see what is already built, and get what "managed" includes in writing. At Mount Quintaa the ${ADVANCE} advance blocks your plot, the documents go to your lawyer within 15 days, and nothing more is paid until your lawyer clears them.`,
+  }),
+  landDocs: () => ({
+    q: 'Which land documents should I check in Tamil Nadu?',
+    a: 'The patta and chitta (the revenue records of who owns the land and its type), the FMB sketch (the survey map), an encumbrance certificate showing the land is free of loans and disputes, and the earlier sale deeds. Patta, chitta and the encumbrance certificate can be checked online on Tamil Nadu government portals; your lawyer should verify all of them before you commit to the purchase.',
+  }),
+  placeDrive: (p, drive) =>
+    drive.local
+      ? {
+          q: `How do I get to Mount Quintaa from ${p.name}?`,
+          a: `${roadLine(p)}Mount Quintaa is ${drive.lead}. Our team can share the exact route when they call to fix your visit.`,
+        }
+      : drive.own
+      ? { q: `How far is Mount Quintaa from ${p.name}?`, a: `${ucFirst(drive.lead)}, in Krishnagiri district. ${roadLine(p)}Our team can share the exact route when they call to fix your visit.` }
+      : { q: `How far is Mount Quintaa from ${p.name}?`, a: `${ucFirst(drive.lead)}. The estate is near Veppanapalli, ${T.krishnagiri} from Krishnagiri town.` },
 }
 const faqList = (ids, ...args) => ids.map((id) => FAQ[id]?.(...args)).filter((f) => f?.a)
 
@@ -728,7 +823,6 @@ const SECTIONS = {
     type: 'rows',
     title: 'Where the estate is',
     rows: [
-      { label: 'NH-44', value: T.nh44 },
       { label: 'Nearest hospital', value: T.hospital },
       { label: 'Nearest school', value: T.school },
       { label: 'Shoolagiri-Chinnar Reservoir', value: T.chinnar },
@@ -751,7 +845,8 @@ const add = (page) => {
 }
 
 /* intents - one per meta title */
-const metaRows = S.meta_titles.sheets.meta_titles.rows
+// the JSON's meta titles, then the searches added from the keyword research (copy.js)
+const metaRows = [...S.meta_titles.sheets.meta_titles.rows, ...EXTRA_META_TITLES]
 const intentPages = metaRows.map((row) => {
   const kw = row.target_keyword.trim()
   const key = kw.toLowerCase()
@@ -763,11 +858,11 @@ const intentPages = metaRows.map((row) => {
     intent: row.intent,
     keyword: kw,
     path: intentPath(slugify(kw)),
-    title: TITLE_FIXES[key] || row.meta_title,
+    title: fill(TITLE_FIXES[key] || row.meta_title),
     h1,
     crumb: h1,
-    description: fill(copy.description || `${ucFirst(kw)}: managed farm plots of about 10,000 sq ft at {rate}/sq ft, off NH-44 near Shoolagiri. Book a site visit.`),
-    intro: fill(copy.intro || `Mount Quintaa has {total} managed farm plots of about 10,000 sq ft, at {rate} per sq ft, off NH-44 near Shoolagiri.`),
+    description: fill(copy.description || `${ucFirst(kw)}: managed farm plots of about 10,000 sq ft at {rate}/sq ft near Veppanapalli, Krishnagiri district. Book a site visit.`),
+    intro: fill(copy.intro || `Mount Quintaa has {total} managed farm plots of about 10,000 sq ft, at {rate} per sq ft, near Veppanapalli in Krishnagiri district.`),
     sectionIds: copy.sections || def.sections,
     faqIds: copy.faqs || def.faqs,
   })
@@ -800,7 +895,7 @@ for (const p of placeList) {
 }
 
 function placePage(p) {
-  const drive = driveFor(p.drive || (isAreaId(p.area) || p.area === 'sarjapur-road' ? p.area : null))
+  const drive = driveFor(p.drive || (isAreaId(p.area) || p.area === 'sarjapur-road' ? p.area : null), p)
   // the area's prices and objections - not for a place with its own drive (Hosur is past Attibele, in Tamil Nadu)
   const a = p.drive ? null : areaById[p.area]
   const name = p.name
@@ -829,7 +924,7 @@ function placePage(p) {
     })
     faqs.push(...faqList(copy.faqs || []))
   } else if (p.kind === 'corridor') {
-    intro = `Sarjapur Road’s villas, gated towers and tech parks sit on the way to Attibele and NH-44 - the road to Mount Quintaa. From Attibele it’s ${attibele.today.min} min to Shoolagiri on a Saturday morning, then about ${T.shoolagiri} on to the estate.`
+    intro = `Sarjapur Road’s villas, gated towers and tech parks sit on the way to Mount Quintaa - out past Sarjapur town towards Bagalur, or by Attibele and NH-44. From Attibele it’s ${attibele.today.min} min to Shoolagiri on a Saturday morning, then about ${T.shoolagiri} on to the estate.`
     // the corridor today: metro, STRR, the ring road - each with its source and date (research.json)
     sections.push({
       type: 'rows',
@@ -852,8 +947,13 @@ function placePage(p) {
       () => `${ucFirst(name)}${note ? ` (${note})` : ''} to Mount Quintaa: ${drive.lead}. At the end of it, ${TOTAL} farm plots of about 10,000 sq ft at the pre-launch rate of ₹${RATE} per sq ft.`,
     ]
     // vary the opening between neighbours (a place with no side of Bangalore always gets the first)
+    // the towns around the estate: where it is from them, not "a weekend drive away"
+    const townVariants = [
+      () => `Looking for farm land for sale near ${name}? Mount Quintaa’s ${TOTAL} managed plots, about 10,000 sq ft each at ₹${RATE} per sq ft, are ${drive.lead}.`,
+      () => `For a farm plot near ${name}, Mount Quintaa is ${drive.lead}: ${TOTAL} managed plots of about 10,000 sq ft beside a forest belt, at ₹${RATE} per sq ft.`,
+    ]
     const pick = a || p.drive || p.area === 'sarjapur-road' ? hash(p.slug) % variants.length : 0
-    intro = variants[pick]()
+    intro = p.drive === 'local' ? townVariants[hash(p.slug) % townVariants.length]() : variants[pick]()
     if (p.zone) sections.push({ type: 'text', title: `Where ${name} is`, paras: [`${ucFirst(name)} is in ${p.zone}.`] })
   }
 
@@ -900,6 +1000,8 @@ function placePage(p) {
     slug: p.slug,
     name,
     titleName: p.titleName, // a shorter name for the search title, where the full one is too long
+    town: p.town, // a town around the estate: "Farm land for sale near X" in search
+    placeKind: p.placeKind, // town / village / locality / landmark (the route research)
     area: p.area,
     noindex: p.noindex,
     facts: p.facts,
@@ -915,9 +1017,9 @@ function placePage(p) {
     crumb: `Farmland near ${name}`,
     description: fitting(
       [
-        `Farmland near ${name}: managed farm plots of about 10,000 sq ft at ₹${RATE}/sq ft, ${drive.short}. Gated estate off NH-44.`,
+        `Farmland near ${name}: managed farm plots of about 10,000 sq ft at ₹${RATE}/sq ft, ${drive.short}. Gated estate near Veppanapalli.`,
         `Farmland near ${name}: managed farm plots of about 10,000 sq ft at ₹${RATE}/sq ft, ${drive.short}.`,
-        `Farmland near ${name}: managed 10,000 sq ft farm plots at ₹${RATE}/sq ft, off NH-44 near Shoolagiri.`,
+        `Farmland near ${name}: managed 10,000 sq ft farm plots at ₹${RATE}/sq ft near Veppanapalli.`,
       ],
       160
     ),
@@ -969,7 +1071,7 @@ const placePages = placeList.map((p) => add(placePage(p)))
 /* ── a page for every home on the Sarjapur map (research.json) ── */
 function homePage(h) {
   const at = h.at
-  const drive = driveFor(at.drive || (isAreaId(at.area) || at.area === 'sarjapur-road' ? at.area : null))
+  const drive = driveFor(at.drive || (isAreaId(at.area) || at.area === 'sarjapur-road' ? at.area : null), at)
   const a = at.drive ? null : areaById[at.area]
   const name = h.name
   const dev = devShort(h.developer)
@@ -1022,9 +1124,9 @@ function homePage(h) {
     crumb: `Farmland near ${name}`,
     description: fitting(
       [
-        `Live at ${name}? Managed farm plots of about 10,000 sq ft at ₹${RATE}/sq ft near Shoolagiri, ${drive.short}. Book a site visit.`,
-        `Live at ${name}? Managed farm plots of about 10,000 sq ft at ₹${RATE}/sq ft near Shoolagiri, ${drive.short}.`,
-        `Live at ${name}? Managed farm plots of about 10,000 sq ft at ₹${RATE}/sq ft, off NH-44.`,
+        `Live at ${name}? Managed farm plots of about 10,000 sq ft at ₹${RATE}/sq ft near Veppanapalli, ${drive.short}. Book a site visit.`,
+        `Live at ${name}? Managed farm plots of about 10,000 sq ft at ₹${RATE}/sq ft near Veppanapalli, ${drive.short}.`,
+        `Live at ${name}? Managed farm plots of about 10,000 sq ft at ₹${RATE}/sq ft near Veppanapalli.`,
       ],
       160
     ),
@@ -1061,7 +1163,7 @@ const landmarkPages = LANDMARKS.map((L) => {
   const parent = places.get(L.at)
   if (!parent) throw new Error(`landmarks.js: "${L.slug}" sits in "${L.at}", which has no page`)
   const area = parent.kind === 'area' ? parent.slug : parent.kind === 'corridor' ? 'sarjapur-road' : parent.area
-  const drive = driveFor(parent.drive || (isAreaId(area) || area === 'sarjapur-road' ? area : null))
+  const drive = driveFor(parent.drive || (isAreaId(area) || area === 'sarjapur-road' ? area : null), parent)
   const parentPage = byPath.get(parent.path)
   const around = [
     { title: 'The wider area', items: [{ label: parentPage.h1, href: parent.path }] },
@@ -1111,9 +1213,9 @@ const routePages = [
     title: `Farm Plots on Hosur Road (NH-44) | Rs ${RATE}/sq ft | Mount Quintaa`,
     h1: 'Farm plots on Hosur Road (NH-44)',
     crumb: 'Hosur Road (NH-44)',
-    description: `Mount Quintaa is ${T.nh44} off NH-44 - Bangalore’s Hosur Road, carried on past Attibele, Hosur and Shoolagiri. Farm plots at ₹${RATE}/sq ft.`,
-    intro: `Mount Quintaa is ${T.nh44} off NH-44 - the highway that leaves Bangalore as Hosur Road. Follow it past Electronic City, across the border at Attibele and on through Hosur and Shoolagiri to the estate.`,
-    drive: { phone: `${T.nh44} off NH-44, the Hosur Road` },
+    description: `Down Hosur Road (NH-44) past Attibele and Hosur to Shoolagiri - Mount Quintaa is about ${T.shoolagiri} on, near Veppanapalli. Farm plots at ₹${RATE}/sq ft.`,
+    intro: `NH-44 leaves Bangalore as Hosur Road. Follow it past Electronic City, across the border at Attibele and on through Hosur to Shoolagiri - Mount Quintaa is about ${T.shoolagiri} from there, near Veppanapalli.`,
+    drive: { phone: `about ${T.shoolagiri} on from Shoolagiri, on Hosur Road (NH-44)` },
     sections: [
       {
         type: 'rows',
@@ -1122,7 +1224,6 @@ const routePages = [
           ...(ecity ? [{ label: 'Electronic City to Shoolagiri', value: `${ecity.today.min} min`, hint: `Saturday morning${ecity.today.via ? `, via ${ecity.today.via}` : ''}` }] : []),
           { label: 'Attibele to Shoolagiri', value: `${attibele.today.min} min`, hint: 'Saturday morning' },
           { label: 'Shoolagiri to the estate', value: `About ${T.shoolagiri}` },
-          { label: 'NH-44 to the estate gate', value: T.nh44 },
         ],
       },
       { type: 'links', title: 'Along Hosur Road', links: placesMatching(/hosur road|nh44|nh-44/).map((p) => ({ href: p.path, label: p.name })) },
@@ -1228,31 +1329,31 @@ const NEAR_ME = [
     h1: 'Farmland near me',
     heroTitle: 'Farmland near you',
     titles: [`Farmland Near Me | ₹${RATE}/sq ft Managed Farm Plots`, `Farmland Near Me | Mount Quintaa`],
-    intro: `Looking for farmland near you? Mount Quintaa’s ${TOTAL} managed farm plots, about 10,000 sq ft each at ₹${RATE} per sq ft, sit ${T.nh44} off NH-44 near Shoolagiri. Here’s how far that is from your side of Bangalore and Hosur.`,
-    description: `Farmland near you, from any side of Bangalore or Hosur: ${TOTAL} managed farm plots of about 10,000 sq ft at ₹${RATE}/sq ft, ${T.nh44} off NH-44. See your drive time.`,
+    intro: `Looking for farmland near you? Mount Quintaa’s ${TOTAL} managed farm plots, about 10,000 sq ft each at ₹${RATE} per sq ft, sit near Veppanapalli, ${T.krishnagiri} from Krishnagiri town. Here’s how far that is from your side of Bangalore and Hosur.`,
+    description: `Farmland near you, from any side of Bangalore or Hosur: ${TOTAL} managed plots of about 10,000 sq ft at ₹${RATE}/sq ft near Veppanapalli. See your drive time.`,
   },
   {
     keyword: 'farm plots for sale near me',
     h1: 'Farm plots for sale near me',
     heroTitle: 'Farm plots for sale near you',
     titles: [`Farm Plots for Sale Near Me | ₹${RATE}/sq ft | Mount Quintaa`, `Farm Plots for Sale Near Me | Mount Quintaa`],
-    intro: `Farm plots for sale, a weekend drive from you: ${TOTAL} managed plots of about 10,000 sq ft at the pre-launch rate of ₹${RATE} per sq ft, in a gated estate off NH-44 near Shoolagiri. Find the drive from your side of the city below.`,
-    description: `Farm plots for sale near you: ${TOTAL} managed plots of about 10,000 sq ft at ₹${RATE}/sq ft in a gated estate off NH-44 near Shoolagiri. Find your drive time.`,
+    intro: `Farm plots for sale, a weekend drive from you: ${TOTAL} managed plots of about 10,000 sq ft at the pre-launch rate of ₹${RATE} per sq ft, in a gated estate near Veppanapalli, Krishnagiri district. Find the drive from your side of the city below.`,
+    description: `Farm plots for sale near you: ${TOTAL} managed plots of about 10,000 sq ft at ₹${RATE}/sq ft in a gated estate near Veppanapalli, Krishnagiri. Find your drive time.`,
   },
   {
     keyword: 'plots for sale near me',
     h1: 'Plots for sale near me',
     heroTitle: 'Plots for sale near you',
     titles: [`Plots for Sale Near Me | Farm Plots at ₹${RATE}/sq ft`, `Plots for Sale Near Me | Mount Quintaa`],
-    intro: `Plots for sale near you, at a fraction of city prices: ${TOTAL} managed farm plots of about 10,000 sq ft at ₹${RATE} per sq ft, ${T.nh44} off NH-44 near Shoolagiri - with the drive from every side of Bangalore below.`,
-    description: `Plots for sale near you at ₹${RATE}/sq ft: ${TOTAL} managed farm plots of about 10,000 sq ft, ${T.nh44} off NH-44 near Shoolagiri. See the drive from your side.`,
+    intro: `Plots for sale near you, at a fraction of city prices: ${TOTAL} managed farm plots of about 10,000 sq ft at ₹${RATE} per sq ft near Veppanapalli, Krishnagiri district - with the drive from every side of Bangalore below.`,
+    description: `Plots for sale near you at ₹${RATE}/sq ft: ${TOTAL} managed farm plots of about 10,000 sq ft near Veppanapalli, Krishnagiri. See the drive from your side.`,
   },
 ]
 // the drive from every side: each area's Saturday-morning time to Shoolagiri, Sarjapur Road via Attibele, Hosur
 const fromEverySide = () => [
   ...AREA_ORDER.map((id) => areaById[id]).map((a) => ({ label: `${a.short} side to Shoolagiri`, value: `${a.today.min} min`, hint: a.today.via ? `Saturday morning, via ${a.today.via}` : 'Saturday morning' })),
   { label: 'Sarjapur Road', value: 'Via Attibele', hint: `Then ${attibele.today.min} min to Shoolagiri` },
-  ...(T.hosur ? [{ label: 'Hosur to the estate', value: T.hosur, hint: 'Down NH-44, past Shoolagiri' }] : []),
+  ...(T.hosur ? [{ label: 'Hosur to the estate', value: T.hosur, hint: 'Via Bagalur and Berigai' }] : []),
   { label: 'Shoolagiri to the estate', value: `About ${T.shoolagiri}` },
 ]
 const nearMePages = NEAR_ME.map((n) =>
@@ -1313,7 +1414,7 @@ const hubPage = {
   h1: HUB_LABEL,
   crumb: HUB_LABEL,
   description: `Managed farm plots near Bangalore at ₹${RATE}/sq ft: drive times, land prices and what’s nearby from every side of the city, plus plots for weekend homes and rental income.`,
-  intro: `Mount Quintaa has ${TOTAL} managed farm plots of about 10,000 sq ft beside a forest belt, ${T.nh44} off NH-44 near Shoolagiri, at ₹${RATE} per sq ft. Find the drive, the prices and what’s around you, from your side of Bangalore.`,
+  intro: `Mount Quintaa has ${TOTAL} managed farm plots of about 10,000 sq ft beside a forest belt near Veppanapalli, ${T.krishnagiri} from Krishnagiri town, at ₹${RATE} per sq ft. Find the drive, the prices and what’s around you, from your side of Bangalore.`,
   groups: [
     { title: 'From your side of Bangalore', links: [...areaPages, corridorPage].map((a) => ({ href: a.path, label: a.h1, hint: a.kind === 'area' ? `${areaById[a.slug].today.min} min to Shoolagiri` : 'Via Attibele and NH-44' })) },
     { title: 'Near where you work', links: indexed(placePages.filter((p) => p.kind === 'workplace')).map((p) => ({ href: p.path, label: p.name })) },
@@ -1365,6 +1466,7 @@ for (const pg of list_) {
 // lower case mid-sentence ("about 30 min", "via Attibele (then 35-45 min …)"); names keep their capitals
 const midSentence = (s) => String(s).replace(/^(About|Via|At|Then|Down|By|Once) /, (w) => w.toLowerCase())
 const rowsText = (rows) => rows.map((r) => `${r.label}: ${midSentence(r.value)}${r.hint ? ` (${midSentence(r.hint)})` : ''}`).join('. ') + '.'
+const listOf = (names) => names.join(names.some((n) => n.includes(',')) ? '; ' : ', ')
 const linksOf = (groups) =>
   groups
     .flatMap((g) => g.items)
@@ -1396,7 +1498,7 @@ for (const pg of list_) {
     if (groups.length)
       extra.push({
         q: `What’s near ${pg.titleName || pg.name}?`,
-        a: groups.map((g) => `${g.title}: ${g.items.map((i) => i.label).join(', ')}.`).join(' '),
+        a: groups.map((g) => `${g.title}: ${listOf(g.items.map((i) => i.label))}.`).join(' '),
         links: linksOf(around),
       })
   } else if (around.length) {
@@ -1500,7 +1602,7 @@ export const pseoFooter = {
 const NEAR_KINDS = new Set(['area', 'corridor', 'locality', 'workplace', 'home', 'landmark'])
 // phones get one short line under the headline, as the home hero does (the full line stays in the HTML)
 const firstSentence = (s) => (s.match(/^(.+?[.!?])\s/) || [null, s])[1]
-const phoneLine = (drive) => `${TOTAL} managed farm plots near Shoolagiri at ₹${RATE} per sq ft - ${drive.phone}.`
+const phoneLine = (drive) => `${TOTAL} managed farm plots near Veppanapalli at ₹${RATE} per sq ft - ${drive.phone}.`
 for (const pg of list_) {
   if (NEAR_KINDS.has(pg.kind)) pg.heroTitle = `Managed farm plots near ${pg.name}`
   else if (pg.kind === 'route') pg.heroTitle = pg.path.endsWith('strr') ? 'Managed farm plots near the STRR' : 'Managed farm plots on Hosur Road (NH-44)'
@@ -1509,7 +1611,7 @@ for (const pg of list_) {
   delete pg.drive
 }
 hubPage.heroTitle = 'Managed farm plots near Bangalore'
-hubPage.introShort = `${TOTAL} managed farm plots near Shoolagiri at ₹${RATE} per sq ft - the drive and prices from your side of Bangalore.`
+hubPage.introShort = `${TOTAL} managed farm plots near Veppanapalli at ₹${RATE} per sq ft - the drive and prices from your side of Bangalore.`
 
 /* every farmland page is the landing page (views/Home.jsx → Landing) with its own headline, line and questions;
    a place page's `near` facts are among those questions (where it is, what's near it, a home's details). The
@@ -1538,24 +1640,32 @@ function metaFor(pg) {
     case 'workplace':
     case 'corridor': {
       const t = pg.titleName || titleCase(name)
+      if (pg.town) {
+        // what people type for the towns around the estate: "farm land for sale in Krishnagiri"
+        const lead = `Farm land for sale near ${name}: ${TOTAL} managed plots of about 10,000 sq ft at ₹${RATE}/sq ft, ${drive}.`
+        return {
+          title: T60([`Farm Land for Sale near ${t} | ₹${RATE}/sq ft | ${SITE}`, `Farm Land for Sale near ${t} | ${SITE}`, `Farm Land for Sale near ${t}`]),
+          description: D155([lead + BOOK, lead, `Farm land for sale near ${name}: managed plots of about 10,000 sq ft at ₹${RATE}/sq ft near Veppanapalli.`]),
+        }
+      }
       const lead =
         pg.kind === 'corridor' && sjPlot
           ? `Farmland near Sarjapur Road: ${TOTAL} managed plots at ₹${RATE}/sq ft, against about ${sjPlot} for Sarjapur plots - ${drive}.`
           : `Farmland near ${name}: ${TOTAL} managed plots of about 10,000 sq ft at ₹${RATE}/sq ft, ${drive}.`
       return {
         title: T60([`Farmland Near ${t} | ₹${RATE}/sq ft | ${SITE}`, `Farmland Near ${t} | ${SITE}`, `Farmland Near ${t}`]),
-        description: D155([lead + BOOK, lead, `Farmland near ${name}: managed plots of about 10,000 sq ft at ₹${RATE}/sq ft, ${drive}.`, `Farmland near ${name}: managed 10,000 sq ft plots at ₹${RATE}/sq ft near Shoolagiri.`]),
+        description: D155([lead + BOOK, lead, `Farmland near ${name}: managed plots of about 10,000 sq ft at ₹${RATE}/sq ft, ${drive}.`, `Farmland near ${name}: managed 10,000 sq ft plots at ₹${RATE}/sq ft near Veppanapalli.`]),
       }
     }
     case 'home': {
-      const lead = `Live at ${name}? Own a weekend farm plot of about 10,000 sq ft at ₹${RATE}/sq ft near Shoolagiri - ${drive}.`
+      const lead = `Live at ${name}? Own a weekend farm plot of about 10,000 sq ft at ₹${RATE}/sq ft near Veppanapalli - ${drive}.`
       return {
         title: T60([`Farmland Near ${name} | ₹${RATE}/sq ft | ${SITE}`, `Farmland Near ${name} | ${SITE}`, `Farmland Near ${name}`]),
         description: D155([
           lead + BOOK,
           lead,
           `Live at ${name}? Farm plots of about 10,000 sq ft at ₹${RATE}/sq ft, ${drive}.`,
-          `Live at ${name}? Weekend farm plots of about 10,000 sq ft at ₹${RATE}/sq ft near Shoolagiri.`,
+          `Live at ${name}? Weekend farm plots of about 10,000 sq ft at ₹${RATE}/sq ft near Veppanapalli.`,
         ]),
       }
     }
@@ -1571,17 +1681,17 @@ function metaFor(pg) {
         : {
             title: T60([`Farm Plots on Hosur Road (NH-44) | ₹${RATE}/sq ft | ${SITE}`, `Farm Plots on Hosur Road (NH-44) | ${SITE}`]),
             description: D155([
-              `Mount Quintaa is ${T.nh44} off NH-44 - Bangalore’s Hosur Road, carried on past Attibele, Hosur and Shoolagiri. Managed farm plots at ₹${RATE}/sq ft.${BOOK}`,
-              `Mount Quintaa is ${T.nh44} off NH-44 - Bangalore’s Hosur Road, carried on past Attibele, Hosur and Shoolagiri. Managed farm plots at ₹${RATE}/sq ft.`,
+              `Down Hosur Road (NH-44) past Attibele and Hosur to Shoolagiri - Mount Quintaa is about ${T.shoolagiri} on, near Veppanapalli. Farm plots at ₹${RATE}/sq ft.${BOOK}`,
+              `Down Hosur Road (NH-44) past Attibele and Hosur to Shoolagiri - Mount Quintaa is about ${T.shoolagiri} on, near Veppanapalli. Farm plots at ₹${RATE}/sq ft.`,
             ]),
           }
     case 'landmark': {
       const t = pg.titleName || ucFirst(name)
       const ask = pg.landmarkKind === 'office' ? `Work at ${name}?` : pg.landmarkKind === 'school' ? `Family near ${name}?` : `Live near ${name}?`
-      const lead = `${ask} Own a weekend farm plot of about 10,000 sq ft at ₹${RATE}/sq ft near Shoolagiri - ${drive}.`
+      const lead = `${ask} Own a weekend farm plot of about 10,000 sq ft at ₹${RATE}/sq ft near Veppanapalli - ${drive}.`
       return {
         title: T60([`Farmland Near ${t} | ₹${RATE}/sq ft | ${SITE}`, `Farmland Near ${t} | ${SITE}`, `Farmland Near ${t}`]),
-        description: D155([lead + BOOK, lead, `${ask} Weekend farm plots of about 10,000 sq ft at ₹${RATE}/sq ft, ${drive}.`, `Farmland near ${t}: managed farm plots of about 10,000 sq ft at ₹${RATE}/sq ft near Shoolagiri.`]),
+        description: D155([lead + BOOK, lead, `${ask} Weekend farm plots of about 10,000 sq ft at ₹${RATE}/sq ft, ${drive}.`, `Farmland near ${t}: managed farm plots of about 10,000 sq ft at ₹${RATE}/sq ft near Veppanapalli.`]),
       }
     }
     case 'nearme':
@@ -1609,6 +1719,22 @@ hubPage.description = D155([
 // last updated: the research date for pages built on it (homes, Sarjapur Road), the JSON's date for the rest
 const MODIFIED = { data: source.generated_on, research: verified.asOf }
 // (no page shows a list of links any more - the hub's list was removed - so no CollectionPage / ItemList)
+// the hub answers the questions people ask about managed farmland in general
+// the towns around the estate, each with its own page ("Farm land for sale near X") - linked from the hub and the
+// Shoolagiri page, the two pages people from those towns land on first
+const NEAREST = ['krishnagiri', 'veppanapalli', 'nirmalvadi', 'berigai', 'bagalur', 'hosur', 'bargur', 'kuppam', 'rayakottai', 'thally']
+const near = (p) => (NEAREST.indexOf(p.slug) + 1 || 99)
+const townPages = placePages.filter((p) => p.town && !p.noindex && (p.placeKind === 'town' || p.placeKind === 'village')).sort((a, b) => near(a) - near(b))
+const townsFaq = {
+  q: 'Which towns are near Mount Quintaa?',
+  a: `Mount Quintaa is at Nirmalvadi, near Veppanapalli in Krishnagiri district, Tamil Nadu - ${T.krishnagiri} from Krishnagiri town, about ${T.shoolagiri} from Shoolagiri and ${T.hosur} from Hosur.${
+    townPages.length > 1 ? ` Towns and villages around it with a page of their own: ${townPages.map((p) => p.name).join(', ')}.` : ''
+  }`,
+  ...(townPages.length && { links: townPages.slice(0, 8).map((p) => ({ label: p.name, href: p.path })), linksLabel: 'Farm land near' }),
+}
+hubPage.faqs = dedupeFaqs([...faqList(['whatManaged', 'goodInvestment', 'checkProject', 'nri', 'landDocs']), townsFaq, ...faqList(['price', 'visit'])])
+const shoolagiriPage = byPath.get('/farmland/farm-plots-for-sale-shoolagiri')
+if (shoolagiriPage) shoolagiriPage.faqs = dedupeFaqs([...shoolagiriPage.faqs.slice(0, 1), townsFaq, ...shoolagiriPage.faqs.slice(1)])
 pages[HUB] = {
   title: hubPage.title,
   description: hubPage.description,
@@ -1617,6 +1743,7 @@ pages[HUB] = {
   keywords: hubPage.keywords,
   pseo: true,
   modified: MODIFIED.research,
+  faqs: hubPage.faqs,
 }
 for (const pg of list_)
   pages[pg.path] = {
@@ -1636,7 +1763,7 @@ export const pseoHub = hubPage
 export const pseoPages = list_
 /** The drive facts every page is built on - for /llms.txt (app/llms.txt/route.js), so it says what the pages say. */
 export const pseoDrive = {
-  estate: { nh44: T.nh44, hosur: T.hosur, krishnagiri: T.krishnagiri, shoolagiri: T.shoolagiri },
+  estate: { hosur: T.hosur, krishnagiri: T.krishnagiri, shoolagiri: T.shoolagiri },
   sides: AREA_ORDER.map((id) => areaById[id]).map((a) => ({ name: a.short, min: a.today.min, via: a.today.via || null, later: a.later?.min || null })),
   attibele: attibele.today.min,
 }

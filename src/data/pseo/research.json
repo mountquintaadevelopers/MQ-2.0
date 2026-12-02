@@ -2045,6 +2045,2133 @@
     "https://www.roofandfloor.com/bengaluru/project/geown-oasis-phase-2-in-off-sarjapur-road/2160",
     "https://www.roofandfloor.com/bengaluru/project/geown-oasis-phase-3-in-off-sarjapur-road/3244"
    ]
+  },
+  {
+   "name": "Assetz 18 & Oak",
+   "developer": "Assetz Property Group",
+   "locality": "Sevaganapalli village, off Sarjapur-Attibele Road, Hosur taluk",
+   "city": "Hosur",
+   "type": "villas",
+   "acres": 177,
+   "units": 242,
+   "configurations": "Villa plots and 4 and 5 BHK golf villas",
+   "sizes": null,
+   "status": null,
+   "year": null,
+   "highlights": [
+    "Built around the 18-hole, par 71 Clover Greens golf course (107 acres)",
+    "90,000 sq ft clubhouse",
+    "Course designed by Phil Ryan of Pacific Coast Design"
+   ],
+   "confidence": "high",
+   "notes": "Developer brochure: 177 acres, 90% open space, 242 villa plots. TNRERA: TN/30/Building/0193/2017 (67 villas, promoter India Golf Assets Pvt Ltd) and TN/30/Building/0426/2022 ('18 & Oak Phase-2', 77 villas); TN/30/Building/0354/2018 covers 30 apartments plus 72 EWS units on the same land. Marketed with a Bengaluru address, but the site is in Hosur taluk, Tamil Nadu. Status and handover year not stated.",
+   "sources": [
+    "https://www.assetzproperty.com/18andoak/",
+    "https://www.assetzproperty.com/18andoak/brochure/e-brochure.pdf",
+    "https://rera.tn.gov.in/building/offline/2017",
+    "https://rera.tn.gov.in/building/offline/2022"
+   ],
+   "research": "homes-south, 2026-12-02"
+  },
+  {
+   "name": "TVS Emerald The Estate",
+   "developer": "TVS Emerald (promoter Bagalur Development LLP)",
+   "locality": "Chokkarasanapalli and Kodiyalam villages, Hosur-Bagalur Road",
+   "city": "Hosur",
+   "type": "plotted development",
+   "acres": null,
+   "units": 506,
+   "configurations": "Residential plots",
+   "sizes": "600-4,000",
+   "status": "completed",
+   "year": 2023,
+   "highlights": [],
+   "confidence": "high",
+   "notes": "TNRERA TN/30/Layout/2533/2023 (14 Jul 2023): layout of 506 plots, promoter Bagalur Development LLP, Chennai. Plot sizes and Aug 2023 possession are from CommonFloor only.",
+   "sources": [
+    "https://rera.tn.gov.in/layout/offline/2023",
+    "https://www.commonfloor.com/tvs-emerald-the-estate-hosur/povp-mizrku"
+   ],
+   "research": "homes-south, 2026-12-02"
+  },
+  {
+   "name": "Sai Srushti Sangamam",
+   "developer": "Sai Srushti Developers",
+   "locality": "Mathigiri (next to Titan Township), Hosur",
+   "city": "Hosur",
+   "type": "villas",
+   "acres": null,
+   "units": null,
+   "configurations": "2 and 3 BHK villas and villa plots",
+   "sizes": null,
+   "status": "completed",
+   "year": 2016,
+   "highlights": [],
+   "confidence": "medium",
+   "notes": "About 540 homes, but counts differ slightly (539 MyGate, 540 CommonFloor, 536 Housing.com), so units are left blank. One listing gives 46 acres (single source, not used). Described as a DTCP/HNTDA-approved gated villa-plot community. Launched Aug 2013, possession Jan 2016 per CommonFloor.",
+   "sources": [
+    "https://mygate.com/hosur/sai-srushti-sangamam-54d8.html",
+    "https://www.commonfloor.com/sai-srushti-sangamam-hosur/povp-cxbqav",
+    "https://www1.housing.com/in/buy/projects/page/79140-sai-srushti-sangamam-by-sai-srushti-developers-in-hosur-municipality"
+   ],
+   "research": "homes-south, 2026-12-02"
+  },
+  {
+   "name": "Upkar Royal Garden",
+   "developer": "Upkar Developers",
+   "locality": "Royal Garden Road, Zuzuvadi, Hosur",
+   "city": "Hosur",
+   "type": "villas",
+   "acres": null,
+   "units": null,
+   "configurations": "2, 3 and 4 BHK villas and plots",
+   "sizes": null,
+   "status": "completed",
+   "year": 2015,
+   "highlights": [
+    "Clubhouse on site"
+   ],
+   "confidence": "medium",
+   "notes": "Home counts differ: 417 on MyGate, 450 on CommonFloor; a plots sector is listed separately with 600 plots on 25 acres. Acreage also differs between listings (75 vs 100 acres), so both are left blank. Possession Dec 2015 per CommonFloor.",
+   "sources": [
+    "https://mygate.com/hosur/upkar-royal-garden-4553.html",
+    "https://www.commonfloor.com/upkar-royal-garden-hosur/povp-d9kjcz",
+    "https://www.housing.com/in/buy/projects/page/95692-upkar-royal-garden-plots-sector-2-by-upkar-developers-in-hosur-municipality"
+   ],
+   "research": "homes-south, 2026-12-02"
+  },
+  {
+   "name": "Vakil Hosur Hills",
+   "developer": "Vakil Housing Development Corporation",
+   "locality": "Rayakottai Road, Hosur",
+   "city": "Hosur",
+   "type": "villas",
+   "acres": null,
+   "units": null,
+   "configurations": "2 and 3 BHK villas",
+   "sizes": null,
+   "status": "completed",
+   "year": 2012,
+   "highlights": [
+    "Vakil Housing's first Hosur project, announced in 2007"
+   ],
+   "confidence": "medium",
+   "notes": "Site is 28.5 acres in a 2007 launch report and 28 acres on Housing.com; homes 315 (Housing.com) vs 322 (MyGate), so both figures are left blank. Possession in 2012 per Housing.com (Jun) and CommonFloor (Dec). Some listings place it on NH-44 (old NH-7); MyGate gives Rayakottai Road.",
+   "sources": [
+    "https://mygate.com/hosur/vakil-hosur-hills-59be.html",
+    "https://www.oneindia.com/2007/02/15/vakil-forays-into-hosur-1171533807.html",
+    "https://www.housing.com/in/buy/projects/page/53340-vakil-hosur-hills-by-vakil-housing-development-corporation-in-hosur-municipality",
+    "https://www.commonfloor.com/vakil-hosur-hills-hosur/povp-e2enlw"
+   ],
+   "research": "homes-south, 2026-12-02"
+  },
+  {
+   "name": "Nandaavana The Exotic",
+   "developer": "Nandaavana Promoters",
+   "locality": "Bedrapalli, behind Maharishi Vidya Mandir, SIPCOT Phase 1, Hosur",
+   "city": "Hosur",
+   "type": "villas",
+   "acres": null,
+   "units": 338,
+   "configurations": "2 and 3 BHK villas",
+   "sizes": null,
+   "status": "completed",
+   "year": null,
+   "highlights": [],
+   "confidence": "medium",
+   "notes": "338 units on both Housing.com and CommonFloor (CommonFloor also lists 4 BHK). One other listing gives 495 units on 15 acres but places it at Attibele, so it is not used. Possession dates conflict (Oct 2015 vs Nov 2018).",
+   "sources": [
+    "https://www.commonfloor.com/nandaavana-the-exotic-hosur/povp-03bltv",
+    "https://housing.com/in/buy/resale/page/18050184-2-bhk-villa-in-bedrapalli-for-rs-6700000",
+    "https://www.squareyards.com/bangalore-residential-property/nandaavana-the-exotic/14153/project"
+   ],
+   "research": "homes-south, 2026-12-02"
+  },
+  {
+   "name": "Mitta Iris",
+   "developer": "Mitta Group",
+   "locality": "Kothur, off Hosur Inner Ring Road (TVS Road), Hosur",
+   "city": "Hosur",
+   "type": "villas",
+   "acres": 10,
+   "units": null,
+   "configurations": "Villas, mainly 3 BHK",
+   "sizes": "1,427-2,357",
+   "status": "completed",
+   "year": 2019,
+   "highlights": [],
+   "confidence": "medium",
+   "notes": "10 acres per Housing.com and other listings. Home count conflicts: 280 (Housing.com, RoofandFloor) vs 160 (CommonFloor, AddressOfChoice). Size range matches on RoofandFloor and CommonFloor. Possession Dec 2019 per CommonFloor. Society is on MyGate.",
+   "sources": [
+    "https://phoenix.housing.com/in/buy/projects/page/45084-mitta-iris-by-mitta-group-in-hosur-municipality",
+    "https://www.roofandfloor.com/bengaluru/project/mitta-iris-in-hosur/2508",
+    "https://www.commonfloor.com/mitta-iris-hosur/povp-1xz8oi",
+    "https://mygate.com/hosur/mitta-iris-7a69.html"
+   ],
+   "research": "homes-south, 2026-12-02"
+  },
+  {
+   "name": "Sri Balaji Falcon City",
+   "developer": "Sri Balaji Constructions (SBC)",
+   "locality": "Kalasthipuram, off Hosur-Bagalur Road",
+   "city": "Hosur",
+   "type": "villas",
+   "acres": null,
+   "units": null,
+   "configurations": "3 BHK villas and villa plots",
+   "sizes": null,
+   "status": null,
+   "year": null,
+   "highlights": [],
+   "confidence": "medium",
+   "notes": "TNRERA TN/30/Layout/0197/2020 (13 Oct 2020) regularises unsold plots numbered 67 to 334 in Kalahasthipuram village, Chennasandiram panchayat, promoter Sri Balaji Constructions, Hosur. CommonFloor lists 150 villas (3 BHK, about 2,050 sq ft) with possession due Dec 2025; another listing says 334 villas, so units are left blank.",
+   "sources": [
+    "https://rera.tn.gov.in/layout/offline/2020",
+    "https://www.commonfloor.com/sri-balaji-falcon-city-hosur/povp-mqo4c1"
+   ],
+   "research": "homes-south, 2026-12-02"
+  },
+  {
+   "name": "SGIR Silver Woods",
+   "developer": "Southern Gateway Infra & Realty (SGIR)",
+   "locality": "Poonapalli, Thally Road, Hosur",
+   "city": "Hosur",
+   "type": "villas",
+   "acres": null,
+   "units": 350,
+   "configurations": "3 BHK villas and plots",
+   "sizes": "1,415-1,681",
+   "status": "completed",
+   "year": 2019,
+   "highlights": [],
+   "confidence": "medium",
+   "notes": "TNRERA TN/30/Layout/0154/2019 (house-site layout in Poonapalli village, Hosur taluk) is marked completed. Unit count, sizes and Jul 2019 possession are from CommonFloor only.",
+   "sources": [
+    "https://rera.tn.gov.in/layout/offline/2019",
+    "https://www.commonfloor.com/suthern-gateway-silver-woods-hosur/povp-9wgn7r"
+   ],
+   "research": "homes-south, 2026-12-02"
+  },
+  {
+   "name": "Big Banyan Palm Meadows",
+   "developer": "Big Banyan",
+   "locality": "Nallur, Hosur",
+   "city": "Hosur",
+   "type": "villas",
+   "acres": null,
+   "units": 130,
+   "configurations": "3 BHK villas",
+   "sizes": null,
+   "status": "completed",
+   "year": 2025,
+   "highlights": [],
+   "confidence": "high",
+   "notes": "TNRERA TN/30/Layout/2521/2023: 130 plots including 27 EWS plots and 2 parks in Nallur village, completion Mar 2025, marked completed. CommonFloor lists the homes as 3 BHK villas of about 2,000 sq ft.",
+   "sources": [
+    "https://rera.tn.gov.in/layout/offline/2023",
+    "https://www.commonfloor.com/big-banyan-palm-meadows-hosur/povp-omxkze"
+   ],
+   "research": "homes-south, 2026-12-02"
+  },
+  {
+   "name": "Jaypee Gateway",
+   "developer": "Jay Pee Developers",
+   "locality": "Anthivadi / Mathigiri, Hosur",
+   "city": "Hosur",
+   "type": "villas",
+   "acres": null,
+   "units": null,
+   "configurations": "2 and 3 BHK villas and plots",
+   "sizes": "1,200-2,000",
+   "status": "completed",
+   "year": 2016,
+   "highlights": [],
+   "confidence": "medium",
+   "notes": "Homes 108 (CommonFloor) vs 112 (MyGate), so units are left blank. Possession Dec 2016 per CommonFloor. Phase II: TNRERA TN/30/Layout/0302/2021 regularises 64 unsold plots in Mathigiri village.",
+   "sources": [
+    "https://www.commonfloor.com/jaypee-gateway-hosur/povp-99cmvx",
+    "https://mygate.com/hosur/jaypee-gateway-4e94.html",
+    "https://rera.tn.gov.in/layout/offline/2021"
+   ],
+   "research": "homes-south, 2026-12-02"
+  },
+  {
+   "name": "Jay Pee Wayside",
+   "developer": "Jay Pee Developers",
+   "locality": "Achettipalli, Hosur",
+   "city": "Hosur",
+   "type": "villas",
+   "acres": null,
+   "units": null,
+   "configurations": "3 BHK villas and plots",
+   "sizes": null,
+   "status": "under construction",
+   "year": 2026,
+   "highlights": [],
+   "confidence": "medium",
+   "notes": "TNRERA TN/30/Layout/0330/2021 (16 Sep 2021) regularises 169 unsold plots (plot numbers up to 172). CommonFloor: launched Sep 2021, possession due Dec 2026.",
+   "sources": [
+    "https://rera.tn.gov.in/layout/offline/2021",
+    "https://www.commonfloor.com/hosur-property/projects"
+   ],
+   "research": "homes-south, 2026-12-02"
+  },
+  {
+   "name": "Seven Hills Charriot",
+   "developer": "Seven Hills Developers",
+   "locality": "Brindavan Nagar, Hosur-Bagalur Road, Hosur",
+   "city": "Hosur",
+   "type": "apartments",
+   "acres": null,
+   "units": 126,
+   "configurations": "2 and 3 BHK apartments",
+   "sizes": "985-1,387",
+   "status": "completed",
+   "year": null,
+   "highlights": [
+    "HNTDA-approved"
+   ],
+   "confidence": "medium",
+   "notes": "126 units on CommonFloor and Housing.com; HNTDA approval per Housing.com. Sizes from CommonFloor only.",
+   "sources": [
+    "https://www.commonfloor.com/sevenhills-charriot-hosur/povp-i2gs3q",
+    "https://housing.com/in/buy/hosur/flats-in-hosur-under-75-lakhs-P3q10y3hqvqck9k17U4gr1c?page=8"
+   ],
+   "research": "homes-south, 2026-12-02"
+  },
+  {
+   "name": "Vibhava",
+   "developer": "Jacpel & Co",
+   "locality": "Hosur town (Ward 13)",
+   "city": "Hosur",
+   "type": "apartments",
+   "acres": null,
+   "units": 72,
+   "configurations": null,
+   "sizes": null,
+   "status": null,
+   "year": 2022,
+   "highlights": [
+    "2 blocks of stilt + 4 floors"
+   ],
+   "confidence": "high",
+   "notes": "TNRERA TN/30/Building/0120/2019 (22 Aug 2019): group development of 2 blocks (28 and 44 units), registered completion date 30 May 2022. Current status not confirmed. One of the few RERA-registered apartment complexes in Hosur.",
+   "sources": [
+    "https://rera.tn.gov.in/building/offline/2019"
+   ],
+   "research": "homes-south, 2026-12-02"
+  },
+  {
+   "name": "Renaatus Swarnabhoomi Villas",
+   "developer": "Renaatus Projects",
+   "locality": "Mathigiri, Hosur",
+   "city": "Hosur",
+   "type": "villas",
+   "acres": null,
+   "units": 201,
+   "configurations": "3 BHK villas",
+   "sizes": "1,433-2,310",
+   "status": "completed",
+   "year": null,
+   "highlights": [],
+   "confidence": "low",
+   "notes": "All figures from CommonFloor only.",
+   "sources": [
+    "https://www.commonfloor.com/renaatus-swarnabhoomi-villas-hosur/povp-h3ftok"
+   ],
+   "research": "homes-south, 2026-12-02"
+  },
+  {
+   "name": "Pushpam Ranches",
+   "developer": "Pushpam Group",
+   "locality": "Thally Road, Hosur",
+   "city": "Hosur",
+   "type": "villas",
+   "acres": null,
+   "units": null,
+   "configurations": "3, 4 and 5 BHK villas and plots",
+   "sizes": null,
+   "status": "completed",
+   "year": 2018,
+   "highlights": [],
+   "confidence": "low",
+   "notes": "CommonFloor lists phases separately: Phase I 80 villas, Phase 2 150 villas (3-5 BHK, 2,000-7,500 sq ft) and a 100-plot phase; possession Jun 2018. Single source.",
+   "sources": [
+    "https://www.commonfloor.com/pushpam-ranches-phase-i-hosur/povp-yscits",
+    "https://www.commonfloor.com/pushpam-ranches-phase-2-hosur/povp-977abf",
+    "https://housing.com/in/buy/projects/page/613-pushpam-ranches-by-pushpam-group-in-hosur"
+   ],
+   "research": "homes-south, 2026-12-02"
+  },
+  {
+   "name": "B And B Citadel",
+   "developer": "B And B Properties",
+   "locality": "Hosur-Bagalur Road, Hosur",
+   "city": "Hosur",
+   "type": "villas",
+   "acres": null,
+   "units": 207,
+   "configurations": "3 BHK villas",
+   "sizes": null,
+   "status": "completed",
+   "year": 2010,
+   "highlights": [],
+   "confidence": "low",
+   "notes": "CommonFloor only: 207 villas, launched Feb 2006, possession May 2010.",
+   "sources": [
+    "https://www.commonfloor.com/b-and-b-citadel-hosur/povp-ac9tk0"
+   ],
+   "research": "homes-south, 2026-12-02"
+  },
+  {
+   "name": "Upkar Spring Valley",
+   "developer": "Upkar Developers",
+   "locality": "Hosur-Bagalur Road, Hosur",
+   "city": "Hosur",
+   "type": "plotted development",
+   "acres": null,
+   "units": 698,
+   "configurations": "Residential plots",
+   "sizes": "1,500-1,800",
+   "status": "completed",
+   "year": 2014,
+   "highlights": [],
+   "confidence": "low",
+   "notes": "CommonFloor only: 698 plots, launched Jan 2012, possession Aug 2014.",
+   "sources": [
+    "https://www.commonfloor.com/upkar-spring-valley-hosur/povp-8o0hae"
+   ],
+   "research": "homes-south, 2026-12-02"
+  },
+  {
+   "name": "AVS Jasmine Valley",
+   "developer": "AVS Villas",
+   "locality": "Bagalur village, Hosur taluk",
+   "city": "Hosur",
+   "type": "plotted development",
+   "acres": null,
+   "units": 202,
+   "configurations": "Residential plots",
+   "sizes": null,
+   "status": "completed",
+   "year": 2022,
+   "highlights": [],
+   "confidence": "high",
+   "notes": "TNRERA TN/30/Layout/0030/2021 (9 Feb 2021): 202 plots plus a shop site and 3 owner-use sites in Bagalur village. Possession Nov 2022 per CommonFloor.",
+   "sources": [
+    "https://rera.tn.gov.in/layout/offline/2021",
+    "https://housing.com/in/buy/projects/page/100232-avs-jasmine-valley-by-avs-villas-in-bagalur",
+    "https://www.commonfloor.com/hosur-property/projects"
+   ],
+   "research": "homes-south, 2026-12-02"
+  },
+  {
+   "name": "AVS Northern Valley",
+   "developer": "AVS Villas",
+   "locality": "Murthiganadinna and Oddapallidinna villages, Bagalur, Hosur taluk",
+   "city": "Hosur",
+   "type": "plotted development",
+   "acres": null,
+   "units": 122,
+   "configurations": "Residential plots",
+   "sizes": "1,200",
+   "status": "completed",
+   "year": 2025,
+   "highlights": [],
+   "confidence": "high",
+   "notes": "TNRERA TN/30/Layout/1928/2023 (31 May 2023): 122 plots including EWS plots. Plot size and Mar 2025 possession per CommonFloor.",
+   "sources": [
+    "https://rera.tn.gov.in/layout/offline/2023",
+    "https://www.commonfloor.com/avs-northern-valley-hosur/povp-w26vy6"
+   ],
+   "research": "homes-south, 2026-12-02"
+  },
+  {
+   "name": "Palm Paradise",
+   "developer": "Westbury Hospitality Pvt Ltd",
+   "locality": "Bagalur, Hosur",
+   "city": "Hosur",
+   "type": "villas",
+   "acres": null,
+   "units": 147,
+   "configurations": "2 BHK villas",
+   "sizes": "750-1,200",
+   "status": null,
+   "year": 2025,
+   "highlights": [],
+   "confidence": "low",
+   "notes": "CommonFloor only (launched Jul 2024, possession due Dec 2025); it cites TNRERA TN/30/Layout/2758/2024, which was not checked against the TNRERA list.",
+   "sources": [
+    "https://www.commonfloor.com/palm-paradise-hosur/povp-yilups"
+   ],
+   "research": "homes-south, 2026-12-02"
+  },
+  {
+   "name": "Ajmera Infinity",
+   "developer": "Ajmera Realty (Ajmera Group)",
+   "locality": "Karuna Nagar, Neeladri Road, Electronic City Phase 1",
+   "city": "Bengaluru",
+   "type": "apartments",
+   "acres": 18,
+   "units": 1268,
+   "configurations": "1, 2, 3 and 4 BHK apartments",
+   "sizes": null,
+   "status": "completed",
+   "year": 2014,
+   "highlights": [
+    "17 towers"
+   ],
+   "confidence": "medium",
+   "notes": "18 acres, 1,268 units, 17 towers and Dec 2014 possession on both NoBroker and Squareyards; MyGate lists 1,165 homes. Ajmera's own site says it developed the project in 2006 and calls it Bengaluru's largest residential complex; NoBroker gives a 2007 launch. Size ranges differ (826-3,000 vs up to 3,893 sq ft).",
+   "sources": [
+    "https://www.nobroker.in/ajmera-infinity-electronic-city-phase-1_bangalore-prjt-5ba009ad714b568105760bcf",
+    "https://www.squareyards.com/bangalore-residential-property/ajmera-infinity/1383/project",
+    "https://mygate.com/bengaluru/ajmera-infinity-99.html",
+    "https://ajmera.com/about-us/"
+   ],
+   "research": "homes-south, 2026-12-02"
+  },
+  {
+   "name": "Prestige Sunrise Park",
+   "developer": "Prestige Group",
+   "locality": "Neotown Road, Electronic City Phase 1",
+   "city": "Bengaluru",
+   "type": "apartments",
+   "acres": 25,
+   "units": 1910,
+   "configurations": "1, 2, 2.5 and 3 BHK apartments",
+   "sizes": null,
+   "status": "completed",
+   "year": null,
+   "highlights": [
+    "14 towers of G+18 floors",
+    "Two clubhouses",
+    "Includes the Birchwood and Norwood blocks"
+   ],
+   "confidence": "medium",
+   "notes": "25 acres and 1,910 units on Homznspace and Squareyards (Homznspace: sold out). MyGate lists Birchwood (882 homes) and Norwood (1,067 homes) as separate societies. Squareyards sizes: Birchwood 630-1,615, Norwood 1,108-1,615 sq ft. Two clubhouses per Prestige's project page.",
+   "sources": [
+    "https://www.homznspace.com/prestige-sunrise-park/",
+    "https://www.squareyards.com/bangalore-residential-property/prestige-sunrise-park-norwood/14431/project",
+    "https://www.squareyards.com/bangalore-residential-property/prestige-sunrise-park-brichwood/19410/project",
+    "https://mygate.com/bengaluru/prestige-sunrise-park-birchwood-b94.html",
+    "https://mygate.com/bengaluru/prestige-sunrise-park-norwood-bbb.html",
+    "https://www.prestigeconstructions.com/residential-projects/bangalore/prestige-sunrise-park"
+   ],
+   "research": "homes-south, 2026-12-02"
+  },
+  {
+   "name": "SJR Blue Waters",
+   "developer": "SJR Prime Corporation",
+   "locality": "Sai Meadows, Parappana Agrahara, off Hosa Road (marketed as off Sarjapur Road)",
+   "city": "Bengaluru",
+   "type": "apartments",
+   "acres": 16,
+   "units": 1244,
+   "configurations": "1, 2 and 3 BHK apartments",
+   "sizes": "655-1,680",
+   "status": null,
+   "year": null,
+   "highlights": [
+    "12 blocks of G+14 floors",
+    "Clubhouse of over 20,000 sq ft",
+    "On the eastern bank of Hosa Lake"
+   ],
+   "confidence": "high",
+   "notes": "Developer: 16 acres, 1,244 residences, 1-3 BHK of 655-1,680 sq ft, two RERA numbers. NoBroker and Squareyards also give 1,244 units (Squareyards: 16.7 acres, ready to move, possession Jun 2019). MyGate lists 1,140 homes. A Phase 3 is listed separately, so overall status is left blank.",
+   "sources": [
+    "https://sjrprime.com/projects/blue_waters_sarjapur_road",
+    "https://www.nobroker.in/sjr-blue-waters-parappana-agrahara_bangalore-prjt-5ba009ad714b568105760907",
+    "https://www.squareyards.com/bangalore-residential-property/sjr-primecorp-blue-waters/1512/project",
+    "https://mygate.com/bengaluru/blue-waters-by-sjr-primecorp-db3.html"
+   ],
+   "research": "homes-south, 2026-12-02"
+  },
+  {
+   "name": "SNN Raj Greenbay",
+   "developer": "SNN Raj Corp (S N N Builders)",
+   "locality": "Electronic City Phase 2, next to Tech Mahindra",
+   "city": "Bengaluru",
+   "type": "apartments",
+   "acres": 16,
+   "units": 1030,
+   "configurations": "1, 2, 3 and 4 BHK apartments and penthouses",
+   "sizes": null,
+   "status": "completed",
+   "year": 2019,
+   "highlights": [
+    "4 towers"
+   ],
+   "confidence": "high",
+   "notes": "Developer page: 16 acres, 4 towers, completed. 1,030 units on NoBroker and Squareyards; MyGate lists 1,042 homes. Possession Sep 2019 per Squareyards. Floor counts differ between sources.",
+   "sources": [
+    "https://snnrajcorp.com/completed-projects/snn-raj-greenbay/",
+    "https://www.nobroker.in/-snn-raj-greenbay-electronic-city_bangalore-prjt-8a9fb5827d9459e0017d94abea403b3d",
+    "https://www.squareyards.com/bangalore-residential-property/snn-raj-greenbay/14170/project",
+    "https://mygate.com/bengaluru/snn-raj-greenbay-317.html"
+   ],
+   "research": "homes-south, 2026-12-02"
+  },
+  {
+   "name": "Concorde Manhattans",
+   "developer": "Concorde Group",
+   "locality": "Neeladri Road, Electronic City Phase 1",
+   "city": "Bengaluru",
+   "type": "apartments",
+   "acres": 13,
+   "units": null,
+   "configurations": "2, 2.5 and 3 BHK apartments",
+   "sizes": null,
+   "status": "completed",
+   "year": 2011,
+   "highlights": [],
+   "confidence": "medium",
+   "notes": "13 acres across listings. Units differ: 900 (Squareyards), 976 (Houssed), 1,010 (MyGate), so left blank. Possession May 2011 per Squareyards.",
+   "sources": [
+    "https://www.squareyards.com/bangalore-residential-property/concorde-manhattans/1665/project",
+    "https://mygate.com/bengaluru/concorde-manhattans-97.html",
+    "https://houssed.com/bangalore/concorde-group/concorde-manhattans-135522",
+    "https://www.homebazaar.com/concorde-manhattans-electronic-city-1993"
+   ],
+   "research": "homes-south, 2026-12-02"
+  },
+  {
+   "name": "Godrej E-City",
+   "developer": "Godrej Properties",
+   "locality": "Doddathoguru, Electronic City Phase 1",
+   "city": "Bengaluru",
+   "type": "apartments",
+   "acres": 15,
+   "units": 860,
+   "configurations": "1, 2, 2.5 and 3 BHK apartments",
+   "sizes": "638-1,652",
+   "status": "completed",
+   "year": 2015,
+   "highlights": [
+    "19 towers"
+   ],
+   "confidence": "medium",
+   "notes": "Acreage, units, towers, sizes and Aug 2015 possession from Squareyards; MyGate lists 862 homes. Configurations per Godrej's project page.",
+   "sources": [
+    "https://www.squareyards.com/bangalore-residential-property/godrej-e-city/1404/project",
+    "https://mygate.com/bengaluru/godrej-e-city-430a.html",
+    "https://www.godrejproperties.com/bangalore/residential/godrej-e-city/landingpage"
+   ],
+   "research": "homes-south, 2026-12-02"
+  },
+  {
+   "name": "Smondoville",
+   "developer": "Patel Realty (India) Ltd",
+   "locality": "Smondoville Road, Electronic City (Bommasandra side)",
+   "city": "Bengaluru",
+   "type": "apartments",
+   "acres": null,
+   "units": null,
+   "configurations": "1, 2 and 3 BHK apartments",
+   "sizes": null,
+   "status": "completed",
+   "year": null,
+   "highlights": [],
+   "confidence": "low",
+   "notes": "Unit counts differ: 1,100 (NoBroker), 1,140 (Squareyards), 1,174 (MyGate). NoBroker gives 11 acres and 19 towers; another listing cites 26 acres. Squareyards possession Feb 2013; NoBroker launch Feb 2010.",
+   "sources": [
+    "https://www.nobroker.in/patel-smondoville-electronic-city_bangalore-prjt-5ba009ad714b568105760b95",
+    "https://www.squareyards.com/bangalore-residential-property/patel-smondoville/1657/project",
+    "https://mygate.com/bengaluru/smondoville-db4.html"
+   ],
+   "research": "homes-south, 2026-12-02"
+  },
+  {
+   "name": "Shriram Summitt",
+   "developer": "Shriram Properties",
+   "locality": "Electronic City Phase 1",
+   "city": "Bengaluru",
+   "type": "apartments",
+   "acres": null,
+   "units": null,
+   "configurations": "1, 2 and 3 BHK apartments",
+   "sizes": null,
+   "status": "completed",
+   "year": 2021,
+   "highlights": [
+    "17 blocks"
+   ],
+   "confidence": "medium",
+   "notes": "Developer describes a 17-block project on a 15-acre plot; Squareyards gives 14.03 acres (RERA details), 1,128 units, K-RERA PRM/KA/RERA/1251/308/PR/171015/001121 and ready since Sep 2021; NoBroker gives 14 acres and 1,008 units. Acreage and units left blank.",
+   "sources": [
+    "https://www.shriramproperties.com/residential-property/bangalore/shriram-summitt",
+    "https://www.squareyards.com/bangalore-residential-property/shriram-summitt/1360/project",
+    "https://www.nobroker.in/shriram-summitt-electronics-city-phase-1-bangalore_bangalore-prjt-5ba009ad714b5681057607fb"
+   ],
+   "research": "homes-south, 2026-12-02"
+  },
+  {
+   "name": "Mahaveer Ranches",
+   "developer": "Mahaveer Group",
+   "locality": "Parappana Agrahara (Choodasandra), off Hosa Road",
+   "city": "Bengaluru",
+   "type": "apartments",
+   "acres": 15,
+   "units": null,
+   "configurations": "1, 2 and 3 BHK apartments",
+   "sizes": null,
+   "status": "completed",
+   "year": 2018,
+   "highlights": [],
+   "confidence": "medium",
+   "notes": "About 15 acres (15.27 Squareyards, 15 NoBroker). Units differ: 1,090 (Squareyards) vs 670 (NoBroker). Squareyards: 10 towers, possession Dec 2018. Apartments, not villas despite the name. A separate Mahaveer Ranches Phase II is listed with 420 units.",
+   "sources": [
+    "https://www.squareyards.com/bangalore-residential-property/mahaveer-ranches/1450/project",
+    "https://www.nobroker.in/mahaveer-ranches-parappana-agrahara_bangalore-prjt-5ba009ad714b568105760811"
+   ],
+   "research": "homes-south, 2026-12-02"
+  },
+  {
+   "name": "Casagrand Vivacity",
+   "developer": "Casagrand",
+   "locality": "Chikkanagamangala, near Electronic City Phase 2",
+   "city": "Bengaluru",
+   "type": "apartments",
+   "acres": 10.52,
+   "units": 717,
+   "configurations": "2, 3 and 4 BHK apartments and 4 BHK penthouses",
+   "sizes": null,
+   "status": "under construction",
+   "year": 2029,
+   "highlights": [],
+   "confidence": "high",
+   "notes": "Developer page: 717 apartments on 10.52 acres (its text also says 10.2 acres); K-RERA PRM/KA/RERA/1251/308/PR/220424/006830. Squareyards and NoBroker also give 717 units; Squareyards: launched Apr 2024, completion Apr 2029.",
+   "sources": [
+    "https://www.casagrand.co.in/residential/ongoing-projects-bengaluru-electronic-city/casagrand-vivacity/",
+    "https://www.squareyards.com/bangalore-residential-property/casagrand-vivacity/247214/project",
+    "https://www.nobroker.in/casagrand-vivacity-electronic-city_bangalore-prjt-8a9f83c3910c532801910c5fec7504d5"
+   ],
+   "research": "homes-south, 2026-12-02"
+  },
+  {
+   "name": "Salarpuria Sattva Cadenza",
+   "developer": "Salarpuria Sattva Group",
+   "locality": "Kudlu Gate, Hosur Road (Hongasandra), next to Singasandra",
+   "city": "Bengaluru",
+   "type": "apartments",
+   "acres": 5.8,
+   "units": null,
+   "configurations": "1, 2 and 3 BHK apartments",
+   "sizes": "714-1,850",
+   "status": "completed",
+   "year": null,
+   "highlights": [],
+   "confidence": "low",
+   "notes": "Squareyards: 5.8 acres, 513 units, possession Jun 2019 (another entry says Dec 2018). MyGate lists 541 homes; one NoBroker listing gives 259 units on 6 acres. Units left blank.",
+   "sources": [
+    "https://www.squareyards.com/bangalore-residential-property/salarpuria-sattva-cadenza/18799/project",
+    "https://www.nobroker.in/salarpuria-sattva-cadenza-kudlu-gate-bangalore_bangalore-prjt-5ba009ad714b5681057607de",
+    "https://mygate.com/bengaluru/salarpuria-sattva-cadenza-7a7.html"
+   ],
+   "research": "homes-south, 2026-12-02"
+  },
+  {
+   "name": "Shriram Signiaa",
+   "developer": "Shriram Properties",
+   "locality": "Neeladri Road, Electronic City Phase 1",
+   "city": "Bengaluru",
+   "type": "apartments",
+   "acres": 5,
+   "units": 348,
+   "configurations": "1, 2, 3 and 4 BHK apartments",
+   "sizes": "640-3,550",
+   "status": "completed",
+   "year": 2015,
+   "highlights": [
+    "6 towers"
+   ],
+   "confidence": "medium",
+   "notes": "5 acres, 348 units and 6 towers on both NoBroker and Squareyards; MyGate lists 364 homes. Possession Dec 2015 and sizes per Squareyards; NoBroker gives a Dec 2012 launch. Also spelled Shriram Signia.",
+   "sources": [
+    "https://www.nobroker.in/shriram-signiaa-electronic-city_bangalore-prjt-5ba009ad714b568105760a19",
+    "https://www.squareyards.com/bangalore-residential-property/shriram-signiaa/1402/project",
+    "https://mygate.com/bengaluru/shriram-signiaa-f7.html"
+   ],
+   "research": "homes-south, 2026-12-02"
+  },
+  {
+   "name": "Goel Ganga Vertica",
+   "developer": "Goel Ganga Group",
+   "locality": "Neeladri Road, Electronic City Phase 1",
+   "city": "Bengaluru",
+   "type": "apartments",
+   "acres": 4,
+   "units": 298,
+   "configurations": "2 and 3 BHK apartments",
+   "sizes": "970-1,745",
+   "status": "completed",
+   "year": null,
+   "highlights": [],
+   "confidence": "medium",
+   "notes": "4 acres and 298 units on NoBroker and Squareyards; MyGate lists 321 homes. NoBroker gives a Dec 2010 launch. Sizes per Squareyards.",
+   "sources": [
+    "https://www.nobroker.in/goel-ganga-vertica-59,-neeladri-rd,-neeladri-nagar,-electronics-city-phase-1,-electronic-city,-bengaluru,-karnataka-560100,-india_bangalore-prjt-5ba009ad714b568105760cfe",
+    "https://www.squareyards.com/bangalore-residential-property/goel-ganga-vertica/17715/project",
+    "https://mygate.com/bengaluru/goel-ganga-vertica-95.html"
+   ],
+   "research": "homes-south, 2026-12-02"
+  },
+  {
+   "name": "Concorde Silicon Valley",
+   "developer": "Concorde Group",
+   "locality": "Doddathoguru, Electronic City Phase 1",
+   "city": "Bengaluru",
+   "type": "villas",
+   "acres": 18,
+   "units": 229,
+   "configurations": "3 and 4 BHK villas",
+   "sizes": null,
+   "status": "completed",
+   "year": 2013,
+   "highlights": [],
+   "confidence": "high",
+   "notes": "Concorde's site: 229 villas on 18 acres; NoBroker and Squareyards agree. MyGate lists 323 homes (a separate 'Silicon Valley Phase II' is listed on Squareyards). Launched 2008 (NoBroker); possession Mar 2013 (Squareyards).",
+   "sources": [
+    "http://concordegroup.in/electronic-city/villas/silicon-valley/",
+    "https://www.nobroker.in/concorde-silicon-valley-electronic-city-bangalore_bangalore-prjt-5ba009ad714b5681057611f5",
+    "https://www.squareyards.com/bangalore-residential-property/concorde-silicon-valley/1664/project",
+    "https://mygate.com/bengaluru/concorde-silicon-valley-2c3.html"
+   ],
+   "research": "homes-south, 2026-12-02"
+  },
+  {
+   "name": "SJR Fiesta Homes",
+   "developer": "SJR Group",
+   "locality": "Electronic City Phase 2",
+   "city": "Bengaluru",
+   "type": "apartments",
+   "acres": 4,
+   "units": null,
+   "configurations": "1, 2 and 3 BHK apartments",
+   "sizes": null,
+   "status": "completed",
+   "year": null,
+   "highlights": [],
+   "confidence": "low",
+   "notes": "NoBroker: 4 acres, 356 units, ready to move; MyGate lists 379 homes, so units left blank. Single listing source.",
+   "sources": [
+    "https://www.nobroker.in/sjr-fiesta-homes-electronic-city_bangalore-prjt-8a9f8a827d181bfe017d184d21541c14",
+    "https://mygate.com/bengaluru/sjr-fiesta-homes-5963.html"
+   ],
+   "research": "homes-south, 2026-12-02"
+  },
+  {
+   "name": "Ajmera Stone Park",
+   "developer": "Ajmera Realty",
+   "locality": "Neeladri Road, Electronic City Phase 1",
+   "city": "Bengaluru",
+   "type": "apartments",
+   "acres": null,
+   "units": null,
+   "configurations": "1, 2 and 3 BHK apartments",
+   "sizes": "901-1,550",
+   "status": "completed",
+   "year": 2017,
+   "highlights": [],
+   "confidence": "low",
+   "notes": "Listings conflict: Squareyards 420 units on 6.88 acres (13 towers; phases of 240 and 200 units), NoBroker 380 units on 3 acres (11 towers). Possession Jan 2017 per Squareyards.",
+   "sources": [
+    "https://www.squareyards.com/bangalore-residential-property/ajmera-stone-park/1366/project",
+    "https://www.nobroker.in/ajmera-stone-park-electronic-city_bangalore-prjt-5ba009ad714b568105761111"
+   ],
+   "research": "homes-south, 2026-12-02"
+  },
+  {
+   "name": "GM Infinite E-City Town",
+   "developer": "GM Infinite Dwelling",
+   "locality": "Thirupalya, Bommasandra (Electronic City side)",
+   "city": "Bengaluru",
+   "type": "apartments",
+   "acres": null,
+   "units": 2239,
+   "configurations": "2 and 3 BHK apartments",
+   "sizes": null,
+   "status": "completed",
+   "year": null,
+   "highlights": [],
+   "confidence": "medium",
+   "notes": "2,239 units on both NoBroker and Squareyards. Land area differs: 28.44 acres (Squareyards, developer's Phase 2 page) vs 20 acres in 13 towers (NoBroker). Squareyards lists Phase II separately with 1,330 units; MyGate lists Phase 2 with 1,306 homes. NoBroker gives an Apr 2013 launch.",
+   "sources": [
+    "https://www.nobroker.in/gm-infinite-e-city-town-electronic-city-phase-i_bangalore-prjt-5ba009ad714b568105760b5f",
+    "https://www.squareyards.com/bangalore-residential-property/gm-infinite-e-city-town/91139/project",
+    "https://www.squareyards.com/bangalore-residential-property/gm-infinite-e-city-town-phase-ii/91140/project",
+    "https://mygate.com/bengaluru/gm-infinite-e-city-town-phase-2-2e5d.html"
+   ],
+   "research": "homes-south, 2026-12-02"
+  },
+  {
+   "name": "VBHC Vaibhava",
+   "developer": "VBHC Value Homes",
+   "locality": "Byagadadhenahalli, Chandapura-Anekal Road",
+   "city": "Bengaluru",
+   "type": "apartments",
+   "acres": 20,
+   "units": 1854,
+   "configurations": "Studio, 1, 2 and 3 BHK apartments",
+   "sizes": "351-994",
+   "status": "completed",
+   "year": null,
+   "highlights": [
+    "Includes Vedaanta senior-living homes",
+    "Green-certified homes (per developer)"
+   ],
+   "confidence": "high",
+   "notes": "Developer page: 20 acres, 1,854 homes, listed under completed projects (its summary table says 1,870 units). Squareyards also gives 1,854 units on 20 acres; listings mention 4 phases and 40 blocks. Sizes per Squareyards.",
+   "sources": [
+    "https://www.vbhc.com/completed-projects/vbhc-vaibhava.php",
+    "https://squareyards.com/bangalore-residential-property/vbhc-vaibhava-bangalore/17626/project"
+   ],
+   "research": "homes-south, 2026-12-02"
+  },
+  {
+   "name": "Sipani Royal Heritage",
+   "developer": "Sipani Properties",
+   "locality": "Iggalur, Chandapura-Anekal Road, Chandapura",
+   "city": "Bengaluru",
+   "type": "apartments",
+   "acres": 9,
+   "units": 1204,
+   "configurations": "1, 2, 2.5 and 3 BHK apartments",
+   "sizes": "590-1,230",
+   "status": null,
+   "year": null,
+   "highlights": [],
+   "confidence": "high",
+   "notes": "Developer: 9 acres, 1-3 BHK of 590-1,230 sq ft, listed as ongoing. NoBroker: 1,204 units in 13 towers (but 12 acres); MyGate lists 1,207 homes; Squareyards shows 204 units, likely a typo. Status left blank because earlier phases are occupied while the developer lists the project as ongoing.",
+   "sources": [
+    "https://sipaniproperties.com/projects/sipani-royal-heritage/",
+    "https://nobroker.in/sipani-royal-heritage-property-chandapura---anekal-road_bangalore-prjt-5ba009ad714b568105760c20",
+    "https://www.squareyards.com/bangalore-residential-property/sipani-royal-heritage/17272/project",
+    "https://mygate.com/bengaluru/sipani-royal-heritage-4153.html"
+   ],
+   "research": "homes-south, 2026-12-02"
+  },
+  {
+   "name": "Shriram 107 Southeast",
+   "developer": "Shriram Properties",
+   "locality": "Attibele",
+   "city": "Bengaluru",
+   "type": "apartments",
+   "acres": 19,
+   "units": null,
+   "configurations": "2 and 3 BHK apartments",
+   "sizes": null,
+   "status": "under construction",
+   "year": 2027,
+   "highlights": [],
+   "confidence": "medium",
+   "notes": "19 acres on NoBroker and Squareyards (an original RERA registration covered 18.12 acres). Units 2,400 (NoBroker) vs 2,397 (Squareyards); phase pages cite 1,055. Built in phases with three K-RERA numbers; Squareyards: partially ready, launched Feb 2022, possession Jan 2027; NoBroker: Dec 2027.",
+   "sources": [
+    "https://www.nobroker.in/shriram-107-south-east-attibele_bangalore-prjt-8a9fab827f87e25d017f87f6e15c0941",
+    "https://www.squareyards.com/bangalore-residential-property/shriram-107-south-east/143633/project",
+    "https://www.aurumproptech.in/pulse/properties/bangalore/attibele/shriram-properties-107-southeast-3501034"
+   ],
+   "research": "homes-south, 2026-12-02"
+  },
+  {
+   "name": "Shriram Smrithi",
+   "developer": "Shriram Properties",
+   "locality": "Sarjapur-Attibele Road",
+   "city": "Bengaluru",
+   "type": "apartments",
+   "acres": 21,
+   "units": 1280,
+   "configurations": "2 and 3 BHK apartments",
+   "sizes": null,
+   "status": "completed",
+   "year": 2015,
+   "highlights": [],
+   "confidence": "high",
+   "notes": "Developer page: 21 acres, 2 and 3 BHK, sold out. Squareyards: 21 acres, 1,280 units, 1-3 BHK of 765-1,525 sq ft, possession started Dec 2011, ready since Dec 2015. Unit count from Squareyards only.",
+   "sources": [
+    "https://www.shriramproperties.com/residential-property/shriram-smrithi/",
+    "https://www.squareyards.com/bangalore-residential-property/shriram-smrithi/1514/project"
+   ],
+   "research": "homes-south, 2026-12-02"
+  },
+  {
+   "name": "Janaadhar Shubha",
+   "developer": "Janaadhar",
+   "locality": "M. Medehalli, Attibele-Anekal Road, Attibele",
+   "city": "Bengaluru",
+   "type": "apartments",
+   "acres": 11.5,
+   "units": 1128,
+   "configurations": "1 and 2 BHK apartments",
+   "sizes": "400-656",
+   "status": null,
+   "year": null,
+   "highlights": [
+    "Budget-housing township",
+    "Phase I: 11 towers of G+4; Phase II: 5 towers of 10 floors"
+   ],
+   "confidence": "high",
+   "notes": "Developer: township of 1,128 apartments on 11.5 acres. Phase I has 480 one-BHK homes (400 sq ft) on 5.4 acres, started 2010 and launched Jan 2013; Phase II has 2 BHK homes of 650-656 sq ft, registered with K-RERA in three clusters. MyGate lists Phase 1 (479 homes) and Phase 2 (652 homes).",
+   "sources": [
+    "https://janaadhar.com/janaadhar-shubha-phase-1.php",
+    "https://janaadhar.com/janaadhar-shubha-phase-2.php",
+    "https://mygate.com/bengaluru/janadhar-shubha-phase-1-5369.html",
+    "https://mygate.com/bengaluru/janaadhar-shubha-phase-2-5659.html"
+   ],
+   "research": "homes-south, 2026-12-02"
+  },
+  {
+   "name": "DLF Woodland Heights",
+   "developer": "DLF",
+   "locality": "Bommasandra-Jigani Link Road, Jigani",
+   "city": "Bengaluru",
+   "type": "apartments",
+   "acres": null,
+   "units": 1080,
+   "configurations": "2 and 3 BHK apartments",
+   "sizes": "908-1,221",
+   "status": "completed",
+   "year": null,
+   "highlights": [],
+   "confidence": "medium",
+   "notes": "1,080 units on NoBroker and Squareyards; MyGate lists 1,003 homes. Land area 13 acres (NoBroker) vs 13.53 (Squareyards) vs 14 (other listings), so left blank. NoBroker review pages mention 21 towers. Possession dates differ (Jun 2016 vs Dec 2019). Sizes per Squareyards.",
+   "sources": [
+    "https://www.nobroker.in/dlf-woodland-heights-jigani_bangalore-prjt-5ba009ad714b568105760e94",
+    "https://www.squareyards.com/bangalore-residential-property/dlf-woodland-heights/15429/project",
+    "https://mygate.com/bengaluru/dlf-woodland-heights-4b5b.html"
+   ],
+   "research": "homes-south, 2026-12-02"
+  },
+  {
+   "name": "Sipani Bliss",
+   "developer": "Sipani Properties",
+   "locality": "Bandapura Village Road, Thirumagondanahalli, Bommasandra",
+   "city": "Bengaluru",
+   "type": "apartments",
+   "acres": null,
+   "units": null,
+   "configurations": "1, 2 and 3 BHK apartments",
+   "sizes": null,
+   "status": "completed",
+   "year": null,
+   "highlights": [],
+   "confidence": "low",
+   "notes": "Two phases. Bliss 1: 284 units (NoBroker and Squareyards); Bliss 2: 311 units (NoBroker). MyGate lists 'Sipani Bliss I & II' together with 606 homes. Land area conflicts (2, 8 and 9 acres across listings).",
+   "sources": [
+    "https://www.squareyards.com/bangalore-residential-property/sipani-bliss/17810/project",
+    "https://www.nobroker.in/sipani-bliss-1-bommasandra-village_bangalore-prjt-61c6bb0d71b4470001020ad8",
+    "https://www.nobroker.in/sipani-bliss-2-bommasandra_bangalore-prjt-5ba009ad714b568105760a72",
+    "https://mygate.com/bengaluru/sipani-bliss-i-&-ii-4158.html"
+   ],
+   "research": "homes-south, 2026-12-02"
+  },
+  {
+   "name": "Sowparnika Swastika",
+   "developer": "Sowparnika Projects",
+   "locality": "Bidaraguppe, Sarjapur-Attibele Road",
+   "city": "Bengaluru",
+   "type": "apartments",
+   "acres": 6,
+   "units": null,
+   "configurations": "1, 2 and 3 BHK apartments",
+   "sizes": null,
+   "status": "completed",
+   "year": null,
+   "highlights": [],
+   "confidence": "low",
+   "notes": "NoBroker: Phase 1 490 units in 5 towers and Phase 2 280 units in 4 towers, both on a 6-acre site; MyGate lists 499 homes for Sowparnika Swastika. Units left blank.",
+   "sources": [
+    "https://www.nobroker.in/sowparnika-swastika-bidaraguppe-bengaluru_bangalore-prjt-5ba009ad714b568105760ea7",
+    "https://www.nobroker.in/sowparnika-swastika-phase-2-rq2m+fmm_bangalore-prjt-5ba009ad714b568105760e16",
+    "https://mygate.com/bengaluru/sowparnika-swastika-efc.html"
+   ],
+   "research": "homes-south, 2026-12-02"
+  },
+  {
+   "name": "Aryan Fountain Square",
+   "developer": "Aryan Hometec",
+   "locality": "Sarjapur-Attibele Road, Attibele",
+   "city": "Bengaluru",
+   "type": "apartments",
+   "acres": 2.25,
+   "units": 324,
+   "configurations": "2 and 3 BHK apartments",
+   "sizes": "779-924",
+   "status": "completed",
+   "year": null,
+   "highlights": [],
+   "confidence": "low",
+   "notes": "Squareyards: 324 units on 2.25 acres (another listing gives 2.37 acres); MyGate lists 327 homes.",
+   "sources": [
+    "https://www.squareyards.com/bangalore-residential-property/aryan-fountain-square/15954/project",
+    "https://mygate.com/bangalore/aryan-fountain-square-apartment-complex-137a.html"
+   ],
+   "research": "homes-south, 2026-12-02"
+  },
+  {
+   "name": "Shriram Songs of the Earth",
+   "developer": "Shriram Properties",
+   "locality": "Kambalipura Road, Madivala village, near Chandapura",
+   "city": "Bengaluru",
+   "type": "apartments",
+   "acres": 4,
+   "units": null,
+   "configurations": null,
+   "sizes": null,
+   "status": "new launch",
+   "year": 2030,
+   "highlights": [
+    "6 towers"
+   ],
+   "confidence": "medium",
+   "notes": "Squareyards: 4.018 acres, 344 apartments in six towers; Aurum gives 340 units. NoBroker's 'Shriram Codename The One' (Attibele) carries the same K-RERA number PRM/KA/RERA/1251/310/PR/120625/007819 and the same 4 acres, six towers and Apr 2030 possession, so it appears to be the pre-launch name. Unit sizes differ between listings.",
+   "sources": [
+    "https://www.squareyards.com/bangalore-residential-property/shriram-songs-of-the-earth/339194/project",
+    "https://www.nobroker.in/shriram-codename-the-one-attibele_bangalore-prjt-8a9fb08697aaa5770197aac8467a1164",
+    "https://www.aurumproptech.in/pulse/properties/bangalore/chandapura/shriram-properties-songs-of-the-earth-3524776"
+   ],
+   "research": "homes-south, 2026-12-02"
+  },
+  {
+   "name": "Sowparnika Life on the Green",
+   "developer": "Sowparnika Projects",
+   "locality": "Bidaraguppe, Sarjapur-Attibele Road",
+   "city": "Bengaluru",
+   "type": "villas",
+   "acres": null,
+   "units": 127,
+   "configurations": "5 BHK villas",
+   "sizes": null,
+   "status": "completed",
+   "year": 2026,
+   "highlights": [],
+   "confidence": "medium",
+   "notes": "127 villas on NoBroker and Squareyards; land 8 acres (NoBroker) vs 8.27 (Squareyards). Squareyards: ready to move, possession Apr 2026.",
+   "sources": [
+    "https://www.nobroker.in/sowparnika-life-on-the-green-bidaraguppe-village_bangalore-prjt-8a9fbc828829cfc4018829e8cde00c10",
+    "https://www.squareyards.com/bangalore-residential-property/sowparnika-life-on-the-green/223278/project"
+   ],
+   "research": "homes-south, 2026-12-02"
+  },
+  {
+   "name": "Concorde Wind Rush",
+   "developer": "Concorde Group",
+   "locality": "Hilalige Road, Singena Agrahara, Bommasandra",
+   "city": "Bengaluru",
+   "type": "apartments",
+   "acres": 2,
+   "units": 143,
+   "configurations": "2 and 3 BHK apartments",
+   "sizes": "826-1,339",
+   "status": "completed",
+   "year": null,
+   "highlights": [],
+   "confidence": "medium",
+   "notes": "143 units on 2 acres on both Squareyards and NoBroker; tower count differs (6 vs 3). Listings label it Electronic City; MyGate address is Hilalige Road, Bommasandra.",
+   "sources": [
+    "https://www.squareyards.com/bangalore-residential-property/concorde-wind-rush/1468/project",
+    "https://www.nobroker.in/concorde-wind-rush-electronic-city-phase-2-bangalore_bangalore-prjt-5e972c83a5a1662dac0a7da7",
+    "https://mygate.com/bengaluru/concorde-wind-rush-b1.html"
+   ],
+   "research": "homes-south, 2026-12-02"
+  },
+  {
+   "name": "Prestige Shantiniketan",
+   "developer": "Prestige Group",
+   "locality": "Hoodi, Whitefield",
+   "type": "township",
+   "acres": 105,
+   "units": 3002,
+   "configurations": "2, 3 and 4 BHK apartments",
+   "sizes": null,
+   "status": "completed",
+   "year": null,
+   "highlights": [
+    "Integrated township with offices, the Forum Shantiniketan mall and a Sheraton hotel",
+    "24 residential towers on a 67-acre residential precinct",
+    "8-acre Central Park inside the residential precinct"
+   ],
+   "confidence": "medium",
+   "notes": "105 acres overall, 67 acres residential. Wikipedia, NoBroker and Houssed give 3,002 apartments in 24 towers; Housing.com lists 2,997. Size ranges differ between portals (NoBroker 1,100-4,274, Houssed 1,415-4,200), so left null. NoBroker gives possession from November 2011 (launched 2006); not confirmed elsewhere, so year left null. Developer page carries no details for this completed project.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Prestige_Shantiniketan",
+    "https://www.nobroker.in/prestige-shantiniketan-whitefield_bangalore-prjt-5ba009ad714b5681057609b5",
+    "https://houssed.com/bangalore/prestige-group/prestige-shantiniketan-124844"
+   ],
+   "research": "homes-east, 2026-12-02"
+  },
+  {
+   "name": "Adarsh Palm Meadows",
+   "developer": "Adarsh Developers",
+   "locality": "Varthur Road, Whitefield",
+   "type": "villas",
+   "acres": 100,
+   "units": 570,
+   "configurations": null,
+   "sizes": null,
+   "status": "completed",
+   "year": null,
+   "highlights": [
+    "570 Victorian-style villas",
+    "Clubhouse with swimming pool"
+   ],
+   "confidence": "high",
+   "notes": "Developer page gives 100 acres and 570 villas along Varthur Road (Ramagondanahalli area). Portals disagree on villa types and sizes (Houssed lists 4 BHK at 3,900-4,300 sq ft; another listing gives 3 and 4 BHK from 1,800 sq ft), so those fields are left null. Palm Meadows Annexe and Extension are separate, smaller later phases.",
+   "sources": [
+    "https://www.adarshdevelopers.com/projects/residential/palm-meadows/",
+    "https://houssed.com/bangalore/adarsh-developer/adarsh-palm-meadows-124101"
+   ],
+   "research": "homes-east, 2026-12-02"
+  },
+  {
+   "name": "Brigade Metropolis",
+   "developer": "Brigade Group",
+   "locality": "Garudacharpalya, Mahadevapura",
+   "type": "township",
+   "acres": 40,
+   "units": null,
+   "configurations": "1, 2 and 3 BHK apartments",
+   "sizes": null,
+   "status": "completed",
+   "year": 2010,
+   "highlights": [
+    "Integrated enclave with apartments, the Summit office towers and the Arcade retail block",
+    "12 residential towers of 19 floors",
+    "The Regent Club with sports, recreation and health facilities"
+   ],
+   "confidence": "high",
+   "notes": "Brigade newsletters say the enclave grew from 36 to 40 acres and describe 1,600+ apartments; the developer's Arcade page says 1,500 apartments; portals list 1,600-1,632 (NoBroker 1,608). Unit count left null for that reason. Sizes differ between portals (NoBroker 800-1,960, Houssed 1,290-1,970). Brigade's December 2010 newsletter calls the enclave ready; possession was in progress in 2010.",
+   "sources": [
+    "https://cdn.brigadegroup.com/articlevolumes/pdf/15011517035979c1d707471.pdf",
+    "https://cdn.brigadegroup.com/articlevolumes/pdf/15011580205979da8411e54.pdf",
+    "http://cdn.brigadegroup.com/articlevolumes/pdf/15011584125979dc0c49a55.pdf",
+    "https://www.brigadegroup.com/retail/projects/bengaluru/the-arcade-brigade-metropolis",
+    "https://www.nobroker.in/brigade-metropolis-mahadevapura_bangalore-prjt-5ba009ad714b5681057648a2",
+    "https://houssed.com/bangalore/brigade/brigade-metropolis-122748"
+   ],
+   "research": "homes-east, 2026-12-02"
+  },
+  {
+   "name": "DivyaSree Republic of Whitefield",
+   "developer": "DivyaSree Developers",
+   "locality": "EPIP Zone, Whitefield",
+   "type": "apartments",
+   "acres": 11.79,
+   "units": 1454,
+   "configurations": "2 and 3 BHK apartments",
+   "sizes": null,
+   "status": "completed",
+   "year": 2019,
+   "highlights": [
+    "13 residential towers built in three phases",
+    "All three RERA phases recorded as completed by June 2019"
+   ],
+   "confidence": "high",
+   "notes": "Figures are the sum of three RERA registrations in Kundalahalli village: phase I PRM/KA/RERA/1251/446/PR/171015/000598 (594 units, 7 towers, 20,025 sq m, completed Dec 2017), phase 2 .../000623 (240 units, 2 towers, 11,577 sq m) and phase 3 .../000647 (620 units, 16,099 sq m), both completed June 2019. MyGate lists 1,453 homes; some portals give 1,306 units and 15 acres. Portal size ranges differ (about 730-1,730 sq ft).",
+   "sources": [
+    "https://www.aurumproptech.in/pulse/rera/karnataka/bengaluru-urban/republic-of-whitefield-phase-i/840",
+    "https://www.aurumproptech.in/pulse/rera/karnataka/bengaluru-urban/republic-of-whitefield-phase-2/870",
+    "https://www.aurumproptech.in/pulse/rera/karnataka/bengaluru-urban/republic-of-whitefield-phase-3/892",
+    "https://houssed.com/bangalore/divyasree-developers/divyasree-republic-of-whitefield-126250",
+    "https://mygate.com/bengaluru/divyasree-republic-of-whitefield-2796.html"
+   ],
+   "research": "homes-east, 2026-12-02"
+  },
+  {
+   "name": "Brigade Lakefront",
+   "developer": "Brigade Group",
+   "locality": "Seetharampalya, Whitefield",
+   "type": "apartments",
+   "acres": 20,
+   "units": 1139,
+   "configurations": "2, 3 and 4 BHK apartments",
+   "sizes": null,
+   "status": "completed",
+   "year": null,
+   "highlights": [
+    "Clubhouse of about 30,000 sq ft (2,787 sq m) with a rooftop swimming pool",
+    "Senior citizens' court and children's play area"
+   ],
+   "confidence": "medium",
+   "notes": "Next to the EPIP zone near Hoodi. Brigade's delivered-projects page confirms 2, 3 and 4 BHK homes of 124-312 sq m and the clubhouse; acres and units come from NoBroker and Homznspace (NoBroker's listing block also shows 1,134 units). Portal size ranges (1,150-3,360 sq ft) do not match the developer's metric range, so sizes left null. Possession dates vary by portal (2016 to mid-2019), so year left null.",
+   "sources": [
+    "https://brigadegroup.com/residential/delivered-projects/brigade-lakefront",
+    "https://www.nobroker.in/brigade-lakefront-whitefield_bangalore-prjt-5ba009ad714b5681057608e5",
+    "https://www.homznspace.com/brigade-lakefront/"
+   ],
+   "research": "homes-east, 2026-12-02"
+  },
+  {
+   "name": "Prestige Tranquility",
+   "developer": "Prestige Group",
+   "locality": "Bommenahalli, Budigere Cross",
+   "type": "apartments",
+   "acres": 38,
+   "units": 2368,
+   "configurations": "1, 2 and 3 BHK apartments",
+   "sizes": "664-1,991",
+   "status": "completed",
+   "year": null,
+   "highlights": [
+    "2,368 homes in 17 towers on 38 acres"
+   ],
+   "confidence": "medium",
+   "notes": "Prestige's page confirms 1, 2 and 3 BHK apartments at Budigere Cross. Squareyards and Booknewproperty agree on 38 acres, 2,368 units and 17 towers; one listing also shows a 3.5 BHK of 1,991 sq ft. Possession dates conflict (December 2016 vs December 2019), so year left null.",
+   "sources": [
+    "https://www.prestigeconstructions.com/residential-projects/bangalore/prestige-tranquility",
+    "https://www.squareyards.com/bangalore-residential-property/prestige-tranquility/1823/project",
+    "https://booknewproperty.com/?p=3345"
+   ],
+   "research": "homes-east, 2026-12-02"
+  },
+  {
+   "name": "Total Environment Windmills of Your Mind",
+   "developer": "Total Environment",
+   "locality": "EPIP Zone, Whitefield",
+   "type": "villas and apartments",
+   "acres": 24,
+   "units": 405,
+   "configurations": "Simplex, duplex and triplex apartments; villas",
+   "sizes": null,
+   "status": "completed",
+   "year": null,
+   "highlights": [
+    "Seven 19-storey towers plus villas on the edge of a small lake",
+    "Clubhouse with an indoor heated pool and tennis, badminton and squash courts",
+    "Over 3,000 trees, green roofs and terrace gardens"
+   ],
+   "confidence": "high",
+   "notes": "Developer fact file gives 24 acres and 405 units (about 1.75 million sq ft of residential space). Another developer page breaks the homes down differently (tower homes, 73 villas, duplex and triplex homes), and one portal lists 332 units, so treat the unit count with some care. Windmills Craftworks (microbrewery and jazz theatre) sits next to the project. Sold out; completion year not found.",
+   "sources": [
+    "https://totalenvironment.in/projects-windmillsofyourmind/download/Windmills-of-Your-Mind.pdf",
+    "https://www.totalenvironment.in/windmills-of-your-mind/"
+   ],
+   "research": "homes-east, 2026-12-02"
+  },
+  {
+   "name": "Prestige White Meadows",
+   "developer": "Prestige Group",
+   "locality": "Sathya Sai Layout, Whitefield",
+   "type": "villas and apartments",
+   "acres": 28.5,
+   "units": null,
+   "configurations": "Single-level, duplex and triplex sky villa apartments; 3-storey independent villas",
+   "sizes": null,
+   "status": "completed",
+   "year": null,
+   "highlights": [
+    "Four high-rise towers of up to 27 floors alongside independent villas",
+    "Triplex homes on the top three levels of the towers come with private pools",
+    "Clubhouse, walking trails and water bodies"
+   ],
+   "confidence": "medium",
+   "notes": "At launch Prestige announced 214 sky villas in four towers of up to 27 floors and 66 villas (Deccan Herald); Homz N Space now lists 288 sky villas and 61 bungalows, and Squareyards 294 units, so units left null. Homz N Space and Squareyards agree on 28.5 acres. Sizes run from about 4,100 sq ft (sky villas) to over 12,000 sq ft, with sources differing. Possession dates conflict between portals.",
+   "sources": [
+    "https://www.deccanherald.com/business/prestige-unveils-white-meadows-luxury-2472206",
+    "https://www.homznspace.com/prestige-white-meadows-whitefield-reviews/",
+    "https://www.squareyards.com/bangalore-residential-property/prestige-white-meadows-villas/1390/project"
+   ],
+   "research": "homes-east, 2026-12-02"
+  },
+  {
+   "name": "Purva Fountain Square",
+   "developer": "Puravankara",
+   "locality": "Marathahalli",
+   "type": "apartments",
+   "acres": 16,
+   "units": null,
+   "configurations": "2 and 3 BHK apartments",
+   "sizes": null,
+   "status": "completed",
+   "year": null,
+   "highlights": [
+    "16 residential buildings on a 16-acre campus",
+    "Clubhouse and gym"
+   ],
+   "confidence": "medium",
+   "notes": "Off Old Airport Road and Varthur Main Road at Lakshminarayana Pura, Marathahalli. NoBroker and Squareyards give 16 acres, 16 buildings and about 1,300 units, while the society's MyGate page says 1,227 homes, so units left null. Sizes are given as 1,336-1,706 sq ft by NoBroker and up to 1,750 sq ft by a Squareyards page, so sizes left null. Possession given as 2005 or 2007 by different listings.",
+   "sources": [
+    "https://www.nobroker.in/purva-fountain-square-marathahalli_bangalore-prjt-5ba009ad714b568105760bdf",
+    "https://www.squareyards.com/bangalore-residential-property/puravankara-purva-fountain-square/1919/project",
+    "https://mygate.com/bengaluru/purva-fountain-square-af.html"
+   ],
+   "research": "homes-east, 2026-12-02"
+  },
+  {
+   "name": "Sterling Villa Grande",
+   "developer": "Sterling Developers",
+   "locality": "Seegehalli, Whitefield",
+   "type": "villas",
+   "acres": 39,
+   "units": null,
+   "configurations": "3 and 4 BHK villas",
+   "sizes": null,
+   "status": "completed",
+   "year": null,
+   "highlights": [
+    "Villas set around a 3-acre eco-lake",
+    "40,000 sq ft clubhouse, Club Grande",
+    "60-ft tree-lined entrance boulevard"
+   ],
+   "confidence": "high",
+   "notes": "Sterling's brochure describes a 39-acre villa community with 3 and 4 BHK villas in five typologies. Phase 2 RERA PRM/KA/RERA/1251/446/PR/211005/004337 (NoBroker lists it as ready to move, possession March 2024). Unit counts conflict (243, 250 and 326 by different portals) and super built-up sizes are given as about 2,610-3,680 sq ft by one portal, so both left null.",
+   "sources": [
+    "https://doc.squareyards.com/ProjectKnowledge/Brochure_a2d16f4abee04de9829834fddb2ebe8a.pdf",
+    "https://www.squareyards.com/bangalore-residential-property/sterling-villa-grande/1495/project",
+    "https://www.nobroker.in/sterling-villa-grande-phase-2--krishnarajapura-_bangalore-prjt-8a9fb682797f92d901798023dd7931e8"
+   ],
+   "research": "homes-east, 2026-12-02"
+  },
+  {
+   "name": "Assetz Marq",
+   "developer": "Assetz Property Group",
+   "locality": "Kannamangala, Whitefield",
+   "type": "apartments",
+   "acres": 22,
+   "units": null,
+   "configurations": "3 and 4 BHK apartments",
+   "sizes": null,
+   "status": "partly completed",
+   "year": null,
+   "highlights": [
+    "4-acre central park, about 18% of the township",
+    "Built in phases (Marq, Marq 2.0, Marq 3.0)"
+   ],
+   "confidence": "medium",
+   "notes": "Assetz's pages give the 22-acre township, 3 and 4 BHK apartments and the 4-acre park at Kannamangala. RERA numbers seen: PRM/KA/RERA/1251/446/PR/171016/000973 (first phase, completion recorded June 2019), .../PR/181210/002206 (Marq 2/3) and .../PR/240122/004654 (Marq 3.0, possession listed for February 2026). Unit counts differ widely by portal and phase (345 to 2,000), so units left null.",
+   "sources": [
+    "https://www.assetzproperty.com/marq/",
+    "https://www.assetzproperty.com/marq/the-park/",
+    "https://www.aurumproptech.in/pulse/rera/karnataka/bengaluru-urban/assetz-marq/1235"
+   ],
+   "research": "homes-east, 2026-12-02"
+  },
+  {
+   "name": "Sumadhura Folium",
+   "developer": "Sumadhura Group",
+   "locality": "Whitefield",
+   "type": "apartments",
+   "acres": 16.5,
+   "units": 1280,
+   "configurations": "3, 3.5 and 4 BHK apartments",
+   "sizes": "1,660-2,435",
+   "status": "partly completed",
+   "year": 2028,
+   "highlights": [
+    "Seven towers of 19 floors beside Sheelavanthakere Lake",
+    "Club Sumadhura, a four-floor clubhouse of 54,000 sq ft",
+    "About 85% of the site kept open"
+   ],
+   "confidence": "high",
+   "notes": "Built in four RERA phases: PRM/KA/RERA/1251/446/PR/280222/004738, .../250432/005893, .../141223/006468 and .../050126/008382. Sumadhura's page gives 16.5 acres (the overview says sixteen), 1,280 units, 2B+G+19 floors, possession of the last phase in March 2028, and also lists 2 BHK homes. The developer's blog says the first two phases are complete and occupied. Portals place it on Borewell Road.",
+   "sources": [
+    "https://sumadhuragroup.com/projects/folium-by-sumadhura.php",
+    "https://www.squareyards.com/bangalore-residential-property/sumadhura-folium/123774/project"
+   ],
+   "research": "homes-east, 2026-12-02"
+  },
+  {
+   "name": "Shriram Greenfield",
+   "developer": "Shriram Properties",
+   "locality": "Bommenahalli, Budigere Cross",
+   "type": "apartments",
+   "acres": 19.5,
+   "units": null,
+   "configurations": "2, 2.5 and 3 BHK apartments",
+   "sizes": null,
+   "status": "completed",
+   "year": null,
+   "highlights": [
+    "Nine residential blocks with a 4.5-acre recreation and clubhouse zone",
+    "Over 76% green space and IGBC Gold pre-certification",
+    "Part of a planned 40-acre township"
+   ],
+   "confidence": "high",
+   "notes": "Shriram's brochure gives 19.5 acres, 9 blocks, the 4.5-acre recreation area and RERA numbers for phase 1 (PR/KN/170808/001213) and phase 2 (O2 Homes, blocks E-J). Brochure plans for phase 2 run 935-1,350 sq ft saleable. Phase 1 is listed with 935 units (Housing.com, NoBroker); totals for both phases differ by portal, so units left null. NoBroker lists it as ready to move with possession March 2023.",
+   "sources": [
+    "https://shriramproperties.com/sites/default/files/assets/products/brochures/GreenfieldBrochure.pdf",
+    "https://new-assets.nobroker.in/shriram-greenfield-bommenahalli_bangalore-prjt-8a9f913675bb8a0a0175bc1ca797247b",
+    "https://www.squareyards.com/bangalore-residential-property/shriram-greenfield/1429/project"
+   ],
+   "research": "homes-east, 2026-12-02"
+  },
+  {
+   "name": "Prestige Lavender Fields",
+   "developer": "Prestige Group",
+   "locality": "Gunjur, Varthur",
+   "type": "apartments",
+   "acres": 18.25,
+   "units": 1473,
+   "configurations": "1, 2, 3 and 4 BHK apartments",
+   "sizes": null,
+   "status": "under construction",
+   "year": 2027,
+   "highlights": [
+    "Six towers of 31 to 32 floors"
+   ],
+   "confidence": "medium",
+   "notes": "RERA PRM/KA/RERA/1251/446/PR/290423/005906. Prestige's page confirms 1, 2, 3 and 4 BHK apartments. NoBroker and Homz N Space agree on 18.25 acres and 1,473 units; NoBroker's summary box says 5 towers but its overview says six. Upper size limits differ (2,717 vs 3,656 sq ft; smallest 669 sq ft), so sizes left null. Possession given as May-June 2027; another listing says December 2026.",
+   "sources": [
+    "https://www.prestigeconstructions.com/residential-projects/bangalore/prestige-lavender-fields",
+    "https://www.nobroker.in/prestige-lavender-fields-varthur_bangalore-prjt-8a9fe18284bde3930184be5266754dae",
+    "https://www.homznspace.com/prestige-lavender-fields-varthur-bangalore"
+   ],
+   "research": "homes-east, 2026-12-02"
+  },
+  {
+   "name": "Prestige Raintree Park",
+   "developer": "Prestige Group",
+   "locality": "Varthur Road, Whitefield",
+   "type": "apartments",
+   "acres": null,
+   "units": null,
+   "configurations": "3, 4 and 5 BHK apartments",
+   "sizes": null,
+   "status": "under construction",
+   "year": 2028,
+   "highlights": [
+    "Multi-phase high-rise development; phase 1 possession committed for December 2028"
+   ],
+   "confidence": "medium",
+   "notes": "Phase 1 RERA PRM/KA/RERA/1251/446/PR/270824/006981; phase 2 PRM/KA/RERA/1251/446/PR/010126/008374. Prestige's page lists 3, 4 and 5 BHK residences. Squareyards' RERA summary gives phase 1 as 21 acres, 18 towers and 1,520 units (2,005-3,698 sq ft) and the whole development as about 52.57 acres and 3,520 units; NoBroker gives 47 acres and 3,368 units. Acres, units and sizes left null for that reason. Year is the phase 1 RERA possession date.",
+   "sources": [
+    "https://www.prestigeconstructions.com/residential-projects/bangalore/prestige-raintree-park",
+    "https://www.squareyards.com/blog/prestige-raintree-park-rera",
+    "https://nobroker.in/prestige-raintree-park-varthur_bangalore-prjt-8a9f88038e1e2a90018e1e387b8b0658"
+   ],
+   "research": "homes-east, 2026-12-02"
+  },
+  {
+   "name": "Prestige Park Grove",
+   "developer": "Prestige Group",
+   "locality": "Seegehalli, Whitefield",
+   "type": "villas and apartments",
+   "acres": null,
+   "units": null,
+   "configurations": "1, 2, 3 and 4 BHK apartments; villas",
+   "sizes": null,
+   "status": "under construction",
+   "year": null,
+   "highlights": [
+    "High-rise apartment towers with a separate villa enclave"
+   ],
+   "confidence": "low",
+   "notes": "RERA PRM/KA/RERA/1251/446/PR/100823/006141. Prestige's page describes high-rise apartments and villas in Whitefield. Portals disagree widely: 54 to 87 acres, 19-20 towers, about 3,267 to 3,900 units and about 80 villas, with possession given anywhere from December 2027 to December 2028. All those figures left null until RERA can be checked.",
+   "sources": [
+    "https://www.prestigeconstructions.com/residential-projects/bangalore/prestige-park-grove",
+    "https://www.nobroker.in/prestige-park-grove-whitefield_bangalore-prjt-8a9fae82889029f00188905ae2fb1fe3",
+    "https://www.squareyards.com/bangalore-residential-property/prestige-park-grove/229414/project"
+   ],
+   "research": "homes-east, 2026-12-02"
+  },
+  {
+   "name": "Godrej Splendour",
+   "developer": "Godrej Properties",
+   "locality": "Belathur, Whitefield",
+   "type": "apartments",
+   "acres": 17.76,
+   "units": null,
+   "configurations": "1, 2 and 3 BHK apartments",
+   "sizes": "605-1,234",
+   "status": "under construction",
+   "year": null,
+   "highlights": [
+    "Phase 1 has nine high-rise towers",
+    "Clubhouse overlooking a landscaped central park",
+    "Eco-zone gardens including a pet park, meditation deck and box cricket"
+   ],
+   "confidence": "medium",
+   "notes": "RERA PRM/KA/RERA/1251/446/PR/160622/005000 (phase 1). Godrej's brochure confirms 1, 2 and 3 BHK plans of 605-1,234 sq ft saleable and the Belathur Main Road site. NoBroker gives 17.76 acres and 1,161 units for phase 1; another listing gives 2,052 units for the whole project, so units left null. Possession given as March 2027 or January 2028 by different sections of the same portal.",
+   "sources": [
+    "https://www.godrejproperties.com/pdf/Splendour_Brochure.pdf",
+    "https://www.godrejproperties.com/bengaluru/residential/godrej-splendour",
+    "https://www.nobroker.in/godrej-splendour-whitefield_bangalore-prjt-8a9fc48280e0478c0180e08fcfa02e65"
+   ],
+   "research": "homes-east, 2026-12-02"
+  },
+  {
+   "name": "Sobha Windsor",
+   "developer": "Sobha Limited",
+   "locality": "Vijayanagar, Whitefield",
+   "type": "apartments",
+   "acres": 13.7,
+   "units": 739,
+   "configurations": "3 and 4 BHK apartments",
+   "sizes": "1,550-2,292",
+   "status": "under construction",
+   "year": null,
+   "highlights": [
+    "739 apartments on 13.7 acres",
+    "Built in four RERA-registered phases"
+   ],
+   "confidence": "high",
+   "notes": "RERA PRM/KA/RERA/1251/446/PR/210219/003939 (also .../003942, .../003937, .../003938 for other phases). Sobha's page gives the acreage, unit count, configurations and sizes, and says completion by November 2025 with construction in progress; phase-wise portal listings give possession from April 2026 to March 2028, so year left null. Portals mention 11 towers (Nagondanahalli village).",
+   "sources": [
+    "https://www.sobha.com/bengaluru/sobha-windsor-apartments-in-whitefield/",
+    "https://www.nobroker.in/sobha-windsor-whitefield_bangalore-prjt-8a9f92e277ceff950177cf124c1c0757"
+   ],
+   "research": "homes-east, 2026-12-02"
+  },
+  {
+   "name": "Prestige Waterford",
+   "developer": "Prestige Group",
+   "locality": "Pattandur Agrahara, Whitefield",
+   "type": "apartments",
+   "acres": null,
+   "units": 689,
+   "configurations": "1, 2, 3 and 4 BHK apartments",
+   "sizes": null,
+   "status": "completed",
+   "year": null,
+   "highlights": [
+    "689 homes in seven residential towers"
+   ],
+   "confidence": "medium",
+   "notes": "RERA PRM/KA/RERA/1251/446/PR/200811/003528. Prestige's page confirms 1, 2, 3 and 4 BHK apartments on ECC Road. NoBroker and other listings give 689 units in 7 towers (one Housing.com listing says 679). Acreage varies by portal (16.5 to 17 acres) and portal sizes mix carpet and built-up areas, so both left null. NoBroker says possession began December 2023.",
+   "sources": [
+    "https://www.prestigeconstructions.com/residential-projects/bangalore/prestige-waterford",
+    "https://www.nobroker.in/prestige-waterford-whitefield_bangalore-prjt-615ab3802c20b7aaa88b7dbc",
+    "https://www.addressofchoice.com/blog/best-gated-society-projects-to-live-in-whitefield-bangalore"
+   ],
+   "research": "homes-east, 2026-12-02"
+  },
+  {
+   "name": "Total Environment Pursuit of a Radical Rhapsody",
+   "developer": "Total Environment",
+   "locality": "Basavanna Nagar, Whitefield",
+   "type": "villas and apartments",
+   "acres": null,
+   "units": null,
+   "configurations": "3, 4 and 5 BHK apartments including duplexes and penthouses; 4 BHK villas",
+   "sizes": null,
+   "status": "partly completed",
+   "year": null,
+   "highlights": [
+    "High-rise apartment blocks alongside villas",
+    "Villas with earth-sheltered green roofs"
+   ],
+   "confidence": "medium",
+   "notes": "RERA numbers seen: PRM/KA/RERA/1251/446/PR/171014/000433, .../PR/190102/002271, .../PR/220922/005261 and .../PR/281222/005565 (phases). Land is given as 34, 34.5 or 35 acres by different listings, and only one listing gives a unit count (1,081), so both left null. Homes run from about 2,753 sq ft to over 8,000 sq ft. One listing gives phased possession: most towers from May 2025, villas December 2026 and one tower March 2027.",
+   "sources": [
+    "https://www.homznspace.com/total-environment-pursuit-radical-rhapsody",
+    "https://www.nobroker.in/pursuit-of-a-radical-rhapsody-villa-whitefield_bangalore-prjt-ff80818165faabd50165fb0a8a683afc",
+    "https://www.propertypistol.com/projects/total-environment-pursuit-of-a-radical-rhapsody-itpl-road-pid-5374"
+   ],
+   "research": "homes-east, 2026-12-02"
+  },
+  {
+   "name": "Brigade Golden Triangle",
+   "developer": "Brigade Group",
+   "locality": "Old Madras Road, Budigere Cross",
+   "type": "apartments",
+   "acres": 18,
+   "units": null,
+   "configurations": "2, 3 and 4 BHK apartments",
+   "sizes": "1,200-2,010",
+   "status": "completed",
+   "year": null,
+   "highlights": [
+    "Over 670 apartments in 6 blocks",
+    "Mixed-use campus with the Signature Tower offices (over 600,000 sq ft) and a retail block",
+    "Apartment blocks set around a central grove of existing trees"
+   ],
+   "confidence": "high",
+   "notes": "Figures from the Brigade brochure (18-acre development, over 670 apartments, 1,200-2,010 sq ft); Brigade's website calls it a 20+ acre development, counting the whole mixed-use site. Listed under Brigade's delivered projects. Completion year not found.",
+   "sources": [
+    "https://doc.squareyards.com/ProjectKnowledge/Brochure_5a939cd8dcd54d788c23d03756659a2f.pdf",
+    "https://brigadegroup.com/residential/delivered-projects/brigade-golden-triangle"
+   ],
+   "research": "homes-east, 2026-12-02"
+  },
+  {
+   "name": "Brigade Cosmopolis",
+   "developer": "Brigade Group",
+   "locality": "Whitefield Main Road, Whitefield",
+   "type": "apartments",
+   "acres": 9.3,
+   "units": null,
+   "configurations": "2, 3 and 4 BHK apartments",
+   "sizes": null,
+   "status": "completed",
+   "year": null,
+   "highlights": [
+    "Urban-forest themed landscape with water bodies and walking paths",
+    "Clubhouse and landscaped courtyards"
+   ],
+   "confidence": "medium",
+   "notes": "Brigade lists it under delivered projects and gives 9.3 acres. Portals disagree on units (705 vs 880), towers and possession dates (2017 to 2025), so those are left null; one listing also mentions 3 BHK penthouses. Size ranges differ by source (roughly 1,248-4,014 sq ft super built-up).",
+   "sources": [
+    "https://brigadegroup.com/residential/delivered-projects/brigade-cosmopolis",
+    "https://www.nobroker.in/brigade-cosmopolis-whitefield_bangalore-prjt-5ba009ad714b56810576080f"
+   ],
+   "research": "homes-east, 2026-12-02"
+  },
+  {
+   "name": "Prestige Ozone",
+   "developer": "Prestige Group",
+   "locality": "Whitefield Main Road, Whitefield",
+   "type": "villas",
+   "acres": 22,
+   "units": 211,
+   "configurations": "3 and 4 BHK villas",
+   "sizes": null,
+   "status": "completed",
+   "year": null,
+   "highlights": [
+    "211 villas on 22 acres"
+   ],
+   "confidence": "medium",
+   "notes": "Houssed and Squareyards agree on 22 acres and 211 villas; both give villa sizes of 2,040-3,500 sq ft but another listing says up to 3,600 sq ft, so sizes left null. Possession is given as November 2010 by Squareyards and November 2019 by another listing, so year left null. No developer page found for this completed project.",
+   "sources": [
+    "https://houssed.com/bangalore/prestige-group/prestige-ozone-152452",
+    "https://www.squareyards.com/bangalore-residential-property/prestige-ozone/1943/project"
+   ],
+   "research": "homes-east, 2026-12-02"
+  },
+  {
+   "name": "Prestige Silver Oak",
+   "developer": "Prestige Group",
+   "locality": "Pattandur Agrahara, Whitefield",
+   "type": "villas",
+   "acres": 17,
+   "units": 146,
+   "configurations": "3 and 4 BHK villas",
+   "sizes": null,
+   "status": "completed",
+   "year": null,
+   "highlights": [
+    "146 villas on 17 acres"
+   ],
+   "confidence": "medium",
+   "notes": "Prestige's own site (2019 archive) lists Silver Oak as 3 and 4 BHK villas in Whitefield; Homz N Space and Squareyards list only 4 BHK villas. Both portals agree on 17 acres and 146 villas. Villa sizes differ (3,606-4,176 vs 3,606-5,091 sq ft). A separate Squareyards page lists a small block of 3 BHK apartments under the same name; not confirmed. Squareyards gives possession as August 2014 (single source).",
+   "sources": [
+    "https://web.archive.org/web/20191117031903/https://www.prestigeconstructions.com/projects/prestige-shantiniketan/",
+    "https://www.homznspace.com/prestige-silver-oak-whitefield-ecc-road-reviews/",
+    "https://www.squareyards.com/bangalore-residential-property/prestige-silver-oak-villa/1418/project"
+   ],
+   "research": "homes-east, 2026-12-02"
+  },
+  {
+   "name": "Prestige Glenwood",
+   "developer": "Prestige Group",
+   "locality": "Bommenahalli, Budigere Cross",
+   "type": "villas",
+   "acres": 15,
+   "units": 116,
+   "configurations": "3 and 4 BHK villas",
+   "sizes": null,
+   "status": "completed",
+   "year": null,
+   "highlights": [
+    "116 twin houses and independent villas"
+   ],
+   "confidence": "medium",
+   "notes": "Prestige's page describes 3 and 4 BHK villas. Squareyards and Houssed agree on 15 acres and 116 homes (Houssed: twin houses and independent villas, Avalon Layout, Budigere Road). Size ranges differ (2,940-4,201 vs 2,940-3,700 sq ft). Squareyards gives completion as January 2016 (single source).",
+   "sources": [
+    "https://www.prestigeconstructions.com/residential-projects/bangalore/prestige-glenwood",
+    "https://www.squareyards.com/bangalore-residential-property/prestige-glenwood/1634/project",
+    "https://houssed.com/bangalore/prestige-group/prestige-glenwood-8366"
+   ],
+   "research": "homes-east, 2026-12-02"
+  },
+  {
+   "name": "Pashmina Waterfront",
+   "developer": "Pashmina Developers",
+   "locality": "Battarahalli, Old Madras Road",
+   "type": "apartments",
+   "acres": null,
+   "units": 672,
+   "configurations": "3 BHK apartments",
+   "sizes": null,
+   "status": "completed",
+   "year": 2019,
+   "highlights": [
+    "Five high-rise towers",
+    "672 apartments"
+   ],
+   "confidence": "high",
+   "notes": "RERA PRM/KA/RERA/1251/446/PR/171014/000345 (Phase I, registered by Lily Realty): 672 units in 5 towers, completion recorded 31 Dec 2018 with an extension to October 2019; NoBroker gives possession from June 2019. Land is given as 14-16 acres by portals; the RERA entry shows 31,363 sq m for phase I and about 16.5 acres acquired in total, so acres left null. Most listings show 3 BHK homes (about 1,836-2,082 sq ft built-up); a few also show 2, 2.5 and 3.5 BHK units.",
+   "sources": [
+    "https://www.aurumproptech.in/pulse/rera/karnataka/bengaluru-urban/pashmina-waterfront-phase-i/497",
+    "https://www.nobroker.in/pashmina-waterfront-battarahalli_bangalore-prjt-5ba009ad714b568105760896",
+    "https://www.squareyards.com/bangalore-residential-property/pashmina-waterfront/1540/project"
+   ],
+   "research": "homes-east, 2026-12-02"
+  },
+  {
+   "name": "Sattva East Crest",
+   "developer": "Salarpuria Sattva",
+   "locality": "Old Madras Road, Budigere Cross",
+   "type": "apartments",
+   "acres": null,
+   "units": 667,
+   "configurations": "1, 2 and 3 BHK apartments",
+   "sizes": null,
+   "status": "completed",
+   "year": 2021,
+   "highlights": [
+    "667 apartments in 11 towers"
+   ],
+   "confidence": "high",
+   "notes": "RERA PRM/KA/RERA/1251/446/PR/170920/000406 (Bandapura village, on Old Madras Road): 667 units, 11 towers, status completed with a proposed completion date of 30 June 2021; another listing gives possession from June 2021. Sattva's brochure says 6.6 acres while the RERA entry lists 27,417 sq m (about 6.8 acres), so acres left null. Brochure plans show 3 BHK homes of about 1,404-1,533 sq ft; 1 and 2 BHK sizes were not confirmed.",
+   "sources": [
+    "https://sattvagroup.com/wp-content/uploads/2023/04/EastCrest_brochure.pdf",
+    "https://www.aurumproptech.in/pulse/rera/karnataka/bengaluru-urban/salarpuria-sattva-east-crest/582",
+    "https://sattvagroup.com/residential/east-crest/"
+   ],
+   "research": "homes-east, 2026-12-02"
+  },
+  {
+   "name": "Sobha Lake Gardens",
+   "developer": "Sobha Limited",
+   "locality": "Bharathi Nagar, KR Puram",
+   "type": "apartments",
+   "acres": 8.89,
+   "units": 597,
+   "configurations": "2 and 3 BHK apartments",
+   "sizes": "1,358-1,765",
+   "status": "completed",
+   "year": 2024,
+   "highlights": [
+    "20,000 sq ft clubhouse with a 50-lap leisure pool"
+   ],
+   "confidence": "high",
+   "notes": "RERA PRM/KA/RERA/1251/446/PR180627/001933 and .../001934. Sobha's page gives 8.89 acres, 597 apartments, 2 and 3 BHK homes of 1,358-1,765 sq ft and a completion target of December 2024; it still shows construction in progress, but portals list the homes as ready to move with possession from 2023-2024. Some listings also show 1 BHK and 2.5 BHK units. Tower counts differ by listing.",
+   "sources": [
+    "https://www.sobha.com/bengaluru/sobha-lake-gardens/",
+    "https://www.homznspace.com/sobha-lake-garden-kr-puram"
+   ],
+   "research": "homes-east, 2026-12-02"
+  },
+  {
+   "name": "Shriram Blue",
+   "developer": "Shriram Properties",
+   "locality": "Medahalli, KR Puram",
+   "type": "apartments",
+   "acres": 8.59,
+   "units": 471,
+   "configurations": "1, 2 and 3 BHK apartments and 3 BHK duplexes",
+   "sizes": null,
+   "status": "completed",
+   "year": null,
+   "highlights": [
+    "Beside the 250-acre Yele Mallappa Shetty Lake",
+    "11 towers of 12 floors",
+    "Green-roof clubhouse with a health club"
+   ],
+   "confidence": "high",
+   "notes": "RERA PRM/KA/RERA/1251/446/PR/180728/001966 (Seegehalli village, off Medahalli-Kadugodi Road). Shriram's brochure describes 11 towers on about 8.5 acres beside the lake; Shriram's listing, Houssed and Squareyards give 8.59 acres and 471 units. Size ranges differ by portal (Houssed 640-2,150 sq ft super built-up; Squareyards 452-1,586). Listed as sold out and ready to move; possession dates conflict (2019 vs 2022).",
+   "sources": [
+    "https://shriramproperties.com/sites/default/files/assets/products/brochures/Blue-compressed.pdf",
+    "https://houssed.com/bangalore/shriram-properties/shriram-blue-8511",
+    "https://www.squareyards.com/bangalore-residential-property/shriram-blue/10350/project"
+   ],
+   "research": "homes-east, 2026-12-02"
+  },
+  {
+   "name": "Purva Riviera",
+   "developer": "Puravankara",
+   "locality": "Marathahalli",
+   "type": "apartments",
+   "acres": 11,
+   "units": null,
+   "configurations": "2, 3 and 4 BHK apartments",
+   "sizes": null,
+   "status": "completed",
+   "year": null,
+   "highlights": [
+    "Resort-themed design with about 80% of the development as landscaped gardens",
+    "About 1.26 million sq ft of saleable area",
+    "15 residential towers"
+   ],
+   "confidence": "medium",
+   "notes": "Puravankara's investor presentation describes Purva Riviera as resort-themed luxury apartments with 1.26 million sq ft of saleable area and 80% landscaped gardens. Squareyards and Realestateindia give 11 acres; Squareyards lists 840 units and 15 towers while MyGate shows 953 units, so units left null. Size ranges differ widely between listings (from about 1,117 to 3,900 sq ft). Squareyards gives completion as January 2016 (single source).",
+   "sources": [
+    "https://www.puravankara.com/nextbackend/assets/uploads/investors_reports/00d79c199ea65244e8b14a901cf586db.pdf",
+    "https://www.squareyards.com/bangalore-residential-property/puravankara-purva-riviera/1916/project",
+    "https://www.realestateindia.com/projects/purva-riviera-in-marathahalli-bangalore-pjid-39232",
+    "https://mygate.com/bengaluru/purva-riviera-35.html"
+   ],
+   "research": "homes-east, 2026-12-02"
+  },
+  {
+   "name": "Rohan Vasantha",
+   "developer": "Rohan Builders",
+   "locality": "Marathahalli",
+   "type": "apartments",
+   "acres": 8,
+   "units": null,
+   "configurations": "2 and 3 BHK apartments",
+   "sizes": null,
+   "status": "completed",
+   "year": null,
+   "highlights": [
+    "Clubhouse with swimming pool, gym, library and badminton court"
+   ],
+   "confidence": "medium",
+   "notes": "Rohan's page gives 8 acres on Marathahalli Road and 2 and 3 BHK apartments. The society's MyGate page lists 587 homes while other listings say about 500, so units left null. Next to the Marathahalli bridge service road at Lakshminarayana Pura. Listed as ready to move and sold out.",
+   "sources": [
+    "https://rohanbuilders.com/rohan-vasantha-apartment-marathelli-bangalore.html",
+    "https://mygate.com/bengaluru/rohan-vasantha-73.html",
+    "https://www.squareyards.com/bangalore-residential-property/rohan-vasantha/1849/project"
+   ],
+   "research": "homes-east, 2026-12-02"
+  },
+  {
+   "name": "Godrej United",
+   "developer": "Godrej Properties",
+   "locality": "Hoodi, Whitefield",
+   "type": "apartments",
+   "acres": 8,
+   "units": null,
+   "configurations": "2.5, 3 and 4 BHK apartments",
+   "sizes": "1,459-4,785",
+   "status": "completed",
+   "year": 2022,
+   "highlights": [
+    "About 80% of the site kept as open space",
+    "IGBC pre-certified Gold rating",
+    "Two high-rise towers"
+   ],
+   "confidence": "high",
+   "notes": "RERA PRM/KA/RERA/1251/446/PR/171010/000003. Godrej's project document gives the unit types and saleable sizes and the site on Whitefield Main Road in Hoodi village. Most listings give about 8 acres (one says 7.86); units are given as 514 or 516, so left null. Aurum PropTech's RERA tracker shows a completion date of 28 February 2022; portals list it as ready to move.",
+   "sources": [
+    "https://www.godrejproperties.com/backoffice/data_content/projects/godrej_united_bangalore/ebrochure/opportunity_document.pdf",
+    "https://www.aurumproptech.in/pulse/rera/karnataka/bengaluru-urban/godrej-united/6",
+    "https://www.squareyards.com/bangalore-residential-property/godrej-united/1438/project"
+   ],
+   "research": "homes-east, 2026-12-02"
+  },
+  {
+   "name": "Godrej Air",
+   "developer": "Godrej Properties",
+   "locality": "Hoodi, Whitefield",
+   "type": "apartments",
+   "acres": 5.3,
+   "units": 487,
+   "configurations": "1, 2 and 3 BHK apartments",
+   "sizes": null,
+   "status": "completed",
+   "year": null,
+   "highlights": [
+    "Eight residential towers"
+   ],
+   "confidence": "high",
+   "notes": "RERA PRM/KA/RERA/1251/446/PR/170819/000006 (Hoodi village): 21,448 sq m of land, 487 units, 8 towers, status completed (proposed completion 30 September 2023). Squareyards says possession began September 2021 and gives sizes of 706-1,853 sq ft; its 595-unit total appears to include the separate Godrej Air NXT phase (RERA .../PR/190330/002517).",
+   "sources": [
+    "https://www.aurumproptech.in/pulse/rera/karnataka/bengaluru-urban/godrej-air/25",
+    "https://www.squareyards.com/bangalore-residential-property/godrej-air/9263/project",
+    "https://www.godrejvanantara.com/godrej-residential-projects-in-bengaluru/godrej-air.html"
+   ],
+   "research": "homes-east, 2026-12-02"
+  },
+  {
+   "name": "Vaswani Exquisite",
+   "developer": "Vaswani Group",
+   "locality": "Hoodi, Whitefield",
+   "type": "apartments",
+   "acres": 4.5,
+   "units": 374,
+   "configurations": "3, 3.5 and 4 BHK apartments",
+   "sizes": null,
+   "status": "completed",
+   "year": 2024,
+   "highlights": [
+    "Four high-rise towers"
+   ],
+   "confidence": "high",
+   "notes": "RERA PRM/KA/RERA/1251/446/PR/171015/000784 (Vaswani Whitefield Projects): 18,211 sq m of land, 374 units, 4 towers, status completed after an extension to September 2024. Roof&Floor lists 388 units on 4 acres and sizes of 1,815-2,860 sq ft (single source). Next to the Zuri hotel on ITPL Main Road.",
+   "sources": [
+    "https://www.aurumproptech.in/pulse/rera/karnataka/bengaluru-urban/vaswani-exquisite/1011",
+    "https://www.roofandfloor.com/bengaluru/project/vaswani-exquisite-in-whitefield/2066"
+   ],
+   "research": "homes-east, 2026-12-02"
+  },
+  {
+   "name": "Sumadhura Eden Garden",
+   "developer": "Sumadhura Group",
+   "locality": "Doddabanahalli, Whitefield",
+   "type": "apartments",
+   "acres": 13.87,
+   "units": null,
+   "configurations": "1, 2, 2.5 and 3 BHK apartments",
+   "sizes": "660-1,523",
+   "status": "completed",
+   "year": 2022,
+   "highlights": [
+    "12 residential towers"
+   ],
+   "confidence": "high",
+   "notes": "RERA PRM/KA/RERA/1251/446/PR/180328/002632: 56,114 sq m of land (about 13.9 acres; portals say 14), 12 towers, completion recorded 30 September 2022. Unit counts conflict (the RERA summary shows both 1,113 and 724; Roof&Floor says about 500), so units left null. Off Sai Baba Ashram Road near Hope Farm Junction.",
+   "sources": [
+    "https://www.aurumproptech.in/pulse/rera/karnataka/bengaluru-urban/sumadhura-eden-garden/3429",
+    "https://www.roofandfloor.com/bengaluru/project/sumadhura-eden-garden-in-whitefield/1871",
+    "https://www.jllhomes.co.in/apartments-new/bengaluru/sumadhura-eden-garden"
+   ],
+   "research": "homes-east, 2026-12-02"
+  },
+  {
+   "name": "Sobha Habitech",
+   "developer": "Sobha Limited",
+   "locality": "Channasandra, Whitefield",
+   "type": "apartments",
+   "acres": 4.5,
+   "units": 318,
+   "configurations": "2 and 3 BHK apartments; 4 BHK penthouses",
+   "sizes": null,
+   "status": "completed",
+   "year": null,
+   "highlights": [
+    "Five residential wings of 15 floors in a single east-west line"
+   ],
+   "confidence": "medium",
+   "notes": "Near Hope Farm Junction. Squareyards and Houssed agree on 4.5 acres and 318 units; Squareyards also lists 4 BHK penthouses (about 3,500-3,584 sq ft). Size ranges differ (1,342-3,584 vs 1,380-2,400 sq ft). Squareyards shows possession as April 2015 (single source).",
+   "sources": [
+    "https://www.squareyards.com/bangalore-residential-property/sobha-habitech/1645/project",
+    "https://houssed.com/bangalore/sobha/sobha-habitech-11480"
+   ],
+   "research": "homes-east, 2026-12-02"
+  },
+  {
+   "name": "Sattva Magnificia",
+   "developer": "Salarpuria Sattva",
+   "locality": "Dooravani Nagar, KR Puram",
+   "type": "apartments",
+   "acres": 6.5,
+   "units": null,
+   "configurations": "3 and 4 BHK apartments, including duplexes and penthouses",
+   "sizes": null,
+   "status": "completed",
+   "year": null,
+   "highlights": [
+    "Three high-rise towers of 22-23 floors"
+   ],
+   "confidence": "medium",
+   "notes": "On Old Madras Road next to the KR Puram tin factory. Homz N Space and Houssed agree on 6.5 acres and three towers; they give 244 and 248 units, so units left null. Homz N Space lists 3 BHK homes of 2,186-2,425 sq ft plus duplexes and a penthouse up to about 4,075 sq ft; Houssed lists only 3 BHK. Ready to move and sold out; completion year not found.",
+   "sources": [
+    "https://www.homznspace.com/salarpuria-sattva-magnificia",
+    "https://houssed.com/bangalore/sattva-group/sattva-magnificia-3689",
+    "https://squareyards.com/bangalore-residential-property/salarpuria-sattva-magnificia/17499/project"
+   ],
+   "research": "homes-east, 2026-12-02"
+  },
+  {
+   "name": "Purva Parkridge",
+   "developer": "Puravankara",
+   "locality": "Mahadevapura",
+   "type": "villas",
+   "acres": null,
+   "units": 149,
+   "configurations": "3 and 4 BHK villas",
+   "sizes": null,
+   "status": "completed",
+   "year": null,
+   "highlights": [
+    "Low-density community of 149 villas and townhouses"
+   ],
+   "confidence": "medium",
+   "notes": "Houssed and Squareyards agree on 149 homes and 3 and 4 BHK villas; Houssed places it at Laxmi Sagar Layout near Gopalan National School and gives 9.58 acres (single source). Size ranges differ (1,400-3,500 vs 2,100-3,500 sq ft).",
+   "sources": [
+    "https://houssed.com/bangalore/puravankara-builder/purva-parkridge-151086",
+    "https://www.squareyards.com/bangalore-residential-property/purva-parkridge/16402/project"
+   ],
+   "research": "homes-east, 2026-12-02"
+  },
+  {
+   "name": "Brigade Woods",
+   "developer": "Brigade Group",
+   "locality": "Pattandur Agrahara, Whitefield",
+   "type": "apartments",
+   "acres": null,
+   "units": null,
+   "configurations": "1, 2 and 3 BHK apartments",
+   "sizes": null,
+   "status": "completed",
+   "year": null,
+   "highlights": [
+    "Low-rise blocks of two basements, ground and four floors",
+    "Next to Brigade Tech Park on ITPL Main Road"
+   ],
+   "confidence": "medium",
+   "notes": "RERA PRM/KA/RERA/1251/446/PR/180611/001895. Brigade lists it under delivered projects. Portals give about 6.2-6.3 acres and 332-333 units, and sizes of about 620-1,770 sq ft; exact figures differ slightly so they are left null. Possession given as 2020-2021 by different portals.",
+   "sources": [
+    "https://brigadegroup.com/residential/delivered-projects/brigade-woods",
+    "https://houssed.com/bangalore/brigade/brigade-woods-8483",
+    "https://www.homznspace.com/brigade-woods-whitefield/"
+   ],
+   "research": "homes-east, 2026-12-02"
+  },
+  {
+   "name": "Provident Botanico",
+   "developer": "Provident Housing (Puravankara)",
+   "locality": "Soukya Road, Whitefield",
+   "type": "apartments",
+   "acres": null,
+   "units": 1275,
+   "configurations": "2 and 3 BHK apartments",
+   "sizes": null,
+   "status": "under construction",
+   "year": null,
+   "highlights": [
+    "Nine high-rise towers",
+    "20,000 sq ft clubhouse with 40+ amenities"
+   ],
+   "confidence": "medium",
+   "notes": "RERA PRM/KA/RERA/1250/304/PR/210324/006726. Provident's project page confirms 2 and 3 BHK homes in nine towers on Soukya Road and the 20,000 sq ft clubhouse; a Provident page and Squareyards give 1,275 units. Land is given as 17 acres on some Provident pages and 14 acres on another Provident blog and some portals, so acres left null. Possession is listed for December 2027 or September 2028 depending on the source.",
+   "sources": [
+    "https://www.providenthousing.com/projects/bangalore/provident-botanico/",
+    "https://www.squareyards.com/bangalore-residential-property/provident-botanico/233454/project",
+    "https://www.nobroker.in/provident-botanico-whitefield_bangalore-prjt-8a9ff2838b0933ff018b0940147e0526"
+   ],
+   "research": "homes-east, 2026-12-02"
+  },
+  {
+   "name": "Godrej Woodscapes",
+   "developer": "Godrej Properties",
+   "locality": "Konadasapura, Budigere Cross",
+   "type": "apartments",
+   "acres": null,
+   "units": null,
+   "configurations": "3 and 4 BHK apartments",
+   "sizes": null,
+   "status": "under construction",
+   "year": null,
+   "highlights": [
+    "Landscape plan with about 15 acres of greens, a health trail and a skywalk"
+   ],
+   "confidence": "low",
+   "notes": "Godrej's pages place it at Konadasapura village, Budigere Cross, currently show 4 BHK homes with possession from January 2029, and another Godrej listing mentions 3 BHK homes with possession in June 2030. Portals disagree widely on size (about 11 to 28 acres; 2,008 to 2,400 units; 7 to 15 towers) and list 2 to 4.5 BHK types, so those figures are left null. One aggregator gives RERA PRM/KA/RERA/1251/446/PR/170524/006888 for phase 1.",
+   "sources": [
+    "https://www.godrejproperties.com/bengaluru/residential/godrej-woodscapes",
+    "https://www.godrejproperties.com/landing-page/bangalore/residential/godrej-woodscapes/",
+    "https://www.squareyards.com/bangalore-residential-property/godrej-woodscapes/239203/project"
+   ],
+   "research": "homes-east, 2026-12-02"
+  },
+  {
+   "name": "Shriram WYT Field",
+   "developer": "Shriram Properties",
+   "locality": "Bommenahalli, Budigere Cross",
+   "type": "apartments",
+   "acres": null,
+   "units": null,
+   "configurations": "2 and 3 BHK apartments",
+   "sizes": null,
+   "status": "completed",
+   "year": 2026,
+   "highlights": [
+    "Nine towers built in two phases",
+    "Two clubhouses totalling 22,000 sq ft",
+    "About 78% open space"
+   ],
+   "confidence": "medium",
+   "notes": "Phase 2 RERA PRM/KA/RERA/1251/446/PR/211206/004573: 592 units in towers 6-9 on a registered land area of 46,538 sq m (about 11.5 acres), recorded as completed with a proposed completion date of 5 August 2026 (year refers to this phase). Listings give 11.3-11.8 acres for the whole project and one gives 1,272 units in total, so acres and units left null. Clubhouse and open-space figures are from Shriram's WYT Field 2 brochure.",
+   "sources": [
+    "https://www.aurumproptech.in/pulse/rera/karnataka/bengaluru-urban/shriram-wyt-field-2/8504",
+    "https://shriramproperties.com/sites/default/files/assets/products/brochures/wytfieldbrochure_0.pdf",
+    "https://www.addressofchoice.com/blog/best-gated-society-projects-to-live-in-whitefield-bangalore"
+   ],
+   "research": "homes-east, 2026-12-02"
   }
  ],
  "sarjapur": {
@@ -2978,6 +5105,1379 @@
      "source": "https://www.nobroker.in/locality-iq/billapura-bangalore-liqlt"
     }
    ]
+  },
+  {
+   "name": "Mathigiri",
+   "area": "hosur",
+   "kind": "locality",
+   "state": "Tamil Nadu",
+   "district": "Krishnagiri",
+   "pin": "635110",
+   "where": "A neighbourhood of Hosur on the road from Hosur to Denkanikottai",
+   "where_source": "https://www.tnurbantree.tn.gov.in/hosur/places-of-interest/",
+   "road": "Hosur-Denkanikottai Road",
+   "landmarks": [
+    {
+     "name": "College of Poultry Production and Management",
+     "category": "college",
+     "source": "https://www.tanuvas.ac.in/cppm_intro.php"
+    },
+    {
+     "name": "Hosur cattle farm",
+     "category": "landmark",
+     "source": "https://www.tnurbantree.tn.gov.in/hosur/places-of-interest/"
+    },
+    {
+     "name": "Government High School, Mathigiri",
+     "category": "school",
+     "source": "https://elections.tn.gov.in/PSLIST_29102024/dt5/English/AC055.pdf"
+    },
+    {
+     "name": "Mathigiri police station",
+     "category": "landmark",
+     "source": "https://krishnagiri.nic.in/public-utility-category/police-station/page/3/"
+    },
+    {
+     "name": "Mathigiri Urban Primary Health Centre",
+     "category": "hospital",
+     "source": "https://www.tnurbantree.tn.gov.in/hosur/hospitals/"
+    }
+   ],
+   "research": "places-tn, 2026-12-02"
+  },
+  {
+   "name": "Hosur",
+   "area": "hosur",
+   "kind": "town",
+   "state": "Tamil Nadu",
+   "district": "Krishnagiri",
+   "pin": "635109",
+   "where": "Industrial city on the bank of the Ponnaiyar (Thenpennai) river, on NH-44 south-east of Bengaluru",
+   "where_source": "https://en.wikipedia.org/wiki/Hosur",
+   "road": "NH-44",
+   "landmarks": [
+    {
+     "name": "Hosur railway station",
+     "category": "railway station",
+     "source": "https://en.wikipedia.org/wiki/Hosur_railway_station"
+    },
+    {
+     "name": "Hosur central bus stand",
+     "category": "bus stand",
+     "source": "https://en.wikipedia.org/wiki/Hosur"
+    },
+    {
+     "name": "Sri Chandira Choodeswarar hill temple",
+     "category": "temple",
+     "source": "https://www.tnurbantree.tn.gov.in/hosur/places-of-interest/"
+    },
+    {
+     "name": "Ramanaicken Lake",
+     "category": "lake",
+     "source": "https://www.tnurbantree.tn.gov.in/hosur/places-of-interest/"
+    },
+    {
+     "name": "Government Arts and Science College, Hosur",
+     "category": "college",
+     "source": "https://krishnagiri.nic.in/public-utility-category/colleges/"
+    },
+    {
+     "name": "Hosur Aerodrome",
+     "category": "landmark",
+     "source": "https://en.wikipedia.org/wiki/Hosur_Aerodrome"
+    }
+   ],
+   "research": "places-tn, 2026-12-02"
+  },
+  {
+   "name": "Hosur SIPCOT",
+   "area": "hosur",
+   "kind": "locality",
+   "state": "Tamil Nadu",
+   "district": "Krishnagiri",
+   "pin": "635126",
+   "where": "SIPCOT industrial park along NH-44 (Bengaluru-Krishnagiri road), spread over Mookandapalli, Zuzuvadi, Moranapalli and Thorapalli Agraharam villages of Hosur taluk",
+   "where_source": "https://sipcotweb.tn.gov.in/Industry_park/?%E4%B8%8A%=%25data%25%2C11",
+   "road": "NH-44",
+   "landmarks": [
+    {
+     "name": "Wendt Ltd plant and head office",
+     "category": "factory",
+     "source": "https://wendtindia.com/contact-us/"
+    },
+    {
+     "name": "Carborundum Universal Hosur plant",
+     "category": "factory",
+     "source": "https://www.cumi-murugappa.com/contact-us"
+    },
+    {
+     "name": "TTK Prestige registered office",
+     "category": "landmark",
+     "source": "https://www.ttkprestige.com/"
+    },
+    {
+     "name": "Titan Engineering & Automation Ltd Unit 1",
+     "category": "factory",
+     "source": "https://www.titancompany.in/contact-us"
+    },
+    {
+     "name": "SIPCOT Hosur police station",
+     "category": "landmark",
+     "source": "https://krishnagiri.nic.in/public-utility-category/police-station/page/4/"
+    },
+    {
+     "name": "Hosur fire service station",
+     "category": "landmark",
+     "source": "https://krishnagiri.nic.in/public-utility-category/fire-service/"
+    }
+   ],
+   "research": "places-tn, 2026-12-02"
+  },
+  {
+   "name": "Hosur-Denkanikottai Road",
+   "area": "hosur",
+   "kind": "locality",
+   "state": "Tamil Nadu",
+   "district": "Krishnagiri",
+   "pin": "635109",
+   "where": "Road leading out of Hosur towards Denkanikottai, through Shanthi Nagar and Dinnur and on past Mathigiri",
+   "where_source": "https://elections.tn.gov.in/PSLIST_29102024/dt5/English/AC055.pdf",
+   "road": "Hosur-Denkanikottai Road",
+   "landmarks": [
+    {
+     "name": "St. John Bosco Girls High School",
+     "category": "school",
+     "source": "https://elections.tn.gov.in/PSLIST_29102024/dt5/English/AC055.pdf"
+    },
+    {
+     "name": "C.S.I. Christ Matriculation Higher Secondary School, Shanthi Nagar",
+     "category": "school",
+     "source": "https://elections.tn.gov.in/PSLIST_29102024/dt5/English/AC055.pdf"
+    },
+    {
+     "name": "Ramakrishna Matriculation School",
+     "category": "school",
+     "source": "https://elections.tn.gov.in/PSLIST_29102024/dt5/English/AC055.pdf"
+    },
+    {
+     "name": "Sri Chaitanya School, Dinnur",
+     "category": "school",
+     "source": "https://elections.tn.gov.in/PSLIST_29102024/dt5/English/AC055.pdf"
+    },
+    {
+     "name": "Titan Engineering & Automation Ltd Unit II - Aerospace & Defence, S. Muduganapalli",
+     "category": "factory",
+     "source": "https://www.titancompany.in/contact-us"
+    },
+    {
+     "name": "Hosur cattle farm at Mathigiri",
+     "category": "landmark",
+     "source": "https://www.tnurbantree.tn.gov.in/hosur/places-of-interest/"
+    }
+   ],
+   "research": "places-tn, 2026-12-02"
+  },
+  {
+   "name": "Hosur-Bagalur Road",
+   "area": "hosur",
+   "kind": "locality",
+   "state": "Tamil Nadu",
+   "district": "Krishnagiri",
+   "pin": "635109",
+   "where": "Road in Hosur city towards Bagalur; the Hosur City Municipal Corporation office stands on it, opposite Thillai Nagar",
+   "where_source": "https://krishnagiri.nic.in/public-utility-category/municipality/",
+   "road": "Hosur-Bagalur Road",
+   "landmarks": [
+    {
+     "name": "Hosur City Municipal Corporation office",
+     "category": "landmark",
+     "source": "https://krishnagiri.nic.in/public-utility-category/municipality/"
+    },
+    {
+     "name": "Maharishi Bala Vidya Mandir",
+     "category": "school",
+     "source": "https://elections.tn.gov.in/PSLIST_29102024/dt5/English/AC055.pdf"
+    },
+    {
+     "name": "Sri Vijai Vidyalaya Matriculation Higher Secondary School",
+     "category": "school",
+     "source": "https://elections.tn.gov.in/PSLIST_29102024/dt5/English/AC055.pdf"
+    }
+   ],
+   "research": "places-tn, 2026-12-02"
+  },
+  {
+   "name": "Hosur-Rayakottai Road",
+   "area": "hosur",
+   "kind": "locality",
+   "state": "Tamil Nadu",
+   "district": "Krishnagiri",
+   "pin": "635109",
+   "where": "Road in Hosur city leading towards Rayakottai, with the corporation's MGR Market and weekly market on it",
+   "where_source": "https://www.tnurbantree.tn.gov.in/hosur/market/",
+   "road": "Hosur-Rayakottai Road",
+   "landmarks": [
+    {
+     "name": "MGR Market",
+     "category": "market",
+     "source": "https://www.tnurbantree.tn.gov.in/hosur/market/"
+    },
+    {
+     "name": "Hosur weekly market",
+     "category": "market",
+     "source": "https://www.tnurbantree.tn.gov.in/hosur/market/"
+    },
+    {
+     "name": "Police Colony",
+     "category": "landmark",
+     "source": "https://elections.tn.gov.in/PSLIST_29102024/dt5/English/AC055.pdf"
+    },
+    {
+     "name": "Rayakottai HUDCO housing board colony",
+     "category": "landmark",
+     "source": "https://elections.tn.gov.in/PSLIST_29102024/dt5/English/AC055.pdf"
+    }
+   ],
+   "research": "places-tn, 2026-12-02"
+  },
+  {
+   "name": "Zuzuvadi",
+   "area": "hosur",
+   "kind": "locality",
+   "state": "Tamil Nadu",
+   "district": "Krishnagiri",
+   "pin": "635126",
+   "where": "Former village panchayat merged into Hosur in 2011; one of the four villages the Hosur SIPCOT industrial park spreads across",
+   "where_source": "https://en.wikipedia.org/wiki/Hosur",
+   "road": null,
+   "landmarks": [
+    {
+     "name": "Hosur SIPCOT Industrial Park",
+     "category": "landmark",
+     "source": "https://sipcotweb.tn.gov.in/Industry_park/?%E4%B8%8A%=%25data%25%2C11"
+    },
+    {
+     "name": "Government High School, Zuzuvadi",
+     "category": "school",
+     "source": "https://elections.tn.gov.in/PSLIST_29102024/dt5/English/AC055.pdf"
+    },
+    {
+     "name": "Bethal Matriculation School, Zuzuvadi",
+     "category": "school",
+     "source": "https://elections.tn.gov.in/PSLIST_29102024/dt5/English/AC055.pdf"
+    },
+    {
+     "name": "Corporation Primary School, Zuzuvadi",
+     "category": "school",
+     "source": "https://elections.tn.gov.in/PSLIST_29102024/dt5/English/AC055.pdf"
+    },
+    {
+     "name": "Zuzuvadi Urban Health and Wellness Centre",
+     "category": "hospital",
+     "source": "https://www.tnurbantree.tn.gov.in/hosur/hospitals/"
+    }
+   ],
+   "research": "places-tn, 2026-12-02"
+  },
+  {
+   "name": "Rayakottai",
+   "area": "hosur",
+   "kind": "town",
+   "state": "Tamil Nadu",
+   "district": "Krishnagiri",
+   "pin": "635116",
+   "where": "Hill fort inside Rayakottai town (Denkanikottai taluk), midway between Hosur and Dharmapuri on NH 844",
+   "where_source": "https://en.wikipedia.org/wiki/Rayakottai",
+   "road": null,
+   "landmarks": [
+    {
+     "name": "Rayakottai railway station",
+     "category": "railway station",
+     "source": "https://en.wikipedia.org/wiki/Rayakottai"
+    },
+    {
+     "name": "Rayakottai bus stand",
+     "category": "bus stand",
+     "source": "https://en.wikipedia.org/wiki/Rayakottai"
+    },
+    {
+     "name": "NH 844",
+     "category": "road",
+     "source": "https://en.wikipedia.org/wiki/Rayakottai"
+    },
+    {
+     "name": "Government Boys Higher Secondary School, Rayakottai",
+     "category": "school",
+     "source": "https://elections.tn.gov.in/PSLIST_29102024/dt5/English/AC054.pdf"
+    },
+    {
+     "name": "Rayakottai police station",
+     "category": "landmark",
+     "source": "https://krishnagiri.nic.in/public-utility-category/police-station/page/3/"
+    }
+   ],
+   "research": "places-tn, 2026-12-02"
+  },
+  {
+   "name": "Thally",
+   "area": "hosur",
+   "kind": "town",
+   "state": "Tamil Nadu",
+   "district": "Krishnagiri",
+   "pin": "635118",
+   "where": "Hill village near the Karnataka border, reached from Hosur by the Hosur-Thally road; called 'Little England' for its cool weather",
+   "where_source": "https://en.wikipedia.org/wiki/Thally",
+   "road": null,
+   "landmarks": [
+    {
+     "name": "Thally lake",
+     "category": "lake",
+     "source": "https://www.tnurbantree.tn.gov.in/hosur/places-of-interest/"
+    },
+    {
+     "name": "Thally police station",
+     "category": "landmark",
+     "source": "https://krishnagiri.nic.in/public-utility-category/police-station/page/4/"
+    },
+    {
+     "name": "Government Higher Secondary School, Thally",
+     "category": "school",
+     "source": "https://elections.tn.gov.in/PSLIST_29102024/dt5/English/AC056.pdf"
+    },
+    {
+     "name": "Hosur-Thally road",
+     "category": "road",
+     "source": "https://elections.tn.gov.in/PSLIST_29102024/dt5/English/AC055.pdf"
+    }
+   ],
+   "research": "places-tn, 2026-12-02"
+  },
+  {
+   "name": "Krishnagiri",
+   "area": "krishnagiri",
+   "kind": "town",
+   "state": "Tamil Nadu",
+   "district": "Krishnagiri",
+   "pin": "635001",
+   "where": "District headquarters town on the Bengaluru-Salem highway (NH44), where the Chennai highway (NH48) branches off east",
+   "where_source": "https://en.wikipedia.org/wiki/National_Highway_48_(India)",
+   "road": "NH44 and NH48",
+   "landmarks": [
+    {
+     "name": "Krishnagiri Fort",
+     "category": "fort",
+     "source": "https://krishnagiri.nic.in/about-district/history/"
+    },
+    {
+     "name": "Krishnagiri Government Museum, Gandhi Road",
+     "category": "museum",
+     "source": "https://krishnagiri.nic.in/tourist-place/krishnagiri-museum/"
+    },
+    {
+     "name": "Kattuveera Anjaneya Temple",
+     "category": "temple",
+     "source": "https://krishnagiri.nic.in/tourist-place/kattuveera-anjaneya-temple/"
+    },
+    {
+     "name": "Sacred Heart Church",
+     "category": "landmark",
+     "source": "https://krishnagiri.nic.in/about-district/district-at-a-glance/"
+    },
+    {
+     "name": "Government Hospital, Gandhi Road",
+     "category": "hospital",
+     "source": "https://krishnagiri.nic.in/public-utility-category/hospitals/"
+    },
+    {
+     "name": "Government Arts College for Men, Krishnagiri",
+     "category": "college",
+     "source": "https://krishnagiri.nic.in/public-utility-category/colleges/"
+    }
+   ],
+   "research": "places-tn, 2026-12-02"
+  },
+  {
+   "name": "Bagalur",
+   "area": "hosur",
+   "kind": "town",
+   "state": "Tamil Nadu",
+   "district": "Krishnagiri",
+   "pin": "635103",
+   "where": "In Hosur taluk, north-east of Hosur town near the Karnataka border; the Hosur-Malur road (SH17) runs through it and the Bagalur-Berigai Road (SH17C) starts here",
+   "where_source": "https://en.wikipedia.org/wiki/Bagalur,_Hosur",
+   "road": "SH17 Malur-Hosur-Adhiyamankottai Road; start of SH17C Bagalur-Berigai Road",
+   "landmarks": [
+    {
+     "name": "Bagalur Police Station",
+     "category": "landmark",
+     "source": "https://krishnagiri.nic.in/public-utility-category/police-station/"
+    },
+    {
+     "name": "Government Girls Higher Secondary School, Bagalur",
+     "category": "school",
+     "source": "https://elections.tn.gov.in/PSLIST_29102024/dt5/English/AC055.pdf"
+    },
+    {
+     "name": "Bagalur Sub-Registrar Office",
+     "category": "landmark",
+     "source": "https://en.wikipedia.org/wiki/Bagalur,_Hosur"
+    },
+    {
+     "name": "Thenpennai river",
+     "category": "landmark",
+     "source": "https://en.wikipedia.org/wiki/Ponnaiyar_River"
+    },
+    {
+     "name": "Hosur-Malur main road",
+     "category": "road",
+     "source": "https://elections.tn.gov.in/PSLIST_29102024/dt5/English/AC055.pdf"
+    }
+   ],
+   "research": "places-tn, 2026-12-02"
+  },
+  {
+   "name": "Berigai / Berikai",
+   "area": "hosur",
+   "kind": "village",
+   "state": "Tamil Nadu",
+   "district": "Krishnagiri",
+   "pin": "635105",
+   "where": "In Berigai firka of Shoolagiri taluk, close to the Karnataka border, where the Bagalur-Berigai Road (SH17C), the Shoolagiri-Berigai Road and the Krishnagiri-Berigai Road (SH226) meet",
+   "where_source": "https://krishnagiri.nic.in/about-district/administrative-setup/revenue-administration/",
+   "road": "Junction of SH17C Bagalur-Berigai Road, MDR422 Shoolagiri-Berigai Road and SH226 Krishnagiri-Berigai Road",
+   "landmarks": [
+    {
+     "name": "Berigai Police Station",
+     "category": "landmark",
+     "source": "https://krishnagiri.nic.in/public-utility-category/police-station/"
+    },
+    {
+     "name": "Government Higher Secondary School, Berigai",
+     "category": "school",
+     "source": "https://elections.tn.gov.in/PSLIST_29102024/dt5/English/AC055.pdf"
+    },
+    {
+     "name": "Shoolagiri-Berigai Road",
+     "category": "road",
+     "source": "https://elections.tn.gov.in/PSLIST_29102024/dt5/English/AC055.pdf"
+    },
+    {
+     "name": "Bagalur-Berigai Road",
+     "category": "road",
+     "source": "https://www.openstreetmap.org/way/22837448"
+    }
+   ],
+   "research": "places-tn, 2026-12-02"
+  },
+  {
+   "name": "Veppanapalli",
+   "area": "krishnagiri",
+   "kind": "town",
+   "state": "Tamil Nadu",
+   "district": "Krishnagiri",
+   "pin": "635121",
+   "where": "In Krishnagiri taluk, on the Krishnagiri-Berigai Road (SH226) north of Krishnagiri town; the Kuppam Road to Andhra Pradesh and the Kundarapalli road branch off here",
+   "where_source": "https://www.openstreetmap.org/way/22837469",
+   "road": "SH226 Krishnagiri-Berigai Road",
+   "landmarks": [
+    {
+     "name": "Veppanapalli Police Station",
+     "category": "landmark",
+     "source": "https://krishnagiri.nic.in/public-utility-category/police-station/page/4/"
+    },
+    {
+     "name": "Government Girls Higher Secondary School, Veppanapalli",
+     "category": "school",
+     "source": "https://elections.tn.gov.in/PSLIST_29102024/dt5/English/AC054.pdf"
+    },
+    {
+     "name": "Panchayat Union Middle School, Veppanapalli",
+     "category": "school",
+     "source": "https://elections.tn.gov.in/PSLIST_29102024/dt5/English/AC054.pdf"
+    },
+    {
+     "name": "Kuppam Road",
+     "category": "road",
+     "source": "https://www.openstreetmap.org/way/1422791490"
+    }
+   ],
+   "research": "places-tn, 2026-12-02"
+  },
+  {
+   "name": "Nirmalvadi / Nimmalavadi",
+   "area": "krishnagiri",
+   "kind": "village",
+   "state": "Tamil Nadu",
+   "district": "Krishnagiri",
+   "pin": "635121",
+   "where": "A small village in Veppanapalli firka of Krishnagiri taluk, under Halekundani panchayat; its neighbours include Devarakundani, Nallur, Ettipalli and Theertham, which lies to the north on the Krishnagiri-Berigai Road (SH226)",
+   "where_source": "https://villageinfo.in/tamil-nadu/krishnagiri/krishnagiri/nirmalvadi.html",
+   "road": "Near SH226 Krishnagiri-Berigai Road",
+   "landmarks": [
+    {
+     "name": "Panchayat Union Middle School, Nallur",
+     "category": "school",
+     "source": "https://elections.tn.gov.in/PSLIST_29102024/dt5/English/AC054.pdf"
+    },
+    {
+     "name": "Panchayat Union Middle School, Halekundani",
+     "category": "school",
+     "source": "https://elections.tn.gov.in/PSLIST_29102024/dt5/English/AC054.pdf"
+    },
+    {
+     "name": "Panchayat Union Primary School, Theertham",
+     "category": "school",
+     "source": "https://elections.tn.gov.in/PSLIST_29102024/dt5/English/AC054.pdf"
+    },
+    {
+     "name": "Anganwadi centre, Devarakundani",
+     "category": "school",
+     "source": "https://elections.tn.gov.in/PSLIST_29102024/dt5/English/AC054.pdf"
+    },
+    {
+     "name": "Krishnagiri-Berigai Road at Theertham",
+     "category": "road",
+     "source": "https://www.openstreetmap.org/way/782899515"
+    }
+   ],
+   "research": "places-tn, 2026-12-02"
+  },
+  {
+   "name": "Shoolagiri",
+   "area": "krishnagiri",
+   "kind": "town",
+   "state": "Tamil Nadu",
+   "district": "Krishnagiri",
+   "pin": "635117",
+   "where": "Taluk headquarters on the Bengaluru-Krishnagiri highway (NH44) between Hosur and Krishnagiri, below a hill with three peaks; the Shoolagiri-Berigai Road runs north from here",
+   "where_source": "https://en.wikipedia.org/wiki/Shoolagiri",
+   "road": "NH44; start of MDR422 Shoolagiri-Berigai Road",
+   "landmarks": [
+    {
+     "name": "Varadaraja Perumal Temple, Shoolagiri",
+     "category": "temple",
+     "source": "https://en.wikipedia.org/wiki/Varadaraja_Perumal_Temple,_Shoolagiri"
+    },
+    {
+     "name": "Shoolagiri hill",
+     "category": "hill",
+     "source": "https://en.wikipedia.org/wiki/Shoolagiri"
+    },
+    {
+     "name": "Our Lady of Velankanni Church, on the NH44 service road",
+     "category": "landmark",
+     "source": "https://en.wikipedia.org/wiki/Shoolagiri"
+    },
+    {
+     "name": "SIPCOT Shoolagiri Industrial Park",
+     "category": "factory",
+     "source": "https://sipcotweb.tn.gov.in/industrial-parks"
+    },
+    {
+     "name": "Government Boys Higher Secondary School, Shoolagiri",
+     "category": "school",
+     "source": "https://elections.tn.gov.in/PSLIST_29102024/dt5/English/AC054.pdf"
+    },
+    {
+     "name": "Shoolagiri Police Station",
+     "category": "landmark",
+     "source": "https://krishnagiri.nic.in/public-utility-category/police-station/page/3/"
+    }
+   ],
+   "research": "places-tn, 2026-12-02"
+  },
+  {
+   "name": "Bargur",
+   "area": "krishnagiri",
+   "kind": "town",
+   "state": "Tamil Nadu",
+   "district": "Krishnagiri",
+   "pin": "635104",
+   "where": "Taluk headquarters east of Krishnagiri on the Chennai-Bengaluru highway (NH48), which runs through the town; State Highway 131 to Tirupattur starts here",
+   "where_source": "https://en.wikipedia.org/wiki/Bargur",
+   "road": "NH48 and Old NH46 Krishnagiri-Ranipet Road; start of SH131",
+   "landmarks": [
+    {
+     "name": "Government College of Engineering, Bargur",
+     "category": "college",
+     "source": "https://krishnagiri.nic.in/public-utility-category/colleges/"
+    },
+    {
+     "name": "Government Girls Higher Secondary School, Bargur",
+     "category": "school",
+     "source": "https://elections.tn.gov.in/PSLIST_29102024/dt5/English/AC052.pdf"
+    },
+    {
+     "name": "Bargur Police Station",
+     "category": "landmark",
+     "source": "https://krishnagiri.nic.in/public-utility-category/police-station/"
+    },
+    {
+     "name": "Fire Service Station, Bargur",
+     "category": "landmark",
+     "source": "https://krishnagiri.nic.in/public-utility-category/fire-service/"
+    },
+    {
+     "name": "Chennai-Bengaluru highway",
+     "category": "road",
+     "source": "https://en.wikipedia.org/wiki/Bargur"
+    }
+   ],
+   "research": "places-tn, 2026-12-02"
+  },
+  {
+   "name": "Kuppam",
+   "area": "kuppam",
+   "kind": "town",
+   "state": "Andhra Pradesh",
+   "district": "Chittoor",
+   "pin": "517425",
+   "where": "Town and mandal headquarters in Chittoor district, Andhra Pradesh, on the Chennai-Bengaluru railway line close to the Karnataka border; the Kuppam Road runs west from here into Tamil Nadu to Veppanapalli",
+   "where_source": "https://en.wikipedia.org/wiki/Kuppam",
+   "road": "Kuppam Road to Veppanapalli; NH42",
+   "landmarks": [
+    {
+     "name": "Kuppam railway station",
+     "category": "railway station",
+     "source": "https://en.wikipedia.org/wiki/Kuppam_railway_station"
+    },
+    {
+     "name": "Dravidian University",
+     "category": "college",
+     "source": "https://en.wikipedia.org/wiki/Dravidian_University"
+    },
+    {
+     "name": "PES Institute of Medical Sciences and Research",
+     "category": "hospital",
+     "source": "https://pesimsr.pes.edu/?p=2031"
+    },
+    {
+     "name": "Kuppam Engineering College",
+     "category": "college",
+     "source": "https://en.wikipedia.org/wiki/Kuppam"
+    },
+    {
+     "name": "Agastya International Foundation campus",
+     "category": "landmark",
+     "source": "https://en.wikipedia.org/wiki/Agastya_International_Foundation"
+    }
+   ],
+   "research": "places-tn, 2026-12-02"
+  },
+  {
+   "name": "Krishnagiri Dam / KRP Dam",
+   "area": "krishnagiri",
+   "kind": "landmark",
+   "state": "Tamil Nadu",
+   "district": "Krishnagiri",
+   "pin": null,
+   "where": "On the Thenpennai river by Dhuduganahalli village, roughly halfway between Krishnagiri and Dharmapuri",
+   "where_source": "https://en.wikipedia.org/wiki/Krishnagiri_Dam",
+   "road": null,
+   "landmarks": [
+    {
+     "name": "Thenpennai river",
+     "category": "landmark",
+     "source": "https://www.tamilnadutourism.tn.gov.in/destinations/krishnagiri-dam"
+    },
+    {
+     "name": "KRP Dam Park",
+     "category": "landmark",
+     "source": "https://www.tamilnadutourism.tn.gov.in/destinations/krishnagiri-dam"
+    },
+    {
+     "name": "Dhuduganahalli village",
+     "category": "landmark",
+     "source": "https://en.wikipedia.org/wiki/Krishnagiri_Dam"
+    },
+    {
+     "name": "Sri Kattu Veera Anjaneya Temple",
+     "category": "temple",
+     "source": "https://www.tamilnadutourism.tn.gov.in/destinations/krishnagiri-dam"
+    },
+    {
+     "name": "Shree Parshwa Padmavathi Shaktipeet Tirth Dham",
+     "category": "temple",
+     "source": "https://www.tamilnadutourism.tn.gov.in/destinations/krishnagiri-dam"
+    }
+   ],
+   "research": "places-tn, 2026-12-02"
+  },
+  {
+   "name": "Sarjapur Road",
+   "area": "sarjapur-road",
+   "kind": "town",
+   "state": "Karnataka",
+   "district": "Bengaluru Urban",
+   "pin": "562125",
+   "where": "A small town and hobli of Anekal taluk, Bengaluru Urban district, on the south-eastern outskirts of Bengaluru",
+   "where_source": "https://en.wikipedia.org/wiki/Sarjapur",
+   "road": "Sarjapur Road and NH648, the Dabaspete-Hosur Highway",
+   "landmarks": [
+    {
+     "name": "Sarjapura bus stand",
+     "category": "bus stand",
+     "source": "https://citizenmatters.in/guide-to-bmtc-bus-commute-for-sarjapura-road-residents/"
+    },
+    {
+     "name": "Azim Premji University",
+     "category": "university",
+     "source": "https://azimpremjiuniversity.edu.in/contact-us"
+    },
+    {
+     "name": "Sarjapura Police Station",
+     "category": "landmark",
+     "source": "https://www.openstreetmap.org/way/1515072402"
+    },
+    {
+     "name": "Sarjapura Primary Health Centre, opposite the police station",
+     "category": "hospital",
+     "source": "https://www.openstreetmap.org/way/692111911"
+    },
+    {
+     "name": "Sarjapura Lake",
+     "category": "lake",
+     "source": "https://www.openstreetmap.org/way/251505658"
+    },
+    {
+     "name": "Indus International School, Billapura Cross",
+     "category": "school",
+     "source": "https://www.openstreetmap.org/way/194471383"
+    }
+   ],
+   "research": "places-ka, 2026-12-02"
+  },
+  {
+   "name": "Buragunte",
+   "area": "sarjapur-road",
+   "kind": "village",
+   "state": "Karnataka",
+   "district": "Bengaluru Urban",
+   "pin": "562125",
+   "where": "A village on Bikkanahalli Main Road at Sarjapura, where the Azim Premji University campus stands",
+   "where_source": "https://azimpremjiuniversity.edu.in/contact-us",
+   "road": "Bikkanahalli Main Road, off the Sarjapur-Attibele Road",
+   "landmarks": [
+    {
+     "name": "Azim Premji University",
+     "category": "university",
+     "source": "https://azimpremjiuniversity.edu.in/contact-us"
+    },
+    {
+     "name": "Sarjapur-Attibele Road",
+     "category": "road",
+     "source": "https://en.wikipedia.org/wiki/Azim_Premji_University"
+    },
+    {
+     "name": "Indus International School, Billapura Cross",
+     "category": "school",
+     "source": "https://www.openstreetmap.org/way/194471383"
+    }
+   ],
+   "research": "places-ka, 2026-12-02"
+  },
+  {
+   "name": "Ittangur",
+   "area": "sarjapur-road",
+   "kind": "village",
+   "state": "Karnataka",
+   "district": "Bengaluru Urban",
+   "pin": "562125",
+   "where": "A village in Anekal taluk, Bengaluru Urban district, under Yamare gram panchayat, with Chikkadasarahalli just to its north",
+   "where_source": "https://villageinfo.in/karnataka/bengaluru-urban/anekal/ittangur/",
+   "road": "Ittangur Road",
+   "landmarks": [
+    {
+     "name": "Ittangur Lake",
+     "category": "lake",
+     "source": "https://www.openstreetmap.org/way/1283528234"
+    },
+    {
+     "name": "Chikkadasarahalli Lake",
+     "category": "lake",
+     "source": "https://www.openstreetmap.org/way/1283528231"
+    },
+    {
+     "name": "St. James Jacobite Orthodox Church",
+     "category": "landmark",
+     "source": "https://www.openstreetmap.org/way/1428287217"
+    },
+    {
+     "name": "Ittangur Road",
+     "category": "road",
+     "source": "https://www.openstreetmap.org/way/124386129"
+    }
+   ],
+   "research": "places-ka, 2026-12-02"
+  },
+  {
+   "name": "Kada Agrahara",
+   "area": "sarjapur-road",
+   "kind": "village",
+   "state": "Karnataka",
+   "district": "Bengaluru Urban",
+   "pin": "562125",
+   "where": "A village in Anekal taluk under Yamare gram panchayat, with Yamare to its north and Chikkadunnasandra to its south-east",
+   "where_source": "https://villageinfo.in/karnataka/bengaluru-urban/anekal/kadagrahara/",
+   "road": "Kada Agrahara Road, which joins Sarjapura Road just west of Sarjapura town",
+   "landmarks": [
+    {
+     "name": "Kada Agrahara Road",
+     "category": "road",
+     "source": "https://www.openstreetmap.org/way/206967273"
+    },
+    {
+     "name": "Spandana hospital, Sarjapura Main Road",
+     "category": "hospital",
+     "source": "https://www.openstreetmap.org/way/1071057533"
+    },
+    {
+     "name": "Sompura Lake",
+     "category": "lake",
+     "source": "https://www.openstreetmap.org/way/1283528233"
+    }
+   ],
+   "research": "places-ka, 2026-12-02"
+  },
+  {
+   "name": "Chikkadunnasandra",
+   "area": "sarjapur-road",
+   "kind": "village",
+   "state": "Karnataka",
+   "district": "Bengaluru Urban",
+   "pin": "562125",
+   "where": "A village in Anekal taluk under Muttanalluru gram panchayat, just south-west of Sarjapura town, between Sompura and Buragunte",
+   "where_source": "https://villageinfo.in/karnataka/bengaluru-urban/anekal/chikkadunnasandra/",
+   "road": "Off Sarjapura Road, towards Bikkanahalli Main Road",
+   "landmarks": [
+    {
+     "name": "SABIC India Technology Center",
+     "category": "factory",
+     "source": "https://www.openstreetmap.org/way/1077021236"
+    },
+    {
+     "name": "Azim Premji University",
+     "category": "university",
+     "source": "https://azimpremjiuniversity.edu.in/contact-us"
+    },
+    {
+     "name": "Hosahalli Lake",
+     "category": "lake",
+     "source": "https://www.openstreetmap.org/way/1077021235"
+    }
+   ],
+   "research": "places-ka, 2026-12-02"
+  },
+  {
+   "name": "Mullur",
+   "area": "sarjapur-road",
+   "kind": "village",
+   "state": "Karnataka",
+   "district": "Bengaluru Urban",
+   "pin": "560035",
+   "where": "A village near Sarjapur Road in Bengaluru East taluk (Varthur hobli)",
+   "where_source": "https://en.wikipedia.org/wiki/Mullur",
+   "road": "Off Sarjapur Road, behind NPS School Road and Wipro's Kodathi gate",
+   "landmarks": [
+    {
+     "name": "Mullur Lake",
+     "category": "lake",
+     "source": "https://citizenmatters.in/unchecked-urban-growth-turns-mullur-lake-into-sewage-dump/"
+    },
+    {
+     "name": "Gopalaswamy Temple",
+     "category": "temple",
+     "source": "https://en.wikipedia.org/wiki/Mullur"
+    },
+    {
+     "name": "Maheshwari Temple",
+     "category": "temple",
+     "source": "https://en.wikipedia.org/wiki/Mullur"
+    },
+    {
+     "name": "Sri Rama Temple",
+     "category": "temple",
+     "source": "https://en.wikipedia.org/wiki/Mullur"
+    },
+    {
+     "name": "National Public School, Sarjapur Road",
+     "category": "school",
+     "source": "https://www.openstreetmap.org/way/318030809"
+    }
+   ],
+   "research": "places-ka, 2026-12-02"
+  },
+  {
+   "name": "Kodathi",
+   "area": "sarjapur-road",
+   "kind": "village",
+   "state": "Karnataka",
+   "district": "Bengaluru Urban",
+   "pin": "560035",
+   "where": "A village and gram panchayat off Sarjapur Road, near the Wipro corporate office",
+   "where_source": "https://btibangalore.org/",
+   "road": "Off Sarjapur Road",
+   "landmarks": [
+    {
+     "name": "Bangalore Technological Institute",
+     "category": "college",
+     "source": "https://btibangalore.org/"
+    },
+    {
+     "name": "Harvest International School, Silk Farm campus",
+     "category": "school",
+     "source": "https://harvestinternationalschool.in/sarjapura-contact-us/"
+    },
+    {
+     "name": "Hadosiddapura Lake",
+     "category": "lake",
+     "source": "https://citizenmatters.in/?p=85255"
+    },
+    {
+     "name": "Mullur Lake",
+     "category": "lake",
+     "source": "https://citizenmatters.in/unchecked-urban-growth-turns-mullur-lake-into-sewage-dump/"
+    },
+    {
+     "name": "BMTC Kodathi bus depot",
+     "category": "bus stand",
+     "source": "https://www.openstreetmap.org/way/465449262"
+    },
+    {
+     "name": "Silkworm Seed Technology Laboratory",
+     "category": "landmark",
+     "source": "https://www.openstreetmap.org/way/1088209020"
+    }
+   ],
+   "research": "places-ka, 2026-12-02"
+  },
+  {
+   "name": "Hebbagodi / Bommasandra",
+   "area": "electronic-city",
+   "kind": "locality",
+   "state": "Karnataka",
+   "district": "Bengaluru Urban",
+   "pin": "560099",
+   "where": "A census town on Hosur Road in Bengaluru Urban district, home to the Bommasandra Industrial Area",
+   "where_source": "https://en.wikipedia.org/wiki/Bommasandra",
+   "road": "NH44 Hosur Road",
+   "landmarks": [
+    {
+     "name": "Delta Electronics Bommasandra metro station",
+     "category": "metro station",
+     "source": "https://en.wikipedia.org/wiki/Delta_Electronics_Bommasandra_metro_station"
+    },
+    {
+     "name": "Bommasandra Industrial Area",
+     "category": "factory",
+     "source": "https://www.openstreetmap.org/way/103293015"
+    },
+    {
+     "name": "Narayana Health City",
+     "category": "hospital",
+     "source": "https://www.openstreetmap.org/way/188320000"
+    },
+    {
+     "name": "Kittaganahalli-Bommasandra Lake",
+     "category": "lake",
+     "source": "https://www.openstreetmap.org/relation/15546653"
+    }
+   ],
+   "research": "places-ka, 2026-12-02"
+  },
+  {
+   "name": "Chambenahalli",
+   "area": "sarjapur-road",
+   "kind": "village",
+   "state": "Karnataka",
+   "district": "Bengaluru Urban",
+   "pin": "562125",
+   "where": "A village on Sarjapur Road near Dommasandra Circle",
+   "where_source": "https://www.isme.in/contact-us/",
+   "road": "SH35 Sarjapura Road and the Chembenahalli-Nerige Road",
+   "landmarks": [
+    {
+     "name": "International School of Management Excellence",
+     "category": "college",
+     "source": "https://www.isme.in/contact-us/"
+    },
+    {
+     "name": "Dommasandra Circle",
+     "category": "junction",
+     "source": "https://www.isme.in/contact-us/"
+    },
+    {
+     "name": "St. Joseph Syro-Malabar Catholic Church",
+     "category": "landmark",
+     "source": "https://www.openstreetmap.org/way/1305077646"
+    },
+    {
+     "name": "Thiagalara Chowdenahalli Lake",
+     "category": "lake",
+     "source": "https://www.openstreetmap.org/way/1092941882"
+    }
+   ],
+   "research": "places-ka, 2026-12-02"
+  },
+  {
+   "name": "Mugalur",
+   "area": "sarjapur-road",
+   "kind": "village",
+   "state": "Karnataka",
+   "district": "Bengaluru Urban",
+   "pin": "562125",
+   "where": "A village and gram panchayat in Anekal taluk, Bengaluru Urban district, with Kugur to its north-west",
+   "where_source": "https://villageinfo.in/karnataka/bengaluru-urban/anekal/mugalur/",
+   "road": "NH648 Dabaspete-Hosur Highway and the Gunjur-Mugalur Road",
+   "landmarks": [
+    {
+     "name": "Mugalur Lake",
+     "category": "lake",
+     "source": "https://www.explurger.com/pd/erw30aq0ze02q3awq"
+    },
+    {
+     "name": "Wellsprings Academy",
+     "category": "school",
+     "source": "https://www.openstreetmap.org/way/1246223631"
+    },
+    {
+     "name": "Champion International School",
+     "category": "school",
+     "source": "https://www.openstreetmap.org/way/1487069290"
+    },
+    {
+     "name": "NH648 Sarjapura-Hoskote highway",
+     "category": "road",
+     "source": "https://www.openstreetmap.org/way/372300303"
+    }
+   ],
+   "research": "places-ka, 2026-12-02"
+  },
+  {
+   "name": "Kugur",
+   "area": "sarjapur-road",
+   "kind": "village",
+   "state": "Karnataka",
+   "district": "Bengaluru Urban",
+   "pin": "562125",
+   "where": "A village in Anekal taluk near Sarjapura, on the banks of the Dakshina Pinakini river",
+   "where_source": "https://en.wikipedia.org/wiki/Kugur",
+   "road": "Kugur Cross, off the Gunjur-Mugalur side of Sarjapura",
+   "landmarks": [
+    {
+     "name": "Government High School, Kugur",
+     "category": "school",
+     "source": "https://en.wikipedia.org/wiki/Kugur"
+    },
+    {
+     "name": "Old Shiva temples on the Dakshina Pinakini riverbank",
+     "category": "temple",
+     "source": "https://en.wikipedia.org/wiki/Kugur"
+    },
+    {
+     "name": "Dakshina Pinakini river",
+     "category": "landmark",
+     "source": "https://www.openstreetmap.org/way/316205621"
+    },
+    {
+     "name": "Kugur Cross bus stop",
+     "category": "bus stand",
+     "source": "https://www.openstreetmap.org/node/2485111404"
+    }
+   ],
+   "research": "places-ka, 2026-12-02"
+  },
+  {
+   "name": "Neriga",
+   "area": "sarjapur-road",
+   "kind": "village",
+   "state": "Karnataka",
+   "district": "Bengaluru Urban",
+   "pin": "562125",
+   "where": "A village in Anekal taluk near Varthur, on the Varthur-Sarjapura side",
+   "where_source": "https://en.wikipedia.org/wiki/Neriga",
+   "road": "Gunjur Hosahalli Road and the Chembenahalli-Nerige Road",
+   "landmarks": [
+    {
+     "name": "Basaveshwara Nandi Temple",
+     "category": "temple",
+     "source": "https://en.wikipedia.org/wiki/Neriga"
+    },
+    {
+     "name": "Neriga Lake",
+     "category": "lake",
+     "source": "https://www.openstreetmap.org/way/1147126248"
+    },
+    {
+     "name": "Hoysala-era hero stones",
+     "category": "landmark",
+     "source": "https://en.wikipedia.org/wiki/Neriga"
+    }
+   ],
+   "research": "places-ka, 2026-12-02"
+  },
+  {
+   "name": "Bikkanahalli",
+   "area": "sarjapur-road",
+   "kind": "village",
+   "state": "Karnataka",
+   "district": "Bengaluru Urban",
+   "pin": null,
+   "where": "A village in Anekal taluk under Handenahalli gram panchayat, with Buragunte to its east and Chikkadunnasandra to its north-east",
+   "where_source": "https://villageinfo.in/karnataka/bengaluru-urban/anekal/bikkanahalli/",
+   "road": "Bikkanahalli Main Road",
+   "landmarks": [
+    {
+     "name": "Bikkanahalli Main Road",
+     "category": "road",
+     "source": "https://azimpremjiuniversity.edu.in/contact-us"
+    },
+    {
+     "name": "Hosahalli Lake",
+     "category": "lake",
+     "source": "https://www.openstreetmap.org/way/1077021235"
+    },
+    {
+     "name": "SABIC India Technology Center",
+     "category": "factory",
+     "source": "https://www.openstreetmap.org/way/1077021236"
+    },
+    {
+     "name": "Indus International School",
+     "category": "school",
+     "source": "https://www.openstreetmap.org/way/194471383"
+    }
+   ],
+   "research": "places-ka, 2026-12-02"
+  },
+  {
+   "name": "Avalahalli",
+   "area": "sarjapur-road",
+   "kind": "village",
+   "state": "Karnataka",
+   "district": "Bengaluru Urban",
+   "pin": "560099",
+   "where": "A village of Anekal taluk under Huskur gram panchayat, between Kodathi to the north and Huskur to the south",
+   "where_source": "https://villageinfo.in/karnataka/bengaluru-urban/anekal/avalahalli/",
+   "road": "Near the Bangalore-Salem railway line, off Huskur Main Road",
+   "landmarks": [
+    {
+     "name": "Bangalore-Salem railway line",
+     "category": "landmark",
+     "source": "https://www.openstreetmap.org/way/23515903"
+    },
+    {
+     "name": "Chokkasandra Lake",
+     "category": "lake",
+     "source": "https://www.openstreetmap.org/way/1092941874"
+    },
+    {
+     "name": "Silkworm Seed Technology Laboratory",
+     "category": "landmark",
+     "source": "https://www.openstreetmap.org/way/1088209020"
+    }
+   ],
+   "research": "places-ka, 2026-12-02"
+  },
+  {
+   "name": "Gattahalli",
+   "area": "electronic-city",
+   "kind": "village",
+   "state": "Karnataka",
+   "district": "Bengaluru Urban",
+   "pin": "560099",
+   "where": "A village of Anekal taluk under Shanthipura gram panchayat, next to Huskur",
+   "where_source": "https://villageinfo.in/karnataka/bengaluru-urban/anekal/gattahalli/",
+   "road": "Gattahalli Road and Rayasandra Main Road, by Huskur Main Road",
+   "landmarks": [
+    {
+     "name": "Gattahalli Lake",
+     "category": "lake",
+     "source": "https://www.openstreetmap.org/way/125758396"
+    },
+    {
+     "name": "Edenbridge International School",
+     "category": "school",
+     "source": "https://www.openstreetmap.org/way/1420117071"
+    },
+    {
+     "name": "Huskur bus stop",
+     "category": "bus stand",
+     "source": "https://www.openstreetmap.org/way/1127316235"
+    },
+    {
+     "name": "Gattahalli Road",
+     "category": "road",
+     "source": "https://www.openstreetmap.org/way/204884385"
+    }
+   ],
+   "research": "places-ka, 2026-12-02"
+  },
+  {
+   "name": "Malur",
+   "area": "kolar",
+   "kind": "town",
+   "state": "Karnataka",
+   "district": "Kolar",
+   "pin": "563130",
+   "where": "A town and taluk headquarters in Kolar district, close to the Tamil Nadu border",
+   "where_source": "https://en.wikipedia.org/wiki/Malur",
+   "road": "SH95 Hoskote-Malur Road and SH168 Malur-Hosur Road",
+   "landmarks": [
+    {
+     "name": "Malur railway station",
+     "category": "railway station",
+     "source": "https://www.wikidata.org/wiki/Q63369882"
+    },
+    {
+     "name": "Malur bus stand",
+     "category": "bus stand",
+     "source": "https://www.openstreetmap.org/way/251330468"
+    },
+    {
+     "name": "Malur Police Station, Maruthi Extension",
+     "category": "landmark",
+     "source": "https://onefivenine.com/india/villages/Kolar/Malur/Malur"
+    },
+    {
+     "name": "Malur Government Hospital",
+     "category": "hospital",
+     "source": "https://www.openstreetmap.org/node/7202935768"
+    },
+    {
+     "name": "Malur Industrial Area",
+     "category": "factory",
+     "source": "https://www.openstreetmap.org/way/1076391762"
+    },
+    {
+     "name": "Venugopala Swamy Temple, Railway Feeder Road",
+     "category": "temple",
+     "source": "https://onefivenine.com/india/villages/Kolar/Malur/Malur"
+    }
+   ],
+   "research": "places-ka, 2026-12-02"
+  },
+  {
+   "name": "Masti",
+   "area": "kolar",
+   "kind": "village",
+   "state": "Karnataka",
+   "district": "Kolar",
+   "pin": "563139",
+   "where": "A village and gram panchayat in Malur taluk of Kolar district",
+   "where_source": "https://villageinfo.in/karnataka/kolar/malur/masthi/",
+   "road": "Masti-Malur Road, with SH99 meeting it at Masti",
+   "landmarks": [
+    {
+     "name": "Masti Police Station",
+     "category": "landmark",
+     "source": "https://onefivenine.com/india/villages/Kolar/Malur/Masthi"
+    },
+    {
+     "name": "Masti bus stand",
+     "category": "bus stand",
+     "source": "https://onefivenine.com/india/villages/Kolar/Malur/Masthi"
+    },
+    {
+     "name": "Government Junior College, Masti",
+     "category": "college",
+     "source": "https://onefivenine.com/india/villages/Kolar/Malur/Masthi"
+    },
+    {
+     "name": "Sri Bhoga Nanjundeshwara Temple",
+     "category": "temple",
+     "source": "https://onefivenine.com/india/villages/Kolar/Malur/Masthi"
+    },
+    {
+     "name": "Sri Venkateshwara Temple",
+     "category": "temple",
+     "source": "https://onefivenine.com/india/villages/Kolar/Malur/Masthi"
+    },
+    {
+     "name": "Masti Primary Health Centre",
+     "category": "hospital",
+     "source": "https://villageinfo.in/karnataka/kolar/malur/masthi/"
+    }
+   ],
+   "research": "places-ka, 2026-12-02"
+  },
+  {
+   "name": "Kudiyanur",
+   "area": "kolar",
+   "kind": "village",
+   "state": "Karnataka",
+   "district": "Kolar",
+   "pin": "563130",
+   "where": "A village and gram panchayat in Malur taluk of Kolar district, on the Masti-Malur road",
+   "where_source": "https://villageinfo.in/karnataka/kolar/malur/kudiyanur/",
+   "road": "Masti-Malur Road",
+   "landmarks": [
+    {
+     "name": "Kudiyanur bus stop, Masti-Malur Road",
+     "category": "bus stand",
+     "source": "https://onefivenine.com/india/villages/Kolar/Malur/Kudiyanur"
+    },
+    {
+     "name": "Shri Venkateshwara Swamy Temple, Kudiyanur",
+     "category": "temple",
+     "source": "https://onefivenine.com/india/villages/Kolar/Malur/Kudiyanur"
+    },
+    {
+     "name": "Shri Ashwathnarayana Swamy Sannidhi",
+     "category": "temple",
+     "source": "https://onefivenine.com/india/villages/Kolar/Malur/Kudiyanur"
+    },
+    {
+     "name": "Kudiyanur Primary Health Centre",
+     "category": "hospital",
+     "source": "https://villageinfo.in/karnataka/kolar/malur/kudiyanur/"
+    }
+   ],
+   "research": "places-ka, 2026-12-02"
+  },
+  {
+   "name": "Jadigenahalli",
+   "area": "whitefield",
+   "kind": "village",
+   "state": "Karnataka",
+   "district": "Bengaluru North (formerly Bengaluru Rural)",
+   "pin": "562114",
+   "where": "A hobli of Hoskote taluk, on the Hoskote-Malur road",
+   "where_source": "https://en.wikipedia.org/wiki/Hoskote",
+   "road": "SH95 Hoskote-Malur Road",
+   "landmarks": [
+    {
+     "name": "Sri Karaga Parameshwari Temple, Hoskote-Malur Road",
+     "category": "temple",
+     "source": "https://onefivenine.com/india/villages/Bangalore-Rural/Hoskote/Jadigenahalli"
+    },
+    {
+     "name": "Shri Abhaya Anjaneya Swamy Temple",
+     "category": "temple",
+     "source": "https://onefivenine.com/india/villages/Bangalore-Rural/Hoskote/Jadigenahalli"
+    },
+    {
+     "name": "Jadigenahalli government hospital",
+     "category": "hospital",
+     "source": "https://www.openstreetmap.org/node/7202935888"
+    },
+    {
+     "name": "Government High School, Jadigenahalli",
+     "category": "school",
+     "source": "https://onefivenine.com/india/villages/Bangalore-Rural/Hoskote/Jadigenahalli"
+    },
+    {
+     "name": "Thakshasheela Vidya Kendra, Hoskote-Malur main road",
+     "category": "school",
+     "source": "https://onefivenine.com/india/villages/Bangalore-Rural/Hoskote/Jadigenahalli"
+    },
+    {
+     "name": "Morarji Desai Residential PU College, Belamangala",
+     "category": "college",
+     "source": "https://onefivenine.com/india/villages/Bangalore-Rural/Hoskote/Jadigenahalli"
+    }
+   ],
+   "research": "places-ka, 2026-12-02"
   }
  ]
 }

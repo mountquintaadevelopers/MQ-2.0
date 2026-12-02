@@ -5,7 +5,7 @@ import { getPublishedPosts } from '@/lib/blogPosts.js'
  * /blog/rss.xml - the blog as an RSS feed (newest 50 posts), for feed readers and services that pick up
  * new articles. Refreshed with the blog (every 5 minutes, and at once on publish / update).
  */
-export const revalidate = 300
+export const revalidate = 3600 // an hour; saving a post in the dashboard refreshes it at once (blogActions.js revalidatePath)
 
 const xml = (text) =>
   String(text ?? '')

@@ -7,7 +7,7 @@ import { BlogIndex } from '@/views/BlogIndex.jsx'
 
 // Rebuilt at most every 5 minutes (so scheduled posts appear by themselves), and at once when a post
 // is published or changed from the dashboard.
-export const revalidate = 300
+export const revalidate = 3600 // an hour; saving a post in the dashboard refreshes it at once (blogActions.js revalidatePath)
 
 /** Title / description from `pages['/blog']` in config.js; indexed by Google once there are posts; RSS link. */
 export async function generateMetadata() {

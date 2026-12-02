@@ -2,7 +2,7 @@
  * Hand-written copy for the pSEO pages (build.js). Facts in {braces} are filled from the JSON and
  * config.js at build time, so the numbers can't drift from the rest of the site:
  *   {rate} ₹530 (config.js → pricing) · {min}/{max} plot sizes · {from}/{upto} smallest/largest plot price · {total} plots ·
- *   {acres} · {under50} plots under ₹50 lakh · {advance} · {hosur} {nh44} {shoolagiri} drive times ·
+ *   {acres} · {under50} plots under ₹50 lakh · {advance} · {hosur} {krishnagiri} {shoolagiri} drive times ·
  *   {plotRange} plot prices around Bangalore (area profiles) · area pages: {flatArea} {areaPlot}
  *
  * INTENT_COPY - one entry per meta title in the JSON, keyed by its target keyword (lower case).
@@ -12,10 +12,31 @@
  *   objection turned into public copy (the research wording itself is never printed).
  */
 
+/** Search pages added from the keyword research (Google's search suggestions + Search Console, Dec 2026) - the same
+ *  shape as the JSON's meta-title rows; {rate} in a title is filled in. Their copy is in INTENT_COPY below. */
+export const EXTRA_META_TITLES = [
+  { intent: 'Property investment', meta_title: 'Managed Farmland Near Bangalore | {rate}/sq ft | Mount Quintaa', target_keyword: 'managed farmland near bangalore' },
+  { intent: 'Property investment', meta_title: 'Managed Farmland Near Hosur | {rate}/sq ft | Mount Quintaa', target_keyword: 'managed farmland near hosur' },
+  { intent: 'Property investment', meta_title: 'Best Managed Farmland Near Bangalore: What to Check', target_keyword: 'best managed farmland near bangalore' },
+  { intent: 'Property investment', meta_title: 'Farm Land for Sale in Tamil Nadu, near Hosur | {rate}/sq ft', target_keyword: 'farm land for sale in tamil nadu' },
+  { intent: 'Weekend homes', meta_title: 'Gated Farmland Near Bangalore | {rate}/sq ft | Mount Quintaa', target_keyword: 'gated farmland near bangalore' },
+  { intent: 'Weekend homes', meta_title: 'Villa Plots Near Hosur | {rate}/sq ft | Mount Quintaa', target_keyword: 'villa plots near hosur' },
+]
+
+/** The drive from each town around the estate to the gate, as the owner timed it on Google Maps (Saturday morning) -
+ *  keyed by the town page's slug, e.g. { bagalur: '40 min', berigai: '20 min', kuppam: '35 min' }. A town without
+ *  one says where the estate is from Krishnagiri, Shoolagiri and Hosur instead (never a guessed time). */
+export const TOWN_DRIVE = {
+  krishnagiri: '25 min', // owner-confirmed, 2 Dec 2026
+  // the site's own nearby list (config.js nearby → travel)
+  'krishnagiri-dam': '45 min',
+  rayakottai: '60 min', // Rayakottai Fort
+}
+
 /** Meta titles from the JSON that state something the site's own facts don't support. */
 export const TITLE_FIXES = {
   // "1 Hr Drive": the estate is {hosur} from Hosur and further from Bangalore - not an hour
-  'weekend farmhouse plots near bangalore': 'Weekend Farmhouse Plots Near Bangalore | Off NH-44',
+  'weekend farmhouse plots near bangalore': 'Weekend Farmhouse Plots Near Bangalore | Mount Quintaa',
 }
 
 export const INTENT_DEFAULTS = {
@@ -28,17 +49,17 @@ export const INTENT_COPY = {
   /* ── Property investment ── */
   'farm plots near bangalore for investment': {
     h1: 'Farm plots near Bangalore for investment',
-    description: 'Managed farm plots near Bangalore at {rate}/sq ft pre-launch - about 10,000 sq ft each, off NH-44 near Shoolagiri. {total} plots in Phase 1.',
+    description: 'Managed farm plots near Bangalore at {rate}/sq ft pre-launch - about 10,000 sq ft each, near Veppanapalli, Krishnagiri district. {total} plots in Phase 1.',
     intro:
-      'A plot of about 10,000 sq ft at Mount Quintaa costs {rate} per sq ft at the pre-launch rate - a fraction of what land sells for around Bangalore’s IT hubs. Phase 1 has {total} managed plots in a gated estate off NH-44, near Shoolagiri.',
+      'A plot of about 10,000 sq ft at Mount Quintaa costs {rate} per sq ft at the pre-launch rate - a fraction of what land sells for around Bangalore’s IT hubs. Phase 1 has {total} managed plots in a gated estate near Veppanapalli, Krishnagiri district.',
     sections: ['priceCompare', 'schedule', 'legal'],
     faqs: ['price', 'book', 'legal', 'available'],
   },
   'farmland investment near bangalore': {
     h1: 'Farmland investment near Bangalore',
-    description: 'Plots around Bangalore’s IT hubs sell for {plotRange}/sq ft. Mount Quintaa’s farm plots are {rate}/sq ft, with documents your lawyer checks first.',
+    description: 'Plots around Bangalore’s IT hubs sell for {plotRange}/sq ft. Mount Quintaa’s farm plots are {rate}/sq ft, with every document checked by your lawyer.',
     intro:
-      'Plots around Electronic City and Attibele now sell for thousands of rupees per sq ft. Mount Quintaa’s farm plots, down NH-44 near Shoolagiri, are {rate} per sq ft - and your lawyer checks every document before you pay anything.',
+      'Plots around Electronic City and Attibele now sell for thousands of rupees per sq ft. Mount Quintaa’s farm plots, near Veppanapalli in Krishnagiri district, are {rate} per sq ft - and your lawyer checks every document within 15 days of booking, before any further payment.',
     sections: ['growth', 'legal', 'schedule'],
     faqs: ['legal', 'charges', 'flexible', 'corpus'],
   },
@@ -52,9 +73,9 @@ export const INTENT_COPY = {
   },
   'buy farmland near hosur': {
     h1: 'Buy farmland near Hosur',
-    description: 'Farm plots of about 10,000 sq ft at {rate}/sq ft, {hosur} from Hosur in Tamil Nadu’s Hosur growth belt. Gated, managed estate off NH-44.',
+    description: 'Farm plots of about 10,000 sq ft at {rate}/sq ft, {hosur} from Hosur in Tamil Nadu’s Hosur growth belt. Gated, managed estate near Veppanapalli.',
     intro:
-      'Mount Quintaa is {hosur} from Hosur, just past Shoolagiri - in the same Tamil Nadu growth belt as SIPCOT, TVS Motor, Titan and Tata Electronics. Plots of about 10,000 sq ft cost {rate} per sq ft.',
+      'Mount Quintaa is {hosur} from Hosur, near Veppanapalli - in the same Tamil Nadu growth belt as SIPCOT, TVS Motor, Titan and Tata Electronics. Plots of about 10,000 sq ft cost {rate} per sq ft.',
     sections: ['employers', 'drive', 'schedule'],
     faqs: ['book', 'legal', 'nri', 'visit'],
   },
@@ -68,17 +89,17 @@ export const INTENT_COPY = {
   },
   'farm plots for sale shoolagiri': {
     h1: 'Farm plots for sale near Shoolagiri',
-    description: 'Farm plots near Shoolagiri, straight from the developer: about 10,000 sq ft at {rate}/sq ft, {nh44} off NH-44, close to SIPCOT Shoolagiri.',
+    description: 'Farm plots near Shoolagiri, straight from the developer: about 10,000 sq ft at {rate}/sq ft, {shoolagiri} from Shoolagiri and SIPCOT Shoolagiri.',
     intro:
-      'Mount Quintaa sells its plots straight from the developer. The estate is near Shoolagiri, close to the SIPCOT Shoolagiri industrial park - with NH-44 {nh44} from the gate.',
+      'Mount Quintaa sells its plots straight from the developer. The estate is near Veppanapalli, {shoolagiri} from Shoolagiri town and the SIPCOT Shoolagiri industrial park.',
     sections: ['location', 'schedule', 'legal'],
     faqs: ['shoolagiri', 'price', 'book', 'visit'],
   },
   'agricultural land for sale near bangalore': {
     h1: 'Agricultural land for sale near Bangalore',
-    description: 'Buy farmland in Tamil Nadu from Bangalore: managed plots of about 10,000 sq ft at {rate}/sq ft near Shoolagiri. Open to buyers from Karnataka.',
+    description: 'Buy farmland in Tamil Nadu from Bangalore: managed plots of about 10,000 sq ft at {rate}/sq ft near Veppanapalli. Open to buyers from Karnataka.',
     intro:
-      'Farmland across the border in Tamil Nadu is open to buyers from other states, Karnataka included. Mount Quintaa’s managed plots, about 10,000 sq ft each, sit in a gated estate off NH-44 near Shoolagiri, at {rate} per sq ft.',
+      'Farmland across the border in Tamil Nadu is open to buyers from other states, Karnataka included. Mount Quintaa’s managed plots, about 10,000 sq ft each, sit in a gated estate near Veppanapalli, Krishnagiri district, at {rate} per sq ft.',
     sections: ['legal', 'managed', 'priceCompare'],
     faqs: ['nri', 'legal', 'managed', 'price'],
   },
@@ -86,7 +107,7 @@ export const INTENT_COPY = {
     h1: 'Low-budget farmland near Hosur',
     description: 'Farmland near Hosur from {from}: {min} sq ft at the pre-launch {rate}/sq ft, blocked with a {advance} advance. Payments spread over 75 days.',
     intro:
-      'At {rate} per sq ft, the smallest plot - {min} sq ft - costs about {from}, and a {advance} advance blocks it. The rest is paid in instalments over 75 days, {hosur} from Hosur, off NH-44.',
+      'At {rate} per sq ft, the smallest plot - {min} sq ft - costs about {from}, and a {advance} advance blocks it. The rest is paid in instalments over 75 days, {hosur} from Hosur.',
     sections: ['under50', 'schedule', 'drive'],
     faqs: ['under50', 'book', 'flexible', 'corpus'],
   },
@@ -94,17 +115,17 @@ export const INTENT_COPY = {
   /* ── Weekend homes ── */
   'weekend home plots near bangalore': {
     h1: 'Weekend home plots near Bangalore',
-    description: 'Weekend home plots near Bangalore: about 10,000 sq ft at {rate}/sq ft beside a forest belt, {nh44} off NH-44. Clubhouse, pool and pond on the estate.',
+    description: 'Weekend home plots near Bangalore: about 10,000 sq ft at {rate}/sq ft beside a forest belt, {krishnagiri} from Krishnagiri. Clubhouse, pool and pond on the estate.',
     intro:
-      'Build a weekend home on about 10,000 sq ft beside a forest belt, {nh44} off NH-44. Plots cost {rate} per sq ft, and the clubhouse, pool and pond mean the weekends start before your house does.',
+      'Build a weekend home on about 10,000 sq ft beside a forest belt, {krishnagiri} from Krishnagiri. Plots cost {rate} per sq ft, and the clubhouse, pool and pond mean the weekends start before your house does.',
     sections: ['drive', 'amenities', 'build'],
     faqs: ['price', 'drive', 'build', 'managed'],
   },
   'weekend farmhouse plots near bangalore': {
     h1: 'Weekend farmhouse plots near Bangalore',
-    description: 'Farmhouse plots of about 10,000 sq ft in a gated, managed estate {nh44} off NH-44 near Shoolagiri - looked after all year, ready when you are.',
+    description: 'Farmhouse plots of about 10,000 sq ft in a gated, managed estate near Veppanapalli, {krishnagiri} from Krishnagiri - looked after all year, ready when you are.',
     intro:
-      'A farmhouse plot of about 10,000 sq ft, {nh44} off NH-44 near Shoolagiri. The estate is gated and looked after all year round, so your farmhouse is ready whenever you are.',
+      'A farmhouse plot of about 10,000 sq ft, near Veppanapalli in Krishnagiri district. The estate is gated and looked after all year round, so your farmhouse is ready whenever you are.',
     sections: ['weekend', 'managed', 'build'],
     faqs: ['build', 'managed', 'drive', 'visit'],
   },
@@ -128,15 +149,15 @@ export const INTENT_COPY = {
     h1: 'Build your weekend home near Hosur',
     description: 'A weekend home plot {hosur} from Hosur: about 10,000 sq ft at {rate}/sq ft beside a forest belt, with a clubhouse to stay at while you build.',
     intro:
-      '{hosur} from Hosur, on past Shoolagiri: a plot of about 10,000 sq ft beside a forest belt, with a clubhouse you can stay at while your home is being built.',
+      '{hosur} from Hosur, near Veppanapalli: a plot of about 10,000 sq ft beside a forest belt, with a clubhouse you can stay at while your home is being built.',
     sections: ['drive', 'weekend', 'build'],
     faqs: ['drive', 'build', 'estate', 'visit'],
   },
   'second home near bangalore': {
     h1: 'Second home plots near Bangalore',
-    description: 'Already own a flat? A second home on your own land: about 10,000 sq ft near Shoolagiri and Hosur at {rate}/sq ft, in a managed, gated estate.',
+    description: 'Already own a flat? A second home on your own land: about 10,000 sq ft near Veppanapalli, Krishnagiri, at {rate}/sq ft, in a managed, gated estate.',
     intro:
-      'Already own a flat in the city? A second home here is a different kind of asset - land of your own, about 10,000 sq ft, near Shoolagiri and Hosur, at {rate} per sq ft.',
+      'Already own a flat in the city? A second home here is a different kind of asset - land of your own, about 10,000 sq ft, near Veppanapalli in Krishnagiri district, at {rate} per sq ft.',
     sections: ['priceCompare', 'build', 'managed'],
     faqs: ['managed', 'rental', 'nri', 'price'],
   },
@@ -168,9 +189,9 @@ export const INTENT_COPY = {
   },
   'farmhouse for airbnb near bangalore': {
     h1: 'Farmhouse plots for Airbnb near Bangalore',
-    description: 'A farmhouse near Shoolagiri, {nh44} off NH-44 beside a forest belt - the stay city guests look for. Plots of about 10,000 sq ft at {rate}/sq ft.',
+    description: 'A farmhouse near Veppanapalli, beside a forest belt and {krishnagiri} from Krishnagiri - the stay city guests look for. Plots of about 10,000 sq ft at {rate}/sq ft.',
     intro:
-      'A farmhouse near Shoolagiri, {nh44} off NH-44, beside a forest belt - the kind of stay city guests look for. Plots are about 10,000 sq ft, at {rate} per sq ft.',
+      'A farmhouse near Veppanapalli, beside a forest belt - the kind of stay city guests look for. Plots are about 10,000 sq ft, at {rate} per sq ft.',
     sections: ['location', 'rental', 'managed'],
     faqs: ['rental', 'managed', 'shoolagiri', 'book'],
   },
@@ -198,6 +219,50 @@ export const INTENT_COPY = {
     sections: ['weekend', 'amenities', 'rental'],
     faqs: ['rental', 'build', 'estate', 'legal'],
   },
+  /* ── added from the keyword research (EXTRA_META_TITLES above) ── */
+  'managed farmland near bangalore': {
+    h1: 'Managed farmland near Bangalore',
+    description: 'Managed farmland near Bangalore: {total} plots of about 10,000 sq ft at {rate}/sq ft in a gated estate near Veppanapalli, looked after all year.',
+    intro:
+      'Managed farmland means the land is yours and the estate team looks after everything around it - gated security, internal roads, water, power and upkeep, all year. Mount Quintaa has {total} such plots of about 10,000 sq ft near Veppanapalli, at {rate} per sq ft.',
+    faqs: ['whatManaged', 'managed', 'goodInvestment', 'price'],
+  },
+  'managed farmland near hosur': {
+    h1: 'Managed farmland near Hosur',
+    description: 'Managed farmland {hosur} from Hosur, via Bagalur and Berigai: {total} gated plots of about 10,000 sq ft at {rate}/sq ft near Veppanapalli.',
+    intro:
+      'Mount Quintaa is {hosur} from Hosur, via Bagalur and Berigai: {total} managed farm plots of about 10,000 sq ft in a gated estate near Veppanapalli, at {rate} per sq ft. The estate team handles security, roads, water and upkeep between your visits.',
+    faqs: ['whatManaged', 'managed', 'drive', 'visit'],
+  },
+  'best managed farmland near bangalore': {
+    h1: 'Choosing the best managed farmland near Bangalore',
+    description: 'How to choose managed farmland near Bangalore: documents your lawyer checks first, what "managed" covers, the weekend drive and what is already built.',
+    intro:
+      'The best managed farmland is the one you can check: documents your lawyer sees before you commit, a clear list of what "managed" covers, a drive you will really make on weekends, and work already on the ground. Here is how Mount Quintaa answers each - {total} plots at {rate} per sq ft near Veppanapalli.',
+    faqs: ['checkProject', 'legal', 'builtSoFar', 'whatManaged'],
+  },
+  'farm land for sale in tamil nadu': {
+    h1: 'Farm land for sale in Tamil Nadu, near Hosur',
+    description: 'Farm land for sale in Krishnagiri district, Tamil Nadu: {total} managed plots of about 10,000 sq ft at {rate}/sq ft near Veppanapalli. Open to Karnataka buyers.',
+    intro:
+      'Mount Quintaa is in Krishnagiri district, Tamil Nadu - near Veppanapalli, {krishnagiri} from Krishnagiri town and {hosur} from Hosur. Its {total} managed plots of about 10,000 sq ft cost {rate} per sq ft, and buyers from Karnataka and other states can buy here.',
+    faqs: ['nri', 'landDocs', 'legal', 'price'],
+  },
+  'gated farmland near bangalore': {
+    h1: 'Gated farmland near Bangalore',
+    description: 'Gated farmland: one entrance, internal roads to every plot, water and power, with a clubhouse, pool and pond. {total} plots of about 10,000 sq ft at {rate}/sq ft.',
+    intro:
+      'A single gated entrance, internal roads to every plot, water and power, and the estate looked after all year - with a clubhouse you can stay at, a pool and a pond inside the gate. {total} plots of about 10,000 sq ft near Veppanapalli, at {rate} per sq ft.',
+    faqs: ['gated', 'managed', 'estate', 'price'],
+  },
+  'villa plots near hosur': {
+    h1: 'Villa plots near Hosur',
+    description: 'Villa plots of about 10,000 sq ft in a gated estate {hosur} from Hosur, near Veppanapalli - with a clubhouse, pool and pond. {rate}/sq ft pre-launch.',
+    intro:
+      'Build your own villa on about 10,000 sq ft, {hosur} from Hosur via Bagalur and Berigai - in a gated estate near Veppanapalli with a clubhouse, a pool and a pond. Plots cost {rate} per sq ft, and MQ Hospitality can rent your villa out when you are not there.',
+    faqs: ['build', 'gated', 'price', 'rental'],
+  },
+
   'rental villa plots near bangalore': {
     h1: 'Rental villa plots near Bangalore',
     description: 'Villa plots near Bangalore with rental management by MQ Hospitality - income shared under a written agreement. {total} plots at {rate}/sq ft.',

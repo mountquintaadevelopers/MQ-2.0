@@ -5,7 +5,7 @@
  * end-to-end); replace placeholder content as it becomes available. Each page has exactly one
  * <h1> (in PageHero) and its meta/schema come from `pages` in data/config.js.
  */
-import Link from 'next/link'
+import Link from '@/components/ui/Link.jsx' // no prefetch on scroll - fetched on hover / touch (Vercel free plan)
 import { FileText } from 'lucide-react'
 import PlaceholderPage from './PlaceholderPage.jsx'
 import { PageHero } from '../components/layout/PageHero.jsx'
@@ -95,7 +95,7 @@ export function LegalDocuments() {
       'RERA registration certificate',
       known(site.legal.reraNumber) ? `RERA No. ${site.legal.reraNumber}` : 'Registration details for Phase 1',
     ],
-    ['DTCP layout approval', known(site.legal.dtcpNumber) ? `Approval ${site.legal.dtcpNumber}` : 'Layout approval for Phase 1'],
+    ['Layout approval', 'Layout approval for Phase 1'],
     ['Parent title deed & link documents', 'Chain of title for the Phase 1 land'],
     ['Encumbrance certificate', 'Latest EC from the sub-registrar'],
     ['Approved layout plan', 'Plot dimensions as sanctioned'],
@@ -106,7 +106,7 @@ export function LegalDocuments() {
         path="/legal-documents"
         eyebrow="Transparency"
         title="Legal documents and approvals"
-        intro="Every document your lawyer will ask for - shared before you pay anything."
+        intro="Every document your lawyer will ask for - shared within 15 days of booking, before any further payment."
       />
       <section aria-labelledby="docs-title" className="section-pad">
         <div className="container-luxe max-w-4xl">

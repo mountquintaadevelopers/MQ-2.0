@@ -43,7 +43,7 @@ const faq = (start) => faqs.items.find((f) => f.q.startsWith(start))?.a || ''
 const group = (id) => nearby.groups.find((g) => g.id === id)?.items || []
 // "25 min" → 25; a range "80-100 min" → 80 (its start, for sorting)
 const mins = (t) => (/^\d+(-\d+)? min$/.test(t || '') ? parseInt(t, 10) : null)
-// "NH-44 (Bengaluru-Krishnagiri corridor)" → "NH-44", "Thali - scenic hill & valley" → "Thali"
+// "Hosur - commercial & industrial hub" → "Hosur", "Thali - scenic hill & valley" → "Thali"
 // (a capitalised tail stays: "Bengaluru - Electronic City")
 const shortName = (name) => name.replace(/\s*\(.*?\)/, '').replace(/\s+-\s+[a-z].*$/, '')
 const timedRows = (id, n, skip = () => false) =>
@@ -251,7 +251,7 @@ const TOPICS = [
     group: 'place',
     kw: [['where', 2], ['location', 3], ['village', 3], ['chennai', 2], ['located', 3], ['address', 3], ['google map', 3], ['directions', 3], ['direction', 3], ['how to reach', 4], ['how to come', 4], ['how do i reach', 4], ['pin', 2], ['which city', 3], ['district', 2], ['tamil nadu', 2], ['veppanapalli', 3], ['shoolagiri', 2], ['krishnagiri', 1]],
     reply: () => ({
-      text: `Mount Quintaa is near Veppanapalli in Krishnagiri district, Tamil Nadu - 2 min off NH-44, the Bengaluru-Krishnagiri highway. Address: ${fullAddress()}.`,
+      text: `Mount Quintaa is near Veppanapalli in Krishnagiri district, Tamil Nadu - about 25 min from Krishnagiri town and 30 min from Shoolagiri. Address: ${fullAddress()}.`,
       actions: [A.directions],
     }),
   },
@@ -305,7 +305,7 @@ const TOPICS = [
       const find = (id, re) => group(id).find((i) => re.test(i.name))
       const picks = [
         find('hospitals', /^Nearest/),
-        find('travel', /^NH-44/),
+        find('travel', /^Shoolagiri/),
         find('schools', /^Nearest/),
         find('weekend', /Chinnar/),
         find('travel', /^Krishnagiri/),

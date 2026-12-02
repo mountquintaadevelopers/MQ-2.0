@@ -9,7 +9,7 @@ import { createClient } from '@supabase/supabase-js'
  * are published and whose publish time has come ("Anyone reads live posts", supabase/migrations/005_blog.sql).
  * Refreshed every 5 minutes, like the blog itself. Without Supabase keys it is simply empty.
  */
-export const revalidate = 300
+export const revalidate = 3600 // an hour; saving a post in the dashboard refreshes it at once (blogActions.js revalidatePath)
 
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL
 const SUPABASE_KEY = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY

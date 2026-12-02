@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/ui/Link.jsx' // no prefetch on scroll - fetched on hover / touch (Vercel free plan)
 import Image from 'next/image'
 import { Clock } from 'lucide-react'
 import { BlogCoverPanel } from './BlogCoverPanel.jsx'

@@ -28,7 +28,7 @@ export function PlotSurroundings({ plot }) {
   const plotFaqs = [
     { q: `How do I reserve Plot ${plot.id}?`, a: answer('How do I book') },
     { q: 'What is the price and what other charges apply?', a: answer('What is the price') },
-    { q: 'Is the project RERA/DTCP approved and are titles clear?', a: answer('Is the project') },
+    { q: 'Is the project approved and are the titles clear?', a: answer('Is the project') },
     { q: 'Can the instalment dates be changed?', a: pricing.reservation.flexible.replace(/^[^?]*\?\s*/, '') },
     { q: 'When is the corpus fund paid?', a: pricing.reservation.corpus },
     { q: 'Can Bangalore residents / NRIs buy farmland in Tamil Nadu?', a: answer('Can Bangalore') },

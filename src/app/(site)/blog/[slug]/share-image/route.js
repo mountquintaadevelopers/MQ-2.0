@@ -9,7 +9,7 @@ import { getPublishedPost } from '@/lib/blogPosts.js'
  * no cover photo: the title on the site's warm off-white, a bar in the post's category colour, and the logo.
  * (A post with a cover uses the cover itself - see generateMetadata in ../page.jsx.)
  */
-export const revalidate = 300
+export const revalidate = 86400 // a day; saving the post refreshes it at once (blogActions.js)
 
 export async function GET(_request, { params }) {
   const { slug } = await params

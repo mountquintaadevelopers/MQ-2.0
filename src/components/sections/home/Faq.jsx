@@ -1,5 +1,5 @@
 import { Fragment, useId, useState } from 'react'
-import Link from 'next/link'
+import Link from '@/components/ui/Link.jsx' // no prefetch on scroll - fetched on hover / touch (Vercel free plan)
 import { Plus } from 'lucide-react'
 import { DuoTitle } from '../../ui/DuoTitle.jsx'
 import { faqs } from '../../../data/config.js'
