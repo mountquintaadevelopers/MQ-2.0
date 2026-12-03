@@ -11,6 +11,7 @@
  *    publishing incomplete or wrong values is worse than omitting them.
  */
 import { site, pages, pricing, masterPlan, plots, plotsRemaining, hero, faqs, testimonials, fullAddress } from '../../data/config.js'
+import { cleanSyndication } from '../../lib/blogSeo.js'
 
 const { contact } = site
 const abs = (path) => (path?.startsWith('http') ? path : `${site.url}${path}`)
@@ -238,6 +239,7 @@ export const blogSchema = (posts) => ({
 export const blogPostingSchema = (post, { image, categoryLabel, defaultAuthor }) => {
   const url = abs(`/blog/${post.slug}`)
   const keywords = [post.main_keyword, ...(post.tags || [])].filter(Boolean)
+  const alsoOn = cleanSyndication(post.syndication)
   return {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
@@ -258,6 +260,8 @@ export const blogPostingSchema = (post, { image, categoryLabel, defaultAuthor })
     inLanguage: 'en-IN',
     ...(categoryLabel && { articleSection: categoryLabel }),
     ...(keywords.length && { keywords: keywords.join(', ') }),
+    // "Also published on" (Medium, LinkedIn, Quora…): the same article at other addresses
+    ...(alsoOn.length && { sameAs: alsoOn.map((copy) => copy.url) }),
   }
 }
 

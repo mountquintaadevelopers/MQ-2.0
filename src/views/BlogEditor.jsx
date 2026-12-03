@@ -46,6 +46,7 @@ function toEditor(row) {
     main_keyword: row.main_keyword || '',
     content: (row.content || []).map(withKey),
     faqs: row.faqs || [],
+    syndication: row.syndication || [], // "Also published on" (Quora, Medium…)
     published_at: row.published_at || null,
   }
 }

@@ -152,6 +152,55 @@ export const displayStatus = (post, now = Date.now()) =>
 
 export const STATUS_LABELS = { draft: 'Draft', scheduled: 'Scheduled', published: 'Published' }
 
+/* ── "Also published on" (010_blog_syndication.sql): copies of the post on other platforms ── */
+
+/** The platforms, and the web addresses that identify each (a pasted link picks its platform by itself). */
+export const SYNDICATION_PLATFORMS = [
+  { value: 'quora', label: 'Quora', hosts: ['quora.com'] },
+  { value: 'medium', label: 'Medium', hosts: ['medium.com'] },
+  { value: 'substack', label: 'Substack', hosts: ['substack.com'] },
+  { value: 'blogger', label: 'Blogger', hosts: ['blogger.com', 'blogspot.com'] },
+  { value: 'linkedin', label: 'LinkedIn', hosts: ['linkedin.com', 'lnkd.in'] },
+  { value: 'wordpress', label: 'WordPress', hosts: ['wordpress.com'] },
+  { value: 'other', label: 'Other', hosts: [] },
+]
+export const MAX_SYNDICATION_LINKS = 12
+
+export const syndicationLabel = (platform) => SYNDICATION_PLATFORMS.find((p) => p.value === platform)?.label || 'Other'
+
+/** A secure web address (https://…, with a real host), or null. */
+export function syndicationUrl(value) {
+  try {
+    const url = new URL(String(value || '').trim())
+    return url.protocol === 'https:' && url.hostname.includes('.') ? url.href : null
+  } catch {
+    return null
+  }
+}
+
+/** The platform a link belongs to, from its address ("https://xyz.medium.com/…" → 'medium'); 'other' if unknown. */
+export function detectPlatform(value) {
+  const href = syndicationUrl(value)
+  if (!href) return null
+  const host = new URL(href).hostname.replace(/^www\./, '')
+  return SYNDICATION_PLATFORMS.find((p) => p.hosts.some((h) => host === h || host.endsWith(`.${h}`)))?.value || 'other'
+}
+
+/** Cleaned list: valid https links only, known platforms, no duplicates, at most MAX_SYNDICATION_LINKS. */
+export function cleanSyndication(list) {
+  const seen = new Set()
+  return (Array.isArray(list) ? list : [])
+    .map((item) => {
+      const url = syndicationUrl(item?.url)
+      if (!url || seen.has(url)) return null
+      seen.add(url)
+      const platform = SYNDICATION_PLATFORMS.some((p) => p.value === item?.platform) ? item.platform : detectPlatform(url)
+      return { platform, url }
+    })
+    .filter(Boolean)
+    .slice(0, MAX_SYNDICATION_LINKS)
+}
+
 /* ── The Recycle bin ── */
 
 /** Days a deleted post stays in the Recycle bin before the database removes it (009_blog_recycle_bin.sql). */

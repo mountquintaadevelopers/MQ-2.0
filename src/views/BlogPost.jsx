@@ -6,6 +6,7 @@ import { BlogToc } from '../components/blog/BlogToc.jsx'
 import { BlogFaqs } from '../components/blog/BlogFaqs.jsx'
 import { BlogEnquiryCard } from '../components/blog/BlogEnquiryCard.jsx'
 import { BlogShare } from '../components/blog/BlogShare.jsx'
+import { cleanSyndication } from '../lib/blogSeo.js'
 import { blog, blogCategory, site } from '../data/config.js'
 import { formatPostDate } from '../lib/format.js'
 import { wasUpdatedLater } from '../lib/blogPosts.js'
@@ -74,7 +75,7 @@ export function BlogPost({ post, preview = false }) {
         <div className="blog-layout-article">
           <BlogBlocks blocks={post.content || []} />
           <BlogFaqs faqs={post.faqs || []} />
-          <BlogShare url={`${site.url}/blog/${post.slug}`} title={post.title} tags={post.tags || []} />
+          <BlogShare url={`${site.url}/blog/${post.slug}`} title={post.title} tags={post.tags || []} alsoOn={cleanSyndication(post.syndication)} />
         </div>
         <div className="blog-layout-aside">
           <BlogEnquiryCard preview={preview} />

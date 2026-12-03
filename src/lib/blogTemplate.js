@@ -1,4 +1,4 @@
-import { BLOCK_TYPES, slugify } from './blogSeo.js'
+import { BLOCK_TYPES, cleanSyndication, slugify } from './blogSeo.js'
 import { blog } from '../data/config.js'
 
 /**
@@ -189,6 +189,10 @@ export function parseTemplate(source) {
     main_keyword: text(pick(raw, 'mainKeyword', 'main_keyword', 'keyword', 'focusKeyword')),
     content,
     faqs,
+    // "Also published on": [{ platform, url }] or plain links ['https://medium.com/…', …]
+    syndication: cleanSyndication(
+      (pick(raw, 'syndication', 'alsoPublishedOn', 'alsoOn', 'crossPosts') || []).map((s) => (typeof s === 'string' ? { url: s } : s))
+    ),
   }
   return { post, notes }
 }

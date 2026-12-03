@@ -2,7 +2,7 @@
 
 import { revalidatePath } from 'next/cache'
 import { createSupabaseServer, getSessionProfile, isBlogWriterRole } from './supabaseServer.js'
-import { BLOCK_TYPES, countWords, publishBlockedMessage, publishProblems, readMinutes, slugProblem } from './blogSeo.js'
+import { BLOCK_TYPES, cleanSyndication, countWords, publishBlockedMessage, publishProblems, readMinutes, slugProblem } from './blogSeo.js'
 
 /**
  * The blog editor's server actions (views/DashboardBlogs.jsx, views/BlogEditor.jsx). They run as the signed-in
@@ -87,6 +87,8 @@ function cleanPost(post) {
     content,
     faqs,
     read_minutes: readMinutes(countWords(content)),
+    // "Also published on": https links only, known platforms (lib/blogSeo.js)
+    syndication: cleanSyndication(post.syndication),
   }
 }
 
@@ -188,13 +190,14 @@ export async function savePost(id, input, { mode = 'draft', expectedUpdatedAt, p
   }
 
   // Save only if nobody saved in between (the same updated_at as when the editor loaded it)
-  const { data: saved, error } = await supabase
-    .from('blog_posts')
-    .update(post)
-    .eq('id', id)
-    .eq('updated_at', current.updated_at)
-    .select(RETURN_FIELDS)
-    .maybeSingle()
+  const write = (fields) =>
+    supabase.from('blog_posts').update(fields).eq('id', id).eq('updated_at', current.updated_at).select(RETURN_FIELDS).maybeSingle()
+  let { data: saved, error } = await write(post)
+  // before supabase/migrations/010 has run there is no syndication column: save everything else
+  if (error?.code === 'PGRST204' && /syndication/.test(error.message || '')) {
+    const { syndication: _notYet, ...rest } = post
+    ;({ data: saved, error } = await write(rest))
+  }
   if (error) {
     if (error.code === '23505') {
       return { ok: false, error: 'slug', message: 'Another post already uses this address – change the slug.', suggestion: await freeSlug(supabase, post.slug, id) }

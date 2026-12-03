@@ -3,7 +3,20 @@ import { Check, Lock, X } from 'lucide-react'
 import { DashSelect } from '../DashSelect.jsx'
 import { ImageUpload } from './ImageUpload.jsx'
 import { blog, site } from '../../../data/config.js'
-import { countWords, effectiveMetaDescription, effectiveMetaTitle, readMinutes, scoreTone, seoChecks, slugProblem } from '../../../lib/blogSeo.js'
+import {
+  MAX_SYNDICATION_LINKS,
+  SYNDICATION_PLATFORMS,
+  countWords,
+  detectPlatform,
+  effectiveMetaDescription,
+  effectiveMetaTitle,
+  readMinutes,
+  scoreTone,
+  seoChecks,
+  slugProblem,
+  syndicationLabel,
+  syndicationUrl,
+} from '../../../lib/blogSeo.js'
 
 /**
  * The editor's side panel: address (slug), meta title / description with counters and a Google preview,
@@ -52,6 +65,55 @@ function TagsInput({ tags, onChange }) {
         onBlur={add}
         aria-label="Tags"
       />
+    </div>
+  )
+}
+
+/**
+ * "Also published on": the post's copies on other platforms. Paste a link and its platform is picked by itself
+ * (it can be changed). Only https links count. Saved with the post (Save draft / Update), shown at the end of the
+ * post and given to Google as the post's other addresses.
+ */
+function SyndicationLinks({ links, onChange }) {
+  const set = (i, changes) => onChange(links.map((l, n) => (n === i ? { ...l, ...changes } : l)))
+  return (
+    <div className="blog-field">
+      <span className="blog-field-label">Also published on</span>
+      <p className="blog-field-hint">Post here first. On each platform, link back to this post (or set it as the canonical), then paste the link here.</p>
+      {links.map((link, i) => {
+        const bad = link.url.trim() && !syndicationUrl(link.url)
+        return (
+          <div key={i} className="blog-syndication-row">
+            <DashSelect
+              label="Platform"
+              value={link.platform}
+              options={SYNDICATION_PLATFORMS.map((p) => ({ value: p.value, label: p.label }))}
+              onChange={(platform) => set(i, { platform })}
+            />
+            <input
+              className="dash-input"
+              value={link.url}
+              placeholder="https://…"
+              aria-label={`${syndicationLabel(link.platform)} link`}
+              aria-invalid={bad || undefined}
+              onChange={(e) => {
+                const url = e.target.value
+                const detected = detectPlatform(url)
+                set(i, { url, ...(detected && detected !== 'other' ? { platform: detected } : {}) })
+              }}
+            />
+            <button type="button" className="dash-icon-button" onClick={() => onChange(links.filter((_, n) => n !== i))} aria-label="Remove this link">
+              <X className="size-4" aria-hidden="true" />
+            </button>
+            {bad && <span className="blog-field-error blog-syndication-error">Use the full secure address, starting with https://</span>}
+          </div>
+        )
+      })}
+      {links.length < MAX_SYNDICATION_LINKS && (
+        <button type="button" className="dash-text-button justify-self-start" onClick={() => onChange([...links, { platform: 'medium', url: '' }])}>
+          + Add a link
+        </button>
+      )}
     </div>
   )
 }
@@ -189,6 +251,8 @@ export function SeoPanel({ post, live, slugTouched, slugError, slugSuggestion, o
             <span className="blog-field-hint">Set when you publish or schedule.</span>
           )}
         </label>
+
+        <SyndicationLinks links={post.syndication || []} onChange={(syndication) => onChange({ syndication })} />
 
         <p className="blog-read-time">
           {readMinutes(words)} min read · {words} words

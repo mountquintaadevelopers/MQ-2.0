@@ -710,6 +710,26 @@
   padding-top: 1.5rem;
   border-top: 1px solid rgba(29, 30, 28, 0.12);
 }
+/* "Also on: Medium · LinkedIn" - the post's copies on other platforms */
+.blog-also-on {
+  flex-basis: 100%;
+  font-size: 0.875rem;
+  color: var(--color-stone);
+}
+.blog-also-on-label {
+  margin-right: 0.4rem;
+  font-weight: 600;
+}
+.blog-also-on-link {
+  font-weight: 500;
+  color: var(--color-olive);
+  text-decoration: underline;
+  text-decoration-color: var(--color-gold);
+  text-underline-offset: 3px;
+}
+.blog-also-on-link:hover {
+  color: var(--color-olive-dark);
+}
 .blog-post-tags {
   display: flex;
   flex-wrap: wrap;

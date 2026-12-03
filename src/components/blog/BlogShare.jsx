@@ -3,12 +3,14 @@
 import { useState } from 'react'
 import { Check, Link2 } from 'lucide-react'
 import { LinkedInIcon, WhatsAppIcon, XIcon } from '../ui/BrandIcons.jsx'
+import { syndicationLabel } from '../../lib/blogSeo.js'
 
 /**
- * The end of a post: its tags, and share buttons - WhatsApp, LinkedIn, X and "Copy link".
+ * The end of a post: its tags, share buttons - WhatsApp, LinkedIn, X and "Copy link" - and "Also on: Medium ·
+ * LinkedIn …", the post's copies on other platforms (set in the editor; already cleaned - https links only).
  * url = the post's full address (site.url + /blog/<slug>).
  */
-export function BlogShare({ url, title, tags = [] }) {
+export function BlogShare({ url, title, tags = [], alsoOn = [] }) {
   const [copied, setCopied] = useState(false)
   const text = encodeURIComponent(title)
   const link = encodeURIComponent(url)
@@ -30,6 +32,19 @@ export function BlogShare({ url, title, tags = [] }) {
 
   return (
     <footer className="blog-post-footer">
+      {alsoOn.length > 0 && (
+        <p className="blog-also-on">
+          <span className="blog-also-on-label">Also on:</span>
+          {alsoOn.map((copy, i) => (
+            <span key={copy.url}>
+              {i > 0 && <span aria-hidden="true"> · </span>}
+              <a href={copy.url} target="_blank" rel="noopener" className="blog-also-on-link">
+                {syndicationLabel(copy.platform)}
+              </a>
+            </span>
+          ))}
+        </p>
+      )}
       {tags.length > 0 && (
         <ul className="blog-post-tags" aria-label="Tags">
           {tags.map((tag) => (
