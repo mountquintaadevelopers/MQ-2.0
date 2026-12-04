@@ -16,6 +16,7 @@ import { PlotSurroundings } from '../components/plots/PlotSurroundings.jsx'
 import { Amenities as AmenitiesSection } from '../components/sections/home/Amenities.jsx'
 import { StayCottages, StayInteriors } from '../components/sections/StayExperience.jsx'
 import { CtaSection } from '../components/sections/home/CtaSection.jsx'
+import { SiteWalk } from '../components/sections/home/SiteWalk.jsx'
 import { Button } from '../components/ui/Button.jsx'
 import { VirtualTour } from '../components/ui/VirtualTour.jsx'
 import { useLeadModal } from '../context/LeadModalContext.jsx'
@@ -33,6 +34,14 @@ export function ViewPlotsPage() {
       <ViewPlots />
     </>
   )
+}
+
+/**
+ * "Site Walk" (/site-walk) - the guided walk along the Phase 1 master plan, from the gate to the lake, as its
+ * own page (it used to sit on the home page). The walk is the page: its heading is the page's <h1>.
+ */
+export function SiteWalkPage() {
+  return <SiteWalk page duo={{ title: 'What you’ll see when you visit' }} />
 }
 
 /** One page per plot: /view-plots/plot-N (slug passed in by src/app/view-plots/[plotSlug]/page.jsx) */

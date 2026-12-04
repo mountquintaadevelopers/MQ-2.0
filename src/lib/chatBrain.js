@@ -39,7 +39,7 @@ const { reservation } = pricing
 const fmt = (n) => n.toLocaleString('en-IN')
 const lcFirst = (s) => s.charAt(0).toLowerCase() + s.slice(1)
 const list = (a) => (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`)
-const faq = (start) => faqs.items.find((f) => f.q.startsWith(start))?.a || ''
+const faq = (start) => [...faqs.items, ...faqs.extra].find((f) => f.q.startsWith(start))?.a || ''
 const group = (id) => nearby.groups.find((g) => g.id === id)?.items || []
 // "25 min" → 25; a range "80-100 min" → 80 (its start, for sorting)
 const mins = (t) => (/^\d+(-\d+)? min$/.test(t || '') ? parseInt(t, 10) : null)

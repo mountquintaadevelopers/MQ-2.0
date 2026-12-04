@@ -82,7 +82,7 @@ const fitting = (options, max) => options.find((o) => o.length <= max) || option
 const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
 /* ───────────────────────── the estate's facts (config.js) ───────────────────────── */
-const faqA = (start) => faqs.items.find((f) => f.q.startsWith(start))?.a || ''
+const faqA = (start) => [...faqs.items, ...faqs.extra].find((f) => f.q.startsWith(start))?.a || ''
 const group = (id) => nearby.groups.find((g) => g.id === id)?.items || []
 const timeOf = (re) => nearby.groups.flatMap((g) => g.items).find((i) => re.test(i.name))?.time
 const isTimed = (i) => /^\d+(-\d+)? min$/.test(i.time || '') // "25 min" or a range, "80-100 min"

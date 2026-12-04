@@ -55,7 +55,10 @@ const minutes = (m) => Math.max(1, Math.round(m / WALK_M_PER_MIN))
  *  • Screen readers and search engines get the whole route as a list; the stage is visual.
  *  • Without JavaScript the stage simply sits in the page at stop A.
  */
-export function SiteWalk({ duo } = {}) {
+/*
+ * page: the walk IS the page (/site-walk) - its heading is the page's <h1>, with room above for the header.
+ */
+export function SiteWalk({ duo, page = false } = {}) {
   const { openLead } = useLeadModal()
   const [{ i, from }, setWalk] = useState({ i: 0, from: null })
   const sectionRef = useRef(null)
@@ -389,12 +392,12 @@ export function SiteWalk({ duo } = {}) {
   const fy = stop.m.y / VH
 
   return (
-    <section ref={sectionRef} aria-labelledby="walk-title" className="sw-section bg-forest-deep text-sand">
+    <section ref={sectionRef} aria-labelledby="walk-title" className={`sw-section bg-forest-deep text-sand ${page ? 'below-nav' : ''}`}>
       <div className="container-luxe">
         {/* centre-focused header: heading, then the subheading beneath it */}
         <div className="mx-auto max-w-3xl text-center">
           {duo ? (
-            <DuoTitle id="walk-title" title={duo.title ?? duo.main} light align="center" />
+            <DuoTitle as={page ? 'h1' : 'h2'} id="walk-title" title={duo.title ?? duo.main} light align="center" />
           ) : (
             <>
               <Label index={5} tone="light">

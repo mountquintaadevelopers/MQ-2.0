@@ -113,6 +113,7 @@ export const fullAddress = () => {
 export const nav = [
   { label: 'Home', to: '/' },
   { label: 'About', to: '/about' },
+  { label: 'Site Walk', to: '/site-walk' }, // the guided walk along the Phase 1 plan (its own page)
   { label: 'View Plots', to: '/view-plots' },
 ]
 
@@ -121,6 +122,7 @@ export const footerLinks = {
   quick: [
     { label: 'Home', to: '/' },
     { label: 'About', to: '/about' },
+    { label: 'Site Walk', to: '/site-walk' },
     { label: 'Blog', to: '/blog' },
     { label: 'Contact', to: '/contact' },
   ],
@@ -156,6 +158,13 @@ export const pages = {
     description:
       'Why Mount Quintaa chose 14 acres beside a forest belt near Veppanapalli, what Phase 1 holds and how buying a managed farm plot works, step by step.',
     crumb: 'About',
+    priority: '0.7',
+  },
+  '/site-walk': {
+    title: 'Site Walk: Tour Phase 1 Stop by Stop | Mount Quintaa',
+    description:
+      'Walk the Mount Quintaa site visit route before you come - from the gated entrance down to the lake, every stop a lettered point on the Phase 1 master plan.',
+    crumb: 'Site Walk',
     priority: '0.7',
   },
   '/view-plots': {
@@ -2131,6 +2140,10 @@ export const faqs = {
       q: 'Can Bangalore residents / NRIs buy farmland in Tamil Nadu?',
       a: 'Buyers from other states, including Karnataka, can buy here. NRIs and OCIs can buy only converted land; we confirm each plot’s classification.',
     },
+  ],
+  // Not shown in the home FAQ - kept for the chat assistant (lib/chatBrain.js) and the farmland pages' FAQs
+  // (data/pseo/build.js), which look answers up here by question.
+  extra: [
     {
       q: 'What is on the estate?',
       a: 'Twelve amenities, including a 5,425 sq ft clubhouse with stays, a pool, pond, turf and a play area. The clubhouse foundation is already laid.',
