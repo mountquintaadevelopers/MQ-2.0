@@ -37,6 +37,8 @@ export const TOWN_DRIVE = {
 export const TITLE_FIXES = {
   // "1 Hr Drive": the estate is {hosur} from Hosur and further from Bangalore - not an hour
   'weekend farmhouse plots near bangalore': 'Weekend Farmhouse Plots Near Bangalore | Mount Quintaa',
+  // the sheet's title was the page's headline word for word (site audits flag a title that repeats the H1)
+  'farm villa plots near bangalore': 'Farm Villa Plots Near Bangalore | Gated Community',
 }
 
 export const INTENT_DEFAULTS = {

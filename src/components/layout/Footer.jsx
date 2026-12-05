@@ -1,10 +1,12 @@
 import Link from '@/components/ui/Link.jsx' // no prefetch on scroll - fetched on hover / touch (Vercel free plan)
+import { useMemo } from 'react'
 import { usePathname } from 'next/navigation'
 import { Mail, MapPin, Phone } from 'lucide-react'
 import { socialIcons } from '../ui/BrandIcons.jsx'
 import { useLeadModal } from '../../context/LeadModalContext.jsx'
 import { footerLinks, fullAddress, known, site } from '../../data/config.js'
 import { mailUrl, telUrl } from '../../lib/links.js'
+import { unpack } from '../../lib/footerPack.js'
 
 /**
  * Site footer - shared by every page. Name, address and phone come from one config entry
@@ -41,8 +43,10 @@ function sectorLinks(places, path) {
     .filter((s) => s.links.length)
 }
 
-export function Footer({ places }) {
+export function Footer({ places: packed }) {
   const pathname = usePathname()
+  // the links come packed into one short text (lib/footerPack.js) - it is in every page's HTML
+  const places = useMemo(() => unpack(packed), [packed])
   const sectors = places?.links?.length ? sectorLinks(places, pathname) : []
   const { openLead } = useLeadModal()
   const { contact, legal } = site

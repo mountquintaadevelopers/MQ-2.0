@@ -1,4 +1,6 @@
-import { useId } from 'react'
+'use client'
+
+import { useEffect, useId, useRef, useState } from 'react'
 
 /**
  * Artwork for "From booking to registration" - quiet still lifes in white frosted glass on a soft,
@@ -308,12 +310,32 @@ function Registration({ u }) {
 
 const SCENES = { plot: Plot, legal: Legal, instalments: Instalments, registration: Registration }
 
+/* Drawn in the browser, as the card comes within ~600px of the screen - not in the page's HTML. The four
+   pictures were ~36 KB of every page they are on (home, the farmland pages, every plot page); the frame
+   (.jx-media) keeps its size and pale grey until then, so nothing moves. */
 export function JourneyArt({ scene, parts, className = '' }) {
   const u = `jx${useId().replace(/[^a-zA-Z0-9]/g, '')}`
   const Scene = SCENES[scene] || Plot
+  const ref = useRef(null)
+  const [near, setNear] = useState(false)
+  useEffect(() => {
+    const el = ref.current
+    if (!el || typeof IntersectionObserver === 'undefined') return setNear(true)
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setNear(true)
+          io.disconnect()
+        }
+      },
+      { rootMargin: '600px 0px' }
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
   return (
-    <span className={className} aria-hidden="true">
-      <Scene u={u} parts={parts} />
+    <span ref={ref} className={className} aria-hidden="true">
+      {near && <Scene u={u} parts={parts} />}
     </span>
   )
 }

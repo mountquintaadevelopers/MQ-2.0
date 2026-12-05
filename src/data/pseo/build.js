@@ -28,6 +28,7 @@ import source from './source.json' with { type: 'json' }
 import verified from './research.json' with { type: 'json' }
 import { AREA_COPY, EXTRA_META_TITLES, INTENT_COPY, INTENT_DEFAULTS, TITLE_FIXES, TOWN_DRIVE } from './copy.js'
 import { LANDMARKS } from './landmarks.js'
+import { pack } from '../../lib/footerPack.js'
 import {
   estateAmenities,
   faqs,
@@ -1583,7 +1584,8 @@ const footerLinks = footerPages
     const [a, s] = groupOf(pg)
     return { h: pg.path, l: shortOf(pg), g, a, ...(s && { s }), ...(MAIN.has(pg) && { t: 1 }) }
   })
-export const pseoFooter = {
+// packed into one short text (lib/footerPack.js): this list is in every page's HTML, and as objects it was ~36 KB
+export const pseoFooter = pack({
   title: HUB_LABEL,
   sectors: FOOTER_SECTORS,
   links: footerLinks,
@@ -1594,7 +1596,7 @@ export const pseoFooter = {
       .map((pg) => [pg.path, groupOf(pg)])
       .concat([[HUB, ['hub', null]]])
   ),
-}
+})
 
 /* the hero headline - the home page's "Managed farm plots near Hosur and Bangalore", with each page's own
    place in it ("…near Electronic City", "…near Sobha Neopolis"). Pages built around a search (investment,

@@ -8,7 +8,7 @@ import { BlogPost } from '@/views/BlogPost.jsx'
 /**
  * /blog/<slug> - one published post. Drafts and posts scheduled for later are a 404 (the database
  * doesn't return them). Pages are prebuilt for every live post, new ones are built on first visit,
- * and all are refreshed at most every 5 minutes (and at once on publish / update from the dashboard).
+ * and all are refreshed at most every hour (and at once on publish / update from the dashboard).
  * SEO: canonical address, meta title / description, Open Graph + Twitter cards (the cover, or a generated
  * share image when there is none - ./share-image), and JSON-LD: BlogPosting, FAQPage, BreadcrumbList.
  */
@@ -30,7 +30,13 @@ export async function generateMetadata({ params }) {
   const post = await getPublishedPost(slug)
   if (!post) return {}
   const url = `${site.url}/blog/${post.slug}`
-  const title = post.meta_title || `${post.title} | ${site.name}`
+  // a meta title that only repeats the headline (the H1) is not a title of its own - site audits flag it -
+  // so it gets the site name after it, as a post without one does
+  const same = (a, b) => a.trim().toLowerCase() === b.trim().toLowerCase()
+  const named = post.title.toLowerCase().includes(site.name.toLowerCase())
+  const title =
+    (post.meta_title && !same(post.meta_title, post.title) && post.meta_title) ||
+    `${post.title} | ${named ? 'Farmland Blog' : site.name}`
   const description = post.meta_description || post.excerpt
   const image = shareImage(post)
   return {
