@@ -85,10 +85,20 @@ export function headingIds(blocks = []) {
   })
 }
 
-/** The table of contents: every H2 with its anchor. */
-export function tocItems(blocks = []) {
-  const ids = headingIds(blocks)
-  return blocks.map((b, i) => (b?.type === 'h2' ? { id: ids[i], text: plainText(b.text) } : null)).filter(Boolean)
+// A contents list written into a post ("In this article" + a list of its headings) isn't shown on the site:
+// the heading and the list right after it are skipped. (Posts keep it in the editor - nothing is deleted.)
+const CONTENTS_HEADING = /^(in this (article|post|blog|page|guide)|table of contents|contents|what('s| is) (inside|in this (article|post)))\s*:?$/i
+const isContentsHeading = (block) => (block?.type === 'h2' || block?.type === 'h3') && CONTENTS_HEADING.test(plainText(block.text).trim())
+
+/** The blocks the site leaves out: a written-in contents heading and the list that follows it. */
+function hiddenBlocks(blocks) {
+  const hidden = new Set()
+  blocks.forEach((block, i) => {
+    if (!isContentsHeading(block)) return
+    hidden.add(i)
+    if (blocks[i + 1]?.type === 'list') hidden.add(i + 1)
+  })
+  return hidden
 }
 
 // next/image only for the site's own files and the blog's Supabase folder (allowed in next.config.mjs);
@@ -101,7 +111,7 @@ function BlogImage({ block }) {
   return (
     <figure className="blog-figure">
       {isOptimisable(block.src) ? (
-        <Image src={block.src} alt={block.alt || ''} width={1600} height={1000} sizes="(min-width: 840px) 760px, 100vw" className="blog-figure-image" />
+        <Image src={block.src} alt={block.alt || ''} width={1600} height={1000} sizes="(min-width: 48rem) 44rem, 100vw" className="blog-figure-image" />
       ) : (
         // eslint-disable-next-line @next/next/no-img-element
         <img src={block.src} alt={block.alt || ''} loading="lazy" decoding="async" className="blog-figure-image" />
@@ -247,11 +257,10 @@ function Block({ block, id }) {
 
 export function BlogBlocks({ blocks = [] }) {
   const ids = headingIds(blocks)
+  const hidden = hiddenBlocks(blocks)
   return (
     <div className="blog-content">
-      {blocks.map((block, i) => (
-        <Block key={i} block={block} id={ids[i]} />
-      ))}
+      {blocks.map((block, i) => (hidden.has(i) ? null : <Block key={i} block={block} id={ids[i]} />))}
     </div>
   )
 }

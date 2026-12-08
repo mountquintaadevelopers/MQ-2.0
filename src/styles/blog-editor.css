@@ -768,8 +768,7 @@
 .blog-preview-bar p {
   flex: 1;
 }
-/* the post's sticky columns sit under the preview bar */
-.blog-preview-overlay .blog-enquiry,
-.blog-preview-overlay .blog-layout[data-has-toc] .blog-toc {
-  top: 4rem;
+/* no website navbar here - the post's cover hero starts just under the preview bar */
+.blog-preview-overlay .blog-hero {
+  margin-top: var(--frame);
 }
