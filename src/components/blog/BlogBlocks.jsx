@@ -2,12 +2,13 @@ import Link from '@/components/ui/Link.jsx' // no prefetch on scroll - fetched o
 import Image from 'next/image'
 import { ArrowRight } from 'lucide-react'
 import { Button } from '../ui/Button.jsx'
+import { unwrittenBlocks } from '../../lib/blogTemplates.js'
 
 /**
  * A post content (blog_posts.content - an array of blocks) as the website shows it. Used by the public
  * post page and the editor's preview, so both look exactly the same.
  *
- *   intro { text } · h2 { text } · h3 { text } · paragraph { text } · quote { text }
+ *   intro { text } · h2 { text } · h3 { text } · paragraph { text } · quote { text } · answer { text }
  *   list { items[], ordered? } · table { headers[], rows[][] } · tip { text } · warning { text }
  *   image { src, alt, caption?, credit? } · services { items: [{ slug, name, reason }] } (site pages)
  *   cta { text, buttonText, buttonLink }
@@ -90,9 +91,9 @@ export function headingIds(blocks = []) {
 const CONTENTS_HEADING = /^(in this (article|post|blog|page|guide)|table of contents|contents|what('s| is) (inside|in this (article|post)))\s*:?$/i
 const isContentsHeading = (block) => (block?.type === 'h2' || block?.type === 'h3') && CONTENTS_HEADING.test(plainText(block.text).trim())
 
-/** The blocks the site leaves out: a written-in contents heading and the list that follows it. */
+/** The blocks the site leaves out: a written-in contents heading and the list that follows it, and anything left empty. */
 function hiddenBlocks(blocks) {
-  const hidden = new Set()
+  const hidden = unwrittenBlocks(blocks)
   blocks.forEach((block, i) => {
     if (!isContentsHeading(block)) return
     hidden.add(i)
@@ -151,6 +152,15 @@ function Block({ block, id }) {
         <p className="blog-paragraph">
           <InlineText text={block.text} />
         </p>
+      )
+    case 'answer':
+      // the quick answer: the whole post in a couple of sentences
+      return (
+        <aside className="blog-quick-answer">
+          <p>
+            <strong>In short:</strong> <InlineText text={block.text} />
+          </p>
+        </aside>
       )
     case 'quote':
       return (
@@ -255,12 +265,17 @@ function Block({ block, id }) {
   }
 }
 
-export function BlogBlocks({ blocks = [] }) {
+/** splitAt + between: something shown between two blocks (LLM Structure's FAQs, before its last section). */
+export function BlogBlocks({ blocks = [], splitAt = -1, between = null }) {
   const ids = headingIds(blocks)
   const hidden = hiddenBlocks(blocks)
+  const shown = blocks.map((block, i) => (hidden.has(i) ? null : <Block key={i} block={block} id={ids[i]} />))
+  if (splitAt < 0) return <div className="blog-content">{shown}</div>
   return (
-    <div className="blog-content">
-      {blocks.map((block, i) => (hidden.has(i) ? null : <Block key={i} block={block} id={ids[i]} />))}
-    </div>
+    <>
+      <div className="blog-content">{shown.slice(0, splitAt)}</div>
+      {between}
+      <div className="blog-content">{shown.slice(splitAt)}</div>
+    </>
   )
 }

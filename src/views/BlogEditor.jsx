@@ -60,6 +60,7 @@ const formatWhen = (iso) =>
 export function BlogEditor({ initialPost }) {
   const router = useRouter()
   const id = initialPost.id
+  const template = initialPost.template || 'standard' // chosen at "New post"; it never changes
   const [post, setPost] = useState(() => toEditor(initialPost))
   const [meta, setMeta] = useState({ status: initialPost.status, published_at: initialPost.published_at, updated_at: initialPost.updated_at })
   const [savedSnapshot, setSavedSnapshot] = useState(() => JSON.stringify(toPayload(toEditor(initialPost))))
@@ -221,7 +222,8 @@ export function BlogEditor({ initialPost }) {
     setPost((p) => ({
       ...p,
       ...imported,
-      slug: live ? p.slug : imported.slug || p.slug,
+      // the HTML templates carry no address: make one from the title, unless the writer already chose one
+      slug: live ? p.slug : imported.slug || (imported.slug === undefined && !slugTouched && slugify(imported.title)) || p.slug,
       content: imported.content.map(withKey),
       published_at: p.published_at,
     }))
@@ -326,6 +328,7 @@ export function BlogEditor({ initialPost }) {
     <div className="blog-editor">
       <BlogEditorBar
         status={status}
+        template={template}
         saveState={saveState}
         busy={busy}
         onBack={() => (dirty ? setConfirm({ leaveTo: '/dashboard/blogs' }) : leave('/dashboard/blogs'))}
@@ -396,7 +399,11 @@ export function BlogEditor({ initialPost }) {
             ))}
           </section>
 
-          <FaqEditor faqs={post.faqs} onChange={(faqs) => change({ faqs })} />
+          <FaqEditor
+            faqs={post.faqs}
+            onChange={(faqs) => change({ faqs })}
+            where={template === 'llm-structure' ? 'just before “The bottom line”' : undefined}
+          />
         </div>
 
         <SeoPanel
@@ -453,7 +460,7 @@ export function BlogEditor({ initialPost }) {
         onClose={() => setConflict(false)}
       />
       <ScheduleDialog open={scheduleOpen} busy={busy} error={scheduleError} onSchedule={schedule} onClose={() => setScheduleOpen(false)} />
-      <ImportDialog open={importOpen} onImport={importPost} onClose={() => setImportOpen(false)} />
+      <ImportDialog open={importOpen} template={template} onImport={importPost} onClose={() => setImportOpen(false)} />
       <DoneDialog
         done={done}
         onClose={() => {

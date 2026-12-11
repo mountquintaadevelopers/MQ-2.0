@@ -17,6 +17,7 @@ export const BLOCK_LABELS = {
   h2: 'Heading (H2)',
   h3: 'Sub-heading (H3)',
   paragraph: 'Paragraph',
+  answer: 'Quick answer',
   list: 'List',
   table: 'Table',
   tip: 'Tip box',
@@ -70,6 +71,7 @@ function TableEditor({ block, set }) {
           </tbody>
         </table>
       </div>
+      {block.hint && <p className="blog-field-hint">{block.hint}</p>}
       <div className="blog-table-buttons">
         <button type="button" className="dash-text-button" onClick={() => update(block.headers, [...block.rows, Array(columns).fill('')])}>
           <Plus className="inline size-3.5" aria-hidden="true" /> Row
@@ -131,7 +133,8 @@ function SitePagesEditor({ block, set }) {
 }
 
 function Fields({ block, set, postId }) {
-  const text = (label, opts = {}) => <BlogTextField label={label} value={block.text} onChange={(t) => set({ ...block, text: t })} {...opts} />
+  // block.hint: the template's grey text in an empty box (lib/blogTemplates.js)
+  const text = (label, opts = {}) => <BlogTextField label={label} value={block.text} placeholder={block.hint} onChange={(t) => set({ ...block, text: t })} {...opts} />
   switch (block.type) {
     case 'intro':
       return text('Intro', { rows: 3, large: true, hint: 'The larger opening paragraph – put the main keyword in the first sentence.' })
@@ -141,6 +144,8 @@ function Fields({ block, set, postId }) {
       return text('Sub-heading (H3)', { rows: 1, formatting: false })
     case 'paragraph':
       return text('Paragraph', { rows: 4 })
+    case 'answer':
+      return text('Quick answer', { rows: 3, hint: 'Shown in a box that starts with “In short:”. 40–60 words.' })
     case 'quote':
       return text('Quote', { rows: 2 })
     case 'tip':
@@ -154,6 +159,7 @@ function Fields({ block, set, postId }) {
             label="List – one item per line"
             rows={4}
             value={block.items.join('\n')}
+            placeholder={block.hint}
             onChange={(t) => set({ ...block, items: t.split('\n') })}
           />
           <label className="blog-checkbox">

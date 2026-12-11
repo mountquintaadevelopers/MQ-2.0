@@ -1,14 +1,16 @@
 import { useEffect, useState } from 'react'
-import { CircleCheck } from 'lucide-react'
+import { CircleCheck, FileText, GitFork, Sparkles } from 'lucide-react'
 import { Modal } from '../../ui/Modal.jsx'
-import { parseTemplate } from '../../../lib/blogTemplate.js'
+import { parseImport } from '../../../lib/blogHtmlTemplate.js'
+import { BLOG_TEMPLATES, templateLabel } from '../../../lib/blogTemplates.js'
 
 /**
  * The blog editor's site-styled dialogs (never the browser's alert / confirm / prompt):
  *   ConfirmDialog  - "Delete this post?" / "Unpublish?" with a confirm button (red for deleting)
  *   DoneDialog     - the ✓ popup after an action, with one "Done" button (and "View on site" when live)
  *   ScheduleDialog - date + time → "Schedule"
- *   ImportDialog   - paste `export const post = { … }` → fills the editor, then lists what to check
+ *   TemplateDialog - "New post": Standard, Query Fan Out or LLM Structure
+ *   ImportDialog   - paste a finished post in the post's own template → fills the editor, then lists what to check
  */
 
 export function ConfirmDialog({ open, title, message, confirmLabel, danger = false, busy = false, onConfirm, onClose }) {
@@ -88,7 +90,44 @@ export function ScheduleDialog({ open, busy, error, onSchedule, onClose }) {
   )
 }
 
-export function ImportDialog({ open, onImport, onClose }) {
+const TEMPLATE_ICONS = { standard: FileText, 'query-fan-out': GitFork, 'llm-structure': Sparkles }
+
+export function TemplateDialog({ open, busy, error, onChoose, onClose }) {
+  return (
+    <Modal open={open} onClose={onClose} title="Choose a template" description="The editor opens with the template’s sections, ready to write in." size="md">
+      <div className="blog-template-choices">
+        {BLOG_TEMPLATES.map((t) => {
+          const Icon = TEMPLATE_ICONS[t.value]
+          return (
+            <button key={t.value} type="button" className="blog-template-choice" disabled={!!busy} onClick={() => onChoose(t.value)}>
+              <span className="blog-template-icon" aria-hidden="true">
+                <Icon className="size-5" strokeWidth={1.6} />
+              </span>
+              <span>
+                <span className="blog-template-choice-name">{t.label}</span>
+                <span className="blog-template-choice-text">{busy === t.value ? 'Opening the editor…' : t.description}</span>
+              </span>
+            </button>
+          )
+        })}
+      </div>
+      {error && (
+        <p className="blog-field-error mt-3" role="alert">
+          {error}
+        </p>
+      )}
+    </Modal>
+  )
+}
+
+const IMPORT_EXAMPLES = {
+  standard: "export const post = {\n  slug: 'buying-farmland-near-hosur',\n  title: '…',\n  content: [ { type: 'intro', text: '…' } ],\n}",
+  'query-fan-out': '<article>\n  <h1>…</h1>\n  <p>…</p>\n  <h2>Key takeaways</h2>\n  …\n</article>',
+  'llm-structure': '<article>\n  <h1>…</h1>\n  <p>…</p>\n  <div class="quick-answer"><p><strong>In short:</strong> …</p></div>\n  …\n</article>',
+}
+
+/** template: the post's template - a post written for another one is refused (lib/blogHtmlTemplate.js). */
+export function ImportDialog({ open, template = 'standard', onImport, onClose }) {
   const [source, setSource] = useState('')
   const [error, setError] = useState('')
   const [notes, setNotes] = useState(null) // after importing: the list of things to check
@@ -102,12 +141,12 @@ export function ImportDialog({ open, onImport, onClose }) {
 
   const runImport = () => {
     try {
-      const { post, notes: found } = parseTemplate(source)
+      const { post, notes: found } = parseImport(source, template)
       onImport(post)
       setNotes(found)
       setError('')
     } catch (err) {
-      setError(err.message)
+      setError(err.wrongTemplate ? err.message : `That couldn’t be read: ${err.message}`)
     }
   }
 
@@ -115,8 +154,8 @@ export function ImportDialog({ open, onImport, onClose }) {
     <Modal
       open={open}
       onClose={onClose}
-      title={notes ? 'Imported' : 'Import from template'}
-      description={notes ? undefined : 'Paste a post written as  export const post = { slug, title, … }. It replaces what’s in the editor.'}
+      title={notes ? 'Imported' : `Import a ${templateLabel(template)} post`}
+      description={notes ? undefined : template === 'standard' ? 'Paste a post written as  export const post = { slug, title, … }. It replaces what’s in the editor.' : `Paste the finished ${templateLabel(template)} HTML, from <article> to </article>. It replaces the title, sections and FAQs in the editor.`}
       size="lg"
     >
       {notes ? (
@@ -147,10 +186,10 @@ export function ImportDialog({ open, onImport, onClose }) {
             spellCheck={false}
             value={source}
             onChange={(e) => setSource(e.target.value)}
-            placeholder={'export const post = {\n  slug: \'buying-farmland-near-hosur\',\n  title: \'…\',\n  content: [ { type: \'intro\', text: \'…\' } ],\n}'}
+            placeholder={IMPORT_EXAMPLES[template]}
             aria-label="The template"
           />
-          {error && <p className="blog-field-error">That couldn’t be read: {error}</p>}
+          {error && <p className="blog-field-error">{error}</p>}
           <div className="dash-dialog-actions">
             <button type="button" className="dash-button dash-button-secondary" onClick={onClose}>
               Cancel

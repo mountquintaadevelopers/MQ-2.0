@@ -2,6 +2,7 @@
 
 import { revalidatePath } from 'next/cache'
 import { createSupabaseServer, getSessionProfile, isBlogWriterRole } from './supabaseServer.js'
+import { isTemplate, templateStart } from './blogTemplates.js'
 import { BLOCK_TYPES, cleanSyndication, countWords, publishBlockedMessage, publishProblems, readMinutes, slugProblem } from './blogSeo.js'
 
 /**
@@ -36,8 +37,14 @@ const safeUrl = (v) => {
   return /^\/(?!\/)[^\s]*$/.test(s) || /^https:\/\/[^\s]+$/i.test(s) ? s : ''
 }
 
+/** A block as it's saved: its own fields, plus the template's hint for the editor (if it has one). */
 function cleanBlock(b) {
   if (!b || !BLOCK_TYPES.includes(b.type)) return null
+  const hint = str(b.hint, 400)
+  return { ...cleanFields(b), ...(hint && { hint }) }
+}
+
+function cleanFields(b) {
   switch (b.type) {
     case 'list':
       return { type: 'list', items: (Array.isArray(b.items) ? b.items : []).slice(0, 100).map((i) => str(i, 2000)), ordered: !!b.ordered }
@@ -122,11 +129,20 @@ const RETURN_FIELDS = '*'
 
 /* ── Actions ── */
 
-/** "New post": a draft named draft-<random>, returned so the editor can open it. */
-export async function createDraft() {
+/** "New post": a draft named draft-<random> with the template's sections in it, returned so the editor can open it. */
+export async function createDraft(template = 'standard') {
   const supabase = await writerClient()
-  if (!supabase) return { ok: false, error: 'forbidden' }
-  const { data, error } = await supabase.from('blog_posts').insert({ slug: `draft-${randomSuffix()}` }).select('id').single()
+  if (!supabase) return { ok: false, error: 'forbidden', message: 'Only SEO writers can write posts.' }
+  if (!isTemplate(template)) return { ok: false, error: 'template', message: 'Choose a template.' }
+  const start = templateStart(template) // null = a blank (standard) post
+  const { data, error } = await supabase
+    .from('blog_posts')
+    .insert({ slug: `draft-${randomSuffix()}`, ...(start && { template, ...start }) })
+    .select('id')
+    .single()
+  if (error?.code === 'PGRST204' && /template/.test(error.message || '')) {
+    return { ok: false, error: 'failed', message: 'This template needs supabase/migrations/011_blog_template.sql to be run in Supabase first.' }
+  }
   if (error) return { ok: false, error: 'failed', message: error.message }
   return { ok: true, id: data.id }
 }

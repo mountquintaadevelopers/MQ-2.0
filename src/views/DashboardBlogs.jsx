@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { ArchiveRestore, ExternalLink, Eye, Loader2, PenLine, Plus, Search, Trash2 } from 'lucide-react'
 import { DashSelect } from '../components/dashboard/DashSelect.jsx'
-import { ConfirmDialog, DoneDialog } from '../components/dashboard/blog/BlogDialogs.jsx'
+import { ConfirmDialog, DoneDialog, TemplateDialog } from '../components/dashboard/blog/BlogDialogs.jsx'
 import { createSupabaseBrowser } from '../lib/supabaseBrowser.js'
 import { createDraft, deletePost, deletePostForever, restorePost } from '../lib/blogActions.js'
 import { BIN_DAYS, STATUS_LABELS, displayStatus, purgeDate } from '../lib/blogSeo.js'
@@ -15,7 +15,7 @@ import { timeAgo } from '../lib/leadQueries.js'
 /**
  * /dashboard/blogs - every post (drafts too; SEO writers only), in two views:
  *  • Posts: Title, Status (Draft / Published / Scheduled), Published, Last edited, Actions (Edit · Preview ·
- *    View on site · Delete). Search and a status filter. "New post" creates a draft (draft-<random>) and opens it.
+ *    View on site · Delete). Search and a status filter. "New post" asks for a template, creates a draft (draft-<random>) and opens it.
  *  • Recycle bin: deleted posts - off the website, restorable for BIN_DAYS days, then deleted for good by the
  *    database. Title, Status (as it was), Deleted, Deleted for good on, Actions (Restore · Delete for good).
  */
@@ -29,7 +29,9 @@ export function DashboardBlogs() {
   const [view, setView] = useState('posts') // 'posts' | 'bin'
   const [query, setQuery] = useState('')
   const [statusFilter, setStatusFilter] = useState('')
-  const [creating, setCreating] = useState(false)
+  const [choosing, setChoosing] = useState(false) // the "Choose a template" dialog
+  const [creating, setCreating] = useState(null) // the template being opened
+  const [createError, setCreateError] = useState('')
   const [confirm, setConfirm] = useState(null) // { kind: 'bin' | 'forever', post }
   const [working, setWorking] = useState(false)
   const [done, setDone] = useState(null)
@@ -63,13 +65,19 @@ export function DashboardBlogs() {
     })
   }, [viewPosts, view, query, statusFilter])
 
-  const newPost = async () => {
-    setCreating(true)
-    const r = await createDraft()
+  const newPost = async (template) => {
+    setCreating(template)
+    setCreateError('')
+    let r
+    try {
+      r = await createDraft(template)
+    } catch {
+      r = { ok: false, message: 'Couldn’t reach the server – check the connection and try again.' }
+    }
     if (r.ok) router.push(`/dashboard/blogs/${r.id}`)
     else {
-      setCreating(false)
-      setError(r.message || 'Couldn’t create a post.')
+      setCreating(null)
+      setCreateError(r.message || 'Couldn’t create a post.')
     }
   }
 
@@ -112,7 +120,12 @@ export function DashboardBlogs() {
       <div className="dash-page-head">
         <h1 className="dash-page-title">{view === 'bin' ? 'Recycle bin' : 'Blogs'}</h1>
         {view === 'posts' && (
-          <button type="button" className="dash-button dash-button-primary" onClick={newPost} disabled={creating}>
+          <button type="button" className="dash-button dash-button-primary" disabled={!!creating}
+            onClick={() => {
+              setCreateError('')
+              setChoosing(true)
+            }}
+          >
             {creating ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : <Plus className="size-4" aria-hidden="true" />} New post
           </button>
         )}
@@ -323,6 +336,7 @@ export function DashboardBlogs() {
         onConfirm={runConfirmed}
         onClose={() => setConfirm(null)}
       />
+      <TemplateDialog open={choosing} busy={creating} error={createError} onChoose={newPost} onClose={() => setChoosing(false)} />
       <DoneDialog done={done} onClose={() => setDone(null)} />
     </div>
   )

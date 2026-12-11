@@ -2,13 +2,14 @@ import { useRef, useState } from 'react'
 import { ArrowLeft, CalendarClock, ChevronDown, ExternalLink, Eye, FileInput, Send, Trash2 } from 'lucide-react'
 import { useClickOutside } from '../../../hooks/useClickOutside.js'
 import { STATUS_LABELS } from '../../../lib/blogSeo.js'
+import { templateLabel } from '../../../lib/blogTemplates.js'
 
 /**
- * The editor's sticky top bar: ← Blogs · status pill · "Saving… / Saved / Unsaved changes" ·
+ * The editor's sticky top bar: ← Blogs · status pill · the post's template · "Saving… / Saved / Unsaved changes" ·
  * Import from template · Preview · View on site · Delete draft (Delete post) · Save draft · the Publish split button
  * (Publish now / Schedule…). Once live: Update and Unpublish (back to draft) instead.
  */
-export function BlogEditorBar({ status, saveState, busy, onPreview, onViewSite, onBack, onImport, onDelete, onSaveDraft, onPublish, onSchedule, onUpdate, onUnpublish }) {
+export function BlogEditorBar({ status, template, saveState, busy, onPreview, onViewSite, onBack, onImport, onDelete, onSaveDraft, onPublish, onSchedule, onUpdate, onUnpublish }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const menuRef = useRef(null)
   useClickOutside(menuRef, menuOpen, () => setMenuOpen(false))
@@ -23,6 +24,7 @@ export function BlogEditorBar({ status, saveState, busy, onPreview, onViewSite, 
       <span className="blog-status-pill" data-status={status}>
         {STATUS_LABELS[status]}
       </span>
+      <span className="blog-template-name">{templateLabel(template)}</span>
       <span className="blog-save-state" data-state={saveState} aria-live="polite">
         {saveLabel}
       </span>

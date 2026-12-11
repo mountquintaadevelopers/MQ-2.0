@@ -6,7 +6,7 @@ import { blog, pages } from '../data/config.js'
  * the few essentials that block publishing. No React here.
  */
 
-export const BLOCK_TYPES = ['intro', 'h2', 'h3', 'paragraph', 'list', 'table', 'tip', 'warning', 'image', 'quote', 'services', 'cta']
+export const BLOCK_TYPES = ['intro', 'h2', 'h3', 'paragraph', 'answer', 'list', 'table', 'tip', 'warning', 'image', 'quote', 'services', 'cta']
 
 /** A fresh block of a type, as the "+ ADD" toolbar creates it. */
 export function newBlock(type) {

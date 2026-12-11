@@ -5,6 +5,7 @@ import { BlogCoverPanel } from '../components/blog/BlogCoverPanel.jsx'
 import { BlogFaqs } from '../components/blog/BlogFaqs.jsx'
 import { BlogShare } from '../components/blog/BlogShare.jsx'
 import { cleanSyndication } from '../lib/blogSeo.js'
+import { faqsBefore } from '../lib/blogTemplates.js'
 import { blog, blogCategory, site } from '../data/config.js'
 import { formatPostDate } from '../lib/format.js'
 import { wasUpdatedLater } from '../lib/blogPosts.js'
@@ -20,6 +21,8 @@ import { wasUpdatedLater } from '../lib/blogPosts.js'
 export function BlogPost({ post }) {
   const cat = blogCategory(post.category)
   const cover = post.cover_image_url
+  const faqs = <BlogFaqs faqs={post.faqs || []} />
+  const faqsAt = faqsBefore(post) // LLM Structure: before its last section; every other post: at the end
 
   return (
     <article className="blog-post">
@@ -61,8 +64,8 @@ export function BlogPost({ post }) {
       </header>
 
       <div className="container-luxe blog-layout">
-        <BlogBlocks blocks={post.content || []} />
-        <BlogFaqs faqs={post.faqs || []} />
+        <BlogBlocks blocks={post.content || []} splitAt={faqsAt} between={faqs} />
+        {faqsAt < 0 && faqs}
         <BlogShare url={`${site.url}/blog/${post.slug}`} title={post.title} tags={post.tags || []} alsoOn={cleanSyndication(post.syndication)} />
       </div>
     </article>
