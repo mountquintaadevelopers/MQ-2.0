@@ -261,14 +261,13 @@
 }
 
 /* ── /blog/<slug>: the cover hero ── */
-/* a rounded card just below the navbar (never under it), with the site's frame gap around it */
+/* a rounded card just below the navbar (never under it), with the site's frame gap around it. About 60% of the
+   screen (26-50rem) - and taller when a long title and excerpt need it, so the text never reaches the top edge */
 .blog-hero {
   position: relative;
   isolation: isolate;
   display: flex;
-  height: 60svh;
-  min-height: 26rem;
-  max-height: 50rem;
+  min-height: max(26rem, min(60svh, 50rem));
   margin: calc(5rem + var(--frame)) var(--frame) 0;
   border-radius: var(--frame-r);
   align-items: flex-end;
@@ -293,15 +292,17 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  /* darker at the foot for the title */
-  background: linear-gradient(0deg, rgba(17, 18, 16, 0.88) 0%, rgba(17, 18, 16, 0.45) 45%, rgba(17, 18, 16, 0) 80%);
+  /* darker at the foot for the title (and a light tint at the top, for a long title that reaches up there) */
+  background: linear-gradient(0deg, rgba(17, 18, 16, 0.88) 0%, rgba(17, 18, 16, 0.5) 45%, rgba(17, 18, 16, 0.18) 80%, rgba(17, 18, 16, 0.12) 100%);
 }
+/* always room above the category / title */
 .blog-hero-content {
-  padding-top: 3rem;
+  padding-top: 3.5rem;
   padding-bottom: 3rem;
 }
 @media (min-width: 64rem) {
   .blog-hero-content {
+    padding-top: 4.5rem;
     padding-bottom: 4rem;
   }
 }
@@ -321,10 +322,10 @@
   max-width: 54rem;
   margin-top: 1rem;
   font-family: var(--font-hero);
-  font-size: clamp(2rem, 4.6vw, 3.75rem);
+  font-size: clamp(2rem, 4.6vw, 3.4rem);
   font-size-adjust: none;
   font-weight: 400;
-  line-height: 1.08;
+  line-height: 1.15;
   letter-spacing: -0.025em;
   word-spacing: normal;
   color: #fff;
