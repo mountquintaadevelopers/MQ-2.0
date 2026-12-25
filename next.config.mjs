@@ -1,3 +1,5 @@
+import { MERGED } from './src/data/pseo/merged.js'
+
 /** @type {import('next').NextConfig} */
 
 // Blog images are uploaded to Supabase Storage (the public "blog-images" bucket). Allow exactly that
@@ -28,6 +30,8 @@ const nextConfig = {
       { source: '/projects/:path*', destination: '/view-plots', permanent: true },
       { source: '/blogs', destination: '/blog', permanent: true },
       { source: '/blogs/:path*', destination: '/blog', permanent: true },
+      // search pages folded into a stronger page (src/data/pseo/merged.js)
+      ...Object.entries(MERGED).map(([source, destination]) => ({ source, destination, permanent: true })),
     ]
   },
 }

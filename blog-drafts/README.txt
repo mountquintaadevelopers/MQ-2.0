@@ -181,3 +181,31 @@ NOT VERIFIED / LEFT OUT
   Nov 2026 per those sites) - left out; the post tells readers to check the value near their registration date.
 - TDS on purchases of Rs 50 lakh and above - not covered (it depends on how the land is classed); consider a
   line from your CA if wanted.
+
+4 MORE DRAFTS (written 25 December 2026, for the new target keywords)
+====================================================================
+All 4 parse in the dashboard reader with NO parser notes. Meta titles 47-52 characters, descriptions 141-155.
+Links only go to live pages and already-published posts, so they can be imported in any order.
+
+6. farm-land-price-per-acre-near-hosur.js
+   Main keyword: farm land price per acre near hosur       Category: buying-farmland    Words: 794  FAQs: 5
+   CHECK: shows Rs 530/sq ft as about Rs 2.31 lakh per cent (530 x 435.6). It does NOT quote any market price
+   for raw land near Hosur - only how to convert and compare. The '40,000 per cent' line is a worked example.
+
+7. managed-farmland-vs-agricultural-land.js
+   Main keyword: managed farmland vs agricultural land      Category: buying-farmland    Words: 836  FAQs: 5
+   CHECK: says NRIs/OCIs can buy only converted land and Karnataka residents can buy in Tamil Nadu. It does
+   NOT say whether Mount Quintaa land is agricultural or converted - add that only once the lawyer confirms.
+
+8. farm-plot-vs-apartment-investment-bangalore.js
+   Main keyword: farm plot vs apartment investment bangalore   Category: investment   Words: 682  FAQs: 5
+   No return or ROI figures, no apartment prices - on purpose.
+
+9. farmland-near-hosur-vs-farmland-near-bangalore.js
+   Main keyword: farmland near hosur vs bangalore           Category: location-travel    Words: 642  FAQs: 5
+   CHECK: uses 'plots around Attibele are typically listed at Rs 5,500-7,500 per sq ft'. Recheck this range
+   against current listings before publishing. No drive time from Bangalore is given (only Hosur 75 min,
+   Krishnagiri 25 min).
+
+Same rules as above: plain hyphens, no km, no arrows, no RERA/DTCP, estate always 'at Nirmalvadi, near
+Veppanapalli', no NH-44 claims, rental via MQ Hospitality with no amount promised.

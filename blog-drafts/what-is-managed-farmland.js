@@ -114,7 +114,7 @@ export const post = {
     },
     {
       type: 'paragraph',
-      text: 'Your plot is yours. The estate team looks after security, internal roads, water, power and upkeep all year round, so it stays cared for between your visits, and our team can tell you exactly what is included for your own plot. Read more about [managed farmland near Bangalore](/farmland/managed-farmland-near-bangalore).',
+      text: 'Your plot is yours. The estate team looks after security, internal roads, water, power and upkeep all year round, so it stays cared for between your visits, and our team can tell you exactly what is included for your own plot. Read more about [managed farmland near Bangalore](/farmland/best-managed-farmland-near-bangalore).',
     },
     {
       type: 'paragraph',

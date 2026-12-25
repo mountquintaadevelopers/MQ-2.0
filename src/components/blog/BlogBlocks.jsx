@@ -3,6 +3,7 @@ import Image from 'next/image'
 import { ArrowRight } from 'lucide-react'
 import { Button } from '../ui/Button.jsx'
 import { unwrittenBlocks } from '../../lib/blogTemplates.js'
+import { MERGED } from '../../data/pseo/merged.js'
 
 /**
  * A post content (blog_posts.content - an array of blocks) as the website shows it. Used by the public
@@ -18,10 +19,16 @@ import { unwrittenBlocks } from '../../lib/blogTemplates.js'
  * anything else shows as plain text.
  */
 
-/** A link address the blog accepts: a site page ("/…") or a secure website ("https://…"); otherwise null. */
+/** A link address the blog accepts: a site page ("/…") or a secure website ("https://…"); otherwise null.
+ *  A site page that was folded into another (pseo/merged.js) links straight to the page that took it in - the
+ *  posts in the database keep the old address, and a link through a redirect is a wasted step for Google. */
 export function safeHref(href) {
   const h = String(href || '').trim()
-  if (/^\/(?!\/)[^\s]*$/.test(h)) return h
+  if (/^\/(?!\/)[^\s]*$/.test(h)) {
+    const [, path, rest] = h.match(/^([^?#]*)(.*)$/)
+    const to = MERGED[path.replace(/\/$/, '')]
+    return to ? to + rest : h
+  }
   if (/^https:\/\/[^\s]+$/i.test(h)) return h
   return null
 }
@@ -235,7 +242,7 @@ function Block({ block, id }) {
       return (
         <div className="blog-site-pages">
           {items.map((item, i) => (
-            <Link key={i} href={item.slug} className="blog-site-page-card">
+            <Link key={i} href={safeHref(item.slug)} className="blog-site-page-card">
               <span className="blog-site-page-name">
                 {item.name} <ArrowRight className="size-4" aria-hidden="true" />
               </span>

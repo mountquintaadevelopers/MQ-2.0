@@ -26,9 +26,10 @@ import source from './source.json' with { type: 'json' }
 // the homes in the Sarjapur area map, checked against public listings (and the Sarjapur Road facts, with
 // their sources) - see research.json → "about"
 import verified from './research.json' with { type: 'json' }
-import { AREA_COPY, EXTRA_META_TITLES, INTENT_COPY, INTENT_DEFAULTS, TITLE_FIXES, TOWN_DRIVE } from './copy.js'
+import { AREA_COPY, EXTRA_META_TITLES, INTENT_COPY, INTENT_DEFAULTS, PLACE_FAQS, PLACE_TITLES, TITLE_FIXES, TOWN_DRIVE } from './copy.js'
 import { LANDMARKS } from './landmarks.js'
 import { pack } from '../../lib/footerPack.js'
+import { MERGED } from './merged.js'
 import {
   estateAmenities,
   faqs,
@@ -848,17 +849,25 @@ const add = (page) => {
 /* intents - one per meta title */
 // the JSON's meta titles, then the searches added from the keyword research (copy.js)
 const metaRows = [...S.meta_titles.sheets.meta_titles.rows, ...EXTRA_META_TITLES]
+// a search folded into a stronger page (pseo/merged.js) is not built: its questions go to that page, and
+// next.config.mjs sends its old address there
+const foldedIntents = []
 const intentPages = metaRows.map((row) => {
   const kw = row.target_keyword.trim()
   const key = kw.toLowerCase()
   const copy = INTENT_COPY[key] || {}
   const def = INTENT_DEFAULTS[row.intent] || INTENT_DEFAULTS['Property investment']
   const h1 = copy.h1 || ucFirst(kw)
+  const path = intentPath(slugify(kw))
+  if (MERGED[path]) {
+    foldedIntents.push({ path, keyword: kw, faqIds: copy.faqs || def.faqs })
+    return null
+  }
   return add({
     kind: 'intent',
     intent: row.intent,
     keyword: kw,
-    path: intentPath(slugify(kw)),
+    path,
     title: fill(TITLE_FIXES[key] || row.meta_title),
     h1,
     crumb: h1,
@@ -867,7 +876,15 @@ const intentPages = metaRows.map((row) => {
     sectionIds: copy.sections || def.sections,
     faqIds: copy.faqs || def.faqs,
   })
-})
+}).filter(Boolean)
+// the page that stays takes the folded pages' questions (dedupeFaqs drops repeats) and answers their searches too
+for (const f of foldedIntents) {
+  const to = intentPages.find((p) => p.path === MERGED[f.path])
+  if (to) {
+    to.faqIds = [...new Set([...to.faqIds, ...f.faqIds])]
+    ;(to.alsoFor ||= []).push(f.keyword)
+  }
+}
 
 /* the site-visit page (keyword list: "farmland site visit bangalore / free site visit farm plots") */
 const visitPage = add({
@@ -1357,7 +1374,7 @@ const fromEverySide = () => [
   ...(T.hosur ? [{ label: 'Hosur to the estate', value: T.hosur, hint: 'Via Bagalur and Berigai' }] : []),
   { label: 'Shoolagiri to the estate', value: `About ${T.shoolagiri}` },
 ]
-const nearMePages = NEAR_ME.map((n) =>
+const nearMePages = NEAR_ME.filter((n) => !MERGED[intentPath(slugify(n.keyword))]).map((n) =>
   add({
     kind: 'nearme',
     keyword: n.keyword,
@@ -1613,6 +1630,14 @@ for (const pg of list_) {
   delete pg.drive
 }
 hubPage.heroTitle = 'Managed farm plots near Bangalore'
+// a place page's question in the words people search (copy.js PLACE_FAQS), after its drive question
+for (const [slug, list] of Object.entries(PLACE_FAQS)) {
+  const pg = byPath.get(placePath(slug))
+  if (!pg || !pg.driveMeta) continue
+  const vars = { name: pg.titleName || pg.name, drive: pg.driveMeta }
+  const add = list.map((f) => ({ q: fill(f.q, vars), a: fill(f.a, vars) }))
+  pg.faqs = dedupeFaqs([...pg.faqs.slice(0, 1), ...add, ...pg.faqs.slice(1)])
+}
 hubPage.introShort = `${TOTAL} managed farm plots near Veppanapalli at ₹${RATE} per sq ft - the drive and prices from your side of Bangalore.`
 
 /* every farmland page is the landing page (views/Home.jsx → Landing) with its own headline, line and questions;
@@ -1646,7 +1671,7 @@ function metaFor(pg) {
         // what people type for the towns around the estate: "farm land for sale in Krishnagiri"
         const lead = `Farm land for sale near ${name}: ${TOTAL} managed plots of about 10,000 sq ft at ₹${RATE}/sq ft, ${drive}.`
         return {
-          title: T60([`Farm Land for Sale near ${t} | ₹${RATE}/sq ft | ${SITE}`, `Farm Land for Sale near ${t} | ${SITE}`, `Farm Land for Sale near ${t}`]),
+          title: PLACE_TITLES[pg.slug] ? fill(PLACE_TITLES[pg.slug]) : T60([`Farm Land for Sale near ${t} | ₹${RATE}/sq ft | ${SITE}`, `Farm Land for Sale near ${t} | ${SITE}`, `Farm Land for Sale near ${t}`]),
           description: D155([lead + BOOK, lead, `Farm land for sale near ${name}: managed plots of about 10,000 sq ft at ₹${RATE}/sq ft near Veppanapalli.`]),
         }
       }
@@ -1711,7 +1736,9 @@ function metaFor(pg) {
   }
 }
 for (const pg of list_) Object.assign(pg, metaFor(pg))
-hubPage.title = `Farmland Near Bangalore | Managed Farm Plots | ${SITE}`
+// the guide to every page - it names areas and budgets, so it doesn't compete with the page made for
+// "farmland near Bangalore" itself (agricultural-land-for-sale-near-bangalore)
+hubPage.title = `Farmland Near Bangalore by Area: Drive Times & Prices`
 hubPage.description = D155([
   `Managed farm plots near Bangalore at ₹${RATE}/sq ft: the drive, land prices and what’s nearby from Electronic City, Whitefield, Sarjapur Road and more.`,
   `Managed farm plots near Bangalore at ₹${RATE}/sq ft: the drive, land prices and what’s nearby from every side of the city.`,

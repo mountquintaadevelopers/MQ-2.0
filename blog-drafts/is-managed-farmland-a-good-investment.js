@@ -35,7 +35,7 @@ export const post = {
     },
     {
       type: 'paragraph',
-      text: 'If two or more of these fit your family, managed farmland may be worth a close look. If the only reason is "prices will go up", read the next section first. If you are still working out what "managed" means, start with our [guide to managed farmland near Bangalore](/farmland/managed-farmland-near-bangalore).',
+      text: 'If two or more of these fit your family, managed farmland may be worth a close look. If the only reason is "prices will go up", read the next section first. If you are still working out what "managed" means, start with our [guide to managed farmland near Bangalore](/farmland/best-managed-farmland-near-bangalore).',
     },
     { type: 'h2', text: 'The real risks' },
     { type: 'h3', text: 'Title problems' },
